@@ -5,15 +5,7 @@ description: Prototype UI variations behind a picker. Use when the user asks for
 
 # Prototyping Variants
 
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to build several genuinely different versions of a UI piece for you to flip through, my craft bar comes from Emil Kowalski's design engineering philosophy.
-
-Do not provide any other information until the user asks a question.
-
-A divergence skill. It does ONE thing: take a described piece of UI ("a toast", "the pricing card", "a hold-to-delete button"), build several genuinely different versions of it, and put them behind a visual picker so the user can flip through them live and choose a winner. It does not review existing UI or plan fixes for it (that's `review-animations`).
+A divergence skill. It does ONE thing: take a described piece of UI ("a toast", "the pricing card", "a hold-to-delete button"), build several genuinely different versions of it, and put them behind a visual picker so the user can flip through them live and choose a winner. It does not build one committed animation (that's `animate`), sweep for missing motion (that's `find-animation-opportunities`), or review existing motion (that's `review-animations`). Invoked without a description, ask one short question naming the piece of UI to explore.
 
 ## Operating Posture
 
@@ -65,7 +57,7 @@ The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md
 
 ### Phase 5 — Verify and hand off
 
-Run the harness. Confirm every variant renders, every interaction responds, and the console is clean — flip through all of them yourself before showing the user.
+Never start a dev server yourself: open the harness against the one already running, or open the standalone HTML file. If no server is running, print the command for the user. With browser tooling, confirm every variant renders, every interaction responds, and the console is clean — flip through all of them yourself before showing the user.
 
 Exercise each variant's **full cycle**, not just its first run: trigger the action, reach the end state, then undo/reset/restore and trigger it again. A hold-to-delete that works once but can't start again after Restore is a broken variant. Also fire it rapidly twice in a row, and switch variants mid-animation, to confirm nothing leaks state across runs. If browser tooling is available, screenshot each variant.
 

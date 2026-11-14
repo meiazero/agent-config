@@ -83,7 +83,7 @@ In a framework, keep the class names and structure; only the rendering syntax ch
   font: inherit;
   cursor: pointer;
   transition:
-    color 150ms ease-out,
+    color 150ms ease,
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -142,16 +142,18 @@ The contract is fixed regardless of how the harness renders:
 
 ## Reference wiring
 
-Verbatim for the standalone-HTML branch; in a framework, keep the same behavior but express it idiomatically (state instead of `innerHTML`, a keyed re-mount instead of `requestAnimationFrame`, refs + a layout effect for the highlight measurement).
+Verbatim for the standalone-HTML branch; in a framework, keep the same behavior but express it idiomatically (state instead of rendering into `stage`, a keyed re-mount instead of `mount()`, refs + a layout effect for the highlight measurement).
 
 ```js
-// `variants` is an array of render functions, one per variant, in picker order.
+// `variants` is an array of functions, one per variant, in picker order. Each renders into the
+// stage it receives, wires its own listeners, and may return a cleanup function.
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');
 const highlight = picker.querySelector('.proto-picker-highlight');
 const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
 const replay = picker.querySelector('.proto-picker-replay');
 let current = 0;
+let cleanup = null;
 
 function moveHighlight() {
   const el = items[current];
@@ -160,9 +162,10 @@ function moveHighlight() {
 }
 
 function mount(i) {
-  stage.innerHTML = '';
-  // Clear first, render next frame, so entrance animations re-run.
-  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+  cleanup?.();
+  stage.replaceChildren();
+  // Fresh nodes re-run their entrance animations, so no blank frame is needed.
+  cleanup = variants[i](stage) ?? null;
 }
 
 function setActive(i) {
