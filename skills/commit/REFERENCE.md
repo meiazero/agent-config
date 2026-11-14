@@ -47,7 +47,7 @@ Build the title and body per **PR title format** and **PR body** below.
 gh pr create --assignee @me --title "<title>" --body "<body>"
 ```
 
-**Existing PR** (if it is a draft and `draft` was not asked, also run `gh pr ready`):
+**Existing PR** (also run `gh pr ready` on a draft, or `gh pr ready --undo` on a ready PR when `draft` was asked):
 
 ```bash
 gh pr edit --title "<title>" --body "<body>"
@@ -81,7 +81,7 @@ Write naturally, like explaining to a colleague.
 2. **Another decision**: what was done, stated as a fact.
 ```
 
-Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes).
+Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes). End the body with the `— Written by <model>` line the global instructions require; it is the one exception to the AI-mention and dash rules below.
 
 ## PR style
 
