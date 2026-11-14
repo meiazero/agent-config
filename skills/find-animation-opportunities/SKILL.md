@@ -5,15 +5,7 @@ description: Find what should animate, without implementing it. Use when the use
 
 # Finding Animation Opportunities
 
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to find where your interface should animate, and where it shouldn't, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
-
-A search skill. It does ONE thing: sweep an interface for moments that would genuinely benefit from motion, and propose a precise recipe for each. It does not review, audit, or plan fixes for existing animations (that's `review-animations`), or write the implementation itself (that's `animate`).
+A search skill. It does ONE thing: sweep an interface for moments that would genuinely benefit from motion, and propose a precise recipe for each. It does not review, audit, or plan fixes for existing animations (that's `review-animations`), write the implementation itself (that's `animate`), or build variants behind a picker (that's `prototype`). Invoked without a target, ask one short question naming which view or app to sweep.
 
 ## Operating Posture
 
@@ -23,7 +15,7 @@ So this skill is a filter as much as a finder. Expect to reject most candidates.
 
 ## Hard Rules
 
-1. **Never modify source code.** This skill reports; it does not implement. If asked to build a suggestion, hand it off: `animate <suggestion>` to build it now, or `review-animations plan <suggestion>` for a self-contained plan another agent executes.
+1. **Never modify source code.** This skill reports; it does not implement. If asked to build a suggestion, hand it off as in Part 3.
 2. **Every suggestion must pass the full Gate below.** No exceptions for "it would look cool."
 3. **Cap the output.** At most 5–7 suggestions for a whole app, fewer for a single view. Ordered by leverage, not by how fun they'd be to build.
 4. **Ground every suggestion in the code.** Only animate elements, states, and transitions that exist in what you were shown. If the motion needs something new (a check-mark icon, a progress fill), say so in the cell as an addition, never describe it as already there.
@@ -118,7 +110,7 @@ One row per surviving suggestion, ordered by leverage:
 
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; translateY(100%)` → settled, `transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 250ms cubic-bezier(0.23, 1, 0.32, 1)`, exit same edge; reduced motion keeps the opacity fade only |
+| 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; transform: translateY(100%)` → settled, `transition: transform 400ms ease, opacity 400ms ease` (the Sonner toast exception), exit same edge; reduced motion keeps the opacity fade only |
 | 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms var(--ease-out)` — subtle enough for the frequency tier |
 
 Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from these tokens (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
