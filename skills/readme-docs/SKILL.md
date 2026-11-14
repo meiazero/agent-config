@@ -103,7 +103,7 @@ nothing; expect only the words of references you rewrote.
 
 ```bash
 REV=HEAD
-words() { grep -v '^#' | tr -s '[:space:]' '\n' | sort | uniq -c; }
+words() { grep -v '^#' | tr -s '[:space:]' '\n' | grep -v '^$' | sort | uniq -c; }
 { git show "$REV:README.md"; git ls-tree -r --name-only "$REV" docs |
   while read -r p; do git show "$REV:$p"; done; } | words > /tmp/old.cnt
 cat README.md docs/*.md 2>/dev/null | words > /tmp/new.cnt
@@ -116,7 +116,8 @@ Broken links: prints each relative link whose target does not exist.
 ```bash
 for f in README.md docs/*.md; do
   [ -f "$f" ] || continue
-  grep -oE '\]\([^)]+\)' "$f" | sed -E 's/^\]\(([^)#]*).*/\1/' | grep -vE '^(https?:|mailto:|$)' |
+  awk '/^```/{fence=!fence; next} !fence' "$f" | grep -oE '\]\([^)]+\)' |
+  sed -E 's/^\]\(<?([^)#[:space:]>]*).*/\1/' | grep -vE '^(https?:|mailto:|$)' |
   while read -r l; do [ -e "$(dirname "$f")/$l" ] || echo "broken: $f -> $l"; done
 done
 ```
