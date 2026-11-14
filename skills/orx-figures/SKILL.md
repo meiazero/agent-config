@@ -46,6 +46,33 @@ gets remade the week before the deadline.
    but it must match across your figures, diagrams included. Pass
    `use_style(family="serif")` only for a figure carrying heavy math that
    should read as part of a serif-set page.
+9. **Never alter the data to improve the figure.** No hidden or selectively
+   dropped points, no line drawn across missing observations, no upsampled
+   image passed off as more detail. Keep the raw data and every transformation
+   (filter, aggregation, normalization, binning, smoothing, seed) in the
+   script, so the figure can be rebuilt and audited.
+
+## Honest encoding
+
+Check these before coding; the references repeat the ones specific to each
+figure type.
+
+- **Missing is not zero.** Keep missing, zero, censored, and excluded values
+  visually distinct: a gap, an explicit color, or a marker, named in the caption.
+- **Area and volume:** scale the area, not the radius. No decorative 3D.
+- **Dual axes:** prefer two aligned panels. If a twin axis is unavoidable,
+  justify the units and do not tune the limits to manufacture a correlation.
+- **Binning and smoothing:** record the bin edges, bandwidth, or window, and
+  check the claim survives a different choice.
+- **Color normalization matches the meaning:** `TwoSlopeNorm` or
+  `CenteredNorm` for signed data around a reference, `LogNorm` only for
+  positive data spanning decades, `BoundaryNorm` for real categories. Set the
+  bad color explicitly (`cmap.with_extremes(bad="#777777")`) and keep the
+  same limits across compared panels.
+- **Color is never the only cue.** Pair it with marker, line style, hatching,
+  or a direct label.
+- **Images:** keep the original, disclose whole-image adjustments, and show a
+  scale bar.
 
 ## Set up once per project
 
@@ -203,3 +230,9 @@ grid, a map — still obeys the non-negotiables above and the style module.
 - Uncertainty shown, with n stated.
 - No unexplained series, no legend entry for something that was cut.
 - The script reruns from scratch and reproduces the same file.
+- **A venue's figure rules come from its live author guide.** Never infer DPI,
+  format, width, or font rules for a journal; check the exact journal, article
+  type, and submission phase, and say so when they are unverified.
+- **For web or slides:** write alt text, and give a longer description or the
+  data table for a complex figure. Use an opaque background unless
+  transparency is required, since blending changes the apparent contrast.
