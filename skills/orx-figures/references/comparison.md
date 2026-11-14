@@ -66,7 +66,7 @@ caption and do not draw whiskers that imply otherwise.
 
 If the reader needs exact numbers, or there are more than ~8 variants, or the
 differences are within noise, a `booktabs` table communicates better than any
-chart. See the `orx-paper` module for table formatting.
+chart.
 
 ## Traps
 
@@ -165,6 +165,7 @@ def main():
     ax.set_ylim(0, top)
     ax.set_yticks(range(0, top + 1, 10))
     ax.tick_params(axis="x", length=0)
+    # Upper left assumes the first groups are the shortest; move it if the audit reports an overlap.
     ax.legend(
         ncol=2, loc="upper left", fontsize=6.5,
         frameon=True, framealpha=1.0, edgecolor="black", borderpad=0.5,

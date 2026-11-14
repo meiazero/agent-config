@@ -192,7 +192,7 @@ def _audit(fig) -> list[str]:
     problems = []
     if mpl.rcParams["pdf.fonttype"] != 42:
         problems.append("use_style() was never called: fonts will embed as Type 3, which arXiv rejects")
-    if _resolved_font is None or _resolved_font.startswith("DejaVu"):
+    elif _resolved_font is None or _resolved_font.startswith("DejaVu"):
         problems.append(
             "no publication font on this machine, so the figure carries matplotlib's "
             "default DejaVu look — install Helvetica/Arial, or a Liberation or TeX Gyre package"
@@ -210,15 +210,21 @@ def _audit(fig) -> list[str]:
             continue
         if ax.get_title():
             problems.append(f"axes title {ax.get_title()!r} duplicates the caption — delete it")
-        # A colorbar carries its own label. Two signals because the first is a
-        # private attribute: a rename would otherwise fail every heatmap.
+        # A colorbar needs one label, on whichever axis it uses. Two signals
+        # because the first is a private attribute: a rename would otherwise
+        # fail every heatmap.
         if getattr(ax, "_colorbar", None) is not None or ax.get_label() == "<colorbar>":
+            if not (ax.get_xlabel() or ax.get_ylabel()):
+                problems.append("a colorbar has no label")
             continue
         for axis, name, shared in (
             (ax.xaxis, "x", ax.get_shared_x_axes()),
             (ax.yaxis, "y", ax.get_shared_y_axes()),
         ):
             if axis.get_label().get_text() or not ax.get_visible():
+                continue
+            # fig.supxlabel / supylabel label every panel of a grid at once.
+            if getattr(fig, f"get_sup{name}label")():
                 continue
             # A shared axis is labelled once, on whichever panel shows the ticks.
             if any(
@@ -538,6 +544,8 @@ def si_ticks(ax, which: str = "x") -> None:
     scale = ax.get_xscale() if which == "x" else ax.get_yscale()
     lo, hi = sorted(ax.get_xlim() if which == "x" else ax.get_ylim())
     if scale == "log" and lo > 0 and hi / lo < 10:
+        # Labelling all eight minor ticks per decade makes 80M/90M/100M collide.
+        axis.set_minor_locator(mpl.ticker.LogLocator(subs=(2, 3, 5)))
         axis.set_minor_formatter(mpl.ticker.FuncFormatter(fmt))
 
 

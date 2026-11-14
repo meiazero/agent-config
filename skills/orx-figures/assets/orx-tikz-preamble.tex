@@ -8,6 +8,10 @@
 % diagram and a plot in the same paper agree on what "ours" is colored.
 
 \documentclass[border=2pt]{standalone}
+% TeX Gyre Heros is the Helvetica-metric sans use_style() picks; without it
+% \sffamily falls back to Computer Modern Sans.
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
 \usepackage{tikz}
 \usepackage{amsmath}
 \usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}

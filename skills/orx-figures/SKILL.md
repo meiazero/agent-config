@@ -1,6 +1,6 @@
 ---
 name: orx-figures
-description: Make publication figures in matplotlib or TikZ. Use when the user asks to plot results or add a figure to a paper.
+description: Make publication figures and diagrams in matplotlib or TikZ. Use when the user asks to plot results, draw a method diagram, or add a figure to a paper, dissertation, or report.
 ---
 
 A figure in a paper is an argument, not a screenshot of an array. It makes one
@@ -57,8 +57,8 @@ reproducible after this session ends. `<orx-figures>` is the base directory of t
 mkdir -p figs && cp <orx-figures>/assets/orx_figstyle.py figs/orx_figstyle.py
 ```
 
-Vendor it next to whichever destination the script lives in — a report's script
-under the artifacts directory needs its own copy there, or the import fails.
+Vendor it next to each figure script: a script in another directory needs its
+own copy there, or the import fails.
 
 (Check the copy is non-empty before importing it.)
 
@@ -76,32 +76,18 @@ A plot that imports project code runs in the project environment instead.
 Do not `pip install` into the project's environment, and do not create a
 `.venv-figs`.
 
-## Where the figure goes, and how to cite it
+## Where the figure goes
 
-Two destinations, and the citation tag is different for each. Getting the pair
-wrong is the most common way a finished figure reaches the user as a broken
-link.
+Write the figure and the script that makes it to `figs/` beside the document
+source (`figs/loss_curve.py` → `figs/loss_curve.pdf`, `figs/loss_curve.svg`):
+`\includegraphics` resolves paths relative to the `.tex`. With no document
+(a report or a chat answer), use `figs/` at the project root or the path the
+user names, and hand the figure over by its path.
 
-| The figure is for | Write it to | Cite it as |
-| --- | --- | --- |
-| A paper (`.tex`) | `figs/` beside the `.tex` in the working tree — `\includegraphics` resolves paths relative to the source, and the artifacts directory is not beside it | `<file path="figs/loss_curve.pdf" />` — repository-relative, **no** `artifacts/` prefix |
-| A report, a summary, an answer in chat | The project's artifacts directory | `<file path="artifacts/loss_curve.pdf" />` |
-
-**The tag must match the destination.** A figure written to the worktree but
-cited with an `artifacts/` prefix is looked for in the artifacts directory and
-in the worktree at `artifacts/...` — it is in neither, and the user gets "File
-not found" when they click it.
-
-**Those two are the only destinations.** Never write a figure you intend to
-cite into `/tmp`, a scratch directory, or anywhere outside the worktree and the
-artifacts directory: a chat file link resolves against exactly those two roots
-and nothing else. Pulling logs or intermediate data into `/tmp` is fine — the
-figure, and the script that made it, are not intermediate.
-
-Keep the generating script beside its output, in whichever of the two
-destinations you chose (`figs/loss_curve.py` → `figs/loss_curve.pdf`,
-`figs/loss_curve.svg`). A figure whose script is gone
-cannot be corrected when a reviewer asks for one more seed.
+Never leave a finished figure only in `/tmp` or a scratch directory. Pulling
+logs or intermediate data into `/tmp` is fine; the figure and its script are
+not intermediate. A figure whose script is gone cannot be corrected when a
+reviewer asks for one more seed.
 
 Build the figure at the column width, **and** still write `width=\linewidth`:
 
@@ -190,11 +176,6 @@ Pick by the question the figure answers, not by the shape you have in mind.
 | What does this 2D grid, confusion matrix, or sweep look like? | [references/matrix.md](references/matrix.md) |
 | What is the method, architecture, or pipeline? | [references/diagram.md](references/diagram.md) |
 
-Every reference's template writes to `figs/`, which is the paper destination.
-For a report or a chat answer, put both the script and its `save()` stem under
-the artifacts directory — they stay together either way — and cite the output
-with the `artifacts/` prefix.
-
 Do not read references for figures you are not making. If an installed
 reference cannot be read, it is at `references/<name>.md` next to this `SKILL.md`.
 
@@ -213,7 +194,8 @@ grid, a map — still obeys the non-negotiables above and the style module.
   fonts, which is a change to the environment you should ask about first.
 - A label placed at a reference line or a data point is the usual source of an
   overlap — it lands on a tick label at some data ranges and not others. Move
-  it, or give it `backgroundcolor="white"` so it masks what it covers.
+  it or change the axis limits. `backgroundcolor="white"` hides a line behind
+  the text, but the audit still counts text over text as an overlap.
 - Open the PDF and read it at printed size. If a tick label is unreadable on
   screen at 100%, it is unreadable on paper.
 - Every axis labelled, with units. No stray `ax.set_title`.

@@ -27,8 +27,8 @@ mkdir -p figs && cp <orx-figures>/assets/orx-tikz-preamble.tex figs/method.tex
 ```
 
 A `.tex` in the working tree compiles where it sits, so `figs/method.tex`
-produces `figs/method.pdf` next to it, ready for `\includegraphics`. See the
-`orx-paper` module for how compilation and engine selection work.
+produces `figs/method.pdf` next to it, ready for `\includegraphics`:
+`pdflatex -interaction=nonstopmode -output-directory=figs figs/method.tex`.
 
 ## Position relatively, always
 
@@ -115,11 +115,14 @@ replaces a sentence in Section 3.
 \end{document}
 ```
 
-Build it at the target width and include it with `width=\linewidth`, exactly
-as every other figure here:
+`standalone` crops the PDF to the drawing, so the drawing sets the width: the
+template above compiles to about 390pt (5.4in), which is `figure*` in a
+two-column paper. Check with `pdfinfo figs/method.pdf` (234pt = 3.25in,
+396pt = 5.5in, 486pt = 6.75in). Build it at the target width and include it
+with `width=\linewidth`, exactly as every other figure here:
 
 ```latex
-\begin{figure}[t]
+\begin{figure}[t]          % figure* for a WIDE figure in a two-column paper
   \centering
   \includegraphics[width=\linewidth]{figs/method.pdf}
   \caption{The router replaces the fixed gate in the decoder trunk; gradients
