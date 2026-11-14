@@ -1,92 +1,38 @@
-# Citation Integrity and Reference Formatting
+# Citation Verification and BibTeX Hygiene
 
-## Verification before style
+## Verify before formatting
 
-Formatting cannot repair an unverified reference. For every cited source:
+Formatting cannot repair an unverified reference. For each cited source:
 
-1. Open the source or authoritative bibliographic record.
-2. Confirm the cited proposition at a precise locator.
-3. Confirm authors or organization, title, publication state, venue, year, and version.
-4. Copy identifiers exactly from the verified record.
-5. Record corrections, retractions, expressions of concern, updates, and preprint status.
-6. Assign an evidence ID and human verification record.
+1. Open the source or an authoritative record: the publisher page, DOI landing page, arXiv, DBLP, or the PDF.
+2. Confirm that it supports the exact proposition you cite it for.
+3. Confirm authors, title, venue, year, and version (preprint or published).
+4. Copy identifiers exactly from that record.
+5. Check for a correction, retraction, or a published version that supersedes a preprint.
 
-Do not cite a source that was not read for the proposition. Do not copy a DOI, PMID,
-quotation, or reference from generated text, a search snippet, or another article
-without verification. ICMJE assigns authors responsibility for reference accuracy and
-rejects AI-generated material as a primary source [SW-S01].
+Do not cite a source nobody read for that proposition. Do not copy a DOI, quotation, or reference from generated text, a search snippet, or another paper's reference list without opening it.
 
-## Quotations and paraphrases
+## BibTeX entries
 
-- Verify every quotation character-for-character and record a stable locator.
-- Preserve context, qualifications, and negation.
-- Mark changes, omissions, or translations according to venue policy.
-- Paraphrase from understanding, not by superficial word substitution.
-- Obtain permissions where copyright or license terms require them.
-- For personal communications or unpublished information, obtain required permission
-  and follow current journal policy [SW-S01].
+- Omit a field you cannot confirm (volume, pages, publisher) rather than guess it. Mark the entry `[NÃO VERIFICADO]` in a comment or the project's verification log until it is checked.
+- Use the entry type the record supports: `@inproceedings` for conference papers, `@article` for journals, `@misc` or `@online` for software, datasets, and web pages with an access date.
+- Cite a published version over its preprint when both exist and say which one you used.
+- One key per work. Find duplicate entries (the same DOI or title under two keys) and merge them.
+- Protect capitalization that must survive the style (`{GitHub}`, `{LLM}`) instead of relying on the style to keep it.
+- The venue's `.bst` or biblatex style renders the list. Do not hand-format references in the text.
 
-## Source choice
+## Quotations and source choice
 
-Prefer the original source for a reported method, dataset, result, policy, or guideline.
-Use a review for synthesis when it actually supports the synthesized claim. Clearly
-identify preprints and other non-peer-reviewed versions. Check that a later correction
-or published version does not supersede the cited record.
-
-Do not use citation counts, venue prestige, recency, or a target percentage of recent
-references as a substitute for relevance and evidentiary fit.
-
-## Identifiers
-
-The local checker validates syntax and duplicates only. It does not resolve identifiers
-and cannot establish that an identifier belongs to the recorded work.
-
-Supported local checks include:
-
-- DOI;
-- PMID;
-- PMCID;
-- ISBN checksum;
-- HTTP or HTTPS URL shape;
-- duplicate normalized titles and identifiers.
-
-After the local check, a human must compare each identifier with the opened source.
-
-## NLM and journal styles
-
-For biomedical references, use *Citing Medicine* and NLM's sample references for the
-relevant source type [SW-S20, SW-S21]. These cover articles, books, datasets, software,
-and online material. The current target journal's instructions override generic style
-examples.
-
-For APA, AMA, Chicago, IEEE, ACS, Vancouver-derived, or publisher-specific styles:
-
-- use the current official manual or journal style;
-- render from verified structured metadata;
-- check author truncation, title case, journal abbreviation, version, date, locator,
-  and identifier rules;
-- inspect the rendered list manually after conversion.
-
-Do not invent a complete-looking example reference. Templates should use explicit
-fields or evidence IDs until verified metadata exists.
+- Verify every quotation character by character and record the page or section.
+- Paraphrase from understanding, not by swapping words.
+- Prefer the original source for a method, dataset, result, or tool. Cite a survey only for its synthesis.
+- Do not use citation counts, venue prestige, or recency targets as a substitute for relevance.
 
 ## Citation audit
 
 Before submission:
-
-- every factual or numeric claim maps to verified evidence IDs;
-- each in-text citation maps to a source-manifest record;
-- every reference-list entry is cited unless the venue explicitly permits a
-  bibliography;
-- citation ordering and repeated citation behavior match the target style;
-- reused figures, tables, datasets, software, protocols, and standards are attributed;
-- direct quotations have locators and permissions where needed;
-- duplicate and malformed identifiers are resolved;
-- no retracted or corrected status is concealed.
-
-Run:
-
-```bash
-python3 <skill-dir>/scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 <skill-dir>/scripts/check_references.py source_manifest.json
-```
+- every factual claim from the literature maps to a `.bib` entry that was opened;
+- every in-text `\cite` key exists in the `.bib` (the build log reports undefined citations);
+- reused figures, tables, datasets, and tools are attributed;
+- quotations have locators;
+- no retracted or superseded source is cited without saying so.

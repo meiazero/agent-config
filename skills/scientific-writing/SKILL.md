@@ -1,371 +1,91 @@
 ---
 name: scientific-writing
-description: Write or audit evidence-bound scientific prose. Use when the user asks to draft, revise, or review a paper, dissertation, thesis, spec, proposal, or research deck; plots go to orx-figures, de-slopping to humanizer.
+description: Draft, revise, or audit scientific text bound to its evidence. Use for a paper, dissertation, thesis, spec, proposal, or research deck, or a pre-submission review; de-slopping goes to humanizer, plots and diagrams to orx-figures, ABNT/UFC LaTeX to abnt-latex.
 license: MIT
-compatibility: Requires Python 3.11+ only for optional dependency-free local CLIs; core guidance is platform-neutral. Bundled tools are offline and require no API keys.
 metadata:
-  version: "2.0"
-  skill-author: K-Dense Inc.
+  version: "3.0"
+  skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
 # Scientific Writing
 
 ## Purpose
 
-Produce clear scientific prose without inventing evidence or concealing uncertainty.
-Keep drafting, evidence verification, and submission approval as separate stages.
+Write and review scientific text without inventing evidence or hiding uncertainty. Every number, claim, and citation traces to a script output, a dataset, or an opened source. The human authors make the scientific decisions and approve the final text.
 
-The accountable human authors control scientific decisions and final approval. AI is
-not an author, and generated fluency is never evidence [SW-S01, SW-S03].
+## Non-negotiable rules
 
-## Non-negotiable safety rules
+**No fabrication.** Never invent or complete citations, DOIs, URLs, quotations, results, values, denominators, sample sizes, units, effect sizes, tests, software or model versions, dataset snapshot dates, methods, deviations, approvals, author roles, funding, conflicts, availability statements, or AI-use disclosures. Write a marker (see Draft and revise) instead of plausible boilerplate.
 
-### Confidentiality
+**Evidence binding.** Every empirical number in the text traces to a script and its output file, recorded in the project's provenance table. Every factual claim from the literature traces to a `.bib` entry whose source you or the authors opened. Search snippets, memory, generated summaries, and another paper's reference list are discovery aids, not support.
 
-Do not send unpublished manuscripts, peer-review or editorial material, sensitive or
-restricted data, PHI or other personal data, proprietary content, or source documents
-to an external service without:
+**Scientific fidelity.**
+- Keep observation, estimate, interpretation, and speculation separate. Match each verb to the design: an observational or correlational study does not "show that X causes Y".
+- Label analyses by their real provenance: confirmatory (fixed before looking at the relevant data), exploratory, or descriptive. Never relabel a post hoc analysis as planned.
+- Every number carries its concept name, unit and scale, denominator, n, analysis subset, and uncertainty where one exists. Distinguish zero from missing, not measured, and not applicable.
+- Non-significance is not equivalence. A threshold crossing is not practical importance.
+- Report negative, null, failed, and inconclusive results that belong to the study record, including hypotheses the data killed.
+- Limitations name a specific source of bias, error, or transportability limit and its likely direction. No generic "more research is needed" paragraph.
 
-1. explicit authorization from a person or body empowered to grant it; and
-2. a documented review of journal, institutional, funder, consent, ethics, contractual,
-   legal, and data-use policy.
+**Citations.** Verify each `.bib` entry against an opened record (publisher page, DOI landing page, arXiv, DBLP, or the PDF). Omit a field you cannot confirm rather than guess it. Cite the original source for a method, dataset, or result. Details: [references/citation_styles.md](references/citation_styles.md).
 
-When authorization or policy is unclear, keep processing local and use only the minimum
-metadata needed. De-identification requires expert review; removing obvious names is
-not sufficient. See `references/authorship_ai_confidentiality.md`.
+**Outside readers.** Never cite internal repo docs, notes, brainstorm or review files, or private projects in text meant for reviewers or readers. Under double-blind review, self-citations are in the third person ("Author et al. showed"), never "our prior work".
 
-### No fabrication
+**AI use and contributions.** Never write or remove an AI-use disclosure on your own: ask the authors which tool was used, for what, and how its output was verified, then place it where the venue's current policy says. If the venue asks for a contribution statement, use the exact CRediT role names and only roles the authors confirm.
 
-Never invent or complete:
+## Before writing
 
-- citations, references, DOI, PMID, PMCID, ISBN, URLs, or quotations;
-- results, data values, denominators, sample sizes, units, effect estimates,
-  uncertainty, statistical tests, or significance claims;
-- methods, materials, protocol details, software versions, analysis choices, or
-  deviations;
-- registrations, approvals, consent, ethics statements, participant details, or dates;
-- authors, author order, CRediT roles, acknowledgments, or permissions;
-- funding, sponsor roles, conflicts, data or code availability, or AI disclosures.
+1. Read the project's `README.md`, `AGENTS.md`, provenance table (`EVIDENCE.md` or a README section), `main.tex`, and the target section.
+2. Start the reply by naming that base: `Base: <paths>. Plano: <one line>.`
+3. Ask a question only for an open scientific decision that the repo does not record.
 
-Use an explicit missing, unverified, or not-applicable state. Do not substitute plausible
-boilerplate.
+## Modes
 
-### Evidence binding
+### Draft and revise (default)
 
-Every factual or numeric manuscript claim must map to verified evidence IDs. A human
-verifier must open the source, confirm the proposition and locator, verify bibliographic
-metadata, and record who verified it and when.
+- Edit the `.tex` or `.md` file in place, in the document's language. Change only the part the user named.
+- Bind every new number to the provenance table. If the project has none, add a `## Where each number comes from` section to the README next to `main.tex`, with columns `Number in the text | Where | Script → Output`.
+- Markers: use the macros the project defines in its preamble (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`). With no convention, write `[XXX]` for a number that is waiting for a run and `[NÃO VERIFICADO]` for an unverified claim or citation.
+- Structure by paper type: [references/paper_structure.md](references/paper_structure.md). Prose rules: [references/writing_principles.md](references/writing_principles.md). Tables: [references/figures_tables.md](references/figures_tables.md).
+- A systematic review or mapping study follows PRISMA 2020 or the Kitchenham and Petersen guidelines. Read the current guideline when that case arises.
 
-Search snippets, generated summaries, memory, and another work's bibliography may aid
-discovery but do not verify a claim. See `references/evidence_workflow.md`.
+### Audit (revisar, auditar, parecer, pre-submission)
 
-### Scientific fidelity
+Change no file. Report findings ranked Critical, Important, Minor, each with `file:line` and the evidence.
 
-- Preserve uncertainty and alternative explanations.
-- Distinguish confirmatory, exploratory, descriptive, and post hoc work.
-- Keep methods and results consistent.
-- Reconcile units, denominators, sample sizes, populations, time points, and labels.
-- Report negative, null, adverse, unexpected, failed, and inconclusive findings when
-  they belong to the study record.
-- State concrete limitations and bound generalizability.
-- Do not convert association into causation or non-significance into equivalence.
+1. **Framing vs. data.** Does the title, abstract, introduction, or conclusion still claim something the project's own results weakened or disproved? Does a novelty claim ("first", "only") survive a search of related work?
+2. **Numbers across sections.** Reconcile every number in the abstract, introduction, results, tables, figures, and conclusion against the provenance table. Check denominators, percentages, units, time spans, and filter thresholds (`<` vs `<=`).
+3. **Unit of inference.** Confidence intervals and tests must resample the independent unit (repository, project, scene, region, subject), not correlated items inside it. Strata with very small n are reported descriptively; check that a test with that n could reach the claimed significance at all.
+4. **Construct validity and leakage.** Ground truth built from the tool under evaluation (oracle circularity), selection filters that use features of a compared tool, test data reused for tuning, and spatial or temporal overlap between splits.
+5. **Submission blockers.** Run from the paper root, then report counts and locations:
 
-## Operating modes
+   ```bash
+   # Unresolved markers (add any macro the preamble defines)
+   grep -rnE '\\hl\{|\\todo\{|\\res\{|\[XXX\]|NÃO VERIFICADO|\bTODO\b|\bTBD\b' --include='*.tex' .
+   # Undefined citations and references in the last build log
+   grep -nE "Citation .* undefined|Reference .* undefined" *.log
+   # Double-blind leaks outside comments: fill the names from the project (authors, institutions, clusters, usernames)
+   grep -rniHE '<author>|<institution>|github\.com/<user>|our (prior|previous) work' --include='*.tex' . | grep -vE ':[0-9]+:\s*%'
+   # Page count of the existing build, to compare with the call's body and reference limits
+   pdfinfo main.pdf | grep Pages
+   ```
 
-- **Prose mode (default)**: For drafting or revising a section, abstract, chapter, spec,
-  proposal, or deck, apply the safety rules above and `references/writing_principles.md`
-  directly in the user's file and format. Do not scaffold registries, add
-  `[claim:...]` markers, or run the CLI workflow.
-- **Full workflow mode**: Use the intake and the 12-step workflow below only when the
-  user asks to scaffold an evidence-bound manuscript workspace, run the local checks, or
-  audit a manuscript before submission.
+   Also check `\author`, acknowledgments, and PDF metadata under double-blind review; an artifact availability statement with a working link (anonymous hosting such as 4open.science or an anonymized Zenodo record when the review is blind); and a GenAI disclosure if the venue requires one.
 
-If the request could mean either mode, ask one focused question before creating files.
+## Language
 
-## Intake
+Inherit the language of the file: American English for international venues, PT-BR for a Brazilian dissertation or proposal. In PT-BR, prose uses a decimal comma (`15,1\%`) and math uses `$1{,}6$`. Never translate an existing file unless asked.
 
-Before drafting, obtain or mark unresolved:
+## Skill boundaries
 
-- document type, study design, stage, audience, and target venue;
-- current author instructions and policy access date;
-- protocol, registration, analysis plan, amendments, and reporting guideline;
-- manuscript or section scope;
-- verified source manifest and claim registry;
-- methods, results, tables, figures, and supplements;
-- authorship, CRediT, declarations, and approval records;
-- confidentiality classification and authorized processing boundary;
-- data, code, materials, and repository constraints.
+- `humanizer`: AI-sounding prose. Run it with this skill on every prose deliverable; this skill handles evidence and method, not style.
+- `abnt-latex`: ABNT and UFCdoc macros, `\fonte{}`, acronyms, and ABNT citations.
+- `orx-figures`: plots and method diagrams.
+- The project's `AGENTS.md`: cluster commands, dataset paths, and project-specific macros.
 
-Do not ask for restricted source material if metadata or a local user-run audit is
-sufficient.
+## References
 
-## Workflow
-
-Run bundled scripts as `python3 <skill-dir>/scripts/<name>.py`, where `<skill-dir>` is the
-directory holding this file; workspace paths stay relative to the user's project.
-
-### 1. Establish the local workspace
-
-For a new draft, optionally generate fail-closed Markdown, JSON, and CSV scaffolds:
-
-```bash
-python3 <skill-dir>/scripts/scaffold_manuscript.py \
-  --output-dir ./draft-workspace \
-  --document-id local-draft \
-  --study-design randomized_trial \
-  --guideline consort-2025
-```
-
-The generator never overwrites files. Its output is explicitly not submission-ready and
-contains placeholders that the linter rejects.
-
-### 2. Select reporting guidance
-
-Choose by actual design and article type, then open the current official statement,
-checklist, explanation document, extensions, and target-journal instructions.
-
-```bash
-python3 <skill-dir>/scripts/select_reporting_guidelines.py select \
-  --study-design randomized_trial
-```
-
-Current major routes researched on 2026-07-24 include CONSORT 2025, SPIRIT 2025,
-PRISMA 2020, STROBE, STARD and STARD-AI, TRIPOD+AI, CARE, ARRIVE 2.0, SQUIRE 2.0,
-and CHEERS 2022 [SW-S06–SW-S18].
-
-The selector is non-scoring. It does not certify quality, compliance, completeness, or
-acceptance. See `references/reporting_guidelines.md`.
-
-### 3. Build the evidence record
-
-Assign:
-
-- `E` IDs to sources in `source_manifest.json`;
-- `C` IDs to claims in `claims.csv`;
-- `N`, `M`, `O`, and `R` IDs to numeric facts, methods, outcomes, and results in
-  `consistency_manifest.json`.
-
-Store a hash of claim text in CSV rather than raw claim text. During drafting, append:
-
-```text
-[claim:C001] [evidence:E001,E002]
-```
-
-Do not mark a source verified until an accountable human has opened it and confirmed
-the exact support.
-
-### 4. Create an evidence outline
-
-Outline only from recorded evidence:
-
-- objective or question;
-- section purpose;
-- claim IDs and evidence IDs;
-- methods and result IDs;
-- analysis intent and uncertainty;
-- unresolved conflicts or missing information;
-- applicable reporting topics.
-
-Keep unsupported content in an unresolved-issues list, not manuscript prose.
-
-### 5. Draft without adding facts
-
-Transform the verified outline into venue-appropriate prose. Preserve all IDs during
-drafting.
-
-- Match title and abstract to the completed main text.
-- Describe methods as performed.
-- Present results in the declared order and analysis population.
-- Separate result from interpretation unless the venue combines them.
-- Compare with prior evidence only after verifying it.
-- Keep conclusions within the observed design, population, and uncertainty.
-
-Use IMRAD only when appropriate. Structured abstracts, lists, combined sections, and
-alternative structures depend on study design and venue. See
-`references/imrad_structure.md` and `references/writing_principles.md`.
-
-### 6. Reconcile methods and results
-
-Record repeated numeric facts and method-result mappings, then run:
-
-```bash
-python3 <skill-dir>/scripts/check_consistency.py consistency_manifest.json
-```
-
-Resolve every mismatch manually. A changed value may be a legitimate analysis-set
-difference, but that difference must be named rather than silently normalized.
-
-### 7. Verify citations and claims
-
-```bash
-python3 <skill-dir>/scripts/validate_manifest.py source_manifest.json \
-  --kind source --require-verified
-python3 <skill-dir>/scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 <skill-dir>/scripts/check_references.py source_manifest.json
-```
-
-The reference checker validates syntax and duplicate identifiers without network
-resolution. A human must still compare every identifier and quotation with the opened
-source. Follow NLM *Citing Medicine* or the current official style required by the
-venue [SW-S20, SW-S21].
-
-### 8. Validate authorship and disclosure
-
-Use journal criteria for authorship. Record the standardized CRediT roles as
-contribution metadata; CRediT does not itself define authorship [SW-S19].
-
-If AI was used, humans must verify all affected content and disclose the tool and
-purpose according to current journal and publisher policy. ICMJE's January 2026
-Recommendations require transparency and retain human accountability [SW-S01, SW-S02].
-
-```bash
-python3 <skill-dir>/scripts/validate_authorship.py authorship.json
-```
-
-Do not generate a disclosure from assumptions. See
-`references/authorship_ai_confidentiality.md`.
-
-### 9. Review declarations and open-science statements
-
-Verify each statement independently:
-
-- ethics and consent;
-- registration and protocol;
-- funding and sponsor role;
-- conflicts and relationships;
-- author contributions and acknowledgments;
-- data, code, materials, and protocol availability;
-- AI use.
-
-Be as open as rights and responsibilities permit, but do not expose confidential,
-personal, proprietary, licensed, or protected information. Record actual access
-conditions. See `references/research_integrity_open_science.md`.
-
-### 10. Use figures and tables only when warranted
-
-Figures and tables are optional and provenance-bound. This skill does not generate
-images or schematics.
-
-For every retained display:
-
-- link source data, code, transformations, and evidence IDs;
-- reconcile values with prose and registries;
-- document image processing, permissions, and licenses;
-- include units, denominators, sample sizes, uncertainty, and analysis population;
-- provide alt text and redundant non-color cues;
-- perform a manual accessibility and scientific check at final size.
-
-See `references/figures_tables.md`.
-
-### 11. Record non-scoring guideline coverage
-
-Record each bundled high-level topic as addressed, not applicable with rationale, or
-missing:
-
-```bash
-python3 <skill-dir>/scripts/select_reporting_guidelines.py check reporting_coverage.json
-```
-
-Then complete the official checklist using actual manuscript locations. Never claim
-adherence merely because the local coverage file passes.
-
-### 12. Lint and approve
-
-```bash
-python3 <skill-dir>/scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
-python3 <skill-dir>/scripts/lint_manuscript.py manuscript.md \
-  --manifest manuscript_manifest.json
-```
-
-The linter reports issue codes and line numbers without echoing manuscript text.
-Sensitive-content warnings require manual review and are not a de-identification
-certificate.
-
-Only accountable humans may:
-
-- resolve scientific ambiguities;
-- approve author order and declarations;
-- approve external disclosure or transfer;
-- set `submission_ready` to true;
-- remove the draft banner;
-- authorize submission.
-
-## Revision and peer review
-
-Treat reviewer material as confidential. Do not upload it to an external service without
-the required authorization and policy review [SW-S01, SW-S24].
-
-For each requested change:
-
-1. record the comment without exposing it outside the approved boundary;
-2. classify it as editorial, scientific, statistical, policy, or unresolved;
-3. identify affected claims, evidence, methods, results, and displays;
-4. revise the registries before prose when facts change;
-5. re-run every affected audit;
-6. draft a response that states what changed and where;
-7. obtain human approval.
-
-Do not comply with a request that would fabricate, hide, overstate, or breach policy.
-
-## Current policy caution
-
-COPE's 2017 Core Practices were retired in 2024. As of 2026-07-24, COPE announced that
-a replacement Code of Conduct would be published in 2026; do not describe the archived
-Core Practices as current membership standards [SW-S04, SW-S05]. Distinguish formal
-COPE positions from discussion documents, webinars, comments, and case advice.
-
-## Formatting and submission
-
-Keep drafts in the project's existing format (LaTeX, Markdown, or the Markdown scaffold
-for a new workspace). Apply the target venue's current controlled template only after
-verification, and never fill its placeholders with unverified boilerplate.
-
-See:
-
-- `references/professional_report_formatting.md`
-- `references/journal_policies.md`
-
-Formatting cannot convert an incomplete evidence record into a submission-ready paper.
-
-## Bundled files
-
-### Assets
-
-- `assets/manuscript_scaffold.md`
-- `assets/manuscript_manifest_template.json`
-- `assets/source_manifest_template.json`
-- `assets/claim_evidence_template.csv`
-- `assets/consistency_manifest_template.json`
-- `assets/authorship_template.json`
-- `assets/reporting_coverage_template.json`
-- `assets/reporting_guidelines.json`
-
-### Scripts
-
-- `scripts/scaffold_manuscript.py`
-- `scripts/validate_manifest.py`
-- `scripts/select_reporting_guidelines.py`
-- `scripts/audit_claims.py`
-- `scripts/check_consistency.py`
-- `scripts/check_references.py`
-- `scripts/validate_authorship.py`
-- `scripts/lint_manuscript.py`
-- `scripts/_common.py` (shared helpers, not a CLI)
-
-All scripts are local, deterministic, bounded, dependency-free, and network-free. See
-`references/cli_reference.md`.
-
-### References
-
-- `references/evidence_workflow.md`
-- `references/writing_principles.md`
-- `references/imrad_structure.md`
-- `references/citation_styles.md`
-- `references/reporting_guidelines.md`
-- `references/figures_tables.md`
-- `references/authorship_ai_confidentiality.md`
-- `references/research_integrity_open_science.md`
-- `references/journal_policies.md`
-- `references/professional_report_formatting.md`
-- `references/cli_reference.md`
-- `references/source_ledger.md`
+- [references/paper_structure.md](references/paper_structure.md): load when drafting or auditing a whole section or the paper's argument.
+- [references/writing_principles.md](references/writing_principles.md): load when revising prose for precision, hedging, or complete reporting.
+- [references/citation_styles.md](references/citation_styles.md): load when adding, verifying, or cleaning `.bib` entries.
+- [references/figures_tables.md](references/figures_tables.md): load when building or checking a table.
