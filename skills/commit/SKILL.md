@@ -62,7 +62,7 @@ waves from the main entry point, so there is one way to start a run."
 2. **No AI mentions:** never reference Claude, AI, agents, copilot, or assistants
 3. **No Co-Authored-By** trailers
 4. **No emojis**
-5. **No em dashes, en dashes, or double dashes:** use colons, commas, or periods
+5. **No em dashes, en dashes, or double dashes as punctuation:** use colons, commas, or periods (CLI flags like `--fix` are fine)
 6. **Human voice:** write like a developer wrote it by hand
 
 Rules 2 and 5 apply to commit messages only. PR titles and bodies follow [REFERENCE.md](REFERENCE.md).

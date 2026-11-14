@@ -27,7 +27,7 @@ git diff main...HEAD --stat 2>/dev/null || git diff master...HEAD --stat
 
 ### 3. Identify the source issue
 
-Check conversation context, branch name, or commit messages for issue references (GitHub `#N` or Linear `TEAM-N`). If found, link it in the PR body.
+Check conversation context, branch name, or commit messages for issue references (GitHub `#N` or Linear `TEAM-N`). If found, add it to the PR body as described under **PR body** below.
 
 ### 4. Check whether a PR already exists
 
@@ -61,14 +61,14 @@ Report the PR URL to the user.
 <type>: <short description>
 ```
 
-Same rules as commits: lowercase, imperative, under 70 chars. If a Linear ID is available: `TEAM-123 - <type>: <short description>`
+Lowercase, imperative, under 70 chars. If a Linear ID is available: `TEAM-123 - <type>: <short description>`
 
 ## PR body
 
 Two sections only. No checklists, no file lists, no templates.
 
 ```markdown
-<issue_url>
+Closes #N
 
 ### Background
 
@@ -81,7 +81,7 @@ Write naturally, like explaining to a colleague.
 2. **Another decision**: what was done, stated as a fact.
 ```
 
-Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes). End the body with the `— Written by <model>` line the global instructions require.
+Add `Closes #N` on its own line for each GitHub issue the PR resolves; link a Linear issue by its URL. Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes). End the body with the `— Written by <model>` line the global instructions require.
 
 ## PR style
 
@@ -89,5 +89,4 @@ Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no
 - **Key Decisions stated as facts.** Say what you did, one sentence each. No justifying what you avoided or why alternatives were worse.
 - **No implementation details in decisions.** Don't explain how the code works, just the architectural choice.
 - **No file lists or changelogs.** GitHub shows that in "Files changed".
-- **No "Closes" keyword.** Just link the issue URL on its own line.
 - **Human voice.** Write like a developer wrote it.
