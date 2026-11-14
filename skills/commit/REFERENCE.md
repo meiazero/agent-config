@@ -1,6 +1,6 @@
-# Draft PR Workflow
+# PR Workflow
 
-The `/commit --pr` path: ensure a feature branch, commit and push (per SKILL.md), then open or update a draft PR.
+The `/commit --pr` path: ensure a feature branch, commit and push (per SKILL.md), then open or update a PR ready for review.
 
 ## Workflow
 
@@ -41,13 +41,13 @@ Build the title and body per **PR title format** and **PR body** below.
 
 ### 6. Create or update
 
-**New PR** (drop `--draft` for `ready`):
+**New PR** (add `--draft` only for `draft`):
 
 ```bash
-gh pr create --draft --assignee @me --title "<title>" --body "<body>"
+gh pr create --assignee @me --title "<title>" --body "<body>"
 ```
 
-**Existing PR** (for `ready` on a draft, also run `gh pr ready`):
+**Existing PR** (if it is a draft and `draft` was not asked, also run `gh pr ready`):
 
 ```bash
 gh pr edit --title "<title>" --body "<body>"

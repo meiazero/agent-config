@@ -16,7 +16,7 @@ Arguments combine in any order, in English or Portuguese:
 - `/commit all` — every change in the working tree, split into logical commits
 - `/commit all except <path>` — same, leaving `<path>` out
 - `/commit push` (`and push`, `e push`) — commit, then push
-- `/commit pr` (`--pr`) — commit, push, open or update a draft PR assigned to me; `ready` (`sem draft`) opens it ready for review
+- `/commit pr` (`--pr`) — commit, push, open or update a PR assigned to me, ready for review; `draft` opens it as a draft
 
 ## Workflow
 
