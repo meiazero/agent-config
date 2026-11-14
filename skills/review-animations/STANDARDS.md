@@ -1,6 +1,6 @@
 # Animation Standards Reference
 
-The precise values, curves, and rules behind the review. Cite these in findings instead of approximating. Distilled from Emil Kowalski's design engineering philosophy.
+The precise values, curves, and rules behind the craft review and the Improve audit. Cite these in findings and plans instead of approximating. Each **Hunt for** line lists what to grep and inspect during an audit. Distilled from Emil Kowalski's design engineering philosophy.
 
 ## Should it animate? (frequency table)
 
@@ -13,7 +13,9 @@ The precise values, curves, and rules behind the review. Cite these in findings 
 
 **Never animate keyboard-initiated actions** — they repeat hundreds of times daily; animation makes them feel slow and disconnected. (Raycast has no open/close animation — correct for something used hundreds of times a day.)
 
-Valid purposes for motion: spatial consistency, state indication, explanation, feedback, preventing jarring change. "It looks cool" on a frequently-seen element is not valid.
+Valid purposes for motion: spatial consistency, state indication, explanation, feedback, preventing jarring change, and delight (rare/first-time tier only). "It looks cool" on a frequently-seen element is not valid.
+
+**Hunt for:** animations on keyboard-initiated actions, command palettes with open/close transitions, decorative motion on list items or hover states hit constantly. The strongest fix is often to delete the animation.
 
 ## Easing
 
@@ -48,6 +50,8 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
 
 **Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
 
+**Hunt for:** `ease-in` anywhere, bare `ease`/`linear` on entrances (Sonner-style toasts excepted), durations over 300ms on UI other than modals, drawers, sheets, and toasts, and a tooltip delay plus animation on every tooltip in a toolbar.
+
 ## Physicality
 
 - **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
@@ -57,6 +61,8 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
   ```
   **Modals are exempt** — they appear centered in the viewport, keep `transform-origin: center`.
 - **Button press feedback.** `transform: scale(0.97)` on `:active`, `transition: transform 160ms var(--ease-out)`. Subtle (0.95–0.98). Applies to any pressable element.
+
+**Hunt for:** `scale(0)`, pure-fade entrances with no initial transform, `transform-origin: center` (or none) on trigger-anchored elements, pressable elements with no press feedback.
 
 ## Springs
 
@@ -98,6 +104,8 @@ Use `@starting-style` for entry without JS:
 
 Legacy fallback: `useEffect(() => setMounted(true), [])` + `data-mounted` attribute.
 
+**Hunt for:** `@keyframes` on toasts, toggles, or rapidly-triggered UI; gesture handlers that tween with fixed-duration keyframes; drags without velocity-based dismissal; hard stops at drag boundaries; symmetric timing on a press-and-release or hold.
+
 ## Asymmetric timing
 
 Slow where the user is deciding, fast where the system responds.
@@ -109,7 +117,8 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Performance
 
-- **Prefer `transform` and `opacity`** — they skip layout/paint and run on the GPU; `clip-path` and measured height (accordions) are the documented exceptions. `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
+- **Prefer `transform` and `opacity`** — they skip layout/paint and run on the GPU; `clip-path`, `filter: blur()` under 20px (crossfades), and measured height (accordions) are the documented exceptions. `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
+- **`transition: all`** animates unintended properties off-GPU — always a finding.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
   ```js
   element.style.setProperty('--swipe-amount', `${d}px`); // bad: recalc on all children
@@ -126,6 +135,8 @@ Slow where the user is deciding, fast where the system responds.
   element.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
     { duration: 1000, fill: 'forwards', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' });
   ```
+
+**Hunt for:** `transition: all`, animated layout properties, Motion shorthand props on busy pages (before 14.2), layout animations on busy pages, `setProperty('--x', …)` driving child transforms, rAF loops doing what CSS could.
 
 ## Transforms & clip-path
 
@@ -151,17 +162,18 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. Group entrances: one entrance per container, non-uniform delays.
 
 ```css
-.item { opacity: 0; transform: translateY(8px); animation: fadeIn 300ms var(--ease-out) forwards; }
+.item { animation: fadeIn 300ms var(--ease-out) backwards; } /* settled base style: items stay visible if the animation is removed */
 .item:nth-child(2) { animation-delay: 50ms; }
 .item:nth-child(3) { animation-delay: 90ms; }
-@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
 ```
 
 ## Accessibility
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .element { animation: fade 0.2s ease; } /* keep opacity/color, drop transform-based motion */
+  .popover { transition-property: opacity, color; } /* transitions: transform snaps, opacity/color still fade */
+  .entering { animation-name: fade; }               /* keyframes: same timing, opacity only */
 }
 @keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {
@@ -176,6 +188,8 @@ const closedX = reduce ? 0 : '-100%';
 
 Reduced motion means fewer and gentler animations, not zero — keep transitions that aid comprehension, remove movement/position changes.
 
+**Hunt for:** movement with no `prefers-reduced-motion` handling, ungated `:hover` motion, reduced-motion implementations that remove all feedback.
+
 ## Debugging (recommend in reviews when feel is uncertain)
 
 - **Slow motion**: bump duration 2–5× or use DevTools animation inspector. Check colors crossfade cleanly, easing doesn't stop abruptly, `transform-origin` is right, coordinated properties stay in sync.
@@ -186,3 +200,18 @@ Reduced motion means fewer and gentler animations, not zero — keep transitions
 ## Cohesion
 
 Match motion to the component's personality: playful can be bouncier; a professional dashboard should be crisp and fast. Sonner feels right partly because easing, duration, design, and even the name are in harmony — slightly slower, `ease` rather than `ease-out`, to feel elegant. Opacity + height in entering/exiting lists is trial and error; there's no formula — adjust until it feels right.
+
+Curves and durations should live as shared tokens. Five hand-typed cubic-beziers that almost match is a consolidation finding.
+
+**Hunt for:** duplicated near-identical easings or durations, one bouncy component in a crisp app, list or grid entrances with no stagger, crossfades that visibly double-expose.
+
+## Missed opportunities
+
+The additive audit category: places that don't animate but should.
+
+- State changes that teleport (content swaps, layout jumps) where a brief transition would prevent a jarring change.
+- Spatially connected UI (a panel that appears from a trigger) with no motion explaining where it came from.
+- Rare, high-emotion moments (first run, success, celebration) with none of the delight budget they're allowed.
+- Use `translate` percentages and `clip-path: inset()` reveals for these, not hardcoded pixel offsets.
+
+Report at most 4, grounded in actual UX seams you observed, not a wishlist.

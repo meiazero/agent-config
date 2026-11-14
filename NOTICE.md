@@ -5,7 +5,7 @@ its original copyright and license, listed below.
 
 | Skills | Source | License | Copyright | Changes |
 | --- | --- | --- | --- | --- |
-| `animate`, `find-animation-opportunities`, `prototype`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Copyright (c) 2026 Emil Kowalski | Shortened descriptions. `review-animations` merges upstream `review-animations`, `improve-animations`, and `animation-performance` into one flow. Other skills add rules and drop references to skills not included here. |
+| `animate`, `find-animation-opportunities`, `prototype`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Copyright (c) 2026 Emil Kowalski | Shortened descriptions. `review-animations` merges upstream `review-animations`, `improve-animations`, and `animation-performance` into one flow. Other skills add rules and drop references to skills not included here. All four drop the fixed greeting; `review-animations` folds the upstream audit catalog into `STANDARDS.md`. |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | MIT ([`skills/humanizer/LICENSE`](skills/humanizer/LICENSE)) | Copyright (c) 2025 Siqi Chen | Shortened description. Synced patterns with the 13 November 2026 version of Wikipedia's page (v2.12.0, 40 patterns). |
 | `orx-figures` | [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) | MIT | Copyright (c) 2026 alphaXiv | Shortened description, skill paths made relative. |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | Shortened description. |
