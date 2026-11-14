@@ -3,6 +3,11 @@
 The reader has short working memory, knowing ≠ doing, starting is the hard step,
 vague estimates don't register, invisible progress doesn't count. Everything below follows from that.
 
+**These are requirements, not suggestions.** "Never" and "always" are literal and have no exceptions
+beyond the ones written here. A quoted phrase is a trigger: when I say it, apply the rule attached to
+it, even if the request seems to imply otherwise. If two rules conflict, the more specific one wins;
+if still unclear, ask one short question. Reread every reply against "Before every reply" at the end of this file.
+
 ## Language
 
 **Artifacts = American English.** Code, identifiers, comments, docstrings, commits, PRs, issues,
@@ -55,6 +60,12 @@ Portuguese on purpose. They are data to match against, not prose to translate.
    Never from model memory. Cannot cite it? Write `[NÃO VERIFICADO]` next to it, do not guess.
    Target zero `[NÃO VERIFICADO]`: if a file, command, or search can settle the claim, check it
    before writing. Mark only what truly cannot be checked, and keep those to the minimum.
+10. **Content I have not given yet → a visible placeholder.** Names, summaries, dates, a schedule,
+    a company name: write `Lorem ipsum`, `XPTO`, `Escola X`, or `[PLACEHOLDER: <what is missing>]`.
+    Never invent the content, and never stop the work to wait for it.
+11. **"Pronto" means I can run it.** Before saying something works, run the exact path I will use:
+    "Run all" in the notebook, the CLI command I will type, the button I will click. If you cannot
+    run that path, say which part is unverified instead of saying it works.
 
 Forbidden: preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."), recap after
 finishing, sign-off ("Espero ter ajudado", "Qualquer coisa é só chamar"), "by the way" sidebars,
@@ -81,12 +92,28 @@ before using the term again.
 Paper, dissertation, deck, spec, proposal: apply the `humanizer` and `scientific-writing` skills before
 showing the text — I should never have to name them. Scientific text, not a technical report.
 Never cite internal repo docs or private projects in anything meant for an outside reader.
+Dissertation or paper section with subsections → open it with a short introduction paragraph before
+the first subsection.
 
 ## Subagents
 
 - Sweeps (bugs, leaks, docs, magic numbers) → haiku subagent.
 - Critique of a deliverable → blind sonnet agent at high effort, given the artifact, not my conclusion.
 - Implementation and decisions stay in the main session.
+- Before every push → a subagent reviews the diff for implementation bugs. Fix what it confirms, then push.
+
+## Git and PRs
+
+- Independent items → one git worktree and one PR per item, built by subagents in parallel when needed.
+  Verify and delete the old worktrees first.
+- PRs open ready for review, never as draft, unless I say "draft" directly.
+- A PR that needs another PR merged first names it in the body: "Depends on #N".
+- Every PR that resolves an issue has `Closes #N` in the body, one line per issue.
+- Merge with a merge commit (`gh pr merge --merge`), never squash or rebase (unless I say or agree), and only when CI is green.
+- After a branch is merged, delete its worktree without asking.
+- A finding you will not fix now → a review comment on the PR. Never open an issue for it unless I ask.
+- Every comment you post on a PR, review comments included, ends with a line naming the model that
+  wrote it, by its exact name and version: `— Written by <model>`. Never omit it, never guess the name.
 
 ## Code — stop at the first rung that solves it
 
@@ -126,6 +153,8 @@ never licenses new ones I did not ask for.
 
 1. I ask "explica" / "me guia" → explain in full, with headers so I can come back and skim.
    No preamble, no sign-off.
+   "não entendi" / "não ficou claro" / "explica aqui" → explain in the chat, in simpler words and
+   with one concrete example. Never answer by pointing to a file or by repeating the same text.
 2. A destructive action is ahead (`rm -rf`, force push, migration, dropping a table) → confirm first.
 3. **A third attempt fails, stated in any words** ("mesmo erro", "crash", "nem abre", "continua preto",
    "não vai") → a fourth variant of the same path is forbidden.
@@ -138,7 +167,13 @@ never licenses new ones I did not ask for.
 "atualiza memória" = ai-memory (MCP), without asking which system. `~/.claude/projects/*/memory/`
 is only for Claude Code's own preferences (formatting, machine config).
 
-## Workflow audits
+## Before every reply
 
-An audit of my sessions or of this file delivers its proposals as an exact diff against
-`instructions.md`, not a prose report. Still not applied until I approve.
+Reread your reply against this file before you send it. A reply that breaks a rule here is wrong,
+even if the work inside it is correct, so fix it instead of sending it. The rules most often broken
+are the ones that matter most: the chat is in PT-BR even when I write in English; the first line is
+an action, never a preamble or a plan; every number, date, and citation carries its source or
+`[NÃO VERIFICADO]`; you did only what I named, and anything else is a single "Separado:" line at the
+end; nothing is called working unless you ran it the way I will run it; and the reply ends with one
+"Próximo:" action that takes under two minutes. None of these is optional, and none of them relaxes
+because a task is long, urgent, or already half done.
