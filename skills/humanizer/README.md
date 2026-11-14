@@ -89,16 +89,6 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 | 19 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
 | 20 | **Curly quotes** | `said “the project”` | `said "the project"` |
 | 21 | **Markup that does not fit the target** | "**bold**", "## Heading" in plain text or wikitext | Use the target format's markup |
-| 31 | **Too many hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Keep only the hyphens grammar needs |
-| 32 | **A fake deeper truth** | "At its core, what matters is..." | State the point directly |
-| 33 | **Announcing the next point** | "Let's dive in", or "one thing that bit me" | Start with the content |
-| 34 | **A heading repeated below itself** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 35 | **Writing about the old version** | "This function was added to replace..." | Describe what it does now |
-| 36 | **Forced punchlines and fragments** | "It had no preference. No prior. No nostalgia." | Use natural sentence lengths and specific claims |
-| 37 | **Formulaic sayings** | "Symmetry is the language of trust" | State the specific claim |
-| 38 | **Fake-candid openings** | "Honestly? It depends..." | State the answer directly |
-| 39 | **Answering objections no one raised** | "This isn't mainly about prompt length..." | Remove the unsupported defense and keep any real claim |
-| 40 | **Rejecting fake alternatives** | "A tempting option would be to..., but" | Remove the fake option and keep real choices |
 
 ### Chatbot patterns
 
@@ -118,10 +108,20 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 | 28 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
 | 29 | **Too many qualifiers** | "could potentially possibly" | "may" |
 | 30 | **Generic positive endings and summaries** | "The future looks bright" | End with a fact or a sourced plan |
+| 31 | **Too many hyphenated word pairs** | "cross-functional, data-driven, client-facing" | Keep only the hyphens grammar needs |
+| 32 | **A fake deeper truth** | "At its core, what matters is..." | State the point directly |
+| 33 | **Announcing the next point** | "Let's dive in", or "one thing that bit me" | Start with the content |
+| 34 | **A heading repeated below itself** | "## Performance" + "Speed matters." | Let the heading do the work |
+| 35 | **Writing about the old version** | "This function was added to replace..." | Describe what it does now |
+| 36 | **Forced punchlines and fragments** | "It had no preference. No prior. No nostalgia." | Use natural sentence lengths and specific claims |
+| 37 | **Formulaic sayings** | "Symmetry is the language of trust" | State the specific claim |
+| 38 | **Fake-candid openings** | "Honestly? It depends..." | State the answer directly |
+| 39 | **Answering objections no one raised** | "This isn't mainly about prompt length..." | Remove the unsupported defense and keep any real claim |
+| 40 | **Rejecting fake alternatives** | "A tempting option would be to..., but" | Remove the fake option and keep real choices |
 
 ## Full example
 
-*Details such as the month and neighborhood need to come from the writer. If they are missing, Humanizer should ask instead of making them up.*
+*Writer's notes sent with the text: last October; hotel in Alfama; a forty-minute tram ride next to three tour groups; quiet streets two blocks uphill with laundry lines, chipped tile, and old men watching football; would go back in spring with better shoes. The After uses only these notes and the Before. Without notes, Humanizer should ask instead of making details up.*
 
 **Before (AI-sounding):**
 > I recently spent five unforgettable days in Lisbon, and let me tell you — this city completely stole my heart. From the moment I arrived, I knew I was somewhere truly special.
@@ -141,7 +141,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 >
 > The hills are the whole story and somehow never make the brochures. My hotel was up in Alfama, which photographs beautifully and translates, in practice, to climbing what felt like a six-story staircase every time I wanted coffee. By the second day my calves had opinions. I started planning each walk around which way was downhill, which is a strange way to see a city but probably an honest one.
 >
-> Everyone says to ride Tram 28, so I did, wedged against a stranger's backpack for forty minutes while three tour groups filmed the same corner. I would walk the route next time, or go before breakfast. The custard tarts, though, earn the fuss. I had one at a plain little place in Graça, still warm, and for about thirty seconds I understood why people build trips around pastry.
+> Everyone says to ride Tram 28, so I did, wedged against a stranger's backpack for forty minutes while three tour groups filmed the same corner. I would walk the route next time, or go before breakfast. The custard tarts, though, earn the fuss. I had one at Pastéis de Belém, still warm, and for about thirty seconds I understood why people build trips around pastry.
 >
 > What I did not expect was how quiet the city gets away from the main squares. Two blocks uphill from any plaza it turns into laundry lines, chipped tile, open windows, and old men watching football with the sound turned up. That is the Lisbon I keep thinking about, not the castle.
 >
@@ -159,6 +159,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
+- **2.12.1** - Fixed examples that added facts missing from their Before text, including the README example. Kept en dashes in number ranges, clarified the file and embedded modes for §25 and §26, and ordered the README tables like `SKILL.md`. 40 patterns total.
 - **2.12.0** - Synced with the 13 November 2026 version of Wikipedia's page. Added patterns for vague connection (#7), mismatched markup (#21), placeholder text (#25), citation and link artifacts (#26), and canned change summaries (#27). Expanded word lists with 2025-2026 vocabulary, corrective disclaimers, record-based notability, recognition sections, and summary endings. Added the comma-and-period caveat to the dash rule and new false-positive checks. 40 patterns total.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.
 - **2.11.1** - Added a Claude Desktop-ready release package with one regular `humanizer/SKILL.md` file. GitHub's source archive still keeps the plugin symlink (fixes #224). No change to the 35 patterns.

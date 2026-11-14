@@ -3,14 +3,14 @@ name: humanizer
 description: Rewrite AI-sounding prose. Use when the user asks to humanize, de-slop, or naturalize text.
 license: MIT
 metadata:
-  version: "2.12.0"
+  version: "2.12.1"
 ---
 
 # Humanizer: remove AI writing patterns
 
 Rewrite AI-sounding text so it reads like the writer, not a chatbot. Do not change what it says or make up details.
 
-The patterns below come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup.
+The patterns below come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup from reviews of AI-generated text on Wikipedia. Its main point: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases." As of October 2026, the page names these as the most common signs: Markdown (§21), canned change summaries (§27), source-availability disclaimers (§23), vague connection (§7), and identification by records (§2).
 
 ## What to do
 
@@ -103,7 +103,7 @@ Name a real source when the source text provides one. Otherwise, remove the unsu
 **Before:**
 > Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.
 **After:**
-> Korattur has recurring traffic congestion and water shortages.
+> Korattur has traffic congestion and water shortages.
 
 Add details such as dates or public actions only when they come from the source or the user.
 
@@ -126,7 +126,7 @@ Add details such as dates or public actions only when they come from the source 
 **Before:**
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
 **After:**
-> Somali cuisine also includes camel meat, which is considered a delicacy. Pasta dishes, introduced during Italian colonization, remain common, especially in the south.
+> Somali cuisine also includes camel meat. Pasta, introduced during Italian colonization, is now part of the traditional diet.
 
 ### 9. Avoiding is and are
 
@@ -135,7 +135,7 @@ Add details such as dates or public actions only when they come from the source 
 **Before:**
 > Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
 **After:**
-> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms totaling 3,000 square feet.
+> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four separate spaces and over 3,000 square feet.
 
 ### 10. Not X but Y and clipped negative endings
 **Problem:** AI writing overuses forms such as "Not only...but...", "It's not just X, it's Y," "no X, no Y, just Z," and the reversed "Y rather than X."
@@ -144,7 +144,7 @@ It also adds clipped endings such as "no guessing" instead of writing a clear cl
 **Before:**
 > It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
 **After:**
-> The heavy beat adds to the aggressive tone.
+> The beat under the vocals adds to the aggression and atmosphere.
 **Before (tailing negation):**
 > The options come from the selected item, no guessing.
 **After:**
@@ -155,7 +155,7 @@ It also adds clipped endings such as "no guessing" instead of writing a clear cl
 **Before:**
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
 **After:**
-> The event includes talks and panels. There's also time for informal networking between sessions.
+> The event has keynotes, panels, and time for networking.
 
 ### 12. Changing names and repeating sentence openings
 **Problem:** AI writing handles repetition by rule instead of by ear. It may keep renaming the same person or thing. It may also start several sentences with the same subject, often *she* or *he*.
@@ -177,7 +177,7 @@ Do not ban the repeated word. Fix the repeated sentence pattern. The remaining s
 **Before:**
 > Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.
 **After:**
-> The book covers the Big Bang, star formation, and current theories about dark matter.
+> We covered the Big Bang, the cosmic web, the life and death of stars, and dark matter.
 
 ### 14. Passive voice and missing subjects
 **Problem:** AI writing often hides who acts or drops the subject. Use active voice when it makes the actor and action clearer.
@@ -190,7 +190,7 @@ Do not ban the repeated word. Fix the repeated sentence pattern. The remaining s
 
 ### 15. Em and en dashes
 
-**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–), unless the writer's sample uses them. Replace a dash with a period, comma, colon, or parentheses, or rewrite the sentence. Also check for spaced dashes (` — `) and double hyphens (` -- `) used as dashes.
+**Rule:** The final rewrite must not use em dashes (—), en dashes (–), or double hyphens (` -- `) as clause punctuation, unless the writer's sample does. Keep en dashes in number and date ranges (1989–1995, pages 10–15). Replace a dash with a period, comma, colon, or parentheses, or rewrite the sentence.
 **Before:**
 > The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.
 **After:**
@@ -198,9 +198,9 @@ Do not ban the repeated word. Fix the repeated sentence pattern. The remaining s
 **Before:**
 > The new policy — announced without warning — affects thousands of workers. The changes -- long overdue according to critics -- will take effect immediately.
 **After:**
-> The new policy, announced without warning, affects thousands of workers. The changes, long overdue according to critics, will take effect immediately.
+> The new policy, announced without warning, affects thousands of workers. Critics say the changes are long overdue, and they take effect immediately.
 
-Before returning the rewrite, search for `—` and `–`. Remove each one unless the writer's sample uses that mark. In that case, match the sample's rate.
+Before returning the rewrite, search for `—`, `–`, and ` -- `. Remove each one used as clause punctuation unless the writer's sample uses that mark. In that case, match the sample's rate.
 
 Do not swap every dash for a comma or period. Some newer models avoid dashes and overuse commas and periods instead, which is its own sign. Rewrite the sentence when a plain swap makes it choppy.
 
@@ -218,7 +218,7 @@ Do not swap every dash for a comma or period. Some newer models avoid dashes and
 > - **Performance:** Performance has been enhanced through optimized algorithms.
 > - **Security:** Security has been strengthened with end-to-end encryption.
 **After:**
-> The update improves the interface, speeds up load times through optimized algorithms, and adds end-to-end encryption.
+> The update adds a new interface, faster algorithms, and end-to-end encryption.
 
 ### 18. Title case in headings
 **Problem:** AI chatbots often capitalize every main word in a heading.
@@ -234,7 +234,7 @@ Do not swap every dash for a comma or period. Some newer models avoid dashes and
 > 💡 **Key Insight:** Users prefer simplicity
 > ✅ **Next Steps:** Schedule follow-up meeting
 **After:**
-> The product launches in Q3. User research showed a preference for simplicity. Next step: schedule a follow-up meeting.
+> The product launches in Q3. Users prefer simplicity. Next step: schedule a follow-up meeting.
 
 ### 20. Curly quotation marks
 **Problem:** ChatGPT often uses curly quotes (“...”) and apostrophes (’) where the writer or target format uses straight ones ("..." and ').
@@ -254,7 +254,7 @@ Do not swap every dash for a comma or period. Some newer models avoid dashes and
 **Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., Want me to...?, Want me to give examples?, Should I continue?, is there anything else, let me know, more detailed breakdown, here is a..., a Wikipedia-style article, check/verify ... before publishing, In this section, we will discuss, as an AI language model, I'm sorry, I cannot offer ... but I can
 **Problem:** A chatbot's greeting, offer, refusal, or closing sometimes remains in text that should stand on its own. Check HTML comments (`<!-- -->`) for drafting notes and leaked reasoning. If the text stops mid-sentence, tell the user. Do not finish it with invented content.
 **Before:**
-> Here is an overview of the French Revolution. I hope this helps! Let me know if you'd like me to expand on any section.
+> Here is an overview of the French Revolution: it began in 1789 when financial crisis and food shortages led to widespread unrest. I hope this helps! Let me know if you'd like me to expand on any section.
 **After:**
 > The French Revolution began in 1789 when financial crisis and food shortages led to widespread unrest.
 
@@ -344,17 +344,13 @@ These are style trims, not AI signs. Wikipedia lists "in order to", "the fact th
 **Before:**
 > The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
 **After:**
-> The question is whether teams can adapt. That mostly depends on whether the organization is ready to change its habits.
+> The question is whether teams can adapt, which depends on whether the organization is ready.
 
 ### 33. Announcing the next point
 
 **Phrases to watch:** Let's dive in, let's explore, let's break this down, here's what you need to know, now let's look at, without further ado, heads up, quick note, before I forget
 **Problem:** AI writing often announces the next point instead of stating it. A casual phrase such as "one thing that bit me" can have the same problem. Remove the announcement, not just its formal tone.
 **Before:**
-> Let's dive into how caching works in Next.js. Here's what you need to know.
-**After:**
-> Next.js caches data at multiple layers, including request memoization, the data cache, and the router cache.
-**Before (casual register):**
 > One thing that bit me hard, so pay attention to this part: the webpack dev server doesn't send the CORS header by default.
 **After:**
 > The webpack dev server doesn't send the CORS header by default.
@@ -377,16 +373,16 @@ These are style trims, not AI signs. Wikipedia lists "in order to", "the fact th
 ### 35. Writing about the previous version
 **Problem:** Documentation and comments should describe the current behavior. Mention the previous version only in change logs, release notes, migration guides, and other documents about change.
 **Before:**
-> This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance.
+> This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance. It uses a hash map for O(1) lookups.
 **After:**
-> This function uses a hash map for O(1) lookups, avoiding the O(n²) cost of naive iteration.
+> This function uses a hash map for O(1) lookups.
 
 ### 36. Forced punchlines and dramatic fragments
 **Problem:** AI writing often turns each sentence into a dramatic closing line. One short sentence can add emphasis. A row of short fragments usually feels forced.
 **Before:**
 > Then AlphaEvolve arrived. It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone.
 **After:**
-> AlphaEvolve changed the search because it did not favor symmetry or human-looking designs. That made some of the older assumptions less useful.
+> AlphaEvolve had no preference for symmetry or for designs that suit human taste, so the old rules stopped applying.
 
 ### 37. Formulaic sayings
 
@@ -395,7 +391,7 @@ These are style trims, not AI signs. Wikipedia lists "in order to", "the fact th
 **Before:**
 > Symmetry is the language of trust. Efficiency becomes a trap when teams forget the human layer.
 **After:**
-> Symmetric layouts often feel more predictable to users. Teams can over-optimize workflows and miss how people actually use them.
+> Symmetric layouts make users trust a design. Teams that chase efficiency can forget the people who use what they build.
 
 ### 38. Fake-candid openings
 
@@ -432,7 +428,7 @@ One rejected option may be valid. Several short, unrelated rejections are a stro
 
 ### What not to flag
 
-A person may use some of these patterns. Do not treat any item below as proof by itself:
+A person may use some of these patterns. When judging whether a text is AI-written, do not treat any item below as proof by itself. The rewrite rules, such as the dash rule in §15, still apply to your output:
 
 - **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
 - **Mixed casual and formal styles.** This can reflect the writer's field, age, or personal habits.
@@ -475,9 +471,9 @@ These details often carry the writer's voice. Keep them unless they hurt the mea
 
 **Pasted text (default).** Return the draft, a short list of remaining AI patterns, and the final rewrite.
 
-**File mode.** When the user names a file, run the full rewrite process but write only the final text to the file. Change prose only. Keep code blocks, YAML metadata, data, and link targets unchanged. Then give the user a short summary.
+**File mode.** When the user names a file, run the full rewrite process but write only the final text to the file. Change prose only. Keep code blocks, YAML metadata, data, and link targets unchanged, except the tracking parameters removed under §26. Then give the user a short summary that lists any blanks (§25) and suspect citations (§26).
 
-**Embedded mode.** When another task uses this skill for a pull request, commit message, or document, return only the final text.
+**Embedded mode.** When another task uses this skill for a pull request, commit message, or document, return only the final text. If you found cut-off text (§22), blanks (§25), or suspect citations (§26), add one short note after it.
 
 ## Rewrite process
 
@@ -490,11 +486,3 @@ These details often carry the writer's voice. Keep them unless they hurt the mea
 4. Write the final version. State each point naturally instead of patching one flagged phrase at a time. If a sentence stays awkward, rewrite the paragraph around its main point. Apply the dash rule in §15.
 
 Return the result required by [How to return the result](#how-to-return-the-result).
-
-## Source
-
-This skill is based on [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. Its patterns come from reviews of AI-generated text on Wikipedia.
-
-Wikipedia's main point: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
-
-As of October 2026, the page names these as the most common signs: Markdown (§21), canned change summaries (§27), source-availability disclaimers (§23), vague connection (§7), and identification by records (§2).
