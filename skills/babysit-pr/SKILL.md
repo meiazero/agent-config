@@ -52,11 +52,11 @@ already owns the PR.
   If Greptile or Macroscope has appeared on the PR, it also waits for their
   review of the head. Use this to babysit.
 - `green`: required checks only.
+- `any-change`: exit on the first event.
 
 A PR with no checks at all never turns green, so `green` and `ready` never exit
 0. Run `gh pr checks <pr>` first; on "no checks reported", tell the user the
 repo has no CI instead of waiting.
-- `any-change`: exit on the first event.
 
 In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`) so each
 line wakes you. Without a monitor, run it as one long command.
