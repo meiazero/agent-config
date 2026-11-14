@@ -83,6 +83,19 @@ for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
   link "${PAIRS[i]}" "${PAIRS[i + 1]}"
 done
 
+# The repo is the only source of skills: anything else in an agent's skills dir
+# is backed up, so every agent sees the same set. Tool-installed skills stay.
+for dir in .claude/skills .codex/skills .config/opencode/skills .gemini/skills; do
+  for path in "$HOME/$dir"/*; do
+    name=$(basename -- "$path")
+    case $name in ai-memory-* | firecrawl* | synced) continue ;; esac
+    [[ -d $REPO/skills/$name ]] && continue
+    inside_repo "$path" && continue
+    backup "$path"
+    CHANGED=1
+  done
+done
+
 if ((!APPLY)); then
   echo "Dry run. Re-run with --apply."
 elif ((!CHANGED)); then

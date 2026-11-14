@@ -28,8 +28,9 @@ scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, t
 | `skills/<name>` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.config/opencode/skills/` | `~/.gemini/skills/` |
 
 Every destination is a symlink, so an edit to `instructions.md` or a skill is
-live everywhere without re-running the script. Skills that exist only in one
-agent are left alone.
+live everywhere without re-running the script. `skills/` is the only source:
+any other skill in an agent's skills dir is moved to the backup, so every agent
+sees the same set.
 
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
 `ai-memory-*` and `firecrawl*` skills (installed by their own tools), and memory.
