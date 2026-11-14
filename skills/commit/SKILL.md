@@ -26,11 +26,11 @@ Arguments combine in any order, in English or Portuguese:
 4. **Commit.** The git hooks run the checks, so do not run tests, lint, or format by hand first.
 5. **Push**, only when asked. `git push`, or `git push -u origin <branch>` with no upstream.
 
-Report each commit as `<hash> <subject>` with the undo: `git reset --soft HEAD~<n>` before a push, `git revert --no-edit <first>^..<last>` after.
+Report each commit as `<hash> <subject>` with the undo: `git reset --soft HEAD~<n>` before a push, `git revert --no-edit <hash>` after (`<first>^..<last>` for several).
 
 ## Hooks
 
-- **`mise.toml` in the repo:** run `mise exec -- git commit` and `mise exec -- git push`. The hooks call `pnpm` or `node`, which are not on the Bash tool's PATH, so a plain `git commit` exits 127.
+- **`mise.toml` in the repo:** run `mise exec -- git commit` and `mise exec -- git push`. The hooks call `pnpm` or `node`, which are not on a non-interactive shell's PATH, so a plain `git commit` exits 127.
 - **A hook rewrote files** (formatter, `--fix`) and the commit failed: `git add` the same files and retry once.
 - **A hook reports real errors:** stop and report `file:line` and the cause. Do not fix them unasked. Never `--no-verify` unless I ask.
 
@@ -77,4 +77,4 @@ chore(ci): add type checking to CI pipeline
 
 ## PR
 
-For `pr`: commit and push first, then follow [REFERENCE.md](REFERENCE.md) for branch handling, title and body format, and PR style rules.
+For `pr`: on `main`/`master`, create the feature branch first ([REFERENCE.md](REFERENCE.md) step 1), then commit and push, then follow the rest of REFERENCE.md for the title, body, and PR style rules.

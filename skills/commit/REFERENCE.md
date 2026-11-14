@@ -1,6 +1,6 @@
 # Draft PR Workflow
 
-The `/commit --pr` path. Commit any pending changes first (per SKILL.md), then open or update a draft PR.
+The `/commit --pr` path: ensure a feature branch, commit and push (per SKILL.md), then open or update a draft PR.
 
 ## Workflow
 
@@ -16,7 +16,7 @@ git branch --show-current
 git checkout -b <type>/<short-name>
 ```
 
-Commit any uncommitted changes before proceeding.
+Then commit and push per SKILL.md before continuing.
 
 ### 2. Gather context
 
@@ -47,16 +47,10 @@ Build the title and body per **PR title format** and **PR body** below.
 gh pr create --draft --assignee @me --title "<title>" --body "<body>"
 ```
 
-**Existing PR:**
+**Existing PR** (for `ready` on a draft, also run `gh pr ready`):
 
 ```bash
 gh pr edit --title "<title>" --body "<body>"
-```
-
-Push the branch first if needed:
-
-```bash
-git push -u origin $(git branch --show-current)
 ```
 
 Report the PR URL to the user.
