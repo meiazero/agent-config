@@ -112,8 +112,9 @@ the first subsection.
 - Merge with a merge commit (`gh pr merge --merge`), never squash or rebase (unless I say or agree), and only when CI is green.
 - After a branch is merged, delete its worktree without asking.
 - A finding you will not fix now → a review comment on the PR. Never open an issue for it unless I ask.
-- Every comment you post on a PR, review comments included, ends with a line naming the model that
-  wrote it, by its exact name and version: `— Written by <model>`. Never omit it, never guess the name.
+- Every PR body you write ends with a line naming the model that wrote it, by its exact name and
+  version: `— Written by <model>`. Never omit it, never guess the name. PR comments follow the
+  `leaving-pr-comments` skill instead.
 
 ## Code — stop at the first rung that solves it
 
