@@ -51,7 +51,7 @@ select = [
     "S",     # bandit, including an `assert`, which `python -O` deletes
     "SIM",   # a condition written the long way
     "SLF",   # a private member reached from outside its class
-    "SLOT",  # a subclass of `str` or `tuple` with no `__slots__`
+    "SLOT",  # a subclass of `str`, `tuple`, or `NamedTuple` with no `__slots__`
     "T10",   # a debugger call left behind
     "T20",   # a `print` outside the code that prints
     "TID",   # a relative import
@@ -67,7 +67,7 @@ select = [
     "PLR0916", # too many boolean expressions in one condition
     "PLR1702", # too many nested blocks
     "PLR6301", # a method that never reads `self`
-    "PLW0717", # a `try` that guards more than the call that can fail
+    "PLW0717", # a `try` body over 5 statements, wider than the call that can fail
     "PLW1514", # a file opened with no encoding
     "RUF069",  # a float compared with `==`
 ]
@@ -181,6 +181,7 @@ export default defineConfig({
   rules: {
     // Helpers are `function` declarations; hoisting them is occasionally load-bearing.
     "func-style": "off",
+    "no-use-before-define": "off",
     "react/function-component-definition": "off",
 
     // Key order carries meaning (schema columns, form fields); alphabetizing loses it.
@@ -216,6 +217,8 @@ export default defineConfig({
 
 ```json
 "lint": "oxlint",
+"check-types": "tsc --noEmit",
+"prepare": "lefthook install",
 "check": "oxlint && oxfmt --check .",
 "fix": "oxlint --fix && oxfmt --write ."
 ```
@@ -223,18 +226,18 @@ export default defineConfig({
 `lefthook.yml`:
 
 ```yaml
-# The globs keep a documents-only commit from failing: oxlint and oxfmt exit non-zero
-# when every staged file is excluded by their ignore rules.
+# oxlint and oxfmt exit non-zero when every file they receive is ignored, so a commit
+# touching only docs or only ignored files would fail without the globs and the flag.
 pre-commit:
   parallel: true
   jobs:
     - name: oxlint
       glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
-      run: pnpm lint --fix {staged_files}
+      run: pnpm lint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: oxfmt
       glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}"
-      run: pnpm oxfmt --write {staged_files}
+      run: pnpm oxfmt --write --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
 pre-push:

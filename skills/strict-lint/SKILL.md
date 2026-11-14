@@ -10,7 +10,7 @@ A strict rule set rejects code that nobody decided to write. The baselines in [R
 ## Workflow
 
 1. **Detect the stack.** `pyproject.toml` → Ruff. `package.json` → oxlint + oxfmt. Both → both. An existing linter (ESLint, Biome, flake8, black) → propose replacing it; never run two linters over the same files.
-2. **Read what is installed.** Check the installed version, its docs, and the preset list in `node_modules/ultracite/config/oxlint/` before writing config: rule names and preset paths change between versions. In a repo with `mise.toml`, run Node tooling through `mise exec --`.
+2. **Install, then read what is installed.** Add the dev dependencies from REFERENCE.md if missing. Check the installed version, its docs, and the preset list in `node_modules/ultracite/config/oxlint/` before writing config: rule names and preset paths change between versions. In a repo with `mise.toml`, run Node tooling through `mise exec --`.
 3. **Write the config from the baseline.** Keep every enabled family and every limit. Change only what REFERENCE.md marks as per project.
 4. **Measure before fixing.** Run `ruff check --statistics` or `oxlint`, and report the finding count per rule.
 5. **Fix, then wire the hooks.** Autofix first (`ruff check --fix`, `oxlint --fix`), then fix the rest by hand. The hooks use the same config as the editor and CI.
