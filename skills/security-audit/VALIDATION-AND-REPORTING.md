@@ -23,7 +23,7 @@ unavailable or fails, do not use that file as evidence.
 
 1. Verify every trace and evidence file, positive line number, scope, and description.
    Confirm the first entry is a real lower-trust entrypoint and the last is the
-   claimed sink or boundary effect.
+   claimed sink or boundary effect; a one-entry trace is the entrypoint or the sink.
 2. Reconstruct the strongest source-visible validation, identity, authorization,
    normalization, lifecycle, framework, and containment controls on the path.
    Where the architecture summary names a comparable baseline, note whether it

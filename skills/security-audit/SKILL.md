@@ -50,6 +50,7 @@ In full audit mode, resolve these values before reconnaissance:
 - **Repo name**: a stable repository identifier from the directory or local Git remote.
 - **Output directory**: a new writable directory outside the target, defaulting to `~/security-audit-skill/<repo-name>/run-<N>`, where `<N>` is the next unused integer. Use a directory inside the target only when the user explicitly selects it and the parent verifies that version control ignores the whole directory. Otherwise stop and request an external path.
 - **Source ref**: the reviewed commit and whether the worktree is dirty. Do not treat unreviewed generated or modified files as another revision.
+- **Host**: Linux or macOS. Both validators need the `O_NOFOLLOW` and `O_NONBLOCK` open flags and refuse to run without them, so full audit mode cannot finish on Windows.
 
 ### Write isolation
 
