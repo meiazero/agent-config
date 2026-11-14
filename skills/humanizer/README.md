@@ -6,7 +6,7 @@ Humanizer rewrites AI-sounding text so it reads like a person wrote it, without 
 
 ## How it works
 
-Humanizer uses 35 patterns from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. It makes a first pass without treating the original structure as fixed. Then it checks the draft against those patterns and the original claims before rewriting whatever still needs work.
+Humanizer uses 40 patterns from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. It makes a first pass without treating the original structure as fixed. Then it checks the draft against those patterns and the original claims before rewriting whatever still needs work.
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
@@ -52,7 +52,7 @@ Now humanize this text:
 
 Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate quirks.
 
-## The 35 patterns
+## The 40 patterns
 
 ### Content patterns
 
@@ -63,56 +63,61 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 | 3 | **Shallow -ing analysis** | "symbolizing... reflecting... showcasing..." | Keep only what the source supports |
 | 4 | **Sales language** | "nestled within the breathtaking region" | "is a town in the Gonder region" |
 | 5 | **Vague sources** | "Experts believe it plays a crucial role" | Name a real source or remove the claim |
-| 6 | **Formulaic challenges and outlook** | "Despite challenges... continues to thrive" | Keep the facts and remove the sales pitch |
+| 6 | **Formulaic challenges, outlook, and recognition** | "Despite challenges... continues to thrive" | Keep the facts and remove the sales pitch |
+| 7 | **Vague connection or association** | "operates in association with the university" | Name the relationship the source states |
 
 ### Language and grammar patterns
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 7 | **Overused AI words** | "Actually... additionally... gated on... quietly... testament... landscape... showcasing" | "also... needs... remain common" |
-| 8 | **Avoiding is and are** | "serves as... features... boasts" | "is... has" |
-| 9 | **Not X but Y and clipped endings** | "It's not just X, it's Y", "..., no guessing" | State the point directly |
-| 10 | **Forced groups of three** | "innovation, inspiration, and insights" | Use the number of items the meaning needs |
-| 11 | **Changing names and repeated openings** | "protagonist... main character... hero" or "She noted... She noted... She filed..." | Use one name or merge the repeated sentences |
-| 12 | **False from X to Y ranges** | "from the Big Bang to dark matter" | List the topics directly |
-| 13 | **Passive voice and missing subjects** | "No configuration file needed" | Name the actor when that helps |
+| 8 | **Overused AI words** | "Actually... additionally... gated on... quietly... testament... landscape... showcasing" | "also... needs... remain common" |
+| 9 | **Avoiding is and are** | "serves as... features... boasts" | "is... has" |
+| 10 | **Not X but Y and clipped endings** | "It's not just X, it's Y", "..., no guessing" | State the point directly |
+| 11 | **Forced groups of three** | "innovation, inspiration, and insights" | Use the number of items the meaning needs |
+| 12 | **Changing names and repeated openings** | "protagonist... main character... hero" or "She noted... She noted... She filed..." | Use one name or merge the repeated sentences |
+| 13 | **False from X to Y ranges** | "from the Big Bang to dark matter" | List the topics directly |
+| 14 | **Passive voice and missing subjects** | "No configuration file needed" | Name the actor when that helps |
 
 ### Style patterns
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 14 | **Em/en dashes** | "institutions—not the people—yet this continues—" | Cut them: periods, commas, colons, or parentheses |
-| 15 | **Too much bold text** | "**OKRs**, **KPIs**, **BMC**" | "OKRs, KPIs, BMC" |
-| 16 | **Lists with bold mini-headings** | "**Performance:** Performance improved" | Use prose when a list adds no value |
-| 17 | **Title case in headings** | "Strategic Negotiations And Partnerships" | "Strategic negotiations and partnerships" |
-| 18 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
-| 19 | **Curly quotes** | `said “the project”` | `said "the project"` |
-| 26 | **Too many hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Keep only the hyphens grammar needs |
-| 27 | **A fake deeper truth** | "At its core, what matters is..." | State the point directly |
-| 28 | **Announcing the next point** | "Let's dive in", or "one thing that bit me" | Start with the content |
-| 29 | **A heading repeated below itself** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 30 | **Writing about the old version** | "This function was added to replace..." | Describe what it does now |
-| 31 | **Forced punchlines and fragments** | "It had no preference. No prior. No nostalgia." | Use natural sentence lengths and specific claims |
-| 32 | **Formulaic sayings** | "Symmetry is the language of trust" | State the specific claim |
-| 33 | **Fake-candid openings** | "Honestly? It depends..." | State the answer directly |
-| 34 | **Answering objections no one raised** | "This isn't mainly about prompt length..." | Remove the unsupported defense and keep any real claim |
-| 35 | **Rejecting fake alternatives** | "A tempting option would be to..., but" | Remove the fake option and keep real choices |
+| 15 | **Em/en dashes** | "institutions—not the people—yet this continues—" | Cut them: periods, commas, colons, or parentheses |
+| 16 | **Too much bold text** | "**OKRs**, **KPIs**, **BMC**" | "OKRs, KPIs, BMC" |
+| 17 | **Lists with bold mini-headings** | "**Performance:** Performance improved" | Use prose when a list adds no value |
+| 18 | **Title case in headings** | "Strategic Negotiations And Partnerships" | "Strategic negotiations and partnerships" |
+| 19 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
+| 20 | **Curly quotes** | `said “the project”` | `said "the project"` |
+| 21 | **Markup that does not fit the target** | "**bold**", "## Heading" in plain text or wikitext | Use the target format's markup |
+| 31 | **Too many hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Keep only the hyphens grammar needs |
+| 32 | **A fake deeper truth** | "At its core, what matters is..." | State the point directly |
+| 33 | **Announcing the next point** | "Let's dive in", or "one thing that bit me" | Start with the content |
+| 34 | **A heading repeated below itself** | "## Performance" + "Speed matters." | Let the heading do the work |
+| 35 | **Writing about the old version** | "This function was added to replace..." | Describe what it does now |
+| 36 | **Forced punchlines and fragments** | "It had no preference. No prior. No nostalgia." | Use natural sentence lengths and specific claims |
+| 37 | **Formulaic sayings** | "Symmetry is the language of trust" | State the specific claim |
+| 38 | **Fake-candid openings** | "Honestly? It depends..." | State the answer directly |
+| 39 | **Answering objections no one raised** | "This isn't mainly about prompt length..." | Remove the unsupported defense and keep any real claim |
+| 40 | **Rejecting fake alternatives** | "A tempting option would be to..., but" | Remove the fake option and keep real choices |
 
 ### Chatbot patterns
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 20 | **Chatbot text left in the answer** | "I hope this helps! Let me know if..." | Remove it |
-| 21 | **Knowledge-limit disclaimers and guesses** | "While details are limited in available sources..." | State what is known or remove the claim |
-| 22 | **Overly agreeable tone** | "Great question! You're absolutely right!" | Answer directly |
+| 22 | **Chatbot text left in the answer** | "I hope this helps! Let me know if..." | Remove it |
+| 23 | **Knowledge-limit disclaimers and guesses** | "While details are limited in available sources..." | State what is known or remove the claim |
+| 24 | **Overly agreeable or customer-service tone** | "Great question! You're absolutely right!" | Answer directly |
+| 25 | **Placeholder text** | "[Your Name]", "2025-XX-XX", "INSERT_SOURCE_URL_30" | Ask the user or remove; never fill |
+| 26 | **Citation and link artifacts** | "?utm_source=chatgpt.com", "contentReference[oaicite:1]" | Strip the artifact, flag doubtful citations |
+| 27 | **Canned change summaries** | "Refined for clarity and flow while preserving..." | Say what changed |
 
 ### Filler and hedging
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 23 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
-| 24 | **Too many qualifiers** | "could potentially possibly" | "may" |
-| 25 | **Generic positive endings** | "The future looks bright" | End with a fact or a sourced plan |
+| 28 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
+| 29 | **Too many qualifiers** | "could potentially possibly" | "may" |
+| 30 | **Generic positive endings and summaries** | "The future looks bright" | End with a fact or a sourced plan |
 
 ## Full example
 
@@ -154,6 +159,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
+- **2.12.0** - Synced with the 13 November 2026 version of Wikipedia's page. Added patterns for vague connection (#7), mismatched markup (#21), placeholder text (#25), citation and link artifacts (#26), and canned change summaries (#27). Expanded word lists with 2025-2026 vocabulary, corrective disclaimers, record-based notability, recognition sections, and summary endings. Added the comma-and-period caveat to the dash rule and new false-positive checks. 40 patterns total.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.
 - **2.11.1** - Added a Claude Desktop-ready release package with one regular `humanizer/SKILL.md` file. GitHub's source archive still keeps the plugin symlink (fixes #224). No change to the 35 patterns.
 - **2.11.0** - Rewrote all repo guidance, descriptions, checks, and skill instructions in Plain Language. Kept all 35 patterns and their behavior.
