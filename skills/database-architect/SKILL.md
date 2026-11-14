@@ -1,6 +1,6 @@
 ---
 name: database-architect
-description: Design database schemas and safe migrations, PostgreSQL by default. Use when the user asks to design tables, write or review a migration, add indexes or constraints, set up multi-tenant row-level security, choose a database, or review a schema before launch.
+description: Design database schemas and safe migrations. Use when the user asks to design tables, write or review a migration, add indexes or constraints, set up row-level security, or review a schema.
 ---
 
 # Database architect
