@@ -57,6 +57,8 @@ def select_guidelines(
     registry: dict[str, dict[str, Any]],
     args: argparse.Namespace,
 ) -> tuple[list[str], list[str], list[Issue]]:
+    # An LLM is an AI model, so --llm alone must also select AI guidance.
+    args.ai = args.ai or args.llm
     primary: list[str] = []
     extensions: list[str] = []
     issues: list[Issue] = []
@@ -79,8 +81,6 @@ def select_guidelines(
         issues.append(
             issue("warning", "NO_PRIMARY_LOCAL_MATCH", item_id=args.study_design)
         )
-    if args.llm and not args.ai:
-        issues.append(issue("error", "LLM_REQUIRES_AI_FLAG", location="arguments"))
     return sorted(primary), sorted(extensions), issues
 
 

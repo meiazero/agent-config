@@ -84,10 +84,10 @@ inconclusive findings. Never convert absence of evidence into evidence of no eff
 Run:
 
 ```bash
-python3 scripts/validate_manifest.py source_manifest.json --kind source --require-verified
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 scripts/check_consistency.py consistency_manifest.json
-python3 scripts/check_references.py source_manifest.json
+python3 <skill-dir>/scripts/validate_manifest.py source_manifest.json --kind source --require-verified
+python3 <skill-dir>/scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
+python3 <skill-dir>/scripts/check_consistency.py consistency_manifest.json
+python3 <skill-dir>/scripts/check_references.py source_manifest.json
 ```
 
 Tool output contains IDs and line numbers, not manuscript or source text. A passing

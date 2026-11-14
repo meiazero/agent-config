@@ -111,4 +111,4 @@ Before submission, compare:
 - registration and protocol ↔ manuscript;
 - in-text citations ↔ source manifest ↔ reference list.
 
-Run `scripts/check_consistency.py` and complete a manual scientific review.
+Run `python3 <skill-dir>/scripts/check_consistency.py` and complete a manual scientific review.

@@ -10,12 +10,13 @@ All bundled commands use only the Python standard library. They:
 - perform no dynamic evaluation or pickle loading;
 - report issue codes, IDs, and line numbers without echoing manuscript or source text.
 
-Run from the skill directory with Python 3.11 or newer.
+Run with Python 3.11 or newer as `python3 <skill-dir>/scripts/<name>.py`, where `<skill-dir>`
+is the directory holding `SKILL.md`.
 
 ## Scaffold
 
 ```bash
-python3 scripts/scaffold_manuscript.py \
+python3 <skill-dir>/scripts/scaffold_manuscript.py \
   --output-dir ./draft-workspace \
   --document-id local-draft \
   --study-design randomized_trial \
@@ -28,9 +29,9 @@ documents are explicitly incomplete and not submission-ready.
 ## Manifest validation
 
 ```bash
-python3 scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
-python3 scripts/validate_manifest.py source_manifest.json --kind source
-python3 scripts/validate_manifest.py source_manifest.json --kind source --require-verified
+python3 <skill-dir>/scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
+python3 <skill-dir>/scripts/validate_manifest.py source_manifest.json --kind source
+python3 <skill-dir>/scripts/validate_manifest.py source_manifest.json --kind source --require-verified
 ```
 
 The validator checks structure, IDs, verification gates, confidentiality status, and
@@ -39,8 +40,8 @@ required-statement status. It does not read files named inside the manifest.
 ## Reporting-guideline routing and coverage
 
 ```bash
-python3 scripts/select_reporting_guidelines.py select --study-design systematic_review
-python3 scripts/select_reporting_guidelines.py check reporting_coverage.json
+python3 <skill-dir>/scripts/select_reporting_guidelines.py select --study-design systematic_review
+python3 <skill-dir>/scripts/select_reporting_guidelines.py check reporting_coverage.json
 ```
 
 Selection and coverage are non-scoring. Open the official guideline after selection.
@@ -48,7 +49,7 @@ Selection and coverage are non-scoring. Open the official guideline after select
 ## Claim and citation audit
 
 ```bash
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
+python3 <skill-dir>/scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
 ```
 
 Required CSV headers:
@@ -68,7 +69,7 @@ The audit also flags numeric content without a claim marker.
 ## Numeric and methods-results consistency
 
 ```bash
-python3 scripts/check_consistency.py consistency_manifest.json
+python3 <skill-dir>/scripts/check_consistency.py consistency_manifest.json
 ```
 
 The command checks duplicate concepts across sections, units, percentages against
@@ -78,7 +79,7 @@ mappings, and confirmatory or exploratory status.
 ## Reference identifiers and duplicates
 
 ```bash
-python3 scripts/check_references.py source_manifest.json
+python3 <skill-dir>/scripts/check_references.py source_manifest.json
 ```
 
 The command checks local syntax and duplicates for DOI, PMID, PMCID, ISBN, URL, and
@@ -88,7 +89,7 @@ the opened source.
 ## Authorship and disclosure
 
 ```bash
-python3 scripts/validate_authorship.py authorship.json
+python3 <skill-dir>/scripts/validate_authorship.py authorship.json
 ```
 
 The command checks human authorship criteria, exact CRediT role names, corresponding
@@ -98,7 +99,7 @@ verification, journal-policy review, and authorization gates for restricted mate
 ## Language, placeholder, and confidentiality lint
 
 ```bash
-python3 scripts/lint_manuscript.py manuscript.md \
+python3 <skill-dir>/scripts/lint_manuscript.py manuscript.md \
   --manifest manuscript_manifest.json
 ```
 

@@ -101,15 +101,12 @@ def check_sources(data: dict[str, Any]) -> tuple[list[Issue], int]:
     for index, raw_source in enumerate(sources):
         source = require_object(raw_source, f"sources[{index}]")
         evidence_id = source.get("evidence_id")
+        # validate_source_manifest already reports invalid and duplicate IDs.
         if not isinstance(evidence_id, str) or not EVIDENCE_ID_RE.fullmatch(
             evidence_id
         ):
-            issues.append(
-                issue("error", "INVALID_EVIDENCE_ID", location=f"sources[{index}]")
-            )
             continue
         if evidence_id in evidence_ids:
-            issues.append(issue("error", "DUPLICATE_EVIDENCE_ID", item_id=evidence_id))
             continue
         evidence_ids.add(evidence_id)
 
@@ -186,10 +183,6 @@ def check_sources(data: dict[str, Any]) -> tuple[list[Issue], int]:
         if is_nonempty_string(url) and not URL_RE.fullmatch(str(url).strip()):
             issues.append(issue("error", "MALFORMED_URL", item_id=evidence_id))
 
-        if not any(is_nonempty_string(value) for value in identifiers.values()):
-            issues.append(
-                issue("warning", "NO_IDENTIFIER_TO_CHECK", item_id=evidence_id)
-            )
     return issues, len(sources)
 
 

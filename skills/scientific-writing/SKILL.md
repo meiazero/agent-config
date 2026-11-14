@@ -1,6 +1,6 @@
 ---
 name: scientific-writing
-description: Write scientific manuscripts. Use when the user asks to draft, revise, or audit a paper, dissertation, or report.
+description: Write or audit evidence-bound scientific prose. Use when the user asks to draft, revise, or review a paper, dissertation, thesis, spec, proposal, or research deck; plots go to orx-figures, de-slopping to humanizer.
 license: MIT
 compatibility: Requires Python 3.11+ only for optional dependency-free local CLIs; core guidance is platform-neutral. Bundled tools are offline and require no API keys.
 metadata:
@@ -70,6 +70,18 @@ discovery but do not verify a claim. See `references/evidence_workflow.md`.
 - State concrete limitations and bound generalizability.
 - Do not convert association into causation or non-significance into equivalence.
 
+## Operating modes
+
+- **Prose mode (default)**: For drafting or revising a section, abstract, chapter, spec,
+  proposal, or deck, apply the safety rules above and `references/writing_principles.md`
+  directly in the user's file and format. Do not scaffold registries, add
+  `[claim:...]` markers, or run the CLI workflow.
+- **Full workflow mode**: Use the intake and the 12-step workflow below only when the
+  user asks to scaffold an evidence-bound manuscript workspace, run the local checks, or
+  audit a manuscript before submission.
+
+If the request could mean either mode, ask one focused question before creating files.
+
 ## Intake
 
 Before drafting, obtain or mark unresolved:
@@ -89,12 +101,15 @@ sufficient.
 
 ## Workflow
 
+Run bundled scripts as `python3 <skill-dir>/scripts/<name>.py`, where `<skill-dir>` is the
+directory holding this file; workspace paths stay relative to the user's project.
+
 ### 1. Establish the local workspace
 
 For a new draft, optionally generate fail-closed Markdown, JSON, and CSV scaffolds:
 
 ```bash
-python3 scripts/scaffold_manuscript.py \
+python3 <skill-dir>/scripts/scaffold_manuscript.py \
   --output-dir ./draft-workspace \
   --document-id local-draft \
   --study-design randomized_trial \
@@ -110,7 +125,7 @@ Choose by actual design and article type, then open the current official stateme
 checklist, explanation document, extensions, and target-journal instructions.
 
 ```bash
-python3 scripts/select_reporting_guidelines.py select \
+python3 <skill-dir>/scripts/select_reporting_guidelines.py select \
   --study-design randomized_trial
 ```
 
@@ -174,7 +189,7 @@ alternative structures depend on study design and venue. See
 Record repeated numeric facts and method-result mappings, then run:
 
 ```bash
-python3 scripts/check_consistency.py consistency_manifest.json
+python3 <skill-dir>/scripts/check_consistency.py consistency_manifest.json
 ```
 
 Resolve every mismatch manually. A changed value may be a legitimate analysis-set
@@ -183,10 +198,10 @@ difference, but that difference must be named rather than silently normalized.
 ### 7. Verify citations and claims
 
 ```bash
-python3 scripts/validate_manifest.py source_manifest.json \
+python3 <skill-dir>/scripts/validate_manifest.py source_manifest.json \
   --kind source --require-verified
-python3 scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
-python3 scripts/check_references.py source_manifest.json
+python3 <skill-dir>/scripts/audit_claims.py manuscript.md claims.csv source_manifest.json
+python3 <skill-dir>/scripts/check_references.py source_manifest.json
 ```
 
 The reference checker validates syntax and duplicate identifiers without network
@@ -204,7 +219,7 @@ purpose according to current journal and publisher policy. ICMJE's January 2026
 Recommendations require transparency and retain human accountability [SW-S01, SW-S02].
 
 ```bash
-python3 scripts/validate_authorship.py authorship.json
+python3 <skill-dir>/scripts/validate_authorship.py authorship.json
 ```
 
 Do not generate a disclosure from assumptions. See
@@ -248,7 +263,7 @@ Record each bundled high-level topic as addressed, not applicable with rationale
 missing:
 
 ```bash
-python3 scripts/select_reporting_guidelines.py check reporting_coverage.json
+python3 <skill-dir>/scripts/select_reporting_guidelines.py check reporting_coverage.json
 ```
 
 Then complete the official checklist using actual manuscript locations. Never claim
@@ -257,8 +272,8 @@ adherence merely because the local coverage file passes.
 ### 12. Lint and approve
 
 ```bash
-python3 scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
-python3 scripts/lint_manuscript.py manuscript.md \
+python3 <skill-dir>/scripts/validate_manifest.py manuscript_manifest.json --kind manuscript
+python3 <skill-dir>/scripts/lint_manuscript.py manuscript.md \
   --manifest manuscript_manifest.json
 ```
 
@@ -301,13 +316,12 @@ COPE positions from discussion documents, webinars, comments, and case advice.
 
 ## Formatting and submission
 
-The former LaTeX assets were removed because a generic polished template could allow
-plausible placeholders to ship. Use the Markdown scaffold and structured records.
-Apply the target venue's current controlled template only after verification.
+Keep drafts in the project's existing format (LaTeX, Markdown, or the Markdown scaffold
+for a new workspace). Apply the target venue's current controlled template only after
+verification, and never fill its placeholders with unverified boilerplate.
 
 See:
 
-- `assets/REPORT_FORMATTING_GUIDE.md`
 - `references/professional_report_formatting.md`
 - `references/journal_policies.md`
 
@@ -336,6 +350,7 @@ Formatting cannot convert an incomplete evidence record into a submission-ready 
 - `scripts/check_references.py`
 - `scripts/validate_authorship.py`
 - `scripts/lint_manuscript.py`
+- `scripts/_common.py` (shared helpers, not a CLI)
 
 All scripts are local, deterministic, bounded, dependency-free, and network-free. See
 `references/cli_reference.md`.

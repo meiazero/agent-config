@@ -9,7 +9,7 @@ its original copyright and license, listed below.
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | MIT ([`skills/humanizer/LICENSE`](skills/humanizer/LICENSE)) | Copyright (c) 2025 Siqi Chen | Shortened description. Synced patterns with the 13 November 2026 version of Wikipedia's page (v2.12.0, 40 patterns). |
 | `orx-figures` | [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) | MIT | Copyright (c) 2026 alphaXiv | Shortened description, skill paths made relative. |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | Shortened description. |
-| `scientific-writing` | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | MIT | Copyright (c) 2025 K-Dense Inc. | Shortened description. |
+| `scientific-writing` | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | MIT | Copyright (c) 2025 K-Dense Inc. | Rewrote the description. Added a default prose mode, `<skill-dir>` script paths, `--llm` implying `--ai`, and merged the formatting asset into its reference. |
 | `python-style-guide` | [A Guide of Best Practices for Python](https://gist.github.com/ruimaranhao/4e18cbe3dad6f68040c32ed6709090a3) | Not stated by the source | Rui Maranhao ([@ruimaranhao](https://github.com/ruimaranhao)) | Adapted, then cut to the rules a linter cannot enforce. |
 
 ## MIT License

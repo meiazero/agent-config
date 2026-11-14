@@ -2,21 +2,21 @@
 
 ## Content before presentation
 
-The former LaTeX style and demonstration report were removed. They could turn
-plausible-looking placeholder findings into a polished PDF. This version uses
-format-neutral Markdown and JSON/CSV registries so incompleteness remains visible.
-
 Do not format a draft as submission-ready while any verification gate is incomplete.
 Visual polish is not evidence.
 
 ## Workflow
 
 1. Create a local scaffold.
-2. Draft and verify content in Markdown.
+2. Draft and verify content in the project's format (Markdown for a new workspace).
 3. Run manifest, claim, reference, consistency, authorship, coverage, and lint checks.
 4. Obtain accountable human approval.
 5. Copy the verified content into the current venue template.
 6. Re-run checks that remain applicable and inspect the rendered output manually.
+
+Before step 5, confirm that placeholders are absent, confidentiality and target-journal
+policy reviews are complete, and reporting-guideline coverage was reviewed without
+treating it as a quality score.
 
 For a journal or conference, use its current author instructions and official template.
 For an institutional report or thesis, use the institution's controlled template.
@@ -54,7 +54,8 @@ until the underlying records are verified.
 
 ## Tables, figures, and accessibility
 
-Follow `figures_tables.md`. Verify alt text, captions, provenance, permissions, color
+Follow `figures_tables.md`. In tables, distinguish missing, not measured, not applicable,
+and zero. Verify alt text, captions, provenance, permissions, color
 independence, reading order, label legibility, and final-size rendering. Do not create a
 decorative visual simply to make a report appear complete.
 
