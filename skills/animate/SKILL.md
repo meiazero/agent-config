@@ -5,15 +5,7 @@ description: Build a web animation. Use when the user asks to animate, add motio
 
 # Building Animations
 
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to build animations that feel right, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
-
-A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit or critique existing motion (that's `review-animations`), or hunt for places that could animate (that's `find-animation-opportunities`).
+A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit or critique existing motion (that's `review-animations`), hunt for places that could animate (that's `find-animation-opportunities`), or build several variants behind a picker (that's `prototype`). Invoked without a target, ask one short question naming what should animate.
 
 ## Operating Posture
 
@@ -82,7 +74,7 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 
 ### 4. Pick the properties
 
-- **`transform` and `opacity` only.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. (`clip-path` is the sanctioned fourth — see RECIPES.md. `height` is tolerated only for accordions, where there's no transform equivalent.)
+- **Prefer `transform` and `opacity`.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. Documented exceptions, all in RECIPES.md: `clip-path` (reveals, hold-to-confirm, tab indicators), `filter: blur()` under 20px (masking a crossfade), and measured `height` (accordions only, where there's no transform equivalent).
 - **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
 - **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content. Prefer over hardcoded pixels.
@@ -154,7 +146,8 @@ Ships with the animation, every time.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .element { animation-name: fade; } /* same timing, opacity only — drop transform-based motion */
+  .popover { transition-property: opacity; } /* transitions: transform snaps, opacity still fades */
+  .entering { animation-name: fade; }        /* keyframes: same timing, opacity only */
 }
 
 @keyframes fade { from { opacity: 0; } }
