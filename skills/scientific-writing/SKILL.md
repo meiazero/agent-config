@@ -1,6 +1,6 @@
 ---
 name: scientific-writing
-description: Draft, revise, or audit scientific text bound to its evidence. Use for a paper, dissertation, thesis, spec, proposal, or research deck, or a pre-submission review; de-slopping goes to humanizer, plots and diagrams to orx-figures, ABNT/UFC LaTeX to abnt-latex.
+description: Draft or audit scientific text bound to its evidence. Use when the user asks for a paper, dissertation, proposal, or pre-submission review, ABNT included.
 license: MIT
 metadata:
   version: "3.0"
@@ -79,7 +79,6 @@ Inherit the language of the file: American English for international venues, PT-
 ## Skill boundaries
 
 - `humanizer`: AI-sounding prose. Run it with this skill on every prose deliverable; this skill handles evidence and method, not style.
-- `abnt-latex`: ABNT and UFCdoc macros, `\fonte{}`, acronyms, and ABNT citations.
 - `orx-figures`: plots and method diagrams.
 - The project's `AGENTS.md`: cluster commands, dataset paths, and project-specific macros.
 
@@ -89,3 +88,4 @@ Inherit the language of the file: American English for international venues, PT-
 - [references/writing_principles.md](references/writing_principles.md): load when revising prose for precision, hedging, or complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): load when adding, verifying, or cleaning `.bib` entries.
 - [references/figures_tables.md](references/figures_tables.md): load when building or checking a table.
+- [references/abnt_ufc.md](references/abnt_ufc.md): load only for a PT-BR document under ABNT (UFCdoc class): citations, siglas, floats with `\fonte`, overflowing tables, build.

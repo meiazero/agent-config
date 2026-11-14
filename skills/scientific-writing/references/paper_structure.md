@@ -38,7 +38,7 @@ The venue's call and template decide the final structure. These are the defaults
    - Stratify results by regime.
    - Report cost and latency when they bear on the claim.
    - Report the regimes where the method fails or should abstain.
-5. **Dissertation chapters.** The same logic spread over introduction, background, related work, method, experiments, and conclusion. Formatting follows `abnt-latex`.
+5. **Dissertation chapters.** The same logic spread over introduction, background, related work, method, experiments, and conclusion. A PT-BR dissertation under ABNT formats per [abnt_ufc.md](abnt_ufc.md).
 
 ## Replication package (both kinds)
 
