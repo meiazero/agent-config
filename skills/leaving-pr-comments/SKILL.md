@@ -39,6 +39,12 @@ Write the comment itself in English and in a direct style:
 - Keep it concise and avoid filler, canned thanks, or status narration.
 - Distinguish verified facts from judgment.
 
+To show a screenshot or recording, post with
+`gh pr comment <n> --body-file comment.md --attach './shot.webp#Alt text'`,
+after optimizing it to WebP as the `file-pr` skill describes.
+gh uploads the file and rewrites a matching `![alt](./shot.webp)` reference in
+the body. Inline review comments and `gh pr review` do not support `--attach`.
+
 Preview the final Markdown before posting so quoting and blank lines render as
 shown. After posting, verify that GitHub returned the comment or review URL.
 Resolve a review thread only after its response was posted successfully.
