@@ -81,7 +81,7 @@ Write naturally, like explaining to a colleague.
 2. **Another decision**: what was done, stated as a fact.
 ```
 
-Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes). End the body with the `— Written by <model>` line the global instructions require; it is the one exception to the AI-mention and dash rules below.
+Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no source issue. Omit Key Decisions if there are none worth mentioning (small fixes). End the body with the `— Written by <model>` line the global instructions require.
 
 ## PR style
 
@@ -89,7 +89,5 @@ Link the issue URL on its own line (no "Closes" keyword). Omit it if there is no
 - **Key Decisions stated as facts.** Say what you did, one sentence each. No justifying what you avoided or why alternatives were worse.
 - **No implementation details in decisions.** Don't explain how the code works, just the architectural choice.
 - **No file lists or changelogs.** GitHub shows that in "Files changed".
-- **No AI mentions.** Never reference agents, Claude, copilot, or AI assistance.
-- **No em dashes, en dashes, or double dashes.** Use colons, commas, or periods.
 - **No "Closes" keyword.** Just link the issue URL on its own line.
 - **Human voice.** Write like a developer wrote it.
