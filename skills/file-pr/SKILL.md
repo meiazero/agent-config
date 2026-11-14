@@ -81,9 +81,19 @@ to the PR. Skip it for changes with nothing to show.
 4. **Reference it in the body** where it belongs, with a local path:
    `![Login error state](./shots/login-error.webp)`. A video needs its own
    paragraph, `![](./shots/flow.webm)`, to render as a player.
-5. **Upload with `gh`.** Pass each file with `--attach` (gh 2.99.0 or later,
-   repeatable, up to 50 per command). gh uploads it and rewrites the matching
-   reference to the hosted URL; unreferenced files are appended at the end.
+
+Keep capture files out of the commit.
+
+## Filing
+
+Before submission, check the title, description, quotes, and every attachment
+(screenshots and recordings included) for secrets and private details. Anyone
+with access to the repo can open an uploaded file.
+
+Open the PR ready for review, never as a draft, unless the user said "draft".
+Pass each media file with `--attach` (gh 2.99.0 or later, repeatable, up to 50
+per command). gh uploads it and rewrites the matching reference to the hosted
+URL; unreferenced files are appended at the end.
 
 ```bash
 gh pr create --assignee @me --title "<title>" --body-file body.md \
@@ -95,23 +105,19 @@ gh pr create --assignee @me --title "<title>" --body-file body.md \
 `gh pr review` or inline review comments. It needs push access to the repo and
 does not work on GitHub Enterprise Server. Limits: 10 MB per image or GIF;
 10 MB per video on free plans, 100 MB on paid. Formats: PNG, JPEG, GIF, WebP,
-SVG, MP4, MOV, WebM. Keep capture files out of the commit.
+SVG, MP4, MOV, WebM.
 
-If some uploads fail, gh still writes the body with the ones that succeeded and
-exits non-zero. Open the PR before retrying, and retry only the missing files
-with `gh pr edit <n> --body-file body.md --attach ...`.
+If some uploads fail, gh still creates the PR with the ones that succeeded,
+prints its URL, and exits non-zero. Never run `gh pr create` again. Fix the
+failing file, then rerun `gh pr edit <n> --body-file body.md` with every
+`--attach` again: the edit replaces the whole body, so files left out fall back
+to broken local paths.
 
-## Filing
-
-Before submission, check the title, description, quotes, and every attachment
-(screenshots included) for secrets and private details. Anyone with access to
-the repo can open an uploaded file.
-
-Open the PR ready for review, never as a draft, unless the user said "draft".
 If `gh pr create` fails because the GraphQL rate limit is used up, open it
 through REST with
-`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
-Add attachments afterward with `gh pr edit <n> --body-file body.md --attach ...`.
+`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`,
+then `gh pr edit <n> --add-assignee @me --body-file body.md --attach ...` with
+every file.
 
 Report the PR URL. If the user also asked to babysit it, continue with the
 `babysit-pr` skill.

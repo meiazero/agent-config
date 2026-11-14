@@ -41,7 +41,8 @@ Write the comment itself in English and in a direct style:
 
 To show a screenshot or recording, post with
 `gh pr comment <n> --body-file comment.md --attach './shot.webp#Alt text'`,
-after optimizing it to WebP as the `file-pr` skill describes.
+after converting images to WebP and videos to VP9 WebM as the `file-pr` skill
+describes.
 gh uploads the file and rewrites a matching `![alt](./shot.webp)` reference in
 the body. Inline review comments and `gh pr review` do not support `--attach`.
 
