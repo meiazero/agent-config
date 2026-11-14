@@ -1,0 +1,38 @@
+# Notice
+
+This repository includes third-party skills, some of them modified. Each keeps
+its original copyright and license, listed below.
+
+| Skills | Source | License | Copyright | Changes |
+| --- | --- | --- | --- | --- |
+| `animate`, `find-animation-opportunities`, `prototype`, `review-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | Copyright (c) 2026 Emil Kowalski | Shortened descriptions. `review-animations` merges upstream `review-animations`, `improve-animations`, and `animation-performance` into one flow. Other skills add rules and drop references to skills not included here. |
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | MIT ([`skills/humanizer/LICENSE`](skills/humanizer/LICENSE)) | Copyright (c) 2025 Siqi Chen | Shortened description. |
+| `orx-figures` | [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) | MIT | Copyright (c) 2026 alphaXiv | Shortened description, skill paths made relative. |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | Shortened description. |
+| `scientific-writing` | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | MIT | Copyright (c) 2025 K-Dense Inc. | Shortened description. |
+| `python-style-guide` (`REFERENCE.md`) | [A Guide of Best Practices for Python](https://gist.github.com/ruimaranhao/4e18cbe3dad6f68040c32ed6709090a3) | Not stated by the source | Rui Maranhao ([@ruimaranhao](https://github.com/ruimaranhao)) | Adapted. |
+
+## MIT License
+
+The following text applies to each MIT-licensed entry above, with that entry's
+copyright line.
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

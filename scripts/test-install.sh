@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Runs install.sh against a throwaway repo and HOME; never touches the real ones.
+set -uo pipefail
+
+T=$(mktemp -d)
+trap 'rm -rf -- "$T"' EXIT
+R=$T/repo
+H=$T/home
+B=$H/.agent-config-backup
+FAIL=0
+RC=0
+
+check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; FAIL=1; fi; }
+
+# A stub rtk on a minimal PATH, so the real one in ~/.local/bin cannot leak in.
+mkdir -p "$T/bin" && printf '#!/bin/sh\n' > "$T/bin/rtk" && chmod +x "$T/bin/rtk"
+WITH_RTK=$T/bin:/usr/bin:/bin
+NO_RTK=/usr/bin:/bin
+
+fixture() {
+  rm -rf -- "$R" "$H"
+  mkdir -p "$R/scripts" "$R/skills/plain" "$H/.claude"
+  cp "$(dirname "$0")/install.sh" "$R/scripts/"
+  echo '# Base' > "$R/instructions.md"
+  echo 'plain' > "$R/skills/plain/SKILL.md"
+}
+install() { HOME=$H PATH=${P:-$WITH_RTK} "$R/scripts/install.sh" "$@" > "$T/out" 2>&1; RC=$?; }
+
+fixture
+mkdir -p "$H/.codex"
+echo 'USER ORIGINAL' > "$H/.claude/CLAUDE.md"
+echo 'CODEX FORK' > "$H/.codex/AGENTS.md"
+install
+check 'dry run exits 0' '((RC == 0))'
+check 'dry run leaves files alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.gemini ]]'
+install --apply
+check 'apply exits 0 and reports backup' '((RC == 0)) && grep -q "^Backup: " "$T/out"'
+check 'every agent links instructions' 'ok=1; for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md; do [[ $(readlink "$H/$f") == "$R/instructions.md" ]] || ok=0; done; ((ok))'
+check 'skill linked in every agent' '[[ -f $H/.claude/skills/plain/SKILL.md && -f $H/.codex/skills/plain/SKILL.md && -f $H/.config/opencode/skills/plain/SKILL.md && -f $H/.gemini/skills/plain/SKILL.md ]]'
+check 'originals backed up' 'grep -rqx "USER ORIGINAL" "$B" && grep -rqx "CODEX FORK" "$B"'
+install --apply
+check 'second apply is a no-op' '((RC == 0)) && grep -qx "Nothing to change." "$T/out"'
+rm "$H/.gemini/GEMINI.md"
+install --apply
+check 'recreated link is reported' '[[ -L $H/.gemini/GEMINI.md ]] && grep -qx "Done." "$T/out"'
+
+fixture
+P=$NO_RTK install --apply
+check 'missing rtk fails' '((RC != 0)) && grep -q "rtk not found" "$T/out"'
+check 'missing rtk changes nothing' '[[ ! -e $H/.claude/CLAUDE.md && ! -e $H/.codex ]]'
+
+fixture
+rm "$R/instructions.md"
+install --apply
+check 'missing instructions fails' '((RC != 0)) && grep -q "missing source" "$T/out" && [[ ! -e $H/.codex ]]'
+
+fixture
+ln -s "$R/skills" "$H/.codex"
+mkdir -p "$H/.gemini" && ln -s "$R/skills" "$H/.gemini/skills"
+install --apply
+check 'parent resolving into the repo fails' '((RC != 0)) && grep -q "inside the repo" "$T/out" && [[ ! -e $R/skills/AGENTS.md && ! -L $H/.claude/CLAUDE.md ]]'
+
+fixture
+mkdir -p "$H/.codex" && ln -s "$R/skills" "$H/.codex/skills"
+install --apply
+check 'parent linked to its own source is left alone' '((RC == 0)) && [[ -d $R/skills/plain && ! -L $R/skills/plain ]]'
+
+fixture
+echo 'NOT A DIR' > "$H/.claude/skills"
+install --apply
+check 'file in place of a dir is backed up' '((RC == 0)) && [[ -d $H/.claude/skills ]] && grep -rqx "NOT A DIR" "$B"'
+
+fixture
+rm -rf -- "$R/skills/plain"
+install --apply
+check 'empty skills links nothing' '((RC == 0)) && [[ ! -e $H/.codex/skills && ! -L "$H/.claude/skills/*" ]]'
+
+fixture
+mv "$R" "$T/re po" && R="$T/re po"
+install --apply
+check 'repo path with spaces works' '((RC == 0)) && [[ $(cat "$H/.gemini/GEMINI.md") == "# Base" ]]'
+R=$T/repo
+
+exit $FAIL

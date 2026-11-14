@@ -1,0 +1,12 @@
+# Backups left by tools editing config in place
+*.bak
+*.bak-*
+
+# Secrets never belong here
+.env
+*.credentials.json
+*.key
+
+# Python bytecode
+__pycache__/
+
