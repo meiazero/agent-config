@@ -1,12 +1,12 @@
 ---
 name: commit
-description: Commit with conventional, human-written messages. Use when the user asks to commit, push, or open a PR.
+description: Commit with conventional, human-written messages. Use when the user asks to commit or push.
 allowed-tools: Bash, Read
 ---
 
 # Commit
 
-Small conventional commits on the current branch. Optionally push and open a PR.
+Small conventional commits on the current branch. Optionally push.
 
 ## Usage
 
@@ -16,7 +16,6 @@ Arguments combine in any order, in English or Portuguese:
 - `/commit all` — every change in the working tree, split into logical commits
 - `/commit all except <path>` — same, leaving `<path>` out
 - `/commit push` (`and push`, `e push`) — commit, then push
-- `/commit pr` (`--pr`) — commit, push, open or update a PR assigned to me, ready for review; `draft` (`rascunho`) makes it a draft
 
 ## Workflow
 
@@ -36,7 +35,7 @@ Report each commit as `<hash> <subject>` with the undo: `git reset --soft HEAD~<
 
 ## Branch
 
-Commit on the current branch, `main`/`master` included. Create a branch only when I ask, or for `pr` while on `main`/`master` (see REFERENCE.md).
+Commit on the current branch, `main`/`master` included. Create a branch only when I ask.
 
 ## Commit format
 
@@ -65,7 +64,7 @@ waves from the main entry point, so there is one way to start a run."
 5. **No em dashes, en dashes, or double dashes as punctuation:** use colons, commas, or periods (CLI flags like `--fix` are fine)
 6. **Human voice:** write like a developer wrote it by hand
 
-Rules 2 and 5 apply to commit messages only. PR titles and bodies follow [REFERENCE.md](REFERENCE.md).
+Rules 2 and 5 apply to commit messages only. PRs follow the `file-pr` skill.
 
 ## Commit examples
 
@@ -77,7 +76,3 @@ refactor(store): extract state operations into module
 docs(readme): add setup instructions for local dev
 chore(ci): add type checking to CI pipeline
 ```
-
-## PR
-
-For `pr`: on `main`/`master`, create the feature branch first ([REFERENCE.md](REFERENCE.md) step 1), then commit and push, then follow the rest of REFERENCE.md for the title, body, and PR style rules.
