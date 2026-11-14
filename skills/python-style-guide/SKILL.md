@@ -5,7 +5,7 @@ description: Write idiomatic Python. Use when the user asks to write, review, or
 
 # Python Style Guide
 
-Apply these rules whenever you write, review, or refactor Python. Follow [PEP 8](https://peps.python.org/pep-0008/) when sensible, and let the Zen of Python ([PEP 20](https://peps.python.org/pep-0020/)) settle ties: *explicit beats implicit, readability counts, now beats never.* Fix bad design, wrong decisions, and poor code as soon as you spot it — anybody can fix anything. Test ruthlessly and write docs for new features; but remember *Human-Driven Development* matters even more than Test-Driven Development.
+Apply these rules whenever you write, review, or refactor Python. Follow [PEP 8](https://peps.python.org/pep-0008/) when sensible, and let the Zen of Python ([PEP 20](https://peps.python.org/pep-0020/)) settle ties: *explicit beats implicit, readability counts.* Ruff enforces the mechanical idioms (truthiness over `== True`, comprehensions, f-strings, `pathlib`); these rules cover what a linter cannot decide.
 
 ## Naming
 
@@ -21,78 +21,52 @@ Apply these rules whenever you write, review, or refactor Python. Follow [PEP 8]
 - Avoid redundant labels: `audio.Core()`, not `audio.AudioCore()`.
 - Prefer reverse notation for related names: `elements`, `elements_active`, `elements_defunct`.
 
-## Type hints
+## Types and data
 
-Annotate function signatures and dataclass fields. Use built-in generics and `|` unions (Python 3.10+), not `typing.List`/`Optional`. See [REFERENCE.md](REFERENCE.md) for dataclasses and type-checking.
+- Annotate function signatures and dataclass fields; skip the obvious (loop vars, trivial locals).
+- Use built-in generics and `|` unions (`list[str]`, `str | None`), not `typing.List`/`Optional`.
+- Reach for `dataclasses` (or `typing.NamedTuple`) instead of passing around bare dicts or tuples.
+- Use `pathlib.Path` as the type for filesystem paths, not `str`.
+- Type-check with the project's checker (`mypy` or `pyright`); annotations nobody checks drift.
 
 ```python
-def parse(rows: list[str], limit: int | None = None) -> dict[str, int]:
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass
+class Config:
+    source: Path
+    limit: int | None = None
+
+
+def load(paths: list[Path]) -> dict[str, int]:
     ...
 ```
-
-## Equality checks
-
-Don't compare to `True`/`False`/`None` with `==`. Use truthiness, or `is` for `None`.
-
-```python
-if attr: ...          # not: if attr == True
-if not attr: ...      # not: if attr == False
-if attr is None: ...  # not: if attr == None
-```
-
-## Comprehensions
-
-Prefer a comprehension over building a list with an explicit `append` loop.
-
-```python
-big_numbers = [n for n in numbers if n > 4]   # not: a for-loop that calls big_numbers.append(n)
-```
-
-## Strings
-
-Prefer f-strings over `%`, `str.format()`, or `+` concatenation: `f"Hello, {name}!"`.
-
-## Context managers
-
-Use `with` when opening files — and any resource that needs cleanup — so it's closed even if an error is raised.
-
-```python
-with open('file.txt') as f:
-    process(f)
-```
-
-## Filesystem paths
-
-Use `pathlib`, not `os.path` string-joining — `from pathlib import Path`, then `config = Path.home() / ".config" / "app.toml"`.
 
 ## Imports
 
 - Prefer whole modules over individual symbols for your own packages: `import canteen.sessions`, then `canteen.sessions.get_session(...)`. This avoids circular imports and keeps each name's origin clear. Exceptions: names imported by convention (`from pathlib import Path`, `from dataclasses import dataclass`, `from typing import ...`), and third-party libraries whose docs say to import symbols.
 - Put all imports at the top, in three groups separated by a blank line: standard library, then third-party, then local source tree.
 
-## Comments
+## Resources
 
-Use them sparingly — prefer readable code and small, well-named functions over comments.
+Use `with` for files and any resource that needs cleanup, so it closes even if an error is raised. Pass the encoding: `with Path("data.txt").open(encoding="utf-8") as f:`.
 
-```python
-def is_stop_sign(sign):
-    return sign.color == 'red' and sign.sides == 8
+## Comments and docstrings
 
-if is_stop_sign(sign):   # not: # If the sign is a stop sign ...
-    stop()
-```
+Prefer readable code and small, well-named functions over comments. A comment or docstring says only the why, in at most 3 sentences; one that restates the code gets deleted. Delete commented-out code: version control remembers it.
 
-Never write a comment that just restates the code (`count += 1  # increment count`), and delete commented-out code instead of leaving it behind — version control remembers it. When you do write a comment, write it well — *Strunk and White apply* (PEP 8).
+When a docstring is warranted, follow [PEP 257](https://peps.python.org/pep-0257/): an imperative summary line ("Return", not "Returns"). Never restate types the signature already carries (no `:param x: an int` or `:rtype:`).
 
-## Formatting
+## Tests
 
-- Indentation: be consistent above all — that matters more than any specific tab stop. Tabs or spaces is up to you, though PEP 8 uses 4 spaces and a formatter (see Tooling) settles it for you. (A tab's width varies by editor; a space is always one column.)
-- Line length of 80–100 characters is fine; don't stress. Use parentheses for line continuations, not backslashes.
+Non-trivial logic ships one runnable check: a small `test_*.py` with plain `pytest` functions, or an `assert` in a `__main__` block. Keep tests isolated from real databases and networks. Give tests long, descriptive names; they replace docstrings. Add tests the user did not ask for only as a suggestion.
 
-## Tooling
+## Formatting and tooling
 
-Don't hand-format or eyeball style — let tools enforce it deterministically. Format with **Black** (or `ruff format`); lint and sort imports with **Ruff** (`ruff check --fix`). Run them before committing and treat their output as the style source of truth. See [REFERENCE.md](REFERENCE.md) for commands and a minimal config.
+Do not hand-format: `ruff format` and `ruff check --fix` are the style source of truth. Use the repo's configured line length; use parentheses for continuations, not backslashes. To set up or tighten Ruff, use the `strict-lint` skill instead of writing a config here.
 
-## Docstrings & testing
+## Source
 
-Write docstrings per [PEP 257](https://peps.python.org/pep-0257/) and test ruthlessly. See [REFERENCE.md](REFERENCE.md) for docstring templates and unit/functional test patterns.
+Adapted from [*A Guide of Best Practices for Python*](https://gist.github.com/ruimaranhao/4e18cbe3dad6f68040c32ed6709090a3) (IST), inspired by [PEP 20](https://peps.python.org/pep-0020/), [PEP 8](https://peps.python.org/pep-0008/), [PEP 257](https://peps.python.org/pep-0257/), and [The Hitchhiker's Guide to Python](https://docs.python-guide.org/).

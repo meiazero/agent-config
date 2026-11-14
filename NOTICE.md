@@ -10,7 +10,7 @@ its original copyright and license, listed below.
 | `orx-figures` | [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) | MIT | Copyright (c) 2026 alphaXiv | Shortened description, skill paths made relative. |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | Shortened description. |
 | `scientific-writing` | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | MIT | Copyright (c) 2025 K-Dense Inc. | Shortened description. |
-| `python-style-guide` (`REFERENCE.md`) | [A Guide of Best Practices for Python](https://gist.github.com/ruimaranhao/4e18cbe3dad6f68040c32ed6709090a3) | Not stated by the source | Rui Maranhao ([@ruimaranhao](https://github.com/ruimaranhao)) | Adapted. |
+| `python-style-guide` | [A Guide of Best Practices for Python](https://gist.github.com/ruimaranhao/4e18cbe3dad6f68040c32ed6709090a3) | Not stated by the source | Rui Maranhao ([@ruimaranhao](https://github.com/ruimaranhao)) | Adapted, then cut to the rules a linter cannot enforce. |
 
 ## MIT License
 
