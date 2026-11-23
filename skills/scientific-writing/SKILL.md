@@ -3,7 +3,7 @@ name: scientific-writing
 description: Draft or audit scientific text bound to its evidence. Use when the user asks for a paper, dissertation, proposal, or pre-submission review, ABNT included.
 license: MIT
 metadata:
-  version: "3.0"
+  version: "3.1"
   skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
@@ -51,13 +51,25 @@ Write and review scientific text without inventing evidence or hiding uncertaint
 
 ### Audit (revisar, auditar, parecer, pre-submission)
 
-Change no file. Report findings ranked Critical, Important, Minor, each with `file:line` and the evidence.
+Change no file. Report findings ranked Critical, Important, Minor, each with `file:line`, the evidence, and the core claim it affects.
 
-1. **Framing vs. data.** Does the title, abstract, introduction, or conclusion still claim something the project's own results weakened or disproved? Does a novelty claim ("first", "only") survive a search of related work?
-2. **Numbers across sections.** Reconcile every number in the abstract, introduction, results, tables, figures, and conclusion against the provenance table. Check denominators, percentages, units, time spans, and filter thresholds (`<` vs `<=`).
-3. **Unit of inference.** Confidence intervals and tests must resample the independent unit (repository, project, scene, region, subject), not correlated items inside it. Strata with very small n are reported descriptively; check that a test with that n could reach the claimed significance at all.
-4. **Construct validity and leakage.** Ground truth built from the tool under evaluation (oracle circularity), selection filters that use features of a compared tool, test data reused for tuning, and spatial or temporal overlap between splits.
-5. **Submission blockers.** Run from the paper root, then report counts and locations:
+**Core claims first.** List at most three core claims: the ones without which the paper would not be worth publishing. Name the table, figure, or theorem that supports each. Rank every finding by what it does to a core claim, never by how many findings pile up:
+- **Critical:** cuts the evidence chain, so the paper's current evidence no longer supports the claim (the main result contradicts its own table, the gain vanishes under equal training data, test-set tuning produces the main result, the main proof breaks).
+- **Important:** narrows the claim, which still holds over a smaller scope or with a part unverified (missing the strongest baseline or a key ablation, one dataset behind a general claim).
+- **Minor:** leaves every claim intact (overstated wording, a typo in a number that changes no conclusion, a missing detail). Confirmed is not serious: a verified typo stays Minor.
+
+Submission blockers from step 6 sit outside this scale: a double-blind leak or a page-limit overflow is Critical, and the core-claim field reads "none".
+
+After the findings and the withdrawn candidates, close the report with each core claim rewritten as the strongest version the evidence supports, e.g. "state of the art on all datasets" becomes "best on two of three datasets, tied with the strongest baseline on the third".
+
+**Counter-check every candidate finding.** Search the body, appendix, and supplementary material for where the authors already address it, then write their strongest defense in one sentence. Report the finding only if the evidence beats that defense. "Not reported" is not "not done": turn it into a question for the authors. List withdrawn candidates after the findings, one line each with the reason. Severity comes from the evidence alone; a deadline or the hope of acceptance never lowers it.
+
+1. **Framing vs. data.** Does the title, abstract, introduction, or conclusion still claim something the project's own results weakened or disproved?
+2. **Novelty per contribution.** Split the contributions into atomic items C1…Cn, each with its page and the authors' own sentence. Items that only report results ("best on X") skip this check. For every item that claims novelty ("first", "only", "new"), start one read-only subagent per item, all in the same turn. Brief each with that item and the cutoff date (the submission deadline or preprint date; if neither exists, today's date, stated in the report), never your opinion of it. Each returns the closest prior work published before the cutoff and what the item adds over it. Before reporting a novelty finding, open both texts yourself and quote the overlapping passages.
+3. **Numbers across sections.** Reconcile every number in the abstract, introduction, results, tables, figures, and conclusion against the provenance table. Check denominators, percentages, units, time spans, and filter thresholds (`<` vs `<=`).
+4. **Unit of inference.** Confidence intervals and tests must resample the independent unit (repository, project, scene, region, subject), not correlated items inside it. Strata with very small n are reported descriptively; check that a test with that n could reach the claimed significance at all.
+5. **Construct validity and leakage.** Ground truth built from the tool under evaluation (oracle circularity), selection filters that use features of a compared tool, test data reused for tuning, and spatial or temporal overlap between splits.
+6. **Submission blockers.** Run from the paper root, then report counts and locations:
 
    ```bash
    # Unresolved markers (add any macro the preamble defines)
@@ -78,13 +90,13 @@ Inherit the language of the file: American English for international venues, PT-
 
 ## Skill boundaries
 
-- `humanizer`: AI-sounding prose. Run it with this skill on every prose deliverable; this skill handles evidence and method, not style.
+- `humanizer`: AI-sounding prose. Run it with this skill on every prose deliverable; this skill handles evidence, method, and paper structure; `humanizer` handles sentence-level style.
 - `orx-figures`: plots and method diagrams.
 - The project's `AGENTS.md`: cluster commands, dataset paths, and project-specific macros.
 
 ## References
 
-- [references/paper_structure.md](references/paper_structure.md): load when drafting or auditing a whole section or the paper's argument.
+- [references/paper_structure.md](references/paper_structure.md): load when drafting or auditing a whole section, the paper's argument, or the presentation of an ML paper.
 - [references/writing_principles.md](references/writing_principles.md): load when revising prose for precision, hedging, or complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): load when adding, verifying, or cleaning `.bib` entries.
 - [references/figures_tables.md](references/figures_tables.md): load when building or checking a table.

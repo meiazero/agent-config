@@ -38,7 +38,15 @@ The venue's call and template decide the final structure. These are the defaults
    - Stratify results by regime.
    - Report cost and latency when they bear on the claim.
    - Report the regimes where the method fails or should abstain.
-5. **Dissertation chapters.** The same logic spread over introduction, background, related work, method, experiments, and conclusion. A PT-BR dissertation under ABNT formats per [abnt_ufc.md](abnt_ufc.md).
+5. **Presentation (ICML, CVPR, NeurIPS style).** Patterns taken from I-JEPA (Assran et al., CVPR 2023, arXiv:2301.08243), LeCun et al.'s 2006 tutorial on energy-based learning, and Lipton and Steinhardt's "Troubling Trends in Machine Learning Scholarship" (arXiv:1807.03341).
+   - **The idea in one sentence, early in the abstract.** I-JEPA: "The idea behind I-JEPA is simple: from a single context block, predict the representations of various target blocks in the same image." Then the design choices that make the idea work, then one headline number with its setup.
+   - **A teaser figure on page 1.** It sits next to the abstract and plots the headline result against the main baselines on the axis the paper argues about (I-JEPA: linear-probe top-1 against pretraining GPU hours). The caption states the takeaway, not only what is plotted.
+   - **Map the field, then the gap.** The introduction names the families of prior approaches with what each one buys and costs, then states what this work changes.
+   - **One formulation for prior work and yours.** Cast prior methods and the new one in a shared framework with one side-by-side diagram, so the difference reads as one changed block (I-JEPA Fig. 2 puts joint-embedding, generative, and predictive architectures under energy-based models). The 2006 tutorial shows the same move: one definition, inference and learning in one sentence each, then many existing models as special cases.
+   - **Contributions as bullets that point to evidence.** Each bullet holds a claim, its number, and the section that backs it ("over 2.5× faster than a ViT-S/16 pretrained with iBOT (Section 7)").
+   - **Math that clarifies.** Every equation is used later or makes a step precise. Drop equations that only decorate, and never present an informal argument as a theorem.
+   - **Terms without false promises.** Do not name a component after an ability the paper has not shown ("understanding", "reasoning", "attention to semantics"). Do not give an established term a new meaning. Say which kind of a broad word you mean ("generalization across sensors", not "generalization").
+6. **Dissertation chapters.** The same logic spread over introduction, background, related work, method, experiments, and conclusion. A PT-BR dissertation under ABNT formats per [abnt_ufc.md](abnt_ufc.md).
 
 ## Replication package (both kinds)
 
