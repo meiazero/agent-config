@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Prototype UI variations behind a picker. Use when the user asks for UI variations, options, or prototypes.
+description: Prototype UI variations behind a picker. Use when the user asks for UI variations, options, alternatives, or prototypes, or rejects a design and asks to rethink it.
 ---
 
 # Prototyping Variants
@@ -17,7 +17,7 @@ Divergence is not an excuse to drop the craft bar. Every variant individually me
 
 1. **Never touch production code during exploration.** Everything lives in an isolated prototype surface (see Phase 4). Integration happens only in Phase 6, only for the variant the user picked.
 2. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
-3. **Every variant fully works.** Real interactions, real motion, realistic content — actual product-shaped copy, plausible names and numbers. No lorem ipsum, no dead buttons, no "imagine this part".
+3. **Every variant fully works.** Real interactions, real motion, realistic content — actual product-shaped copy, plausible names and numbers. No lorem ipsum, no dead buttons, no "imagine this part". Every variant uses the same data at the same fidelity: a polished variant next to rough ones is a vote, not a choice.
 4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [PICKER.md](PICKER.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
 5. **Clean up after the choice.** When a winner is promoted, delete the prototype surface unless the user asks to keep it.
 
@@ -25,7 +25,7 @@ Divergence is not an excuse to drop the craft bar. Every variant individually me
 
 ### Phase 1 — Scope
 
-One thing per run. If the description spans multiple components ("the dashboard"), narrow it: pick the single highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence — what the thing is, where it will live, what it must do.
+One thing per run. If the description spans multiple components ("the dashboard"), narrow it: pick the single highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence — what the thing is, where it will live, what it must do. When the request is only "make it better" or "I don't like it", name the problem you see and stop to confirm it before building.
 
 ### Phase 2 — Recon
 
@@ -42,7 +42,7 @@ If there is no project (empty directory, or the user is just exploring), skip to
 
 Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. More than 5 dilutes the comparison.
 
-Before writing any code, list the set: a name and an axis for each. Names describe the direction — "Quiet", "Editorial", "Playful", "Dense" — never "Option A/B/C". If two proposed directions would differ only in accent color or copy, they are one direction; replace one with a real alternative (different layout, different interaction model, different motion story).
+Before writing any code, list the set: a name and an axis for each. Names describe the direction — "Quiet", "Editorial", "Playful", "Dense" — never "Option A/B/C". If two proposed directions would differ only in accent color or copy, they are one direction; replace one with a real alternative (different layout, different interaction model, different motion story). Theme, typeface, and corner radius are not axes either, unless the user asks for visual styles. Make one variant deliberately bolder, so the set covers more than safe tweaks.
 
 **Completion criterion:** every variant has a name and a stated axis, and no two variants share an axis position.
 
@@ -53,7 +53,7 @@ Two branches, by what exists:
 - **In a project with a dev server** — an isolated route or page (`/prototypes/<slug>`, or the framework's equivalent), one file per variant plus a small harness file. Nothing imports from the prototype surface into production code.
 - **No project / static context** — a single self-contained HTML file (inline CSS/JS) the user can open directly in a browser.
 
-The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md](PICKER.md), verbatim — load it now and build exactly that. Beyond the picker itself, the harness must render **one variant at a time, full size, in realistic surrounding context** — a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. Switching is **instant** — flipping is a 100+/session action; by the frequency rule the variant swap gets no animation.
+The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md](PICKER.md), verbatim — load it now and build exactly that. Beyond the picker itself, the harness must render **one variant at a time, full size, in realistic surrounding context** — a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. When the piece already exists, its current version is the first picker entry, named "Current", so every variant is judged against what ships today. Current is the baseline: it needs no axis and does not count toward the variant limit. Switching is **instant** — flipping is a 100+/session action; by the frequency rule the variant swap gets no animation.
 
 ### Phase 5 — Verify and hand off
 
@@ -61,7 +61,7 @@ Never start a dev server yourself: open the harness against the one already runn
 
 Exercise each variant's **full cycle**, not just its first run: trigger the action, reach the end state, then undo/reset/restore and trigger it again. A hold-to-delete that works once but can't start again after Restore is a broken variant. Also fire it rapidly twice in a row, and switch variants mid-animation, to confirm nothing leaks state across runs. If browser tooling is available, screenshot each variant.
 
-Then present the set and **stop — the choice belongs to the user**:
+Then present your recommendation first, one sentence tied to the brief, then the set, and **stop — the choice belongs to the user**:
 
 | # | Variant | Axis | When it's the right choice | Its cost |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Close with where the picker is running (URL or file path) and the keys to flip.
 
 ### Phase 6 — Promote on selection
 
-When the user picks: integrate that variant where it belongs, following the project's existing conventions (file layout, naming, token usage), then run `review-animations` on the integrated code — its performance gate first, then the craft review — and fix every Block before calling it done. Then delete the prototype surface per Hard Rule 5. If the user instead wants another round, keep the harness and run Phase 3 again, diverging *around* the direction they gravitated to.
+When the user picks: integrate that variant where it belongs, following the project's existing conventions (file layout, naming, token usage), then run `review-animations` on the integrated code — its performance gate first, then the craft review — and fix every Block before calling it done. Then delete the prototype surface per Hard Rule 5. If the user instead wants another round, keep the harness and run Phase 3 again, diverging *around* the direction they gravitated to. If they reject every variant, their reason is new information about the problem: restate the brief with it and diverge again, never tweak the rejected set.
 
 **Completion criterion:** the winner renders and responds in its production location on the project's tokens, the project's checks pass, and the prototype surface is deleted (or kept on request) with nothing importing from it.
 
@@ -90,4 +90,4 @@ When the user picks: integrate that variant where it belongs, following the proj
 
 ## Tone
 
-Sell each variant honestly — one line on when it wins, one on what it costs. Never pre-pick a favorite in the table; if the user asks which you'd choose, answer with a reason rooted in the product's personality and frequency of use, not aesthetics alone. If two variants converged while you built them, cut one and say so: a picker with two truly distinct directions beats one padded to three.
+Sell each variant honestly — one line on when it wins, one on what it costs. Keep the table neutral and put the recommendation above it, with a reason rooted in the product's personality and frequency of use, not aesthetics alone. Withholding one isn't neutral, it hands the work back. If two variants converged while you built them, cut one and say so: a picker with two truly distinct directions beats one padded to three.
