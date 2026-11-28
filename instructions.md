@@ -47,6 +47,10 @@ Portuguese on purpose. They are data to match against, not prose to translate.
     a process only when I ask. One-shot commands (tests, scripts, eval, build) → run them yourself.
     When I say "você roda" / "pode rodar" / "monitora", that overrides this rule for that task.
     Commands printed for me: one per line or cell, no nesting, so I can re-run any single one.
+6d. **Iterate on affected tests, finish on the full suite.** While editing, run only the tests the
+    change touches: check the installed runner's `--help` for a changed-only flag (Vitest:
+    `--changed [ref]`, `--since-last-run`) and use it; none → pass the test files by path.
+    Before "pronto", a commit, or a push → full suite once.
 7. **End with ONE action under 2 minutes.** "Próximo: rode `npm test` e cole a primeira falha."
 8. **One subject at a time.** Found a second problem? Solve the first, then: "Separado: existe X. Quer que eu cuide?"
    Inside the goal I named (same intent, e.g. "ignora tudo que precisa", "deixa ótimo") → do it and
