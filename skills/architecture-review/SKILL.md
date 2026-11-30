@@ -10,7 +10,7 @@ Find where the code breaks the architecture it is meant to have, and judge propo
 
 ## 1. Write down the intended architecture
 
-Take it from `AgileSpec/project/architecture.md` and the accepted entries in `decisions.md`, then from the README and docs. When nothing is written, infer it from the folder structure and confirm it with the user, asking at most 5 questions.
+Take it from `docs/specs/project/architecture.md` and the accepted entries in `decisions.md`, then from the README and docs. When nothing is written, infer it from the folder structure and confirm it with the user, asking at most 5 questions.
 
 State it as rules that can be checked:
 

@@ -18,7 +18,7 @@ Look for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md
 | --- | --- | --- |
 | Default | The model does it anyway, like "write clean code" | Ask whether a fresh agent would get it wrong without the line |
 | Enforced | A linter, formatter, hook, or CI already enforces it | Find the config that does. Keep the command that runs the check locally |
-| Discoverable | Reading the repo shows it quickly and reliably, like a folder listing or the scripts in `package.json` | Keep it if finding it is slow or easy to get wrong. Always keep pointers to decision registries such as `AgileSpec/project/decisions.md` |
+| Discoverable | Reading the repo shows it quickly and reliably, like a folder listing or the scripts in `package.json` | Keep it if finding it is slow or easy to get wrong. Always keep pointers to decision registries such as `docs/specs/project/decisions.md` |
 | Stale | A path, command, or name that no longer exists | `ls`, `grep`, or the command's `--help` |
 | Conflict | Contradicts another line or another file | Quote both lines |
 | Vague | Can't be checked, like "be careful with auth" | Rewrite it as a concrete rule, or cut it |
@@ -30,7 +30,7 @@ Propose a new line only with evidence that its absence caused a mistake:
 
 - a revert or a fix commit in `git log`;
 - a correction the user repeated;
-- a decision registry, such as `AgileSpec/project/decisions.md`, that no instruction file points to;
+- a decision registry, such as `docs/specs/project/decisions.md`, that no instruction file points to;
 - domain knowledge the model can't infer from the code.
 
 ## 4. Report

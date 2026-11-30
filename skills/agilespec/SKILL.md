@@ -1,6 +1,6 @@
 ---
 name: agilespec
-description: Specify, implement, consolidate, and publish user stories with living specs, binding ADRs stored outside the repo to the code they constrain. Use when the user asks to set up specs, specify, implement, or consolidate a story, or publish an ADR draft, mentions AgileSpec, or works in a repo with an AgileSpec/ folder.
+description: Specify, implement, consolidate, and publish user stories with living specs, binding ADRs stored outside the repo to the code they constrain. Use when the user asks to set up specs, specify, implement, or consolidate a story, or publish an ADR draft, mentions AgileSpec, or works in a repo with a docs/specs/ folder.
 argument-hint: "setup | specify <story> | implement <story> | consolidate <story> | publish <draft-id>"
 ---
 
@@ -8,14 +8,14 @@ argument-hint: "setup | specify <story> | implement <story> | consolidate <story
 
 Short, living specs for projects where engineering decisions outside the code shape the code. You draft and the user approves every step. Each story's decisions flow back into the project specs, so the next story starts from them.
 
-Run when the user asks for it, or for story and feature work in a repo with an `AgileSpec/` folder. A quick fix or chore outside a story starts no mode: it only follows `decisions.md`, through the line that setup adds to the repo's agent instructions. Never start the skill unasked in a repo without `AgileSpec/`.
+Run when the user asks for it, or for story and feature work in a repo with a `docs/specs/` folder. A quick fix or chore outside a story starts no mode: it only follows `decisions.md`, through the line that setup adds to the repo's agent instructions. Never start the skill unasked in a repo without `docs/specs/`.
 
 ## Modes
 
 | Mode | Writes | Read first |
 | --- | --- | --- |
-| `setup` | `AgileSpec/project/`, one line in the agent instruction files | [SETUP.md](SETUP.md) |
-| `specify <story>` | `AgileSpec/stories/<id>-<slug>/` | [SPECIFY.md](SPECIFY.md) |
+| `setup` | `docs/specs/project/`, one line in the agent instruction files | [SETUP.md](SETUP.md) |
+| `specify <story>` | `docs/specs/stories/<id>-<slug>/` | [SPECIFY.md](SPECIFY.md) |
 | `implement <story>` | code and tests | [IMPLEMENT.md](IMPLEMENT.md) |
 | `consolidate <story>` | project specs, ADR drafts | [CONSOLIDATE.md](CONSOLIDATE.md) |
 | `publish <draft-id>` | `decisions.md`, ADR tags in code | [PUBLISH.md](PUBLISH.md) |
@@ -27,7 +27,7 @@ Templates for every file: [FORMATS.md](FORMATS.md).
 ## Layout
 
 ```text
-AgileSpec/
+docs/specs/
   project/
     backlog.md             stories in priority order, one line each, with their issue
     definition-of-done.md  completion criteria, a template applied to every story

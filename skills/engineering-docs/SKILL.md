@@ -16,10 +16,10 @@ Each kind of claim has its own authority:
 | --- | --- |
 | What the system does today | The code, and the config and lockfiles for versions, ports, and limits |
 | How and where it runs | Deployment config, infrastructure code, or the user |
-| A decision's status, date, and rationale | The published ADR, in the team's `.docx` or wherever `AgileSpec/project/decisions.md` says it lives |
+| A decision's status, date, and rationale | The published ADR, in the team's `.docx` or wherever `docs/specs/project/decisions.md` says it lives |
 | Structure, language, and terms | The `.docx` being updated |
 
-- Also read the rest of `AgileSpec/project/` (`architecture.md`, `glossary.md`, `database.md`, `ui.md`), the `adr-draft-*.md` files in story folders, the existing docs, and the README. They summarize the sources above and never override them.
+- Also read the rest of `docs/specs/project/` (`architecture.md`, `glossary.md`, `database.md`, `ui.md`), the `adr-draft-*.md` files in story folders, the existing docs, and the README. They summarize the sources above and never override them.
 - Read every entry in `decisions.md`, whatever its status. An entry with `Checked: —` was never compared with its source: mark it unverified in the report.
 - Read each `.docx` with the `docx` skill when the agent has it, since it resolves heading styles. Otherwise list each paragraph's style and text with the stdlib, and report any heading level or tracked change you couldn't resolve:
 
@@ -58,7 +58,7 @@ The text has to survive being retyped into Word:
 
 - Use only sections, plain paragraphs, `itemize` and `enumerate` lists, `booktabs` tables, figures, and `\placeholder`. No custom macros in the body, no math beyond inline symbols, and no `\ref` the reader would have to resolve.
 - Each ADR follows the team's template when the `.docx` has one. Otherwise it has Context, Decision, Alternatives, and Consequences, after a table of status, date, supersedes, and affected code.
-- Never include `AgileSpec/` paths.
+- Never include `docs/specs/` paths.
 - Include story and issue numbers only when the user asks for them and confirms they may be shared.
 - Include the tag sites, the code places tagged with an ADR id, only when the reader needs them or the user asks.
 - Readers outside the repo always get the team's ADR ids and, under affected code, repository paths.
@@ -145,4 +145,4 @@ Before saying the draft is ready:
 - List every placeholder under the `.docx` heading it belongs to.
 - List every conflict between sources, with the evidence on each side.
 
-Carrying the text into the `.docx` only prepares the ADR. Once the team decides on it, the user runs the `agilespec` publish mode with the draft id, the final id, the link to the document, and the status. Leave `Source`, `Status`, `Checked`, supersession, and the code tags to that mode, and never copy the full ADR text into the repo's AgileSpec files.
+Carrying the text into the `.docx` only prepares the ADR. Once the team decides on it, the user runs the `agilespec` publish mode with the draft id, the final id, the link to the document, and the status. Leave `Source`, `Status`, `Checked`, supersession, and the code tags to that mode, and never copy the full ADR text into the repo's spec files.

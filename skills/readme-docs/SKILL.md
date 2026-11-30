@@ -80,7 +80,7 @@ non-obvious rules (toolchain, release process).>
 
 - A change that alters a documented command, flag, path, or output updates the doc in the same
   commit.
-- A new file in `docs/` gets its row in the README's Documentation table in the same commit; a
+- A new file in `docs/`, outside `docs/specs/`, gets its row in the README's Documentation table in the same commit; a
   deleted one loses it.
 
 ## Restructuring an existing README

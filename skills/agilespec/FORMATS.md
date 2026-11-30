@@ -16,7 +16,7 @@ ADRs that bind this repo. Each source is the source of truth; this file is the s
 
 ## ADR-DRAFT-42-1: Delete subscriptions instead of archiving them
 
-- Status: proposed · Source: AgileSpec/stories/42-unsubscribe/adr-draft-1.md · Checked: —
+- Status: proposed · Source: docs/specs/stories/42-unsubscribe/adr-draft-1.md · Checked: —
 - Affects: `podlite/database.py`
 - Decision: unsubscribing deletes the row; there is no archive.
 - Constraint: no soft-delete column on subscriptions.

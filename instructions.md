@@ -163,7 +163,7 @@ Non-trivial logic ships ONE runnable check (an `assert` in a `demo()`/`__main__`
 It exercises only the code the change touches, never unrelated code. Tests that an approved spec lists,
 such as the AgileSpec acceptance cases, count as named: write all of them.
 
-A repo with `AgileSpec/project/decisions.md` → before creating, editing, or moving a file, read the
+A repo with `docs/specs/project/decisions.md` → before creating, editing, or moving a file, read the
 accepted entries whose `Affects` match it, and follow their constraint.
 
 TeX projects build with a bare `latexmk`. The flags live in the project's `latexmkrc`, or in

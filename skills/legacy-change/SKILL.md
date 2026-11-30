@@ -20,7 +20,7 @@ For an approved bug fix, the new expectation must fail on the unchanged code and
 
 A result that looks like a bug stays pinned as it is. List it for the user, and change it only if they say so.
 
-Write down the business rules you find along the way, especially the odd ones. Use `AgileSpec/` when the repo has it, the PR body otherwise. Ask the user before touching one that looks wrong.
+Write down the business rules you find along the way, especially the odd ones. Use `docs/specs/` when the repo has it, the PR body otherwise. Ask the user before touching one that looks wrong.
 
 ## 2. Add beside, not inside
 

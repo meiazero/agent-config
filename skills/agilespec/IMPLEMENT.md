@@ -2,7 +2,7 @@
 
 Argument: the story's id. Start only from approved specs.
 
-1. Read the story's specs and `AgileSpec/project/`. Before editing a file, read the accepted `decisions.md` entries that affect it. Use the names in `glossary.md` for new identifiers.
+1. Read the story's specs and `docs/specs/project/`. Before editing a file, read the accepted `decisions.md` entries that affect it. Use the names in `glossary.md` for new identifiers.
 2. Implement the approved design, views, and tables, and make no unrelated changes. Stop and ask when the specs conflict, or when the code would have to break an accepted ADR. When the code you must change has no tests, pin its current behavior first with the `legacy-change` skill.
 3. Write tests for every Normal Case and Edge Case in `acceptance.md`. Iterate on the affected tests, then run the full suite once before reporting.
    When the work or the user's feedback changes an approved requirement, design, view, or schema, update the story file in the same change, so the specs never trail the code.

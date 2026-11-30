@@ -13,7 +13,7 @@ Consumers you can't see break silently. This skill applies only to interfaces us
 - Inside the repo, `grep` for the symbol or route.
 - Outside it, look for an OpenAPI file, a published package, or the agent instruction files, and ask the user who calls it.
 - An interface whose consumers are unknown counts as public.
-- When `AgileSpec/project/decisions.md` has an accepted entry that affects the interface, follow its constraint.
+- When `docs/specs/project/decisions.md` has an accepted entry that affects the interface, follow its constraint.
 
 ## 2. Classify the change
 

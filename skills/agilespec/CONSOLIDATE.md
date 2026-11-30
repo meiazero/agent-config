@@ -2,7 +2,7 @@
 
 Argument: the story's id. Start only after the user has validated the implementation. Change no source code and no story spec.
 
-1. Read the story's specs, `AgileSpec/project/`, and the code the story changed. If the specs and the code disagree, leave the project specs they affect unchanged and report the exact difference for the user to resolve.
+1. Read the story's specs, `docs/specs/project/`, and the code the story changed. If the specs and the code disagree, leave the project specs they affect unchanged and report the exact difference for the user to resolve.
 2. Move into the project specs only what later stories need, and merge it with what is already there:
    - `acceptance.md` to `backlog.md`: adjust the story's summary.
    - `design.md` to `architecture.md`: architectural decisions and dependency rules.
