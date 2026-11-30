@@ -91,6 +91,9 @@ Before submission, check the title, description, quotes, and every attachment
 with access to the repo can open an uploaded file.
 
 Open the PR ready for review, never as a draft, unless the user said "draft".
+In T3 Code, `pull_request_create` takes no assignee: right after it, run
+`gh pr edit <n> --add-assignee @me`.
+
 Pass each media file with `--attach` (gh 2.99.0 or later, repeatable, up to 50
 per command). gh uploads it and rewrites the matching reference to the hosted
 URL; unreferenced files are appended at the end.
@@ -119,8 +122,8 @@ through REST with
 then `gh pr edit <n> --add-assignee @me --body-file body.md --attach ...` with
 every file.
 
-Report the PR URL. If the user also asked to babysit it, continue with the
-`babysit-pr` skill.
+Report the PR URL, then continue with the `babysit-pr` skill without waiting
+to be asked.
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the `leaving-pr-comments` skill.

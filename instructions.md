@@ -128,6 +128,10 @@ Always:
 
 - Independent items → one git worktree and one PR per item, built by subagents in parallel when needed.
   Verify and delete the old worktrees first.
+- Open every PR with the `file-pr` skill, assigned to whoever opens it (`--assignee @me`). Never
+  open one any other way.
+- Right after opening a PR, babysit it with the `babysit-pr` skill, without waiting for me to ask.
+  Its watcher is the one exception to rule 6c.
 - PRs open ready for review, never as draft, unless I say "draft" directly.
 - A PR that needs another PR merged first names it in the body: "Depends on #N".
 - Every PR that resolves an issue has `Closes #N` in the body, one line per issue.

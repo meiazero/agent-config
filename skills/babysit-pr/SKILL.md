@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Watch a pull request through CI and review, fixing real findings. Use when the user asks to monitor, watch, or babysit a PR.
+description: Watch a pull request through CI and review, fixing real findings. Use right after opening a PR, or when the user asks to monitor, watch, or babysit one.
 ---
 
 # Babysit PR
@@ -14,8 +14,8 @@ Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
 per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
 both on the same PR. Every watcher on a GitHub account shares one rate limit.
 
-A request to babysit or monitor a PR is permission to run the watcher. It ends
-on its own.
+A PR you just opened, or a request to babysit or monitor one, is permission to
+run the watcher. It ends on its own.
 
 ### In T3 Code: `watch_pull_request`
 
@@ -25,7 +25,7 @@ pass, someone comments or reviews, or the branch conflicts.
 
 - **Only the thread that owns the PR watches it.** A delegated child task never
   calls `watch_pull_request`. It returns the PR URL, head SHA, and pending
-  check and review state to its parent.
+  check and review state to its parent, which then babysits the PR.
 - **A wake is news, not a merge decision.** Check the merge gate yourself.
 - **Unwatch when you hand off.** When you stop (ready, blocked, or asking the
   user a question), call `unwatch_pull_request` first. A merge or close ends
@@ -55,8 +55,9 @@ already owns the PR.
 - `any-change`: exit on the first event.
 
 A PR with no checks at all never turns green, so `green` and `ready` never exit
-0. Run `gh pr checks <pr>` first; on "no checks reported", tell the user the
-repo has no CI instead of waiting.
+0. Run `gh pr checks <pr>` first. On "no checks reported" with no
+`.github/workflows/` in the repo, tell the user the repo has no CI instead of
+waiting. With workflows present, the checks are still registering: watch anyway.
 
 In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`) so each
 line wakes you. Without a monitor, run it as one long command.
