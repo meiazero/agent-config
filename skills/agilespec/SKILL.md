@@ -43,11 +43,17 @@ docs/specs/
       views.md             optional: this story's UI changes
       tables.md            optional: this story's schema changes
       adr-draft-<n>.md     optional: an ADR drafted during consolidation
+  archive/
+    <id>-<slug>/           story specs that no longer describe the code
 ```
 
 `<id>` is the story's GitHub issue number, as in `42-unsubscribe`. Without GitHub issues, use `s` plus the next free number, as in `s3-unsubscribe`, so it never looks like an issue reference.
 
 Create optional files only when a story first needs them.
+
+## Archive
+
+Story specs stay in `stories/` while they help someone maintain the feature. When a later story rewrites that feature and the old specs no longer describe the code, propose moving the folder to `archive/` with `git mv`. Never archive an open story, or one whose ADR draft is still waiting for publish, because `decisions.md` points to that draft by path. The no-mode report ignores `archive/`.
 
 ## Size
 

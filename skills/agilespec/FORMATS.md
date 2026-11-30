@@ -50,6 +50,55 @@ A template applied to every story. Never check its boxes off.
 - [ ] [PLACEHOLDER: non-functional requirements every story must meet]
 ```
 
+## architecture.md
+
+```md
+# Architecture
+
+PodLite is a local podcast app with no login.
+
+## Stack
+
+- Python, Streamlit for the UI, SQLite for storage, pytest for tests.
+
+## Modules
+
+- `app.py`: Streamlit pages and navigation.
+- `podlite/service.py`: application logic.
+- `podlite/feeds.py`: fetching and parsing RSS.
+- `podlite/database.py`: SQLite persistence.
+
+## Dependency rules
+
+- The UI reaches storage and feeds only through `service.py`.
+- Episodes come from RSS on demand and are never stored (ADR-0007).
+```
+
+## ui.md
+
+Conventions every screen follows, never a description of one screen.
+
+```md
+# UI
+
+- Use Streamlit's native components and style.
+- Ask for confirmation before any destructive action.
+- Show podcasts and episodes as cards, with metadata in the same order everywhere.
+- Start audio only when the user asks.
+```
+
+## database.md
+
+Persistence conventions every story follows, never a copy of the schema.
+
+```md
+# Database
+
+- One SQLite file at `data/podlite.db`, created on first use and kept out of version control.
+- Parameterized queries only, and one transaction per write.
+- Missing optional metadata is stored as NULL, never as the UI's fallback text.
+```
+
 ## acceptance.md
 
 ```md
@@ -78,6 +127,37 @@ As a listener, I want to unsubscribe from a podcast.
 - `podlite/service.py`: `unsubscribe(podcast_id)` turns storage errors into `SubscriptionError`.
 - `app.py`: keep the pending confirmation in session state, and refresh Home after success.
 ```
+
+## views.md
+
+```md
+# #42: Views
+
+Home, on each podcast card:
+
+- An "Unsubscribe" button below the metadata.
+- On click, an inline confirmation naming the podcast, with "Confirm" and "Cancel".
+- After success, the card disappears; on failure, an error appears above the list.
+```
+
+## tables.md
+
+```md
+# #41: Tables
+
+Create `subscriptions` if it does not exist.
+
+| Column | Type | Constraints |
+| --- | --- | --- |
+| `id` | INTEGER | PRIMARY KEY |
+| `feed_url` | TEXT | NOT NULL, UNIQUE |
+| `title` | TEXT | NOT NULL |
+| `cover_url` | TEXT | nullable |
+
+Store feed URLs trimmed.
+```
+
+Only the story that changes the schema has a `tables.md`; #42 deletes rows and has none.
 
 ## glossary.md
 

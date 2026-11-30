@@ -5,7 +5,10 @@ Argument: the story's id or issue. Change no code.
 1. Read `docs/specs/project/`, the story's line in `backlog.md`, its issue (`gh issue view <n>`), and the code it touches. If the story has no issue and the repo uses GitHub issues, ask before creating one.
 2. Collect the `decisions.md` entries whose `Affects` match that code, and read their sources as described in [SKILL.md](SKILL.md#decisions-live-outside-the-repo).
 3. [Check the story](#check-the-story), then run the [interview](#interview) until no decision is left assumed.
-4. Write `acceptance.md` and `design.md` in `stories/<id>-<slug>/`. Add `views.md` when the story changes the UI and `tables.md` when it changes the schema. Schema changes go only in `tables.md`. `design.md` cites by id every ADR the design relies on.
+4. Write `acceptance.md` and `design.md` in `stories/<id>-<slug>/`. Add `views.md` when the story changes the UI and `tables.md` when it changes the schema. Templates: [FORMATS.md](FORMATS.md).
+   - `design.md`: the modules, classes, and functions to create or change, plus endpoints, libraries, and calls to external services. It cites by id every ADR the design relies on.
+   - `views.md`: screens, layout, components, navigation, and interactions.
+   - `tables.md`: tables, columns, relationships, and constraints. Schema changes go only here.
 5. Show the specs and wait for approval. Do not implement.
 
 ## Check the story
