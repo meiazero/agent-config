@@ -14,7 +14,7 @@ Do not cite a source nobody read for that proposition. Do not copy a DOI, quotat
 
 ## BibTeX entries
 
-- Omit a field you cannot confirm (volume, pages, publisher) rather than guess it. Mark the entry `[NÃO VERIFICADO]` in a comment or the project's verification log until it is checked.
+- Omit a field you cannot confirm (volume, pages, publisher) rather than guess it. List the entry in the reply, or in the project's verification log, until it is checked.
 - Use the entry type the record supports: `@inproceedings` for conference papers, `@article` for journals, `@misc` or `@online` for software, datasets, and web pages with an access date.
 - Cite a published version over its preprint when both exist and say which one you used.
 - One key per work. Find duplicate entries (the same DOI or title under two keys) and merge them.

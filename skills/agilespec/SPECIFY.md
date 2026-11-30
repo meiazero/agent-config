@@ -30,7 +30,7 @@ Before writing anything, test the story itself:
 
 ## Interview
 
-Ask only about choices that would change the acceptance criteria, a contract, a schema, or an ADR. Missing content that blocks nothing becomes `[PLACEHOLDER: <what is missing>]`. Map those choices as a tree, in which each decision branches into the ones that depend on it.
+Ask only about choices that would change the acceptance criteria, a contract, a schema, or an ADR. Missing content that blocks nothing becomes `Lorem ipsum` for text or `[XXX]` for a value, and the report lists each one. Map those choices as a tree, in which each decision branches into the ones that depend on it.
 
 - Each round, ask at most 5 questions whose prerequisites are already settled, the most blocking first.
 - Number the questions and give your recommended answer for each, worded so that "yes" accepts it.

@@ -25,7 +25,7 @@ The class supports only `abnt-numeric` (no author-date). Do not load another bib
 - References: `\addbibresource{addons/<file>.bib}` in `preamble.tex`, printed by `\printbibliography`.
   Build uses biber. Never hand-write a reference list.
 - Every number, year, or claim attributed to a source must come from a `.bib` entry you can point to.
-  No source → mark `[NÃO VERIFICADO]`, do not fill from memory.
+  No source → find one or cut the claim. Never fill it from memory.
 
 ## Siglas and symbols
 

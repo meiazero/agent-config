@@ -29,7 +29,7 @@ Each kind of claim has its own authority:
 
 - The draft follows the `.docx`: the same section order, heading levels, language, and names for things.
 
-Every statement in the draft comes from one of these sources or from the user. Anything else becomes `\placeholder{<what is missing>}`, which prints in red. When a source can't be read, say so in the text, as in "as last recorded in decisions.md", or use a placeholder. Never invent a date, an owner, a number, or a reason for a decision.
+Every statement in the draft comes from one of these sources or from the user. Anything else becomes `\placeholder{}`, which prints a red `[XXX]`, and the reply lists what each one is waiting for. When a source can't be read, say so in the text, as in "as last recorded in decisions.md", or use a placeholder. Never invent a date, an owner, a number, or a reason for a decision.
 
 ## 2. Write the TeX
 

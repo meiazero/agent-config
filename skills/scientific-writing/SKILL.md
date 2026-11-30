@@ -45,7 +45,7 @@ Write and review scientific text without inventing evidence or hiding uncertaint
 
 - Edit the `.tex` or `.md` file in place, in the document's language. Change only the part the user named.
 - Bind every new number to the provenance table. If the project has none, add a `## Where each number comes from` section to the README next to `main.tex`, with columns `Number in the text | Where | Script → Output`.
-- Markers: use the macros the project defines in its preamble (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`). With no convention, write `[XXX]` for a number that is waiting for a run and `[NÃO VERIFICADO]` for an unverified claim or citation.
+- Markers: use the macros the project defines in its preamble (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`). With no convention, write `[XXX]` for a number that is waiting for a run. A claim or citation with no source gets checked or cut, never tagged.
 - Structure by paper type: [references/paper_structure.md](references/paper_structure.md). Prose rules: [references/writing_principles.md](references/writing_principles.md). Tables: [references/figures_tables.md](references/figures_tables.md).
 - A systematic review or mapping study follows PRISMA 2020 or the Kitchenham and Petersen guidelines. Read the current guideline when that case arises.
 

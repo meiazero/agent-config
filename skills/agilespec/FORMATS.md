@@ -47,7 +47,7 @@ A template applied to every story. Never check its boxes off.
 - [ ] The user reviewed the changes and validated the story by hand.
 - [ ] Project specs are consolidated and approved.
 - [ ] Every story decision that meets the ADR criteria has a draft logged in decisions.md.
-- [ ] [PLACEHOLDER: non-functional requirements every story must meet]
+- [ ] Lorem ipsum
 ```
 
 ## architecture.md
