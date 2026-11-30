@@ -160,7 +160,8 @@ restates the code gets deleted, not shortened. Deliberate simplification gets a 
 `ponytail:` comment naming the ceiling and the upgrade path — never on persisted data formats,
 database schemas, or external contracts.
 Non-trivial logic ships ONE runnable check (an `assert` in a `demo()`/`__main__`, or a small `test_*.py`).
-It exercises only the code the change touches, never unrelated code.
+It exercises only the code the change touches, never unrelated code. Tests that an approved spec lists,
+such as the AgileSpec acceptance cases, count as named: write all of them.
 
 A repo with `AgileSpec/project/decisions.md` → before creating, editing, or moving a file, read the
 accepted entries whose `Affects` match it, and follow their constraint.
