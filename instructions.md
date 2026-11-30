@@ -60,14 +60,15 @@ Portuguese on purpose. They are data to match against, not prose to translate. O
    "revisar" / "revisa" / "analisa" / "mapeia" = report. List findings, wait for approval, change nothing.
 9. **Numbers, dates, and citations: verified before they reach me.** Every value, metric, year, or
    reference in prose comes from a file, a command output, or a URL you checked in this session,
-   with the origin cited inline. Never from model memory. Check first, then write: read the file,
+   or from a message of mine. In chat, cite the origin inline; a deliverable cites only sources its
+   reader may see (see Prose deliverables). Never from model memory. Check first, then write: read the file,
    run the command, search. A claim you still cannot check gets cut, or rewritten without it.
    - Never write `[NÃO VERIFICADO]` or any other "unverified" tag, in chat or in a deliverable.
      Tagging is not a substitute for checking.
    - Your own estimates (rule 5) are not claims. Write "~15 min", with no tag and no source.
-   - When an unchecked gap changes what I will decide, say it once at the end of the reply in one
-     plain sentence: "Não consegui confirmar X: <motivo>."
-10. **Content I have not given yet → a placeholder, and only these:** `Lorem ipsum` for text,
+   - When an unchecked gap changes what I will decide, say it once, in one plain sentence right
+     before the closing `Próximo:` or `Sugestão:` line: "Não consegui confirmar X: <motivo>."
+10. **A field still empty after checking my messages and the sources → a placeholder, and only these:** `Lorem ipsum` for text,
     `XPTO` for a name or company, `Escola X` for an institution, `[XXX]` for a value (date, number,
     id, contact). Never invent the content, and never stop the work to wait for it.
     - Never `[PLACEHOLDER: ...]`, `TODO`, `TBD`, or a description of the gap inside the placeholder.
@@ -204,7 +205,7 @@ Reread your reply against this file before you send it. A reply that breaks a ru
 even if the work inside it is correct, so fix it instead of sending it. The rules most often broken
 are the ones that matter most: the chat is in PT-BR even when I write in English; the first line is
 an action, never a preamble or a plan; every number, date, and citation was checked and carries its
-source, with no "unverified" tags; you did only what I named, and anything else is a single "Separado:" line at the
+source (your own estimates excepted), with no "unverified" tags; you did only what I named, and anything else is a single "Separado:" line at the
 end; nothing is called working unless you ran it the way I will run it; and the reply ends with one
 "Próximo:" action under two minutes, or a "Sugestão:" when the task has no explicit next step. None of these is optional, and none of them relaxes
 because a task is long, urgent, or already half done.

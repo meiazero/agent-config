@@ -29,7 +29,7 @@ Each kind of claim has its own authority:
 
 - The draft follows the `.docx`: the same section order, heading levels, language, and names for things.
 
-Every statement in the draft comes from one of these sources or from the user. Anything else becomes `\placeholder{}`, which prints a red `[XXX]`, and the reply lists what each one is waiting for. When a source can't be read, say so in the text, as in "as last recorded in decisions.md", or use a placeholder. Never invent a date, an owner, a number, or a reason for a decision.
+Every statement in the draft comes from one of these sources or from the user. Anything else becomes a placeholder: `\placeholder{}` for a value, which prints a red `[XXX]`, or `Lorem ipsum.` for missing text. Keep the braces empty, because text inside them prints in the PDF. The reply lists what each one is waiting for. When a source can't be read, say so in the reply, not in the document, and use a placeholder. Never invent a date, an owner, a number, or a reason for a decision.
 
 ## 2. Write the TeX
 
@@ -132,7 +132,7 @@ Before saying the draft is ready:
 
 1. Every build exits with 0, and no log has an error, an undefined reference, or a `Missing character` line.
 2. Open each figure's PNG with your image-reading tool and look at it at its Word width. Without one, report the figures as not checked. Fix overlapping boxes, labels that cover arrows, labels too small to read, and hyphenated names.
-3. Find every gap from the document folder with `grep -rnF --include='*.tex' -e '\placeholder{' .`. The macro's definition doesn't match, because it reads `\placeholder}`.
+3. Find every gap from the document folder with `grep -rnE --include='*.tex' -e '\\placeholder|Lorem ipsum|XPTO' . | grep -v newcommand`. A `\placeholder` call with text inside its braces is a leak to fix.
 
 ## 5. Report
 

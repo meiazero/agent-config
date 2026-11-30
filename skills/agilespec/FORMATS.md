@@ -38,7 +38,7 @@ ADRs that bind this repo. Each source is the source of truth; this file is the s
 
 ## definition-of-done.md
 
-A template applied to every story. Never check its boxes off.
+A template applied to every story. Never check its boxes off. Add a line only for a requirement the user confirmed, never a placeholder, because consolidation needs every line met.
 
 ```md
 # Definition of Done
@@ -47,7 +47,6 @@ A template applied to every story. Never check its boxes off.
 - [ ] The user reviewed the changes and validated the story by hand.
 - [ ] Project specs are consolidated and approved.
 - [ ] Every story decision that meets the ADR criteria has a draft logged in decisions.md.
-- [ ] Lorem ipsum
 ```
 
 ## architecture.md

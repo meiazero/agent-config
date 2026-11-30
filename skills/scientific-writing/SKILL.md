@@ -73,7 +73,7 @@ After the findings and the withdrawn candidates, close the report with each core
 
    ```bash
    # Unresolved markers (add any macro the preamble defines)
-   grep -rnE '\\hl\{|\\todo\{|\\res\{|\[XXX\]|NÃO VERIFICADO|\bTODO\b|\bTBD\b' --include='*.tex' .
+   grep -rnE '\\hl\{|\\todo\{|\\res\{|\[XXX\]|Lorem ipsum|XPTO|Escola X|NÃO VERIFICADO|\bTODO\b|\bTBD\b' --include='*.tex' .
    # Undefined citations and references in the last build log
    grep -nE "Citation .* undefined|Reference .* undefined" *.log
    # Double-blind leaks outside comments: fill the names from the project (authors, institutions, clusters, usernames)
