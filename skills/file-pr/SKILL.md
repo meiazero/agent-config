@@ -117,10 +117,17 @@ failing file, then rerun `gh pr edit <n> --body-file body.md` with every
 to broken local paths.
 
 If `gh pr create` fails because the GraphQL rate limit is used up, open it
-through REST with
-`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`,
-then `gh pr edit <n> --add-assignee @me --body-file body.md --attach ...` with
-every file.
+and assign it through REST, since `gh pr edit` also needs GraphQL:
+
+```bash
+gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@body.md -F draft=false
+gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user --jq .login)"
+```
+
+If `gh pr create` printed a PR URL before failing, the PR exists: skip the
+first command and only assign it. Pass `-F draft=true` only when the user said "draft". With media, run
+`gh pr edit <n> --body-file body.md --attach ...` with every file once
+`gh api rate_limit --jq .resources.graphql.remaining` is above 0 again.
 
 Report the PR URL, then continue with the `babysit-pr` skill without waiting
 to be asked.
