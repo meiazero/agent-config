@@ -97,7 +97,7 @@ Inherit the language of the file: American English for international venues, PT-
 ## References
 
 - [references/paper_structure.md](references/paper_structure.md): load when drafting or auditing a whole section, the paper's argument, or the presentation of an ML paper.
-- [references/writing_principles.md](references/writing_principles.md): load when revising prose for precision, hedging, or complete reporting.
+- [references/writing_principles.md](references/writing_principles.md): load when revising prose for precision, hedging, verb tense by section, or complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): load when adding, verifying, or cleaning `.bib` entries.
 - [references/figures_tables.md](references/figures_tables.md): load when building or checking a table.
 - [references/abnt_ufc.md](references/abnt_ufc.md): load only for a PT-BR document under ABNT (UFCdoc class): citations, siglas, floats with `\fonte`, overflowing tables, build.
