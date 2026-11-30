@@ -123,7 +123,7 @@ As a listener, I want to unsubscribe from a podcast.
 ```md
 # #42: Design
 
-- `podlite/database.py`: `unsubscribe(podcast_id)` deletes in one transaction and ignores missing ids (ADR-DRAFT-42-1).
+- `podlite/database.py`: `unsubscribe(podcast_id)` deletes the row in one transaction, with no archive, and ignores missing ids.
 - `podlite/service.py`: `unsubscribe(podcast_id)` turns storage errors into `SubscriptionError`.
 - `app.py`: keep the pending confirmation in session state, and refresh Home after success.
 ```
@@ -153,8 +153,6 @@ Create `subscriptions` if it does not exist.
 | `feed_url` | TEXT | NOT NULL, UNIQUE |
 | `title` | TEXT | NOT NULL |
 | `cover_url` | TEXT | nullable |
-
-Store feed URLs trimmed.
 ```
 
 Only the story that changes the schema has a `tables.md`; #42 deletes rows and has none.

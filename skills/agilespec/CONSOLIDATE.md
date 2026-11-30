@@ -22,6 +22,6 @@ Argument: the story's id. Start only after the user has validated the implementa
    - the proposed tags and enforceable checks;
    - the earlier stories whose specs this one made obsolete, as [archive](SKILL.md#archive) candidates;
    - the Definition of Done items still pending.
-6. Wait for approval. Check the story off in `backlog.md` only when consolidation is approved and every Definition of Done item is met. A draft waiting for the team's review doesn't hold the story open: the earlier decision keeps binding the code meanwhile, and the no-mode report keeps listing the draft until publish settles it.
+6. Wait for approval. Move the archive candidates the user approved with `git mv`. Check the story off in `backlog.md` only when consolidation is approved and every Definition of Done item is met. A draft waiting for the team's review doesn't hold the story open: the earlier decision keeps binding the code meanwhile, and the no-mode report keeps listing the draft until publish settles it.
 
 Consolidation runs for every story, even when nothing moves up. `definition-of-done.md` is a template applied to every story: never check its boxes. Pending items belong in the report.

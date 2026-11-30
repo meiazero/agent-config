@@ -2,6 +2,8 @@
 
 Run when `docs/specs/project/` is missing, before the first story. Change no code.
 
+A repo with specs in an `AgileSpec/` folder needs no setup: propose `git mv AgileSpec docs/specs`, then update the `AgileSpec/` paths in `decisions.md` sources and in the agent instruction files, and wait for approval.
+
 1. Read the code, the README, and the existing docs. Draft `architecture.md` from what the code does today, not from plans. It covers modules, their responsibilities, which module may depend on which, and the stack.
 2. Ask the user for the ADRs that bind this repo: links, exports, or pasted text. Write one `decisions.md` entry per ADR, propose its `Affects` from the code, and ask the user to confirm the paths. If the user has none to give yet, write `[PLACEHOLDER: team ADRs]` in `decisions.md` and go on.
 3. Draft `backlog.md` from the issues the user points to (`gh issue list`), and `definition-of-done.md` from the template in [FORMATS.md](FORMATS.md). Ask which non-functional requirements every story must meet, such as response time, accessibility, or security checks. Each one becomes a line of the Definition of Done.

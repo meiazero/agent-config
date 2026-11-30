@@ -62,6 +62,8 @@ non-obvious rules (toolchain, release process).>
 
 ## docs/ files
 
+`docs/specs/` belongs to the `agilespec` skill. None of the rules in this skill apply to it.
+
 - One topic per file, lowercase kebab-case names (`install.md`, `full-run.md`, `data-layout.md`).
   `ARCHITECTURE.md` is the one uppercase exception.
 - Each file starts with a single `# Title`, then one sentence saying when to read it. Subsections
@@ -80,7 +82,7 @@ non-obvious rules (toolchain, release process).>
 
 - A change that alters a documented command, flag, path, or output updates the doc in the same
   commit.
-- A new file in `docs/`, outside `docs/specs/`, gets its row in the README's Documentation table in the same commit; a
+- A new file in `docs/` gets its row in the README's Documentation table in the same commit; a
   deleted one loses it.
 
 ## Restructuring an existing README

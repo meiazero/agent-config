@@ -17,10 +17,10 @@ Run when the user asks for it, or for story and feature work in a repo with a `d
 | `setup` | `docs/specs/project/`, one line in the agent instruction files | [SETUP.md](SETUP.md) |
 | `specify <story>` | `docs/specs/stories/<id>-<slug>/` | [SPECIFY.md](SPECIFY.md) |
 | `implement <story>` | code and tests | [IMPLEMENT.md](IMPLEMENT.md) |
-| `consolidate <story>` | project specs, ADR drafts | [CONSOLIDATE.md](CONSOLIDATE.md) |
+| `consolidate <story>` | project specs, ADR drafts, archived story folders | [CONSOLIDATE.md](CONSOLIDATE.md) |
 | `publish <draft-id>` | `decisions.md`, ADR tags in code | [PUBLISH.md](PUBLISH.md) |
 
-Every mode ends by waiting for the user's approval. A request names the modes it authorizes: "specify 42" allows only the specs, while "specify and implement 42" allows both once the user approves the specs. With no mode given, read `backlog.md` and the story folders, then report each open story's current mode and what comes next, plus every `ADR-DRAFT-*` entry in `decisions.md` still waiting for publish.
+Every mode ends by waiting for the user's approval. A request names the modes it authorizes: "specify 42" allows only the specs, while "specify and implement 42" allows both once the user approves the specs. With no mode given, read `backlog.md` and the story folders, then report each open story's current mode and what comes next, plus every `proposed` entry in `decisions.md`, with the id to pass to publish.
 
 Templates for every file: [FORMATS.md](FORMATS.md).
 
@@ -53,7 +53,7 @@ Create optional files only when a story first needs them.
 
 ## Archive
 
-Story specs stay in `stories/` while they help someone maintain the feature. When a later story rewrites that feature and the old specs no longer describe the code, propose moving the folder to `archive/` with `git mv`. Never archive an open story, or one whose ADR draft is still waiting for publish, because `decisions.md` points to that draft by path. The no-mode report ignores `archive/`.
+Story specs stay in `stories/` while they help someone maintain the feature. When a later story rewrites that feature and the old specs no longer describe the code, propose moving the folder to `archive/` with `git mv`. Never archive an open story, or one that still holds an `adr-draft-<n>.md` not marked `dropped`, because publish reads the draft's tag sites from that folder. The no-mode report ignores `archive/`.
 
 ## Size
 
