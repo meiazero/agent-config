@@ -105,10 +105,21 @@ Draw every element and edge from the code, `architecture.md`, or an ADR. When th
 The two `latexmkrc` files hold the build, so run a bare `latexmk` in each folder. Build the figures first, because `main.tex` includes their PDFs:
 
 ```sh
-cd figures && latexmk
-for f in *.pdf; do pdftocairo -png -r 300 -singlefile "$f" "${f%.pdf}"; pdftocairo -svg "$f" "${f%.pdf}.svg"; done
-cd .. && latexmk
+(
+  set -e
+  cd figures
+  latexmk
+  for f in *.pdf; do
+    [ -f "$f" ] || continue
+    pdftocairo -png -r 300 -singlefile "$f" "${f%.pdf}"
+    pdftocairo -svg "$f" "${f%.pdf}.svg"
+  done
+  cd ..
+  latexmk
+)
 ```
+
+Run it from the document folder. The subshell stops at the first failing step, and its exit code is that step's.
 
 - The root `latexmkrc` is the user's usual command, `latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 main.tex`, written as settings. Keep it that way, and add rules there rather than on the command line.
 - Everything builds with `pdflatex`, the Overleaf default. Overleaf reads the root `latexmkrc` but builds only `main.tex`, so commit the figure PDFs.
@@ -121,7 +132,7 @@ Before saying the draft is ready:
 
 1. Every build exits with 0, and no log has an error, an undefined reference, or a `Missing character` line.
 2. Open each figure's PNG with your image-reading tool and look at it at its Word width. Without one, report the figures as not checked. Fix overlapping boxes, labels that cover arrows, labels too small to read, and hyphenated names.
-3. Find every gap with `grep -rn --include='*.tex' --exclude=main.tex '\\placeholder{' <document folder>`.
+3. Find every gap from the document folder with `grep -rnF --include='*.tex' -e '\placeholder{' .`. The macro's definition doesn't match, because it reads `\placeholder}`.
 
 ## 5. Report
 
