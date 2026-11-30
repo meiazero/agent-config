@@ -60,13 +60,15 @@ Tense can vary with context, but by default:
 | Discussion | Present or future | What the results mean, their implications, and the study's contribution |
 | Conclusion | Present | The main results and conclusions, and their relevance to the field |
 
+Cited literature, in any section: present for established knowledge ("F1 is the standard metric for this task"), past for one study's finding ("Silva et al. reported a 12% gain").
+
 Examples, in Portuguese as the owner gave them. Their numbers only illustrate the tense; never reuse them as data.
 
 - **Introdução:** "O aquecimento global foi um dos assuntos mais comentados nas duas últimas décadas. Este estudo apresenta uma revisão da literatura sobre o impacto da mudança climática no ecossistema."
 - **Método:** "A pesquisa foi realizada em um laboratório de microbiologia, utilizando uma amostra de 50 indivíduos. Os participantes foram submetidos a um teste de tolerância à glicose, após um período de jejum de 12 horas."
 - **Resultados:** "Os resultados mostraram uma diferença significativa no nível de glicose no sangue antes e depois do teste (p < 0,05). Além disso, observou-se uma correlação positiva entre o índice de massa corporal e a resposta à glicose (r = 0,30)."
 - **Discussão:** "Os resultados sugerem que a intolerância à glicose pode estar associada ao excesso de peso e ao sedentarismo. Esses achados são importantes para a prevenção e o tratamento da diabetes tipo 2, que é uma doença crônica com alta prevalência em todo o mundo. Futuros estudos podem explorar novas estratégias para reduzir o risco de desenvolver a doença."
-- **Conclusão:** "Os resultados desse estudo contribuem para a compreensão dos mecanismos fisiopatológicos da doença e podem auxiliar na tomada de decisões clínicas e políticas."
+- **Conclusão:** "Os resultados deste estudo contribuem para a compreensão dos mecanismos fisiopatológicos da doença e podem auxiliar na tomada de decisões clínicas e políticas."
 
 In audit mode, flag a sentence whose tense breaks this pattern without a reason, such as a Results sentence in the future tense.
 
