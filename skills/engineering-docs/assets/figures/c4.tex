@@ -1,0 +1,53 @@
+% C4 and UML styles for standalone TikZ figures. \input this file after
+% \usepackage{tikz}; each figure compiles on its own into a cropped PDF.
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}
+
+\definecolor{c4person}{HTML}{08427B}
+\definecolor{c4system}{HTML}{1168BD}
+\definecolor{c4container}{HTML}{438DD5}
+\definecolor{c4component}{HTML}{85BBF0}
+\definecolor{c4external}{HTML}{8A8A8A}
+
+% Every C4 box shows a name, its type in brackets, and one line of responsibility.
+\newcommand{\cfour}[3]{\textbf{#1}\\[-1pt]{\scriptsize[#2]}\\[1pt]{\scriptsize #3}}
+
+\tikzset{
+  c4/.style={
+    font=\sffamily\footnotesize,
+    >={Stealth[round, length=4pt, width=3pt]},
+    line width=0.5pt,
+    node distance=14mm and 30mm,
+  },
+  c4box/.style={
+    rectangle, rounded corners=3pt, align=center, text width=34mm,
+    minimum height=16mm, inner sep=4pt, text=white,
+    % Hyphenated names read as typos once pasted into a .docx.
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  },
+  person/.style={c4box, fill=c4person, draw=c4person!80!black, rounded corners=8pt},
+  system/.style={c4box, fill=c4system, draw=c4system!80!black},
+  container/.style={c4box, fill=c4container, draw=c4container!80!black},
+  component/.style={c4box, fill=c4component, draw=c4component!80!black, text=black},
+  external/.style={c4box, fill=c4external, draw=c4external!80!black},
+  database/.style={
+    cylinder, shape border rotate=90, aspect=0.18, align=center, text width=30mm,
+    minimum height=18mm, inner sep=3pt, text=white,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    fill=c4container, draw=c4container!80!black,
+  },
+  % Planned elements are dashed, so the figure never presents a plan as fact.
+  planned/.style={dashed, opacity=0.85},
+  boundary/.style={draw=black!45, dashed, rounded corners=4pt, inner sep=8pt},
+  % Place at (<boundary>.north west), so the label sits above the frame, clear of the boxes.
+  boundarylbl/.style={font=\sffamily\scriptsize\bfseries, text=black!60, anchor=south west},
+  % Every relationship says what flows and, between processes, how.
+  rel/.style={->, draw=black!60},
+  rellbl/.style={font=\sffamily\scriptsize, text=black!70, fill=white, inner sep=1.5pt, align=center},
+  % UML package and module dependency diagrams.
+  pkg/.style={rectangle, draw=black!60, fill=black!3, align=center, minimum height=9mm,
+    minimum width=24mm, inner sep=4pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  dep/.style={->, dashed, draw=black!60},
+  % A forbidden edge keeps the dependency notation; color and its label mark the breach.
+  violation/.style={->, dashed, draw=red!70!black, line width=0.8pt},
+}

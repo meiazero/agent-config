@@ -1,0 +1,25 @@
+% Template: one figure per file, named c4-*.tex or uml-*.tex, titled by its
+% caption in the document, not inside the picture. `latexmk` in figures/ builds all.
+\documentclass[border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+% A PDF with no date or id is identical across rebuilds, so main.tex reruns
+% only when a figure really changed.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\input{c4.tex}
+
+\begin{document}
+\begin{tikzpicture}[c4]
+  \node[person] (user) {\cfour{Listener}{Person}{Subscribes to podcasts and plays episodes}};
+  \node[system, below=of user] (app) {\cfour{PodLite}{Software System}{Manages subscriptions and plays audio}};
+  \node[external, right=of app] (rss) {\cfour{Podcast feeds}{External System}{Publish episodes as RSS}};
+
+  \draw[rel] (user) -- node[rellbl] {Uses\\[-1pt]HTTPS} (app);
+  \draw[rel] (app) -- node[rellbl] {Reads feeds\\[-1pt]HTTPS, RSS} (rss);
+
+\end{tikzpicture}
+\end{document}

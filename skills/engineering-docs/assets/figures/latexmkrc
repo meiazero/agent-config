@@ -1,0 +1,6 @@
+# `latexmk` here builds every figure: files named c4-*.tex or uml-*.tex.
+# c4.tex holds shared styles and is never built on its own.
+@default_files = ('c4-*.tex', 'uml-*.tex');
+$pdf_mode = 1;
+$bibtex_use = 0;
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';

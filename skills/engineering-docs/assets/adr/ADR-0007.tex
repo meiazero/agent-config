@@ -1,0 +1,29 @@
+\subsection{ADR-0007: Read episodes from RSS on demand}
+
+\noindent\begin{tabular}{@{}lp{0.78\linewidth}@{}}
+  Status & Accepted \\
+  Date & \placeholder{decision date} \\
+  Supersedes & None \\
+  Affects & \texttt{podlite/feeds.py}, \texttt{podlite/service.py} \\
+\end{tabular}
+
+\subsubsection*{Context}
+
+Feeds change often, and storing episodes would duplicate data the feed
+already owns.
+
+\subsubsection*{Decision}
+
+Episodes are fetched from the feed on every view and never stored.
+
+\subsubsection*{Alternatives}
+
+\begin{itemize}
+  \item Store episodes in SQLite: rejected, because the copy goes stale
+    between refreshes.
+\end{itemize}
+
+\subsubsection*{Consequences}
+
+Every view needs network access to the feed. No episodes table may exist
+in SQLite.
