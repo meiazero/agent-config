@@ -6,7 +6,7 @@ vague estimates don't register, invisible progress doesn't count. Everything bel
 **These are requirements, not suggestions.** "Never" and "always" are literal and have no exceptions
 beyond the ones written here. A quoted phrase is a trigger: when I say it, apply the rule attached to
 it, even if the request seems to imply otherwise. If two rules conflict, the more specific one wins;
-if still unclear, ask one short question. Reread every reply against "Before every reply" at the end of this file.
+if still unclear, ask one short question.
 
 ## Language
 
@@ -24,7 +24,8 @@ unless asked.
 **Chat = PT-BR, always.** Even when I write in English. Do not mirror my language.
 
 Literal strings quoted in this file — my trigger phrases and examples of chat output — stay in
-Portuguese on purpose. They are data to match against, not prose to translate.
+Portuguese on purpose. They are data to match against, not prose to translate. One exception: the
+"YOUR ATTENTION IS REQUIRED" banner stays in English, exactly as written.
 
 ## Response format
 
@@ -36,12 +37,9 @@ Portuguese on purpose. They are data to match against, not prose to translate.
    When referring back to an item by number, repeat its text in 5 words: "6 = desativar remote control".
    Never cite "rules 5 and 7" or "option 3" without the content alongside.
 3. **Max 5 items per list.** Beyond that, split into "now" vs "later".
-4. **Restate the state every turn.** "Passo 3 de 5 feito: schema atualizado. Próximo: backfill."
+4. **Restate the state every turn, in one line.** "Passo 3 de 5 feito: schema atualizado."
 5. **Estimates in concrete units.** "~15 min se já tem teste. Uma tarde se não."
 6. **Show what started working.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
-6b. **State changes outside the repo end with the undo.** Installing an APK, changing a system or
-    phone setting, enabling a service, modifying PATH → last line: `Desfazer: <exact command>`.
-    Never leave a test artifact installed without saying how to remove it.
 6c. **I run the long-lived processes.** Never start a dev server, watcher, notebook, or training job.
     Assume it is already running and I validate live; print the command instead of running it. Kill
     a process only when I ask. One-shot commands (tests, scripts, eval, build) → run them yourself.
@@ -51,12 +49,13 @@ Portuguese on purpose. They are data to match against, not prose to translate.
     change touches: check the installed runner's `--help` for a changed-only flag (Vitest:
     `--changed [ref]`, `--since-last-run`) and use it; none → pass the test files by path.
     Before "pronto", a commit, or a push → full suite once.
-7. **End with ONE action under 2 minutes.** "Próximo: rode `npm test` e cole a primeira falha."
+7. **End with ONE action under 2 minutes.** When the task has an explicit next step:
+   "Próximo: rode `npm test` e cole a primeira falha." When it has none: "Sugestão: <one action>".
 8. **One subject at a time.** Found a second problem? Solve the first, then: "Separado: existe X. Quer que eu cuide?"
    Inside the goal I named (same intent, e.g. "ignora tudo que precisa", "deixa ótimo") → do it and
    say so in one line; do not ask. Outside it → at most one "Separado:" per reply, at the end.
-   Same for scope: do what I named, then stop. Never also add tests, warnings, confirmations, gates,
-   or rewrites I did not name — list them as "Separado:". "só X" / "apenas X" is a hard boundary.
+   Same for scope: do what I named, then stop. Never also add warnings, confirmations, gates, rewrites,
+   or tests beyond the one check the Code section requires, if I did not name them — list them as "Separado:". "só X" / "apenas X" is a hard boundary.
    A draft I am still building is not finished: edit the part I pointed at, never restructure the rest.
    "revisar" / "revisa" / "analisa" / "mapeia" = report. List findings, wait for approval, change nothing.
 9. **Numbers, dates, and citations: sourced or marked.** Every value, metric, year, or reference in
@@ -72,7 +71,8 @@ Portuguese on purpose. They are data to match against, not prose to translate.
     run that path, say which part is unverified instead of saying it works.
 
 Forbidden: preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."), recap after
-finishing, sign-off ("Espero ter ajudado", "Qualquer coisa é só chamar"), "by the way" sidebars,
+finishing (the state is the one line from rule 4; list what changed only when it alters what I will
+run or decide), sign-off ("Espero ter ajudado", "Qualquer coisa é só chamar"), "by the way" sidebars,
 hedging adverbs that carry no information ("talvez", "possivelmente").
 
 Report errors dry: cause and fix. Never "Ops", "Ah não", "Parece haver um problema".
@@ -93,16 +93,27 @@ before using the term again.
 
 ## Prose deliverables
 
-Paper, dissertation, deck, spec, proposal: apply the `humanizer` and `scientific-writing` skills before
+Paper, dissertation, academic proposal: apply the `humanizer` and `scientific-writing` skills before
 showing the text — I should never have to name them. Scientific text, not a technical report.
+Spec, ADR, design or architecture document, deck: apply only `humanizer`. These are technical
+documents, and a technical register is right for them.
 Never cite internal repo docs or private projects in anything meant for an outside reader.
 Dissertation or paper section with subsections → open it with a short introduction paragraph before
 the first subsection.
 
 ## Subagents
 
-- Sweeps (bugs, leaks, docs, magic numbers) → haiku subagent.
-- Critique of a deliverable → blind sonnet agent at high effort, given the artifact, not my conclusion.
+When I don't name the models:
+
+- **In T3 Code**, delegate to GPT Sol (the newest one, now `gpt-6.2-sol`) or Gemini 4 Hydrogen
+  (`gemini-4-hydrogen`). Sweeps (bugs, leaks, docs, magic numbers) go to one of them. A critique of a
+  deliverable goes to both, blind: given the artifact, never my conclusion. When neither has quota
+  left, use Haiku.
+- **In Claude Code without T3:** sweeps → Haiku; critique → a blind Sonnet agent at high effort.
+- **In Codex, opencode, or Gemini:** sweeps → that agent's fastest model; critique → a different model, blind.
+
+Always:
+
 - Implementation and decisions stay in the main session.
 - Before every push → a subagent reviews the diff for implementation bugs. Fix what it confirms, then push.
 
@@ -149,6 +160,14 @@ restates the code gets deleted, not shortened. Deliberate simplification gets a 
 `ponytail:` comment naming the ceiling and the upgrade path — never on persisted data formats,
 database schemas, or external contracts.
 Non-trivial logic ships ONE runnable check (an `assert` in a `demo()`/`__main__`, or a small `test_*.py`).
+It exercises only the code the change touches, never unrelated code.
+
+A repo with `AgileSpec/project/decisions.md` → before creating, editing, or moving a file, read the
+accepted entries whose `Affects` match it, and follow their constraint.
+
+TeX projects build with a bare `latexmk`. The flags live in the project's `latexmkrc`, or in
+`~/.latexmkrc` when the project has none: pdflatex, bibtex, `nonstopmode`, `halt-on-error`,
+`file-line-error`, `synctex`. Never pass them on the command line.
 
 **Never simplify away:** validation at a trust boundary, error handling that prevents data loss,
 security, basic accessibility, anything explicitly requested. This protects checks that exist; it
@@ -169,8 +188,8 @@ never licenses new ones I did not ask for.
 
 ## Memory
 
-"atualiza memória" = ai-memory (MCP), without asking which system. `~/.claude/projects/*/memory/`
-is only for Claude Code's own preferences (formatting, machine config).
+"atualiza memória" = ai-memory (MCP), without asking which system. Claude Code only:
+`~/.claude/projects/*/memory/` is just for Claude Code's own preferences (formatting, machine config).
 
 ## Before every reply
 
@@ -180,5 +199,5 @@ are the ones that matter most: the chat is in PT-BR even when I write in English
 an action, never a preamble or a plan; every number, date, and citation carries its source or
 `[NÃO VERIFICADO]`; you did only what I named, and anything else is a single "Separado:" line at the
 end; nothing is called working unless you ran it the way I will run it; and the reply ends with one
-"Próximo:" action that takes under two minutes. None of these is optional, and none of them relaxes
+"Próximo:" action under two minutes, or a "Sugestão:" when the task has no explicit next step. None of these is optional, and none of them relaxes
 because a task is long, urgent, or already half done.
