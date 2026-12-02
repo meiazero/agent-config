@@ -22,6 +22,10 @@ its original copyright and license, listed below.
 
 `architecture-review`, `legacy-change`, `public-api-change`, `agents-md-audit`, the UML guidance in `engineering-docs`, and the story and requirements check in `agilespec` are original text built on ideas from two books by Marco Tulio Valente: [Engenharia de Software Moderna](https://engsoftmoderna.info/) (chapters 2, 3, 4, 5, 6, 7, and 8) and [Fundamentos de Manutenção de Software](https://manutencaosoftware.org/) (chapters 2, 3, 4, 5, 8, and 10). Both are licensed for personal use only, without redistribution or modification, so no text from them is copied here.
 
+## Ideas from other skills
+
+The three checks beyond the diff in `file-pr`'s pre-push review are original text built on ideas from `pr-audit` in [akitaonrails/my-skills](https://github.com/akitaonrails/my-skills). That repository states no license, so no text from it is copied here.
+
 ## MIT License
 
 The following text applies to each MIT-licensed entry above, with that entry's

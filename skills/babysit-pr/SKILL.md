@@ -86,7 +86,8 @@ flakes: rerun a flake once with `gh run rerun <id> --failed`, and fix a
 repository failure.
 
 Every push in this loop goes through the pre-push rule: a subagent reviews the
-diff for implementation bugs, you fix what it confirms, then push.
+diff for implementation bugs, you fix what it confirms, then push. Include the
+checks beyond the diff from step 4 of the `file-pr` skill.
 
 Post every comment with the `leaving-pr-comments` skill. A finding you decline
 gets a reply with the reason, then the thread is resolved. A real finding you

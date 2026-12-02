@@ -17,6 +17,13 @@ description: Open a concise pull request, with screenshots or a recording when t
    make sure its contents match the goal.
 4. Push through the pre-push rule: a subagent reviews the diff for
    implementation bugs, you fix what it confirms, then push.
+   Ask it to look beyond the diff too:
+   - **Bug fix:** search for other places with the same mistake. Fix the ones
+     inside the PR's goal. The rest go in a review comment once the PR is open.
+   - **Changed data shape** (API field, payload, schema, file format): list
+     every consumer and check that each one handles the new shape.
+   - **Regression test:** it must fail on its assertion without the fix. An
+     import error or a missing symbol does not count.
 
 ## Title
 
