@@ -19,7 +19,7 @@ LOADER.exec_module(check_msg)
 
 class CheckMsgTests(unittest.TestCase):
     def test_valid_subject_cli_flag_and_leading_blank_lines(self) -> None:
-        raw = "\n# editor comment\n\nfix(cli): accept --fix flag on retry\n\n"
+        raw = "\n# editor comment\n\nfix(cli): accept --fix flag and ⎋ shortcut\n\n"
         self.assertEqual(check_msg.validate_message(raw), [])
 
     def test_valid_breaking_with_body_and_hyphenated_scope(self) -> None:
@@ -54,6 +54,7 @@ class CheckMsgTests(unittest.TestCase):
             "chore: add helper\n\nCo-Authored-By: Bot <bot@example.com>",
             "feat: launch feature 🚀",
             "feat: step 1️⃣ complete",
+            "feat: fast-forward ⏩ sync",
             "fix: tighten check — avoid drift",
             "fix: tighten check – avoid drift",
             "fix: tighten check -- avoid drift",

@@ -22,7 +22,7 @@ class TellsTests(unittest.TestCase):
             "title: Vibrant Tapestry — Demo\n"
             "---\n\n"
             "## Running API tests\n\n"
-            "The project ran from 1989–1995 with `--fix` enabled.\n\n"
+            "The project ran from 1989–1995 with `--fix` enabled. Press ⎋ to close.\n\n"
             "````markdown\n"
             "```python\n"
             "# inner fence must not close outer fence\n"
@@ -42,6 +42,7 @@ class TellsTests(unittest.TestCase):
         findings = tells.scan_text(sample, "doc.md")
         tags = {line.split(":")[2] for line in findings}
         self.assertEqual(tags, {"§8", "§15", "§16", "§18", "§19", "§20", "§25", "§26"})
+        self.assertTrue(any("§19" in f for f in tells.scan_text("Fast forward ⏩ now.\n", "doc.md")))
 
     def test_cli_check_exit_codes(self) -> None:
         bad = subprocess.run(

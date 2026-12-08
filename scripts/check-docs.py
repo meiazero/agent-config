@@ -33,9 +33,9 @@ REQUIRED_INSTRUCTIONS_TRIGGERS = (
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
-REF_LINK_RE = re.compile(r"^[ ]{0,3}\[[^\]]+\]:\s*(.+?)\s*$")
+REF_LINK_RE = re.compile(r"^[ ]{0,3}\[[^\]]+\]:\s*(.*?)\s*$")
 INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)*?\1")
-BLOCK_SCALAR_MARKERS = {"|", ">", "|-", ">-", "|+", ">+"}
+BLOCK_SCALAR_RE = re.compile(r"^[|>][0-9+-]*(?:\s*(?:#.*)?)$")
 
 
 def iter_non_fenced_lines(text: str) -> list[tuple[int, str]]:
@@ -99,19 +99,40 @@ def _parse_single_line_scalar(raw: str, key: str) -> tuple[str | None, str | Non
     val = raw.strip()
     if not val:
         return None, None
-    if val in BLOCK_SCALAR_MARKERS:
+    if BLOCK_SCALAR_RE.match(val):
         return None, f"{key}: multiline block scalar {val!r} is not supported; use a single line"
     if val[0] in ("'", '"'):
         quote = val[0]
-        if len(val) < 2 or not val.endswith(quote):
+        i = 1
+        out: list[str] = []
+        closed = False
+        while i < len(val):
+            ch = val[i]
+            if quote == '"' and ch == "\\":
+                if i + 1 >= len(val):
+                    return None, f"{key}: unclosed double quote in frontmatter"
+                out.append(val[i + 1])
+                i += 2
+                continue
+            if quote == "'" and ch == "'" and i + 1 < len(val) and val[i + 1] == "'":
+                out.append("'")
+                i += 2
+                continue
+            if ch == quote:
+                closed = True
+                i += 1
+                break
+            out.append(ch)
+            i += 1
+        if not closed:
             return None, f"{key}: unclosed {quote} quote in frontmatter"
-        inner = val[1:-1]
-        if quote == "'" and "'" in inner.replace("''", ""):
-            return None, f"{key}: malformed single-quoted string in frontmatter"
-        if quote == '"' and re.search(r'(?<!\\)"', inner):
-            return None, f"{key}: malformed double-quoted string in frontmatter"
-        return inner, None
-    return val, None
+        trailing = val[i:].strip()
+        if trailing and not trailing.startswith("#"):
+            return None, f"{key}: unexpected trailing content after closing {quote} in frontmatter"
+        return "".join(out), None
+    # Strip trailing inline YAML comment preceded by whitespace.
+    unquoted = re.sub(r"\s+#.*$", "", val).strip()
+    return unquoted, None
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str] | None, list[str]]:
@@ -167,23 +188,29 @@ def extract_link_targets(line: str) -> list[str]:
     n = len(line)
     while i < n:
         if line[i] == "[" and (i == 0 or line[i - 1] != "!"):
-            # Find matching closing bracket on the same line.
             close_b = line.find("]", i + 1)
             if close_b != -1 and close_b + 1 < n and line[close_b + 1] == "(":
                 pos = close_b + 2
                 depth = 1
                 in_angle = False
+                in_quote = ""
                 while pos < n and depth > 0:
                     ch = line[pos]
                     if ch == "\\" and pos + 1 < n:
                         pos += 2
                         continue
-                    if ch == "<":
-                        in_angle = True
-                    elif ch == ">":
-                        in_angle = False
-                    elif not in_angle:
-                        if ch == "(":
+                    if in_quote:
+                        if ch == in_quote:
+                            in_quote = ""
+                    elif in_angle:
+                        if ch == ">":
+                            in_angle = False
+                    else:
+                        if ch == "<":
+                            in_angle = True
+                        elif ch in ('"', "'") and pos > close_b + 2 and line[pos - 1].isspace():
+                            in_quote = ch
+                        elif ch == "(":
                             depth += 1
                         elif ch == ")":
                             depth -= 1
@@ -252,9 +279,25 @@ def check_markdown_links(root: Path) -> list[str]:
             continue
         text = md_path.read_text(encoding="utf-8")
         rel_src = md_path.relative_to(root)
-        for line_no, raw_line in iter_non_fenced_lines(text):
+        non_fenced = iter_non_fenced_lines(text)
+        pending_ref_line: int | None = None
+        for line_no, raw_line in non_fenced:
             line = INLINE_CODE_RE.sub("", raw_line)
-            for target in extract_link_targets(line):
+            if pending_ref_line is not None and line_no == pending_ref_line + 1:
+                pending_ref_line = None
+                if line.strip():
+                    targets = [_extract_target_token(line)]
+                else:
+                    targets = []
+            else:
+                pending_ref_line = None
+                ref_m = REF_LINK_RE.match(line)
+                if ref_m and not ref_m.group(1).strip():
+                    pending_ref_line = line_no
+                    continue
+                targets = extract_link_targets(line)
+
+            for target in targets:
                 if target.startswith(("http://", "https://", "mailto:", "tel:")):
                     continue
                 if any(ch in target for ch in ("<", ">", "{", "}")):

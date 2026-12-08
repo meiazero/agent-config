@@ -25,7 +25,8 @@ DOUBLE_DASH_RE = re.compile(r"(?:^|\s)--(?:\s|$)")
 BOLD_SPAN_RE = re.compile(r"\*\*[^*\n]+\*\*")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 EMOJI_RE = re.compile(
-    r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF\u231A-\u23FA\u20E3\uFE0F]"
+    r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF"
+    r"\u231A\u231B\u23E9-\u23F3\u23F8-\u23FA\u20E3\uFE0F]"
 )
 CURLY_QUOTE_RE = re.compile(r"[“”‘’]")
 PLACEHOLDER_RE = re.compile(

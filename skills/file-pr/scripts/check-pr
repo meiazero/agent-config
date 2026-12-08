@@ -12,7 +12,10 @@ from pathlib import Path
 from typing import Any
 
 WRITTEN_BY_RE = re.compile(r"^— Written by (\S.*)$")
-PLACEHOLDER_MODEL_RE = re.compile(r"^(?:<[^>]+>|\[[^\]]+\]|TBD|TODO|model|unknown)$", re.IGNORECASE)
+PLACEHOLDER_MODEL_RE = re.compile(
+    r"(?:<[^>]+>|\[[^\]]+\]|\b(?:TBD|TODO|unknown)\b|^model$)",
+    re.IGNORECASE,
+)
 
 
 def validate_pr(
@@ -51,10 +54,13 @@ def validate_pr(
                 errors.append("PR 'assignees' contains an invalid entry without a login string")
         if not valid_logins:
             errors.append("PR must have at least one assignee (--assignee @me)")
-        elif expected_assignee and expected_assignee not in valid_logins:
-            errors.append(
-                f"PR assignees {valid_logins!r} do not include expected login {expected_assignee!r}"
-            )
+        elif expected_assignee is not None:
+            if not expected_assignee.strip():
+                errors.append("--assignee cannot be empty")
+            elif expected_assignee.strip() not in valid_logins:
+                errors.append(
+                    f"PR assignees {valid_logins!r} do not include expected login {expected_assignee!r}"
+                )
 
     body = data.get("body")
     if not isinstance(body, str) or not body.strip():
@@ -68,12 +74,15 @@ def validate_pr(
             )
         else:
             model_text = m.group(1).strip()
-            if PLACEHOLDER_MODEL_RE.match(model_text):
+            if PLACEHOLDER_MODEL_RE.search(model_text):
                 errors.append(f"PR footer contains placeholder model name: {model_text!r}")
-            elif expected_model and model_text != expected_model:
-                errors.append(
-                    f"PR footer model {model_text!r} does not match expected {expected_model!r}"
-                )
+            elif expected_model is not None:
+                if not expected_model.strip():
+                    errors.append("--model cannot be empty")
+                elif model_text != expected_model.strip():
+                    errors.append(
+                        f"PR footer model {model_text!r} does not match expected {expected_model!r}"
+                    )
 
     return errors
 

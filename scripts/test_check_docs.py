@@ -23,21 +23,30 @@ class CheckDocsTests(unittest.TestCase):
                 "# Title\n\n"
                 "Good [parens](foo_(bar).md#section).\n"
                 "Bad [file](missing.md).\n"
+                "Bad [apostrophe](owner's-guide.md).\n"
+                'Bad [titled](missing-title.md "Open (draft").\n'
                 "Bad [anchor](foo_(bar).md#nope).\n"
                 "`[ignored](does-not-exist.md)`\n\n"
                 "[good-ref]: foo_(bar).md#section\n"
-                "[bad-ref]: missing-ref.md\n\n"
+                "[bad-ref]: missing-ref.md\n"
+                "[multiline-ref]:\n"
+                "  missing-next-line.md\n\n"
+                "[dangling-ref]:\n"
                 "```markdown\n"
                 "[also ignored](does-not-exist.md#bad)\n"
-                "```\n",
+                "```\n"
+                "Valid after fence [ok](foo_(bar).md#section).\n",
                 encoding="utf-8",
             )
 
             errs = check_docs.check_markdown_links(root)
-            self.assertEqual(len(errs), 3, errs)
+            self.assertEqual(len(errs), 6, errs)
             self.assertTrue(any("missing.md" in e for e in errs))
+            self.assertTrue(any("owner's-guide.md" in e for e in errs))
+            self.assertTrue(any("missing-title.md" in e for e in errs))
             self.assertTrue(any("#nope" in e for e in errs))
             self.assertTrue(any("missing-ref.md" in e for e in errs))
+            self.assertTrue(any("missing-next-line.md" in e for e in errs))
 
     def test_rejects_unclosed_quotes_and_block_scalars_in_frontmatter(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -51,12 +60,26 @@ class CheckDocsTests(unittest.TestCase):
             s2 = root / "skills" / "multiline"
             s2.mkdir(parents=True)
             (s2 / "SKILL.md").write_text(
-                "---\nname: multiline\ndescription: |\n  a long block scalar\n---\n",
+                "---\nname: multiline\ndescription: |2- # comment\n  a long block scalar\n---\n",
+                encoding="utf-8",
+            )
+            s3 = root / "skills" / "escaped"
+            s3.mkdir(parents=True)
+            (s3 / "SKILL.md").write_text(
+                '---\nname: escaped\ndescription: "unclosed escape\\"\n---\n',
+                encoding="utf-8",
+            )
+            s4 = root / "skills" / "valid-comment"
+            s4.mkdir(parents=True)
+            (s4 / "SKILL.md").write_text(
+                '---\nname: valid-comment\ndescription: "Valid description" # trailing comment\n---\n',
                 encoding="utf-8",
             )
             errs = check_docs.check_skills(root)
+            self.assertEqual(len(errs), 3, errs)
             self.assertTrue(any("unclosed" in e for e in errs), errs)
             self.assertTrue(any("multiline block scalar" in e for e in errs), errs)
+            self.assertFalse(any("valid-comment" in e for e in errs), errs)
 
     def test_catches_frontmatter_name_mismatch_and_long_description(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

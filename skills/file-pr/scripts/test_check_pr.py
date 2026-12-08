@@ -49,6 +49,23 @@ class CheckPrTests(unittest.TestCase):
         self.assertTrue(any("invalid entry" in e for e in errs))
         self.assertTrue(any("placeholder" in e for e in errs))
 
+        partial_placeholder = {
+            "isDraft": False,
+            "assignees": [{"login": "meiazero"}],
+            "body": "Summary\n\n— Written by GPT-6, <model>",
+        }
+        self.assertTrue(any("placeholder" in e for e in check_pr.validate_pr(partial_placeholder)))
+
+    def test_rejects_explicit_empty_expected_flags(self) -> None:
+        data = {
+            "isDraft": False,
+            "assignees": [{"login": "meiazero"}],
+            "body": "Summary\n\n— Written by Gemini 4 Neon",
+        }
+        errs = check_pr.validate_pr(data, expected_assignee="", expected_model="")
+        self.assertTrue(any("--assignee cannot be empty" in e for e in errs))
+        self.assertTrue(any("--model cannot be empty" in e for e in errs))
+
     def test_checks_expected_assignee_and_model(self) -> None:
         data = {
             "isDraft": False,
