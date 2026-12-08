@@ -16,6 +16,20 @@ SPEC.loader.exec_module(tells)
 
 
 class TellsTests(unittest.TestCase):
+    def test_scans_prose_between_leading_horizontal_rules(self) -> None:
+        prose = "Vibrant tapestry intro — here.\n"
+        sample = "---\n\n" + prose + "\n---\n\nBody line.\n"
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT_PATH), "--check"],
+            input=sample,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("<stdin>:3:§8:", result.stdout)
+        self.assertIn("<stdin>:3:§15:", result.stdout)
+
     def test_skips_frontmatter_nested_fences_and_numeric_en_dash(self) -> None:
         sample = (
             "---\n"

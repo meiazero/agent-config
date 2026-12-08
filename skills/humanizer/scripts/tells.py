@@ -63,11 +63,16 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
     fence_len = 0
     start_idx = 0
 
-    # Skip YAML frontmatter at top of file.
+    # Markdown rules also use ---; only skip blocks that start with a metadata key.
     if lines and lines[0].strip() == "---":
         for idx in range(1, len(lines)):
             if lines[idx].strip() == "---":
-                start_idx = idx + 1
+                first_content = next(
+                    (line for line in lines[1:idx] if line.strip() and not line.lstrip().startswith("#")),
+                    "",
+                )
+                if re.match(r"^[A-Za-z_][\w-]*:(?:\s|$)", first_content):
+                    start_idx = idx + 1
                 break
 
     for line_no in range(start_idx + 1, len(lines) + 1):
