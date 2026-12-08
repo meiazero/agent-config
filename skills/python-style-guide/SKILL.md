@@ -5,7 +5,7 @@ description: Write idiomatic Python. Use when the user asks to write, review, or
 
 # Python Style Guide
 
-Apply these rules whenever you write, review, or refactor Python. Follow [PEP 8](https://peps.python.org/pep-0008/) when sensible, and let the Zen of Python ([PEP 20](https://peps.python.org/pep-0020/)) settle ties: *explicit beats implicit, readability counts.* Ruff enforces the mechanical idioms (truthiness over `== True`, comprehensions, f-strings, `pathlib`); these rules cover what a linter cannot decide.
+Follow [PEP 8](https://peps.python.org/pep-0008/) sensibly, using [PEP 20](https://peps.python.org/pep-0020/) as tiebreaker: *explicit beats implicit, readability counts.* Ruff handles mechanical idioms (truthiness over `== True`, comprehensions, f-strings, `pathlib`); these rules cover what a linter cannot decide.
 
 ## Naming
 
@@ -46,26 +46,26 @@ def load(paths: list[Path]) -> dict[str, int]:
 
 ## Imports
 
-- Prefer whole modules over individual symbols for your own packages: `import canteen.sessions`, then `canteen.sessions.get_session(...)`. This avoids circular imports and keeps each name's origin clear. Exceptions: names imported by convention (`from pathlib import Path`, `from dataclasses import dataclass`, `from typing import ...`), and third-party libraries whose docs say to import symbols.
-- Put all imports at the top, in three groups separated by a blank line: standard library, then third-party, then local source tree.
+- Prefer whole-module imports for your own packages (`import canteen.sessions`, then `canteen.sessions.get_session(...)`) to prevent circular imports and keep symbol origins clear. Exceptions: conventional imports (`from pathlib import Path`, `from dataclasses import dataclass`, `from typing import ...`) and third-party libraries whose docs import symbols directly.
+- Place all imports at the top in three blank-line-separated groups: stdlib, third-party, local.
 
 ## Resources
 
-Use `with` for files and any resource that needs cleanup, so it closes even if an error is raised. Pass the encoding: `with Path("data.txt").open(encoding="utf-8") as f:`.
+Open files and managed resources with `with` so cleanup runs even on errors, specifying encoding explicitly: `with Path("data.txt").open(encoding="utf-8") as f:`.
 
 ## Comments and docstrings
 
-Prefer readable code and small, well-named functions over comments. A comment or docstring says only the why, in at most 3 sentences; one that restates the code gets deleted. Delete commented-out code: version control remembers it.
+Prefer clear code and small, well-named functions over comments. Comments and docstrings explain only the *why* in at most 3 sentences; delete restatements and commented-out code (git keeps history).
 
-When a docstring is warranted, follow [PEP 257](https://peps.python.org/pep-0257/): an imperative summary line ("Return", not "Returns"). Never restate types the signature already carries (no `:param x: an int` or `:rtype:`).
+Follow [PEP 257](https://peps.python.org/pep-0257/) for docstrings: imperative summary ("Return", not "Returns") without repeating signature types (no `:param x: an int` or `:rtype:`).
 
 ## Tests
 
-Non-trivial logic ships one runnable check: a small `test_*.py` with plain `pytest` functions, or an `assert` in a `__main__` block. Keep tests isolated from real databases and networks. Give tests long, descriptive names; they replace docstrings. Add tests the user did not ask for only as a suggestion.
+Ship one runnable check for non-trivial logic: a small `test_*.py` with plain `pytest` functions or an `assert` in `__main__`. Isolate tests from real databases and networks, and use descriptive test names instead of docstrings. Suggest unrequested tests rather than adding them unasked.
 
 ## Formatting and tooling
 
-Do not hand-format: `ruff format` and `ruff check --fix` are the style source of truth. Use the repo's configured line length; use parentheses for continuations, not backslashes. To set up or tighten Ruff, use the `strict-lint` skill instead of writing a config here.
+Let `ruff format` and `ruff check --fix` own formatting. Follow the repo's line length and wrap lines with parentheses, never backslashes. Use `strict-lint` to configure or tighten Ruff.
 
 ## Source
 

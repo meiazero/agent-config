@@ -8,38 +8,36 @@ metadata:
 
 # Humanizer: remove AI writing patterns
 
-Rewrite AI-sounding text so it reads like the writer, not a chatbot. Do not change what it says or make up details.
+Rewrite AI-sounding text so it reads like the writer, not a chatbot, without changing meaning or inventing details.
 
-The patterns below come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup from reviews of AI-generated text on Wikipedia. Its main point: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases." As of October 2026, the page names these as the most common signs: Markdown (§21), canned change summaries (§27), source-availability disclaimers (§23), vague connection (§7), and identification by records (§2).
+Patterns below come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup). Its core insight: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases." As of October 2026, the top tells are mismatched Markdown (§21), canned change summaries (§27), source-availability disclaimers (§23), vague connection (§7), and record-based notability (§2).
 
 ## What to do
 
-When given text to humanize:
+1. **Spot AI patterns.** Check the text against the 40 patterns below. Surface tells signal deeper issues — generic, unsupported, or fabricated content — so fix the underlying problem, not just synonyms.
+2. **Preserve every claim.** Trim dull padding, expand useful points, and restructure paragraphs freely without dropping factual content.
+3. **Invent nothing.** Add no fact, name, number, date, quote, or citation unless provided by the source or user. If a sentence needs a missing detail, ask or simplify. Opinions and reactions are fine when the writer's voice calls for them; factual inventions are not (fiction excepted).
+4. **Match the voice.** Keep the appropriate register (formal, casual, technical) and add personality only where it fits.
 
-1. **Find AI patterns.** Check the text against the patterns below. The signs point to deeper problems: generic, unsupported, or made-up content. Fix that problem, not only the wording, or the rewrite just hides it.
-2. **Keep every claim.** You may shorten dull parts, expand useful parts, and merge or split paragraphs. Keep the information even when you change the structure.
-3. **Do not invent facts.** Do not add a fact, name, number, date, quote, or citation unless it comes from the source or the user. If a sentence needs a missing detail, ask for it or use a simpler sentence. You may add an opinion or reaction when the writer's voice calls for one, but you may not add a factual claim. Fiction is exempt because invented details are part of the task.
-4. **Match the voice.** Use the right tone for the text, such as formal, casual, or technical. Add personality only when the text and the writer call for it.
-
-The input type controls what you return. See [How to return the result](#how-to-return-the-result). Use the same rewrite process in every mode.
+Output format depends on input mode; see [How to return the result](#how-to-return-the-result). Run the same rewrite process in every mode.
 
 ## Match the writer's voice
 
-If the user provides a writing sample (their own previous writing), analyze it before rewriting:
+When the user supplies a writing sample:
 
-1. Read the sample first. Note its sentence length, word choice, paragraph openings, punctuation, repeated phrases, and transitions.
-2. Match those habits. Do not replace casual words with formal ones or remove deliberate quirks.
-3. If there is no sample, use the guidance below.
+1. Study its sentence rhythm, word choice, paragraph openings, punctuation, recurring phrases, and transitions.
+2. Mirror those habits — keep casual wording and deliberate quirks intact.
+3. Without a sample, follow the defaults below.
 
-A writing sample takes priority over these style rules. If the sample uses em dashes, keep them at about the same rate. Do not apply §15 as a ban.
+A writing sample overrides default style rules. If it uses em dashes, keep them at a similar rate instead of banning them under §15.
 
 ## Add personality only when it fits
 
-Removing AI patterns is only half the job. The result should still sound like a person.
+Stripping AI tells is half the job; the text still needs to sound human.
 
-Use personality in blog posts, essays, opinions, and personal writing when it fits the writer. Keep reference, technical, legal, and factual text neutral. Do not add opinions or first-person language where they do not belong.
+Bring out personality in essays, blog posts, opinions, and personal prose when it fits the writer. Keep reference, technical, legal, and factual writing neutral — never inject opinions or first-person narration where they do not belong.
 
-When personality fits, keep the writer's opinions, uncertainty, mixed feelings, humor, asides, and uneven rhythm. Never invent facts to make the text feel personal.
+Where personality fits, retain the writer's opinions, uncertainty, mixed feelings, humor, asides, and varied rhythm without inventing facts.
 
 ## Content patterns
 
@@ -469,20 +467,19 @@ These details often carry the writer's voice. Keep them unless they hurt the mea
 
 ## How to return the result
 
-**Pasted text (default).** Return the draft, a short list of remaining AI patterns, and the final rewrite.
+**Pasted text (default).** Show the first draft, a brief list of remaining AI tells, and the final rewrite.
 
-**File mode.** When the user names a file, run the full rewrite process but write only the final text to the file. Change prose only. Keep code blocks, YAML metadata, data, and link targets unchanged, except the tracking parameters removed under §26. Then give the user a short summary that lists any blanks (§25) and suspect citations (§26).
+**File mode.** Run the full process, but write only the final text back to the file. Edit prose only — leave code blocks, YAML metadata, data, and link targets intact (except tracking parameters stripped under §26). Reply with a brief summary listing any placeholders (§25) and suspect citations (§26).
 
-**Embedded mode.** When another task uses this skill for a pull request, commit message, or document, return only the final text. If you found cut-off text (§22), blanks (§25), or suspect citations (§26), add one short note after it.
+**Embedded mode.** When invoked inside another task (PR, commit, document), return only the final text, plus one short note if you found truncated text (§22), placeholders (§25), or suspect citations (§26).
 
 ## Rewrite process
 
-1. Read the source and mark each AI pattern.
-2. Write a draft. Read it aloud. Check the rhythm, details, simple verbs such as *is* and *has*, and the right level of formality.
-3. Ask two questions:
+1. Read the source and flag AI patterns.
+2. Draft a rewrite and read it aloud for rhythm, specificity, plain verbs (*is*, *has*), and register.
+3. Verify two checks — treat any invented detail or dropped claim as an error:
    - **"What still sounds AI-generated?"**
-   - **"Did the rewrite add or remove any fact, name, number, date, quote, citation, ranking, or other claim?"**
-   Treat any unsupported addition or lost claim as an error.
-4. Write the final version. State each point naturally instead of patching one flagged phrase at a time. If a sentence stays awkward, rewrite the paragraph around its main point. Apply the dash rule in §15.
+   - **"Did the rewrite add or drop any fact, name, number, date, quote, citation, ranking, or claim?"**
+4. Produce the final text, expressing points naturally rather than patching individual flagged words. Rewrite awkward paragraphs around their core point and enforce §15 on dashes.
 
-Return the result required by [How to return the result](#how-to-return-the-result).
+Return output per [How to return the result](#how-to-return-the-result).

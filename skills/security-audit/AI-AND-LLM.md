@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when a language model participates in a trust-sensitive decision: chatbots and assistants, RAG pipelines, persistent agent memory, agent/tool-calling loops, MCP servers and clients, code that builds prompts from untrusted input, or code that consumes model output and acts on it. The important data flow is *untrusted content → model or memory → capability, authority, or sink*.
+Use this file when a language model participates in trust-sensitive decisions: chatbots, RAG pipelines, persistent agent memory, tool-calling loops, MCP servers/clients, prompt assembly from untrusted input, or code acting on model output. Focus on the flow *untrusted content → model or memory → capability, authority, or sink*.
 
-Use this alongside `ATTACK-CLASSES.md`, not instead of it. Transport, access control, query construction, filesystem use, and output rendering remain ordinary trust boundaries. This file covers the model-specific delegation layer. Split large targets by retrieval, memory, tool dispatch, MCP, and output handling.
+Pair with `ATTACK-CLASSES.md`, never replace it — transport, access control, queries, filesystems, and rendering remain standard boundaries. Split large targets across retrieval, memory, tool dispatch, MCP, and output handling.
 
 ## Core discipline (include in every agent prompt for this domain)
 

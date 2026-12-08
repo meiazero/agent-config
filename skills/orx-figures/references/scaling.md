@@ -54,7 +54,7 @@ measurement where there is none.
 | Tick labels reading `10^8`, `10^9` | Powers of ten are right for the grid; label them `100M`, `1B` (`si_ticks`) |
 | Fit line drawn but residuals hidden | Add a residual strip under the main panel — curvature there means the form is wrong |
 | Points shown without which were fit | Fitted points filled, excluded points hollow, and say so in the caption |
-| Both axes log but only one labelled as such | Log axes are conventional here; still name the units |
+| Both axes log but only one labeled as such | Log axes are conventional here; still name the units |
 | `α` in the caption only | Print the fitted equation in the panel — it is the result |
 | Different model families in one color | One marker shape per family; the law may differ between them |
 

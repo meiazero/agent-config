@@ -1,6 +1,6 @@
 # Plan Template
 
-Every plan written by `review-animations` (Improve) follows this structure. The executor may be a less capable model with zero context and zero taste — the plan must contain everything, exactly. No references to "the audit above" or "the easing we discussed."
+Every plan written by `review-animations` (Improve) follows this template. Assume the executor has zero prior context and no design intuition — inline every exact value, path, and snippet instead of referencing "the audit above."
 
 ```markdown
 # NNN — <Short imperative title>

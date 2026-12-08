@@ -2,17 +2,17 @@
 
 [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
 
-Humanizer rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. Because it is just Markdown, it works with any agent that supports skills.
+Humanizer rewrites AI-sounding prose so it reads like a human wrote it, without altering meaning. Written in plain Markdown, it works with any agent that supports skills.
 
 ## How it works
 
-Humanizer uses 40 patterns from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. It makes a first pass without treating the original structure as fixed. Then it checks the draft against those patterns and the original claims before rewriting whatever still needs work.
+Humanizer checks text against 40 patterns from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup). It drafts freely without locking into the original structure, audits the draft against the patterns and original claims, and polishes whatever still reads artificially.
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-It does not make things up. A name, number, date, quote, citation, or other factual detail must come from the source or the writer. For personal writing, Humanizer keeps the writer's style. Technical and reference prose stays neutral and plain. If you provide a writing sample, Humanizer follows that sample instead of its default style rules.
+Nothing gets invented: every name, number, date, quote, and citation must come from the source or the writer. Personal pieces retain the writer's voice; technical and reference prose stays plain and neutral. Supply a writing sample and Humanizer matches it instead of default rules.
 
-When you paste text, Humanizer shows its work before giving you the final version. You see the first rewrite and a short critique of anything that still sounds artificial. Point it at a file and it changes only the prose, leaving code, data, frontmatter, and link targets alone.
+On pasted text, Humanizer shows its first pass, a short critique of remaining tells, and the final rewrite. On files, it rewrites only prose, leaving code, data, frontmatter, and link targets untouched.
 
 ## Usage
 

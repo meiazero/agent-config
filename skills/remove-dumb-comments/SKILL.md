@@ -39,7 +39,7 @@ When unsure, keep it. Flag only pure restatements.
 7. Remove only the approved comments.
 8. Run the project's lint and typecheck; fix anything the changes broke.
 
-Delegate the read-only search to a fast, low-reasoning subagent when one is available: request at most the limit, each with exact path, line, comment text, and one to three adjacent code lines. Otherwise search directly.
+Delegate the read-only search to a fast, low-reasoning subagent when available, requesting at most the limit with exact path, line, comment text, and 1–3 surrounding lines. Otherwise search directly.
 
 ## Comment Age
 

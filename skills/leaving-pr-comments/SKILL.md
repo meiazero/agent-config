@@ -5,8 +5,7 @@ description: Format and post GitHub PR comments on the user's behalf. Use before
 
 # Leaving PR Comments
 
-Prefix every agent-authored comment left on the user's behalf with this GitHub
-note callout:
+Prefix every agent-authored comment posted on the user's behalf with this GitHub note callout:
 
 ```md
 > [!NOTE]
@@ -15,37 +14,21 @@ note callout:
 Actual comment starts here.
 ```
 
-Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login.
+Use the verified public name of the authoring model (or the harness name if unavailable — never guess) and the user's name or GitHub login.
 
-If the harness does not expose a model name, use the harness name. Do not guess.
+Before posting, inspect the comment, quotes, and attachments for secrets or private details.
 
-Before posting, check the entire comment, including quoted text and
-attachments, for secrets and private details.
+Keep attribution inside the callout and the reply outside it. Start the attribution line with `🤖`. Never add horizontal rules, Setext underlines, headings, signature footers, or duplicate attributions.
 
-Keep the attribution inside the note and the actual reply outside it. The
-context line must start with the robot emoji. Do not add a horizontal rule,
-Setext underline, heading, signature footer, or a second attribution.
+Apply this format to top-level PR comments, inline review comments, replies to reviewers or bots, and resolution notes. Skip it on PR descriptions, commit messages, or text the user asked to post verbatim without attribution.
 
-Apply this format to top-level PR comments, inline review comments, replies to
-bots or reviewers, and written explanations used before resolving or
-dismissing feedback. Do not add it to PR descriptions, commit messages, or text
-the user explicitly asked to post verbatim without attribution.
-
-Write the comment itself in English and in a direct style:
+Write directly in English:
 
 - Lead with the conclusion.
 - Cite the relevant code, behavior, check, or reproduction.
-- Keep it concise and avoid filler, canned thanks, or status narration.
-- Distinguish verified facts from judgment.
+- Skip filler, canned thanks, and status narration.
+- Separate verified facts from judgment.
 
-To show a screenshot or recording, post with
-`gh pr comment <n> --body-file comment.md --attach './shot.webp#Alt text'`,
-after converting images to WebP and videos to VP9 WebM as the `file-pr` skill
-describes.
-gh uploads the file and rewrites a matching `![alt](./shot.webp)` reference in
-the body. Inline review comments and `gh pr review` do not support `--attach`.
+To attach screenshots or recordings, convert images to WebP and videos to VP9 WebM (per `file-pr`), then run `gh pr comment <n> --body-file comment.md --attach './shot.webp#Alt text'`. `gh` uploads the file and rewrites matching `![alt](./shot.webp)` references. (`--attach` is unavailable on inline comments and `gh pr review`.)
 
-Preview the final Markdown before posting so quoting and blank lines render as
-shown. After posting, verify that GitHub returned the comment or review URL.
-Resolve a review thread only after its response was posted successfully.
+Preview the Markdown before posting to check quoting and spacing, verify GitHub returns a comment or review URL, and resolve review threads only after the reply succeeds.

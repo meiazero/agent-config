@@ -2,9 +2,9 @@
 
 ### Phase 1: Map the source and plan coverage
 
-The parent initializes `run-metadata.json`, applies the strict pre-reconnaissance budget gate in `SKILL.md`, then creates agent scratch roots and the shared ledger before hunting. If the gate fails, record the incomplete status in metadata and launch no reconnaissance agent. Reconnaissance reads the target and locally available build/configuration state only. It does not contact deployed endpoints, external identity providers, registries, brokers, cloud APIs, or other shared services.
+The parent initializes `run-metadata.json`, enforces the pre-reconnaissance budget gate from `SKILL.md`, and creates agent scratch roots and the shared ledger before hunting. If the gate fails, record incomplete status in metadata and launch zero agents. Reconnaissance reads only the target repo and local build/config state — never contacting deployed endpoints, external IdPs, registries, brokers, cloud APIs, or shared services.
 
-Launch several `research` agents in parallel. They return structured facts to the parent and do not write files.
+Run four `research` agents in parallel; they return structured facts to the parent without writing files.
 
 **Agent 1a: Product, stack, and local operation**
 
@@ -85,7 +85,7 @@ The parent synthesizes `<output-dir>/architecture.md`, with a hard cap of about 
 
 Keep the assignment-level ordinary block, selected companion blocks, and excluded blocks with reasons in each ledger unit, not in `architecture.md`. This keeps the architecture cap valid for large runs and makes the exact hunter prompt map machine-checkable.
 
-Do not select a companion file merely because the language or dependency name appears. Select it because reconnaissance found the trust-sensitive boundary described by its `When to use this file` section. Do not exclude a visible boundary just because another agent will review a related class.
+Select a companion file only when reconnaissance finds the trust-sensitive boundary described in its `When to use this file` section — never merely because a language or dependency name appears. Never exclude a visible boundary just because another agent covers a related class.
 
 ## Deterministic coverage ledger
 

@@ -5,7 +5,7 @@
 ## Hierarchy and restraint
 
 ### One thing wins the first glance
-**Check:** what do you see first, and is it the most important thing? **Why:** if everything shouts, nothing is heard. **Typical fix:** calm the secondary elements (lighter weight, muted colour, smaller), rather than enlarging the primary one.
+**Check:** what do you see first, and is it the most important element? **Why:** when everything shouts, nothing stands out. **Typical fix:** quiet secondary elements (lighter weight, muted color, smaller size) rather than enlarging the primary one.
 
 ### At most one primary action
 **Check:** count the buttons styled as primary. **Why:** two primaries means the screen didn't decide what's next. **Typical fix:** keep the real next step primary and make the others secondary or text buttons; merge duplicates ("Save" and "Save changes").
@@ -30,7 +30,7 @@
 ## Stability (no layout shift)
 
 ### Loading keeps the size
-**Check:** does a button, field or card change width or height while it loads? **Why:** things jump under the cursor and people click the wrong thing. **Typical fix:** keep the label in the layout but invisible, with a spinner centred on top.
+**Check:** does a button, field, or card change width or height while loading? **Why:** shifting controls make users misclick. **Typical fix:** keep the label in flow but invisible, with a centered spinner on top.
 
 ### Label swaps keep the size
 **Check:** Copy → Copied, Follow → Following. **Why:** same as above. **Typical fix:** size the element to its longest label.
@@ -58,16 +58,16 @@
 ### Native controls where they exist
 **Check:** custom context menus, pickers or scrollbars imitating the OS. **Why:** native ones work everywhere, with accessibility and shortcuts built in. **Typical fix:** use the platform's own.
 
-## Contrast and colour
+## Contrast and color
 
-### Small text is readable on its ground
-**Check:** text and status dots on tinted, grey or coloured grounds. **Why:** small text needs about 4.5:1, and tinted grounds eat contrast. **Typical fix:** darker text, or move the text onto the plain surface.
+### Small text is readable on its background
+**Check:** text and status dots on tinted, gray, or colored backgrounds. **Why:** small text needs ~4.5:1 contrast, and tinted surfaces reduce contrast. **Typical fix:** darken text or place it on a plain background.
 
-### The active item stands out from its container
-**Check:** selected tabs or segments on a grey track. **Why:** if active and track are close, nobody knows what's selected. **Typical fix:** a darker track or a white active fill with a border.
+### Active item stands out from its container
+**Check:** selected tabs or segments on a gray track. **Why:** low contrast hides selection state. **Typical fix:** darken the track or use a bordered white active fill.
 
-### One strong colour moment
-**Check:** count the saturated colours on the screen. **Why:** five accents compete; one draws the eye where you want it. **Typical fix:** neutralise the decorative ones; keep colour for status and the primary action.
+### One strong color accent
+**Check:** count saturated colors on screen. **Why:** competing accents dilute hierarchy. **Typical fix:** neutralize decorative colors; reserve color for status and the primary action.
 
 ## Text
 
@@ -92,7 +92,7 @@
 **Check:** a top banner about one item. **Why:** it shouts at everyone about one row. **Typical fix:** move the message inline, onto that item.
 
 ### Toasts match the system
-**Check:** toasts with their own colours, sizes or positions. **Why:** a toast is the system's voice; a one-off one looks like an error. **Typical fix:** the system's toast piece, in its usual position.
+**Check:** toasts with one-off colors, sizes, or positions. **Why:** toasts represent the system's voice; custom ones look broken. **Typical fix:** use the system toast component in its standard slot.
 
 ### Actions in lists are real buttons
 **Check:** bare text acting as an action inside rows and tables. **Why:** nobody can tell it's clickable. **Typical fix:** small secondary buttons.
@@ -108,4 +108,4 @@ These are the quick checks. For a full motion review, use `review-animations`.
 **Check:** menus and dialogs that close as slowly as they open. **Why:** people are waiting when they dismiss. **Typical fix:** close in roughly two thirds of the opening time.
 
 ### Respects reduced motion
-**Check:** behaviour with the OS "reduce motion" setting. **Why:** for some people motion causes nausea. **Typical fix:** turn animations off or down under that setting.
+**Check:** behavior with OS "reduce motion" enabled. **Why:** motion can trigger nausea. **Typical fix:** disable or soften motion under `prefers-reduced-motion: reduce`.

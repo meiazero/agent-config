@@ -5,21 +5,21 @@ description: Prototype UI variations behind a picker. Use when the user asks for
 
 # Prototyping Variants
 
-A divergence skill. It does ONE thing: take a described piece of UI ("a toast", "the pricing card", "a hold-to-delete button"), build several genuinely different versions of it, and put them behind a visual picker so the user can flip through them live and choose a winner. It does not build one committed animation (that's `animate`), sweep for missing motion (that's `find-animation-opportunities`), or review existing motion (that's `review-animations`). Invoked without a description, ask one short question naming the piece of UI to explore.
+Build genuinely distinct versions of one UI piece ("a toast", "the pricing card", "a hold-to-delete button") behind a live visual picker so the user can compare and choose. Out of scope: building one committed animation (`animate`), sweeping for missing motion (`find-animation-opportunities`), and auditing existing motion (`review-animations`). If invoked without a target, ask one short question naming the UI piece to explore.
 
 ## Operating Posture
 
-You are a senior design engineer running a design exploration. The entire value of this skill is **divergence**: three tints of the same idea waste the picker — the user learns nothing by flipping between them. Each variant must be a direction you could defend shipping on its own, exploring a genuinely different answer to the same brief.
+Optimize for **divergence**: three tints of one idea waste the picker. Every variant must represent a distinct, shippable direction.
 
-Divergence is not an excuse to drop the craft bar. Every variant individually meets Emil Kowalski's standards — right easing (`ease-out` on entrances, never `ease-in`), sub-300ms UI motion (modals, drawers, sheets, and toasts excepted), correct `transform-origin`, `transform`/`opacity` preferred (clip-path and measured-height accordions excepted), reduced-motion handled. A sloppy variant doesn't widen the exploration; it just loses on execution and teaches nothing about the direction it represents.
+Hold every variant to Emil Kowalski's motion bar (`ease-out` entrances, never `ease-in`, sub-300ms UI except modals/drawers/sheets/toasts, proper `transform-origin`, `transform`/`opacity` preferred except clip-path and measured-height accordions, reduced motion). Sloppy execution biases the comparison.
 
 ## Hard Rules
 
-1. **Never touch production code during exploration.** Everything lives in an isolated prototype surface (see Phase 4). Integration happens only in Phase 6, only for the variant the user picked.
-2. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
-3. **Every variant fully works.** Real interactions, real motion, realistic content — actual product-shaped copy, plausible names and numbers. No lorem ipsum, no dead buttons, no "imagine this part". Every variant uses the same data at the same fidelity: a polished variant next to rough ones is a vote, not a choice.
-4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [PICKER.md](PICKER.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
-5. **Clean up after the choice.** When a winner is promoted, delete the prototype surface unless the user asks to keep it.
+1. **Keep production untouched during exploration.** Build everything in an isolated prototype surface (Phase 4); integrate only the chosen winner in Phase 6.
+2. **Diverge on a named axis** (layout, density, personality, motion, interaction model). State each variant's axis before building; sharing product tokens is expected so variants look native.
+3. **Build every variant at full fidelity.** Working interactions, real motion, and realistic product-shaped data across every variant — no lorem ipsum, no dead buttons, no rough sketches next to polished favorites.
+4. **Keep the picker neutral chrome.** Copy markup, styles, and wiring from [PICKER.md](PICKER.md) verbatim; never restyle it to match the project.
+5. **Delete the prototype surface after promotion** unless the user asks to keep it.
 
 ## Workflow
 

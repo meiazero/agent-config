@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the repository defines cloud identity, infrastructure, containers, Kubernetes, service mesh, serverless functions, edge workers, ingress, object storage, managed services, or environment-specific configuration. This domain asks whether deployed components receive the intended identity, isolation, network reachability, secrets, and policy. Source often expresses intent rather than live fact, so separate source-confirmed defects from deployment validation needs.
+Use this file when the repo defines cloud identity, IaC, containers, Kubernetes, service mesh, serverless/edge workloads, ingress, object storage, managed services, or environment configs. Verify that deployed components receive the intended identity, isolation, network reachability, secrets, and policy, separating source-confirmed defects from `needs_validation` deployment facts.
 
-Use `SUPPLY-CHAIN-AND-RELEASE.md` for build and promotion trust, `WEB-PROTOCOL-AND-AUTH.md` for HTTP proxy semantics, and `DATA-ISOLATION-AND-LIFECYCLE.md` for data-store tenant scope.
+Pair with `SUPPLY-CHAIN-AND-RELEASE.md` (build/promotion trust), `WEB-PROTOCOL-AND-AUTH.md` (HTTP proxy semantics), and `DATA-ISOLATION-AND-LIFECYCLE.md` (data-store tenant scoping).
 
 ## Core discipline (include in every agent prompt for this domain)
 

@@ -1,8 +1,8 @@
 # The Picker
 
-The picker's appearance is **not a design decision** — it is this spec. Copy the markup, CSS, and wiring below verbatim; the only values that change per run are the variant names and count. It stays identical across every project so it always reads as harness chrome, never as part of the design being judged. Do not restyle it with the project's tokens, fonts, or colors.
+The picker is fixed harness chrome, never a design variable. Copy its markup, CSS, and wiring verbatim — change only variant names and count. Never restyle it with project tokens, fonts, or colors.
 
-It is a floating dark pill, bottom-center. Dark glass works on top of any page — light or dark — which is why it is not theme-aware.
+It floats bottom-center as a dark glass pill so it reads cleanly over both light and dark pages without theme switching.
 
 ## Markup
 

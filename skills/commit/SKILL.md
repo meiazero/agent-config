@@ -19,19 +19,19 @@ Arguments combine in any order, in English or Portuguese:
 
 ## Workflow
 
-1. **Sync check.** `git fetch --quiet`, then `git rev-list --left-right --count HEAD...@{u}`. Behind origin: stop before committing, say how many commits, and ask whether to `git pull --rebase`. No upstream: skip.
-2. **Read the change.** `git status --short`, `git diff`, `git diff --staged`. Leave out secrets, local env files, and build artifacts, and say which.
-3. **Group and stage.** One logical change per commit: `all` over three concerns is three commits. Stage each with `git add <files>`, never `git add -A` or `git add .`.
-4. **Commit.** The git hooks run the checks, so do not run tests, lint, or format by hand first.
-5. **Push**, only when asked. `git push`, or `git push -u origin <branch>` with no upstream.
+1. **Sync check.** Run `git fetch --quiet` and `git rev-list --left-right --count HEAD...@{u}`. If behind origin, stop, report how many commits behind, and ask whether to run `git pull --rebase`. Skip if there is no upstream.
+2. **Inspect changes.** Run `git status --short`, `git diff`, and `git diff --staged`. Exclude secrets, local env files, and build artifacts, and list what was excluded.
+3. **Group and stage.** One logical change per commit: `all` across three concerns produces three commits. Stage explicitly with `git add <files>`; never use `git add -A` or `git add .`.
+4. **Commit.** Let git hooks run checks; do not run tests, lint, or formatting manually first.
+5. **Push** (only when asked). Run `git push`, or `git push -u origin <branch>` if no upstream is set.
 
-Report each commit as `<hash> <subject>` with the undo: `git reset --soft HEAD~<n>` before a push, `git revert --no-edit <hash>` after (`<first>^..<last>` for several).
+Report each commit as `<hash> <subject>` with its undo command: `git reset --soft HEAD~<n>` before pushing, or `git revert --no-edit <hash>` after (`<first>^..<last>` for multiple commits).
 
 ## Hooks
 
-- **`mise.toml` in the repo:** run `mise exec -- git commit` and `mise exec -- git push`. The hooks call `pnpm` or `node`, which are not on a non-interactive shell's PATH, so a plain `git commit` exits 127.
-- **A hook rewrote files** (formatter, `--fix`) and the commit failed: `git add` the same files and retry once.
-- **A hook reports real errors:** stop and report `file:line` and the cause. Do not fix them unasked. Never `--no-verify` unless I ask.
+- **`mise.toml` present:** run `mise exec -- git commit` and `mise exec -- git push`. Non-interactive shells lack `pnpm`/`node` on `PATH`, so plain `git commit` exits 127.
+- **Hook rewrote files** (formatter or `--fix`) and aborted the commit: re-stage the same files with `git add` and retry once.
+- **Hook reports real errors:** stop and report `file:line` and cause. Do not fix unasked. Never use `--no-verify` unless asked.
 
 ## Branch
 
@@ -46,7 +46,7 @@ Commit on the current branch, `main`/`master` included. Create a branch only whe
 **Types:** `feat`, `fix`, `refactor`, `test`, `chore`, `docs`
 **Scope:** optional, the module or area (`feat(auth): add token refresh`). `!` marks a breaking change.
 
-Subject only by default. Add a body when the subject cannot carry the why: a breaking change, a non-obvious fix, an architectural change. The body says why, not what, wrapped at 72 columns.
+Subject only by default. Add a body only when the subject cannot carry the *why* (breaking change, non-obvious fix, architectural shift). Explain why, not what, wrapped at 72 columns.
 
 ```bash
 git commit -m "refactor(preflight)!: split the checklist into a package

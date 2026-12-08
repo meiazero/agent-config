@@ -6,40 +6,40 @@ argument-hint: "[file, or all instruction files in the repo]"
 
 # Agent Instructions Audit
 
-An instruction file earns a line only when the model would make a concrete mistake without it. Every other line costs attention on every task, and a long file gets partly ignored. Report first, change nothing, and apply only the approved actions.
+An instruction file earns a line only when a fresh agent would make a concrete mistake without it. Every extra line steals attention on every task, and bloated files get ignored. Report first, change nothing, and apply only approved actions.
 
 ## 1. Find the files
 
-Look for `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/`, and nested copies in subfolders. Note which agent loads which file, and from where. Audit global files only when the user names them.
+Check `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/`, and nested copies in subfolders. Note which agent loads each file and from where. Audit global files only when asked.
 
 ## 2. Flag each line
 
 | Flag | Meaning | How to check |
 | --- | --- | --- |
-| Default | The model does it anyway, like "write clean code" | Ask whether a fresh agent would get it wrong without the line |
-| Enforced | A linter, formatter, hook, or CI already enforces it | Find the config that does. Keep the command that runs the check locally |
-| Discoverable | Reading the repo shows it quickly and reliably, like a folder listing or the scripts in `package.json` | Keep it if finding it is slow or easy to get wrong. Always keep pointers to decision registries such as `docs/specs/project/decisions.md` |
-| Stale | A path, command, or name that no longer exists | `ls`, `grep`, or the command's `--help` |
-| Conflict | Contradicts another line or another file | Quote both lines |
-| Vague | Can't be checked, like "be careful with auth" | Rewrite it as a concrete rule, or cut it |
-| Misplaced | Long reference that only some tasks need | Move it to a doc or a skill, and leave a one-line pointer |
+| Default | The model already does this (e.g., "write clean code") | Ask if a fresh agent would get it wrong without the line |
+| Enforced | A linter, formatter, hook, or CI already enforces it | Locate the enforcing config; keep only the command to run the check locally |
+| Discoverable | Quickly visible from the repo (folder layout, `package.json` scripts) | Keep if slow or error-prone to find; always keep pointers to decision registries like `docs/specs/project/decisions.md` |
+| Stale | Path, command, or name that no longer exists | Check with `ls`, `grep`, or `--help` |
+| Conflict | Contradicts another line or file | Quote both lines |
+| Vague | Unverifiable (e.g., "be careful with auth") | Rewrite as a concrete rule or cut |
+| Misplaced | Long reference needed only for specific tasks | Move to a doc or skill and leave a one-line pointer |
 
 ## 3. Find what is missing
 
-Propose a new line only with evidence that its absence caused a mistake:
+Propose a new line only when evidence shows its absence caused a mistake:
 
-- a revert or a fix commit in `git log`;
+- a revert or fix commit in `git log`;
 - a correction the user repeated;
-- a decision registry, such as `docs/specs/project/decisions.md`, that no instruction file points to;
-- domain knowledge the model can't infer from the code.
+- a decision registry (such as `docs/specs/project/decisions.md`) with no pointer in any instruction file;
+- domain knowledge not inferable from the code.
 
 ## 4. Report
 
 | # | File:line | Flag | Evidence | Action |
 | --- | --- | --- | --- | --- |
 
-- `Action` is `Delete`, `Rewrite`, `Move`, or `Add`. Leave unchanged lines out of the table, and end with `Kept: <n> lines`.
-- Report the line count of each file.
-- Rank the rows by how much attention they save.
+- `Action` is `Delete`, `Rewrite`, `Move`, or `Add`. Omit unchanged lines and end with `Kept: <n> lines`.
+- Report each file's line count.
+- Rank rows by attention saved.
 
-When two files repeat the same content, propose one canonical file, with the others as a symlink to it or importing it with the agent's own syntax, such as `@AGENTS.md`. Agents don't load plain Markdown links. Propose it only after checking that each agent that reads those files follows that symlink or import. When you can't verify it, keep the essential rule in each file. Wait for approval, then apply only the approved rows.
+When two files duplicate content, propose one canonical file and have the others symlink or import it using the agent's native syntax (e.g., `@AGENTS.md`; plain Markdown links are not loaded). Verify that every consuming agent follows that symlink or import first; if unverified, keep the essential rule in each file. Wait for approval, then apply only approved rows.

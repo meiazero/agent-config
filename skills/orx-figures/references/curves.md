@@ -57,7 +57,7 @@ is a transformation of the evidence:
 | Log-scale axis without saying so | Say so on the label. Use log-y when the metric spans more than an order of magnitude or the claim is about a ratio; a bounded loss that moves from 4.7 to 1.6 reads better linear |
 | Legend covering the region of interest | Direct-label the lines at their right end (`label_ends`); a legend is a lookup table |
 | Too many curves in one panel | Show the 4 that carry the claim; the rest belong in an appendix table |
-| The baseline drawn in a palette color | Baselines and chance level are grey (`BASELINE`) — color is for the things being compared |
+| The baseline drawn in a palette color | Baselines and chance level are gray (`BASELINE`) — reserve color for compared methods |
 | Curves cut at different x extents without comment | Say why one stopped early (diverged, out of budget) |
 
 ## Template
@@ -129,8 +129,8 @@ if __name__ == "__main__":
 
 ## Checklist
 
-- [ ] The x-axis is fair for the runs being compared, and labelled with units.
-- [ ] Mean over ≥3 seeds with a 95% band, and n is in the caption.
-- [ ] Any smoothing is named in the caption and the raw series is visible.
-- [ ] The baseline is grey; at most 4 colored curves.
-- [ ] The y-range is honest, or the zoom is declared.
+- [ ] Fair x-axis for the comparison, labeled with units.
+- [ ] Mean over ≥3 seeds with 95% band; `n` stated in the caption.
+- [ ] Any smoothing stated in the caption with raw series visible underneath.
+- [ ] Gray baseline; at most 4 colored curves.
+- [ ] Honest y-range, or zoom explicitly disclosed.

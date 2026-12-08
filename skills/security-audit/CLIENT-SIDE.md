@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when meaningful trust decisions or untrusted rendering happen in a browser: single-page apps, browser extensions, embedded webviews, service workers, offline applications, and code that renders attacker-influenceable content into the DOM, receives cross-window messages, or uses browser storage. These paths include sources the server never sees, such as URL fragments, `window.name`, `postMessage`, and previously cached content.
+Use this file when trust decisions or untrusted rendering run in a browser: SPAs, extensions, embedded webviews, service workers, offline apps, DOM rendering of attacker-influenced data, cross-window messaging, or browser storage — covering sources the server never sees (`location.hash`, `window.name`, `postMessage`, cached responses).
 
-Use alongside `ATTACK-CLASSES.md`. This file covers browser sources and sinks, origin boundaries, browser persistence, and cross-site state oracles. Use `DESKTOP-MOBILE-AND-LOCAL-IPC.md` for the native side of a webview bridge, and `WEB-PROTOCOL-AND-AUTH.md` for server-side CSRF, sessions, and auth callbacks.
+Pair with `ATTACK-CLASSES.md`. Use `DESKTOP-MOBILE-AND-LOCAL-IPC.md` for native webview bridges and `WEB-PROTOCOL-AND-AUTH.md` for server-side CSRF, sessions, and auth callbacks.
 
 ## Core discipline (include in every agent prompt for this domain)
 

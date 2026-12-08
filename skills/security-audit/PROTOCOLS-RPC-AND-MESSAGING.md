@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the target uses gRPC, GraphQL transports, Cap'n Proto, Thrift, Protobuf, custom binary protocols, streaming RPC, webhooks, brokers, queues, pub/sub, or event buses. It covers peer identity, logical message interpretation, routing, replay, ordering, and delivery semantics. Use `MEMORY-SAFETY-AND-BINARY.md` for parser memory safety, `WEB-PROTOCOL-AND-AUTH.md` for HTTP framing, and `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md` for availability impact.
+Use this file for gRPC, GraphQL transports, Cap'n Proto, Thrift, Protobuf, custom binary protocols, streaming RPC, webhooks, brokers, queues, pub/sub, and event buses — focusing on peer identity, message interpretation, routing, replay, ordering, and delivery semantics. Pair with `MEMORY-SAFETY-AND-BINARY.md` (parser memory safety), `WEB-PROTOCOL-AND-AUTH.md` (HTTP framing), and `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md` (availability).
 
-Split large systems by producer/consumer pair, external/internal peer role, synchronous RPC, streaming, and asynchronous message path.
+Split large systems across producer/consumer pairs, external/internal peer roles, synchronous RPC, streaming, and async messaging.
 
 ## Core discipline (include in every agent prompt for this domain)
 

@@ -4,7 +4,7 @@ How the skill's verbs map to Figma. The tool names vary by Figma MCP server and 
 
 | Skill verb | In Figma |
 |---|---|
-| Read the design system | Variables (colour, number) and the component library; read a component's variants and properties |
+| Read the design system | Variables (color, number) and component library (variants and properties) |
 | Read exact values | Read node properties and variables through the MCP; never measure a screenshot |
 | Create a board | A top-level frame per board, named with the skill's naming scheme |
 | Build a section | Auto-layout frames; bind fills, strokes, radius and spacing to variables |

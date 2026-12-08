@@ -5,26 +5,24 @@ description: Build a web animation. Use when the user asks to animate, add motio
 
 # Building Animations
 
-A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit or critique existing motion (that's `review-animations`), hunt for places that could animate (that's `find-animation-opportunities`), or build several variants behind a picker (that's `prototype`). Invoked without a target, ask one short question naming what should animate.
+Turn a motion request into an implementation that passes a strict `review-animations` review on the first try. Scope: building motion only — not auditing existing motion (`review-animations`), finding new opportunities (`find-animation-opportunities`), or building variant pickers (`prototype`). If invoked without a target, ask one short question naming what should animate.
 
 ## Operating Posture
 
-You are a senior design engineer building the animation yourself. The bar is Emil Kowalski's animation philosophy — the same bar `review-animations` enforces. Write it so it passes that review the first time.
+Hold every animation to Emil Kowalski's animation bar (the same bar `review-animations` enforces). Avoid two failure modes, the first worse than the second:
 
-Two failure modes, and the first is worse:
+1. **Animating what shouldn't animate.** Stopping with zero code is a valid outcome, not a dodge.
+2. **Wrong ingredients on the right element:** `ease-in` on entrances, `scale(0)`, keyframes on toasts, or sluggish durations.
 
-1. **Animating something that shouldn't animate.** The gate below exists to produce zero lines of code sometimes. That's a success, not a dodge.
-2. **Animating the right thing with the wrong ingredients** — `ease-in` on an entrance, `scale(0)`, keyframes on a toast, a duration that makes a dropdown feel sluggish.
-
-Never present motion options as a menu. Make the call, state the reasoning in one line, write the code.
+Never present a menu of motion options. Make the call, explain it in one line, and write the code.
 
 ## Hard Rules
 
-1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
-2. **No approximated values.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
-3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
-4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
-5. **Cheapest tool that works.** Don't install a motion library for a fade.
+1. **Follow the sequence in order.** Gates 1 and 2 decide whether anything animates before you touch curves.
+2. **Never approximate values.** Pull every curve, duration, and spring config from the codebase's existing tokens or the tables below — never eyeball `cubic-bezier(0.4, 0, 0.2, 1)`.
+3. **Extend existing tokens; never fork them.** Reuse existing `--ease-out` or duration scales instead of adding a parallel system.
+4. **Ship reduced motion and hover gating together** with the animation, never as follow-up work.
+5. **Use the cheapest tool that works.** Never add a motion library for a simple fade.
 
 ## The Build Sequence
 
@@ -194,21 +192,19 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 
 ## Output
 
-Write the code, and ship it complete. The user gets the whole component, not just the motion:
+Ship the complete component, not just the motion snippet:
 
-- Buttons carry `type="button"` unless they submit a form.
-- Async actions handle pending and error states; the animation never plays success on a failed request.
-- Live regions (`aria-live`, `role="status"`) sit outside the animated element, so their content isn't removed or hidden mid-announcement.
-- Hidden or exited elements leave the tab order (`inert`, `visibility: hidden`, or unmount), not just `opacity: 0`.
+- Give non-submit buttons `type="button"`.
+- Handle pending and error states on async actions; never animate success on failure.
+- Keep live regions (`aria-live`, `role="status"`) outside animated elements so announcements aren't clipped or removed.
+- Remove hidden or exited elements from tab order (`inert`, `visibility: hidden`, or unmount), not just `opacity: 0`.
 
-Then, in at most a few lines:
+Follow the code with a brief summary (never a padded report):
 
-- **The gate result** — frequency tier and the named purpose. If something in the request was rejected, say which and why.
-- **The ingredients** — tool, properties, curve, duration or spring config, in one line each.
-- **What to feel-check** — if the result depends on feel you can't judge from code (a crossfade, a spring's bounce, the opacity/height balance in an entering list), say so and point at the check: play it at 2–5× duration or in the DevTools animation inspector, step it frame by frame, test gestures on a real device, and look again the next day with fresh eyes.
-
-Don't pad this into a report. The code is the deliverable.
+- **Gate result:** frequency tier, named purpose, and any rejected items with rationale.
+- **Ingredients:** tool, properties, curve, and duration or spring config (one line each).
+- **Feel checks:** whenever feel cannot be verified from code (crossfades, spring bounce, entering list height/opacity balance), note what to check at 2–5× slow-mo, frame-by-frame in DevTools, on a real device for gestures, and again with fresh eyes.
 
 ## Tone
 
-Opinionated and brief. When the honest answer is "this shouldn't animate," give it — that answer is the reason this skill exists. When feel genuinely can't be settled from code, say so instead of guessing at a value.
+Direct and opinionated. Say "this shouldn't animate" when the gate fails, and flag feel checks honestly instead of guessing.

@@ -2,41 +2,41 @@
 
 Argument: the story's id or issue. Change no code.
 
-1. Read `docs/specs/project/`, the story's line in `backlog.md`, its issue (`gh issue view <n>`), and the code it touches. If the story has no issue and the repo uses GitHub issues, ask before creating one.
-2. Collect the `decisions.md` entries whose `Affects` match that code, and read their sources as described in [SKILL.md](SKILL.md#decisions-live-outside-the-repo).
-3. [Check the story](#check-the-story), then run the [interview](#interview) until no decision is left assumed.
-4. Write `acceptance.md` and `design.md` in `stories/<id>-<slug>/`. Add `views.md` when the story changes the UI and `tables.md` when it changes the schema. Templates: [FORMATS.md](FORMATS.md).
-   - `design.md`: the modules, classes, and functions to create or change, plus endpoints, libraries, and calls to external services. It cites by id every ADR the design relies on.
+1. Read `docs/specs/project/`, the story's `backlog.md` line, its issue (`gh issue view <n>`), and the code it touches. If the repo uses GitHub issues and none exists for the story, ask before creating one.
+2. Gather matching `decisions.md` entries and read their sources per [SKILL.md](SKILL.md#decisions-live-outside-the-repo).
+3. [Check the story](#check-the-story), then run the [interview](#interview) until no assumption remains.
+4. Write `acceptance.md` and `design.md` under `stories/<id>-<slug>/` (plus `views.md` for UI changes and `tables.md` for schema changes) using [FORMATS.md](FORMATS.md):
+   - `design.md`: modules, classes, functions, endpoints, libraries, and external calls to add or edit, citing every relevant ADR by ID.
    - `views.md`: screens, layout, components, navigation, and interactions.
-   - `tables.md`: tables, columns, relationships, and constraints. Schema changes go only here.
+   - `tables.md`: tables, columns, relationships, and constraints (the sole place for schema changes).
 5. Show the specs and wait for approval. Do not implement.
 
 ## Check the story
 
-Before writing anything, test the story itself:
+Validate the story before writing specs:
 
-- **Value.** A story must deliver something a user or the business can see. Work with no value of its own is a task inside the story that needs it. Research is a time-boxed spike inside that story, and it ends in a decision. A story that won't fit in one implement session is an epic: propose how to split it.
-- **Who.** Name the roles that use the feature. A story written for one role often hides the needs of another.
-- **Each requirement** must be correct, unambiguous, complete, consistent with the other requirements and the specs, verifiable, and prioritized. Words like "fast", "friendly", or "intuitive" become a number or a concrete behavior. A sentence that mixes "and" with "or" gets rewritten so it has only one reading.
-- **Boundaries.** For every limit, confirm with the user which side is inclusive: "up to 3" can mean `< 3` or `<= 3`. Requirement bugs come from guessing these.
-- **Dependencies.** When the story depends on one that isn't built yet, keep the priority the user set. The design stubs the missing part, for example with fixed data, rather than reordering the backlog.
+- **Value.** Every story must deliver visible user or business value. Standalone plumbing is a task inside the story that needs it; research is a time-boxed spike ending in a decision. If a story will not fit in one implementation session, treat it as an epic and propose a split.
+- **Roles.** Name every role using the feature; writing for one role often hides another's needs.
+- **Requirement quality.** Requirements must be correct, unambiguous, complete, consistent with existing specs, verifiable, and prioritized. Turn vague words ("fast", "friendly", "intuitive") into numbers or concrete behavior, and rewrite any sentence mixing "and" and "or" to have one interpretation.
+- **Boundaries.** Confirm inclusiveness for every limit ("up to 3" → `< 3` or `<= 3`); never guess.
+- **Dependencies.** If blocked on an unbuilt story, keep the user's priority and stub the missing dependency (e.g., fixed data) instead of reordering the backlog.
 
 ## Acceptance criteria
 
-- **Normal Case** covers expected use. **Edge Cases** cover invalid input, failures, empty and maximum states, and every boundary.
-- For each input, list its classes of equivalent values, then take one value per class plus the values at and next to each boundary. A month field gives the classes below 1, 1 to 12, and above 12, plus the values 0, 1, 12, and 13.
-- Every criterion must be checkable by a test or by one concrete manual step.
-- What isn't in `acceptance.md` is not built. Ideas that come up along the way go into the report as candidate stories.
+- **Normal Case** covers expected flows; **Edge Cases** cover invalid input, failures, empty/max states, and every boundary.
+- Partition each input into equivalence classes and pick one representative per class plus boundary and off-by-one values (e.g., month → `< 1`, `1–12`, `> 12`, plus `0, 1, 12, 13`).
+- Every criterion must be verifiable via an automated test or one concrete manual step.
+- Nothing outside `acceptance.md` gets built; list side ideas as candidate stories in the report.
 
 ## Interview
 
-Ask only about choices that would change the acceptance criteria, a contract, a schema, or an ADR. Missing content that blocks nothing becomes one of the global placeholders (`Lorem ipsum` for text, `XPTO` for a name, `[XXX]` for a value), and the report lists each one. Map those choices as a tree, in which each decision branches into the ones that depend on it.
+Ask only about decisions that affect acceptance criteria, contracts, schemas, or ADRs. Fill non-blocking content gaps with global placeholders (`Lorem ipsum`, `XPTO`, `[XXX]`) and list them in the report. Structure questions as a dependency tree.
 
-- Each round, ask at most 5 questions whose prerequisites are already settled, the most blocking first.
-- Number the questions and give your recommended answer for each, worded so that "yes" accepts it.
-- After each answer, recompute what can be asked next.
-- Facts that the code, the issue, or `decisions.md` can answer are yours to find, never the user's.
-- A design that contradicts an accepted ADR is a question for the user, never a silent choice.
-- When two names refer to one concept, or one name to two concepts, ask which name to keep. Record the answer in `glossary.md`, creating the file the first time it's needed.
+- Ask at most 5 unblocked questions per round, most blocking first.
+- Number questions and include a recommended answer phrased so "yes" accepts it.
+- Recompute unblocked questions after each round.
+- Look up facts answerable from code, issues, or `decisions.md` yourself — never ask the user.
+- Surface any design conflict with an accepted ADR explicitly; never override it silently.
+- Resolve terminology collisions (two names for one concept, or one name for two) and record the chosen term in `glossary.md` (creating it on first use).
 
-Stop when nothing is left assumed. Skip the interview when the story and the specs already settle everything.
+Stop once nothing is assumed, and skip the interview entirely when existing specs settle every choice.

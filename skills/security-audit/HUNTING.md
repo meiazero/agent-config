@@ -2,11 +2,11 @@
 
 ### Phase 2: Run coverage-led hunting waves
 
-The parent assigns `planned` ledger units to `general` agents. Use enough focused hunters to cover the units without combining unrelated boundaries. One hunter may own closely related units in one subsystem; no unit may be silently unassigned because of an agent-count limit — a unit the budget cannot reach is explicitly `deferred` with reason `budget_cannot_reserve_critics_and_validation`.
+The parent assigns `planned` ledger units to `general` agents — enough focused hunters to cover units without mixing unrelated boundaries. One hunter may own closely related units in one subsystem, but never drop a unit silently for an agent cap; mark unreachable units `deferred` with reason `budget_cannot_reserve_critics_and_validation`.
 
-When a budget or profile caps hunter count, assign units in priority order and record the ordering rationale in the ledger. Rank by: (1) unauthenticated or lowest-trust entry surfaces before authenticated ones; (2) boundaries protecting the most valuable resources (credentials, cross-tenant data, code execution, release authority); (3) prior-run gaps, revalidation targets, and changed source before same-source re-passes; (4) units whose class historically yields confirmed findings for this target type over speculative ones. Ties break lexicographically by `coverage_id` so runs stay deterministic.
+When a budget or profile caps hunters, prioritize units and log the ordering rationale in the ledger: (1) unauthenticated/lowest-trust surfaces before authenticated ones; (2) boundaries guarding high-value assets (credentials, cross-tenant data, code execution, release authority); (3) prior-run gaps, revalidation targets, and changed source before same-source re-passes; (4) attack classes with strong historical yield for this target type over speculative ones. Break ties lexicographically by `coverage_id` for determinism.
 
-Before launch, the parent changes assigned units to `in_progress`, sets a canonical lowercase `agent_id`, and creates that agent's `scratch/` and parent-owned `artifacts/`. Hunters read source and parent-provided context, write only to their unique `scratch/`, and return one structured result through the Task tool. They never write retained artifacts or edit target source, `architecture.md`, `coverage-ledger.json`, `findings.json`, or another agent's files.
+Before launch, mark assigned units `in_progress`, assign a canonical lowercase `agent_id`, and create the agent's `scratch/` and parent-owned `artifacts/`. Hunters read source and parent context, write only to their `scratch/`, and return one JSON object via the Task tool — never modifying retained artifacts, target source, shared run files, or peer directories.
 
 ## Required hunter prompt
 

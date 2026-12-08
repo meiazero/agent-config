@@ -2,22 +2,22 @@
 
 ## Accuracy before fluency
 
-Do not improve prose by changing its scientific meaning.
+Never trade scientific accuracy for smoother prose.
 
-- Keep observation, estimate, interpretation, and speculation separate.
-- Match each verb to the design and the evidence ("is associated with", not "causes", for observational data).
-- Do not turn non-significance into equivalence or proof of no effect.
-- Report uncertainty with the estimate and keep its interpretation in proportion.
-- Keep conflicting evidence and credible alternative explanations.
-- State what is unknown instead of filling the gap.
+- Separate observation, estimate, interpretation, and speculation.
+- Match verbs to study design ("is associated with", not "causes", for observational data).
+- Never treat non-significance as equivalence or proof of zero effect.
+- Pair estimates with uncertainty and keep interpretations proportionate.
+- Retain conflicting evidence and plausible alternative explanations.
+- State unknowns explicitly instead of papering over them.
 
 ## Confirmatory and exploratory work
 
-- **Confirmatory:** fixed before looking at the relevant data, with deviations recorded.
-- **Exploratory:** chosen or changed after looking at the data.
-- **Descriptive:** summarizes observed data without an inferential claim.
+- **Confirmatory:** specified before inspecting relevant data, with deviations logged.
+- **Exploratory:** selected or modified after viewing the data.
+- **Descriptive:** summarizes observed data without inferential claims.
 
-Never relabel a post hoc analysis as planned. Exploratory results stay useful when they are visibly exploratory.
+Never present post hoc analyses as planned; exploratory findings remain valuable when labeled honestly.
 
 ## Complete reporting
 
@@ -74,8 +74,8 @@ In audit mode, flag a sentence whose tense breaks this pattern without a reason,
 
 ## Limitations
 
-Name the concrete source of bias, error, or limited transportability, and its likely direction when the evidence supports one. Do not add a generic limitations paragraph to satisfy form.
+Identify specific sources of bias, error, or transportability limits and their likely direction when supported by evidence. Never pad with a generic limitations paragraph.
 
 ## Language
 
-Prefer direct, precise prose. Do not impose arbitrary sentence length, citation density, recency percentage, or figure count; those quotas push toward padding and unsupported content. Define each abbreviation once and use one term for one concept.
+Write directly and precisely. Avoid arbitrary sentence-length, citation-density, recency, or figure quotas — they invite padding and weak claims. Define each abbreviation once and use one consistent term per concept.

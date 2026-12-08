@@ -22,7 +22,7 @@ One row per section:
 
 1. **A cover note** listing what the row holds and any decision behind it.
 2. The **main state** of each screen.
-3. Its **other states**, in catalogue order.
+3. Its **other states**, in catalog order.
 4. **State sheets** last.
 
 ## The "How to read this page" board
@@ -36,4 +36,4 @@ Put one at the top of every page with more than one row:
 
 ## Previous versions
 
-Keep a superseded screen only while it helps comparison, labelled `(previous)`. Remove it once the new one is approved.
+Keep a superseded screen only while helpful for comparison, labeled `(previous)`, and delete it once approved.

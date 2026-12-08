@@ -5,80 +5,80 @@ description: Add a repository's contributor files and CI: PR template, issue tem
 
 # Repo setup
 
-These files tell a contributor how work gets into the repo, and the CI checks it. Each one states what the repo already does. None of them invents a process.
+These files document how contributions enter the repo, and CI enforces it. Reflect what the repo already does; never invent process.
 
 ## Files
 
-| File | Holds | Content comes from |
+| File | Purpose | Source of truth |
 | --- | --- | --- |
-| `.github/pull_request_template.md` | the PR body skeleton | the repo's merged PRs, else the `file-pr` skill |
-| `.github/ISSUE_TEMPLATE/bug.yml`, `feature.yml` | issue forms | the questions below |
-| `CONTRIBUTING.md` | setup, checks, commit and PR rules | the repo's scripts and history |
-| `LICENSE` | the license text | GitHub's license API, else the SPDX list |
-| `SECURITY.md` | how to report a vulnerability privately | the user, and the repo's releases |
-| `.github/CODEOWNERS` | who reviews each path | the user, never guessed |
-| `.github/workflows/ci.yml` | lint, types, tests, and build on every PR | the repo's own check commands |
+| `.github/pull_request_template.md` | PR body skeleton | Recent merged PRs, else `file-pr` |
+| `.github/ISSUE_TEMPLATE/bug.yml`, `feature.yml` | Issue forms | Questions below |
+| `CONTRIBUTING.md` | Setup, checks, commit and PR rules | Repo scripts and history |
+| `LICENSE` | License text | GitHub license API, else SPDX list |
+| `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
+| `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
+| `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
 
-Create only the files the user asked for. A file that already exists gets edited, never replaced.
+Create only requested files. Edit existing files rather than replacing them.
 
 ## Workflow
 
-1. **Read the repo.** Run `ls -a . .github docs 2>/dev/null`, and `git log --oneline -20`. Then read the task runner (`package.json` scripts, `Makefile`, `mise.toml`, `pyproject.toml`) and the last merged PRs (`gh pr list --state merged --limit 5 --json title,body`). The check commands, commit style, and PR shape all come from here.
-2. **Ask what the repo can't answer, in one message:** the license as an SPDX id (`MIT`, `Apache-2.0`) and its copyright holder, the security contact, and the code owners. Ask only for the files being created. Never guess any of them. The draft may hold `XPTO` for a name and `[XXX]` for a value, with each gap listed in the report, but a file is written only once its fields are confirmed: a placeholder never reaches `LICENSE` or `CODEOWNERS`.
-3. **Draft everything and show it.** Wait for approval before writing.
-4. **Write the files.** When you created `LICENSE` or `CONTRIBUTING.md`, update only the matching README line, following the `readme-docs` skill's skeleton: the `License:` line for `LICENSE`, a link in the Development section for `CONTRIBUTING.md`. Link only files that exist, change nothing else in the README, and never repeat CONTRIBUTING's content there.
-5. **Prove the CI.** After the commit, make a fresh checkout with `git worktree add --detach <tmp-dir> HEAD`. In it, install the toolchain the way the workflow's `uses:` steps do (same versions, frozen install), then run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Run `actionlint` too when it is installed, then remove the worktree. The hosted run stays unverified until `gh run list --commit <sha>` shows it passed, so say so instead of calling the workflow done.
+1. **Inspect the repo.** Run `ls -a . .github docs 2>/dev/null` and `git log --oneline -20`. Read task runners (`package.json`, `Makefile`, `mise.toml`, `pyproject.toml`) and recent merged PRs (`gh pr list --state merged --limit 5 --json title,body`) to derive checks, commit style, and PR shape.
+2. **Ask for missing facts in one message:** SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners — only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
+3. **Draft and confirm.** Show all drafts and wait for approval before writing.
+4. **Write files.** If creating `LICENSE` or `CONTRIBUTING.md`, update only the corresponding README line per `readme-docs`: `License:` for `LICENSE`, and a Development link for `CONTRIBUTING.md`. Link only existing files, touch nothing else in README, and never duplicate `CONTRIBUTING.md`.
+5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install), and run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Run `actionlint` if installed, then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes.
 
 ## PR template
 
-Same order as the `file-pr` description: the problem, then the solution, then `Closes #N`, `Depends on #N`, and how the change was proved. Write each section as an HTML comment hint (`<!-- What broke, in one or two sentences. -->`), so an unedited section renders as nothing. Leave out checklists, since boxes get ticked without being checked.
+Match `file-pr` order: problem, solution, `Closes #N`, `Depends on #N`, and verification. Use HTML comment hints (`<!-- What broke, in one or two sentences. -->`) so unedited sections stay invisible. Omit checklists — people check boxes without verifying.
 
 ## Issue templates
 
-Use issue forms (`.yml`), not Markdown. Each form needs top-level `name`, `description`, and `body`. GitHub enforces `validations: required: true` only on public repos.
+Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description`, and `body`. (`validations: required: true` applies only on public repos.)
 
-- `bug.yml`: what happened, what was expected, steps to reproduce, and the version or commit. Mark the first three required.
-- `feature.yml`: the problem, then the proposed change. Mark the problem required.
+- `bug.yml`: actual behavior, expected behavior, reproduction steps, and version/commit (first three required).
+- `feature.yml`: problem (required) and proposed change.
 
-Add `config.yml` only when there is somewhere else to send people, such as a security contact, or when the user wants blank issues off (`blank_issues_enabled: false`).
+Add `config.yml` only to redirect elsewhere (e.g., security contact) or disable blank issues (`blank_issues_enabled: false`).
 
 ## CONTRIBUTING.md
 
-Keep it under about 60 lines, in this order:
+Stay under ~60 lines in this order:
 
-1. Setup: the exact install commands, the same ones as the README.
-2. Checks: the commands CI runs, so a contributor runs the same thing locally first.
-3. Commits: the format the history already uses. With no clear convention, use the `commit` skill's format.
-4. Pull requests: branch naming, what the PR body needs (point to the template), and the merge rules (ready for review, CI green, the merge method).
+1. Setup: exact install commands matching the README.
+2. Checks: exact commands CI runs so contributors can run them locally.
+3. Commits: match git history, falling back to the `commit` skill format.
+4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method).
 
-Link to docs instead of copying them.
+Link to existing docs rather than copying them.
 
 ## LICENSE
 
-Never type a license by hand. GitHub's API uses lowercase keys (`mit`, `apache-2.0`, `gpl-3.0`); list them with `gh api licenses --jq '.[].key'`, then fetch the text with `gh api licenses/<key> --jq .body`. For a license or variant the API lacks, such as `GPL-3.0-only`, take the text from `https://raw.githubusercontent.com/spdx/license-list-data/main/text/<SPDX-ID>.txt`. Fill in its placeholders, such as `[year]` and `[fullname]`, with the year from `date +%Y` and the holder from step 2.
+Never write license text by hand. List GitHub's lowercase keys via `gh api licenses --jq '.[].key'` (`mit`, `apache-2.0`, `gpl-3.0`) and fetch text with `gh api licenses/<key> --jq .body`. For variants GitHub omits (e.g., `GPL-3.0-only`), fetch `https://raw.githubusercontent.com/spdx/license-list-data/main/text/<SPDX-ID>.txt`. Fill placeholders (`[year]`, `[fullname]`) with `date +%Y` and the confirmed holder.
 
 ## SECURITY.md
 
-- Say where to report: GitHub's private vulnerability reporting, at `https://github.com/<owner>/<repo>/security/advisories/new`, only when `gh api repos/<owner>/<repo>/private-vulnerability-reporting` prints `"enabled":true`. Otherwise use the contact the user gives. Never point to public issues.
-- Say what a report needs: the affected version or commit, the steps to reproduce, and the impact.
-- Add a supported-versions table only when the repo publishes releases (`gh release list --limit 5`).
-- State a response time only when the user gives one.
-- The feature exists only on public repos, and a public repo can have it off. Turning it on with `gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting` changes the repo, so ask first. A 404 means a private repo or no access.
+- Point to GitHub private vulnerability reporting (`https://github.com/<owner>/<repo>/security/advisories/new`) only if `gh api repos/<owner>/<repo>/private-vulnerability-reporting` returns `"enabled":true`; otherwise use the user's contact. Never direct reports to public issues.
+- Specify required details: affected version/commit, reproduction steps, and impact.
+- Add a supported-versions table only if the repo publishes releases (`gh release list --limit 5`).
+- State a response time only if provided by the user.
+- Enabling private reporting (`gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting`) mutates repo settings and applies only to public repos — ask first. A 404 indicates a private repo or insufficient permissions.
 
 ## CODEOWNERS
 
-- GitHub reads the first of `.github/CODEOWNERS`, `CODEOWNERS`, and `docs/CODEOWNERS`. Edit the one that exists. Create `.github/CODEOWNERS` only when there is none. Each line is a path pattern followed by owners. The last matching line wins, so the catch-all `*` goes first.
-- Owners are GitHub handles or `@org/team`, and each needs write access to the repo. A team must also be visible. GitHub notifies everyone listed, so take every handle from the user. `git shortlog -sn HEAD -- <path>` can suggest candidates, but the user confirms each one.
-- Prefer a directory to a list of files, as in `/apps/api/ @org/backend`.
-- After pushing, check the pushed branch: `gh api -X GET repos/<owner>/<repo>/codeowners/errors -f ref=<branch> --jq .errors`. It must print `[]`. A 404 means no CODEOWNERS file at that ref, a wrong ref, or no access.
+- GitHub reads the first of `.github/CODEOWNERS`, `CODEOWNERS`, or `docs/CODEOWNERS`. Edit whichever exists; create `.github/CODEOWNERS` only if none exist. Last match wins, so put the catch-all `*` first.
+- Owners are GitHub handles or visible `@org/team` names with write access. Because GitHub notifies listed owners, confirm every handle with the user (`git shortlog -sn HEAD -- <path>` can suggest candidates).
+- Prefer directory patterns over file lists (e.g., `/apps/api/ @org/backend`).
+- After pushing, verify syntax via `gh api -X GET repos/<owner>/<repo>/codeowners/errors -f ref=<branch> --jq .errors`, which must return `[]` (404 means missing file, wrong ref, or no access).
 
 ## CI workflow
 
-- Trigger on `pull_request` and on `push` to the default branch. Take the branch name from `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`.
-- Set `permissions: contents: read`, a `concurrency` group with `cancel-in-progress: true`, and a `timeout-minutes` on the job.
-- Install the toolchain from the repo's version file: `jdx/mise-action` when `mise.toml` exists, otherwise the setup action that reads the repo's version file (`.nvmrc`, `.python-version`). Cache dependencies by the lockfile, and install them frozen (`pnpm install --frozen-lockfile`, `uv sync --locked`).
-- Each step runs one of the repo's own check commands, under the same name a contributor would type. Never add a check the repo doesn't already run locally.
-- Pin every action by commit SHA, with the version in a trailing comment: `uses: actions/checkout@<sha> # v7.0.1`. Look up the latest tag with `gh release view -R <owner>/<action> --json tagName`, then its SHA with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
-- Keep deploys out of `ci.yml`. A deploy goes in its own workflow, and only when the user asks for one.
+- Trigger on `pull_request` and pushes to the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`).
+- Set `permissions: contents: read`, a `concurrency` group with `cancel-in-progress: true`, and job `timeout-minutes`.
+- Install the toolchain from the repo's version file (`jdx/mise-action` for `mise.toml`, or the setup action reading `.nvmrc`/`.python-version`). Cache by lockfile and install frozen (`pnpm install --frozen-lockfile`, `uv sync --locked`).
+- Run only the repo's existing local check commands using the same names contributors type. Never introduce CI-only checks.
+- Pin every action to a commit SHA with the version in a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`). Look up the latest tag with `gh release view -R <owner>/<action> --json tagName` and its SHA with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
+- Keep deploys out of `ci.yml`; put them in a separate workflow only when asked.
 
-The owner's template repositories (see the `new-project` skill) already ship a `ci.yml`. A file that every new project should get belongs in the template, so say so when one comes up.
+The owner's template repositories (see `new-project`) already ship `ci.yml`. Flag any file that belongs in the template instead of only this repo.

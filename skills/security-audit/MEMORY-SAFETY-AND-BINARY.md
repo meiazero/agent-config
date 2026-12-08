@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the target processes untrusted bytes in a memory-unsafe or privileged context: C/C++/Objective-C, Rust `unsafe`, FFI, kernel modules and drivers, parsers and decoders, network daemons, firmware, binary loaders, language runtimes, and JITs. Use `PROTOCOLS-RPC-AND-MESSAGING.md` for protocol authorization and state-machine logic, and this file for process integrity, memory safety, ABI boundaries, and loader behavior.
+Use this file when the target processes untrusted bytes in memory-unsafe or privileged contexts: C/C++/Objective-C, Rust `unsafe`, FFI, kernel modules/drivers, parsers/decoders, network daemons, firmware, binary loaders, language runtimes, and JITs. Pair with `PROTOCOLS-RPC-AND-MESSAGING.md` for protocol authorization and state machines; focus here on process integrity, memory safety, ABI boundaries, and loaders.
 
-Pick relevant classes from Phase 1 and split large targets by parser, allocator/lifetime, FFI, concurrency, loader, runtime, or privileged interface.
+Select relevant classes from Phase 1 and split large targets across parsers, allocators/lifetimes, FFI, concurrency, loaders, runtimes, and privileged interfaces.
 
 ## Core discipline (include in every agent prompt for this domain)
 

@@ -1,30 +1,28 @@
 # Guide for agents
 
-This file explains how to change Humanizer without breaking its package or prompt.
+How to edit Humanizer without breaking its package or prompt.
 
 ## What this repo contains
 
-Humanizer is an agent skill written in Markdown. `SKILL.md` is the prompt that agents read. The repo has no build step.
-
-Keep the skill portable. Do not write instructions that limit it to one or two agent tools.
+Humanizer is a Markdown agent skill with no build step; `SKILL.md` is the prompt agents load. Keep instructions portable rather than tied to one or two tools.
 
 ## Key files
 
-- `SKILL.md` is the source of truth and the repo's only skill file. It contains portable YAML metadata, 40 numbered patterns, and their examples.
-- `README.md` explains installation, use, patterns, and version history.
-- `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
-- `.claude-plugin/marketplace.json` lets users add this repo as a Claude marketplace.
-- `scripts/validate-package.py` checks package files and shared values.
+- `SKILL.md`: source of truth and only skill file (YAML metadata, 40 numbered patterns, examples).
+- `README.md`: installation, usage, pattern tables, and changelog.
+- `.claude-plugin/plugin.json`: Claude plugin manifest pointing at root `SKILL.md`.
+- `.claude-plugin/marketplace.json`: Claude marketplace descriptor.
+- `scripts/validate-package.py`: validates package integrity and synced metadata.
 
 ## Rules for changes
 
-Keep `SKILL.md` and `README.md` in sync.
+Keep `SKILL.md` and `README.md` in sync:
 
-- **Patterns:** The skill has 40 numbered patterns. If you add, remove, or renumber a pattern, update the README table, heading, validator, and every pattern reference.
-- **Version:** Keep the same version in `SKILL.md` under `metadata.version`, the first README version entry, and `.claude-plugin/plugin.json`. Do not add a top-level `version` field to the skill.
-- **Compatibility:** Keep install and use instructions neutral across agents. Names such as Claude Code, OpenCode, and Codex are examples, not limits.
-- **History:** Add a short README version note for any behavior change or non-obvious fix.
-- **Checks:** Before publishing, run `python3 scripts/validate-package.py`, `npx skills add . --list`, and `claude plugin validate .`.
+- **Patterns:** if you add, remove, or renumber any of the 40 patterns, update the README tables, headings, validator, and cross-references.
+- **Version:** match `metadata.version` in `SKILL.md`, the top README changelog entry, and `.claude-plugin/plugin.json`. Never add a top-level `version` field to `SKILL.md`.
+- **Compatibility:** keep install and usage guidance agent-neutral (Claude Code, OpenCode, and Codex are examples, not limits).
+- **History:** add a brief README changelog line for behavior changes or non-obvious fixes.
+- **Checks:** run `python3 scripts/validate-package.py`, `npx skills add . --list`, and `claude plugin validate .` before publishing.
 
 ## Writing style
 

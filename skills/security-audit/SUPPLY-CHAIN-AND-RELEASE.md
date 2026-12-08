@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the target resolves dependencies, builds from untrusted contributions, runs CI, creates release artifacts, signs or promotes builds, loads plugins, or updates deployed software. This domain covers trust handoffs from source and dependency to the artifact a user runs. Use `MEMORY-SAFETY-AND-BINARY.md` for flaws inside a local binary loader and `CLOUD-AND-DEPLOYMENT.md` for runtime workload authority.
+Use this file when the target resolves dependencies, builds untrusted contributions, runs CI, produces/signs/promotes releases, loads plugins, or updates deployed software — tracking integrity handoffs from source to executed artifact. Pair with `MEMORY-SAFETY-AND-BINARY.md` (local binary loaders) and `CLOUD-AND-DEPLOYMENT.md` (runtime workload authority).
 
-Split large targets into dependency resolution, CI isolation, artifact provenance, release authorization, and updater/plugin trust.
+Split large targets across dependency resolution, CI isolation, artifact provenance, release authorization, and updater/plugin trust.
 
 ## Core discipline (include in every agent prompt for this domain)
 

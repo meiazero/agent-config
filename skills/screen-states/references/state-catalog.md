@@ -1,6 +1,6 @@
-# State catalogue
+# State catalog
 
-Walk every group. For each item, write **applies** (and what the screen shows), **doesn't apply** (and why), or **open question**. The examples use an invented bakery's orders screen.
+Walk every group and mark each item **applies** (with what renders), **doesn't apply** (with reason), or **open question**. Examples use a sample bakery orders screen.
 
 ## Data
 
@@ -37,7 +37,7 @@ Walk every group. For each item, write **applies** (and what the screen shows), 
 | Waiting on someone else | Approvals, replies | "Waiting for the customer" |
 | Finished just now | After an action | "Marked ready" with Undo · 8s |
 | Undo window | Reversible actions | The toast with a countdown; what happens when the undo fails |
-| Paused (by choice) vs failed | Anything that can stop | "Paused" (grey, Resume) vs "Couldn't print the label" (red, Try again) |
+| Paused (by choice) vs failed | Anything that can stop | "Paused" (gray, Resume) vs "Couldn't print the label" (red, Try again) |
 
 ## People
 

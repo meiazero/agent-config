@@ -1,10 +1,8 @@
 # Animation Recipes
 
-Ready-to-build implementations for the cases that come up most. Start from the recipe, then adapt — don't rebuild from scratch.
+Ready-to-build implementations for common UI motion patterns. Adapt from these rather than starting from scratch; curves reference `--ease-out`, `--ease-in-out`, and `--ease-drawer` from `SKILL.md`.
 
-Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in SKILL.md.
-
-**Tailwind v4 note.** `scale-*`, `translate-*`, and `rotate-*` utilities emit the individual CSS properties (`scale: 95% 95%`, `translate: …`), not `transform`. So `motion-reduce:transform-none` does not reset them; use `motion-reduce:scale-none motion-reduce:translate-none`. When you transition them by hand, list `scale`/`translate`/`rotate` in `transition-property`, not just `transform`.
+**Tailwind v4:** `scale-*`, `translate-*`, and `rotate-*` emit individual CSS properties (`scale`, `translate`, `rotate`), not `transform`. Reset them with `motion-reduce:scale-none motion-reduce:translate-none` (not `motion-reduce:transform-none`), and list `scale`/`translate`/`rotate` explicitly in `transition-property`.
 
 ---
 
