@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Watch a pull request through CI and review, fixing real findings. Use right after opening a PR, or when the user asks to monitor, watch, or babysit one.
+description: Watch, review, or merge a pull request through CI and review, fixing real findings. Use right after opening a PR, or when the user asks to monitor, watch, babysit, or merge one.
 ---
 
 # Babysit PR
@@ -40,7 +40,7 @@ A PR with zero checks never turns green, so `green` and `ready` never exit 0. Ru
 
 In Claude Code, run via Monitor (`timeout_ms: 3600000`) so each line wakes you; otherwise run as one long command.
 
-Restart `pr-wait` after pushing, handling exit 1, or resuming. State persists in `~/.local/state/pr-wait/` so intermediate events are never lost. If another PID already watches the PR, do not start a duplicate; kill the old one only if its events stop arriving.
+Restart `pr-wait` after pushing, handling exit 1, or resuming. State persists in `~/.local/state/pr-wait/` so intermediate events are never lost. If another PID already watches this PR, do not start a duplicate; only stop that stale `pr-wait` instance if its events stop arriving.
 
 With either watcher, end your turn silently when an event needs no action — never post "still waiting".
 
@@ -50,7 +50,7 @@ With either watcher, end your turn silently when an event needs no action — ne
 
 ## Reviews and CI
 
-Act only on checks and comments newer than the latest push. Verify every finding (human or bot) against source code before editing. Fix real bugs and repo CI failures; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
+Act on new checks and comments arriving after the latest push, and re-evaluate any still-unresolved review threads (which continue to block `ready`). Verify every finding (human or bot) against source code before editing. Fix real bugs and repo CI failures; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
 
 Every push goes through the pre-push rule: have a subagent review the diff for implementation bugs (including step 4's beyond-the-diff checks from `file-pr`), fix confirmed issues, then push.
 
@@ -60,7 +60,7 @@ Resist scope creep. Review loops inflate PRs one "cheap" tweak at a time. Fix ge
 
 ## Base branch and merging
 
-`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready, and rebase as needed.
+`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. Rebase when needed (babysit/merge authorization covers updating the PR branch; confirm before force-pushing if another contributor shares the branch).
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 

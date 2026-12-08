@@ -1,6 +1,6 @@
 ---
 name: engineering-docs
-description: Gather a project's engineering decisions into a TeX draft, with ADRs, an architecture overview, and C4 or UML figures, for the user to carry into the team's .docx documents. Use when the user asks to write or update ADRs, an architecture or design document, or architecture diagrams (C4, UML) for readers outside the repo.
+description: Draft ADRs, architecture docs, and C4/UML figures in TeX for transfer into team .docx files. Use when writing or updating ADRs, design docs, or C4/UML diagrams for readers outside the repo.
 argument-hint: "[document, ADR ids, or the .docx to update]"
 ---
 

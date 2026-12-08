@@ -1,6 +1,6 @@
 ---
 name: public-api-change
-description: Change or document an interface that code outside the repo depends on, without surprising its consumers. Use when a change touches the signature or behavior of an exported function, class, package, CLI, or HTTP endpoint used by other teams or published, or when the user asks to document an API or write release notes.
+description: Evolve or document external-facing APIs safely without breaking consumers. Use when changing exported functions, packages, CLIs, or HTTP endpoints used outside the repo, or writing API docs/release notes.
 argument-hint: "[symbol, endpoint, or package]"
 ---
 

@@ -44,7 +44,8 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 ### Draft and revise (default)
 
 - Edit `.tex` or `.md` in place, keeping the document's language and touching only the requested part.
-- Bind every new number to the provenance table. If none exists, add `## Where each number comes from` to the README next to `main.tex` with columns `Number in the text | Where | Script → Output`.
+- Bind every new number to the provenance table. If none exists and editing `README.md` is in scope, add `## Where each number comes from` next to `main.tex` (`Number in the text | Where | Script → Output`); otherwise report the missing provenance table in chat.
+- Build TeX projects with a bare `latexmk`; keep engine and flags in `latexmkrc` (or `~/.latexmkrc`), never on the CLI.
 - Markers: use existing preamble macros (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`), defaulting to `[XXX]` for pending run values. Verify or cut unsupported claims and citations — never tag them.
 - References: [references/paper_structure.md](references/paper_structure.md) (structure), [references/writing_principles.md](references/writing_principles.md) (prose), [references/figures_tables.md](references/figures_tables.md) (tables).
 - For systematic reviews or mapping studies, read and follow the applicable guideline: PRISMA 2020 or the Kitchenham and Petersen guidelines.

@@ -1,19 +1,12 @@
 ---
 name: untangle-codebase
-description: Map a codebase into a ranked refactor map, then refactor it to the end in that order. Use when the user asks for a refactor, a migration, a restructure, or to untangle or clean up a codebase or area.
+description: Map a codebase or subsystem into a ranked refactor map, then refactor it in order. Use when the user asks to refactor, restructure, or migrate a whole codebase or multi-file area (not a single function or DB migration).
 argument-hint: "[optional area, concern, or migration target]"
 ---
 
 # Untangle Codebase
 
 Refactor a codebase thoroughly from a ranked plan in `docs/refactor-map.md`, so every session and agent knows what comes next and what remains.
-
-Why this pays off:
-
-- **Better output:** clean structure yields better generated code.
-- **Faster, cheaper edits:** less time searching, more on the actual change.
-- **Fewer silent regressions:** boundaries make side effects explicit.
-- **Faster debugging:** clear ownership exposes root causes quickly.
 
 ## 0. Resume
 
@@ -72,7 +65,7 @@ Test every proposed fix against the same rule: co-changing pieces belong togethe
 
 Rank fixes by dependency order first, then by problems solved per file touched. For migrations, put the migration seam first.
 
-Write `docs/refactor-map.md` using [Map Format](#map-format) with `Status: draft`, then show the top 5 fixes and the count of remaining ones. **Wait for approval before step 4.** Apply user edits, set `Status: approved`, and commit the map alone to the default branch so every fix branch starts from it.
+Show the top 5 fixes and the count of remaining ones first. If the user asked only to map or analyze ("mapeia"/"analisa"), stop here without writing files. Otherwise write `docs/refactor-map.md` using [Map Format](#map-format) with `Status: draft` and **wait for approval before step 4.** Apply user edits, set `Status: approved`, and commit the map alone to the default branch so every fix branch starts from it.
 
 ## 4. Fix everything on the map
 

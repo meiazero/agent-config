@@ -1,6 +1,6 @@
 ---
 name: agilespec
-description: Specify, implement, consolidate, and publish user stories with living specs, binding ADRs stored outside the repo to the code they constrain. Use when the user asks to set up specs, specify, implement, or consolidate a story, or publish an ADR draft, mentions AgileSpec, or works in a repo with a docs/specs/ folder.
+description: Specify, implement, consolidate, and publish user stories with living specs and external ADR bindings. Use when setting up specs, running story modes, publishing an ADR draft, or doing story/feature work in a repo with docs/specs/.
 argument-hint: "setup | specify <story> | implement <story> | consolidate <story> | publish <draft-id>"
 ---
 

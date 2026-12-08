@@ -18,6 +18,7 @@ Check `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, 
 | --- | --- | --- |
 | Default | The model already does this (e.g., "write clean code") | Ask if a fresh agent would get it wrong without the line |
 | Enforced | A linter, formatter, hook, or CI already enforces it | Locate the enforcing config; keep only the command to run the check locally |
+| Enforceable | Prose rule that should become code, types, a lint rule, test, or CI check instead | Propose the deterministic check first, then delete the prose |
 | Discoverable | Quickly visible from the repo (folder layout, `package.json` scripts) | Keep if slow or error-prone to find; always keep pointers to decision registries like `docs/specs/project/decisions.md` |
 | Stale | Path, command, or name that no longer exists | Check with `ls`, `grep`, or `--help` |
 | Conflict | Contradicts another line or file | Quote both lines |
@@ -39,7 +40,7 @@ Propose a new line only when evidence shows its absence caused a mistake:
 | --- | --- | --- | --- | --- |
 
 - `Action` is `Delete`, `Rewrite`, `Move`, or `Add`. Omit unchanged lines and end with `Kept: <n> lines`.
-- Report each file's line count.
+- Report each file's line count and UTF-8 byte size (note targets: Anthropic `<200` lines per `CLAUDE.md`, Codex `32 KiB` default `project_doc_max_bytes`).
 - Rank rows by attention saved.
 
 When two files duplicate content, propose one canonical file and have the others symlink or import it using the agent's native syntax (e.g., `@AGENTS.md`; plain Markdown links are not loaded). Verify that every consuming agent follows that symlink or import first; if unverified, keep the essential rule in each file. Wait for approval, then apply only approved rows.

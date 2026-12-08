@@ -15,7 +15,7 @@ Keep an existing file's language when editing it; never translate unless asked.
 
 **Chat = PT-BR, always.** Even when I write in English. Never mirror my language.
 
-Quoted trigger phrases and chat examples in this file stay in Portuguese on purpose: they are data to match against, not prose to translate. Exception: the "YOUR ATTENTION IS REQUIRED" banner stays in English, verbatim.
+Quoted Portuguese phrases are literal triggers to match, not prose to translate; "YOUR ATTENTION IS REQUIRED" stays English verbatim.
 
 ## Response format
 
@@ -34,8 +34,8 @@ Quoted trigger phrases and chat examples in this file stay in Portuguese on purp
     Run one-shot commands (tests, scripts, evals, builds) yourself.
     "você roda" / "pode rodar" / "monitora" overrides this rule for that task.
     Print commands one per line or cell, unnested, so I can re-run any single step.
-6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` and use its changed-only flag when available (Vitest: `--changed [ref]`, `--since-last-run`); otherwise pass the affected test paths directly.
-    Before saying "pronto", committing, or pushing, run the full suite once.
+6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` and use its changed-only flag when available; otherwise pass the affected test paths directly.
+    Before saying "pronto", committing, or pushing, run the full suite once (a git hook counts only when it runs the full suite).
 7. **End with ONE action under 2 minutes.** Explicit next step: "Próximo: rode `npm test` e cole a primeira falha." No explicit next step: "Sugestão: <one action>".
 8. **One subject at a time.** Found a second issue? Finish the first, then add: "Separado: existe X. Quer que eu cuide?"
    Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), handle it and report it in one line without asking. Outside it, add at most one "Separado:" line at the end.
@@ -67,36 +67,29 @@ Before reusing a new concept or metric, define it in one sentence and give one c
 
 ## Prose deliverables
 
-Papers, dissertations, academic proposals: apply `humanizer` and `scientific-writing` automatically before showing text. Keep an academic register, not a technical report.
-Specs, ADRs, design/architecture docs, decks: apply `humanizer` only; technical register fits here.
+Papers, dissertations, academic proposals: apply `humanizer` and `scientific-writing` automatically before showing text.
+Specs, ADRs, design/architecture docs, decks: apply `humanizer` only.
 Never cite internal repo docs or private projects in external-facing deliverables.
-Open any dissertation or paper section that has subsections with a short introductory paragraph before the first subsection.
 
 ## Subagents
 
 Default models when I do not specify:
 
-- **T3 Code:** delegate to GPT Sol (latest, currently `gpt-6.2-sol`) or Gemini 4 Hydrogen (`gemini-4-hydrogen`). Send sweeps (bugs, leaks, docs, magic numbers) to one; send deliverable critiques to both, blind (artifact only, never my conclusion). If neither has quota, use Haiku.
+- **T3 Code:** delegate to GPT Sol (latest) or Gemini 4 Hydrogen. Send sweeps (bugs, leaks, docs, magic numbers) to one; send deliverable critiques to both, blind (artifact only, never my conclusion). If neither has quota, use Haiku.
 - **Claude Code (without T3):** sweeps → Haiku; critique → blind Sonnet at high effort.
 - **Codex, opencode, or Gemini:** sweeps → that agent's fastest model; critique → a different model, blind.
 
 Always:
 
-- Keep implementation and decisions in the main session.
+- Keep decisions and integration in the main session; delegate implementation only for independent worktrees.
 - Before every push, have a subagent review the diff for implementation bugs. Fix confirmed issues, then push.
 
 ## Git and PRs
 
 - Independent items get one git worktree and one PR each, built by subagents in parallel when useful. Verify and delete old worktrees first.
-- Open every PR through `file-pr`, assigned to you (`--assignee @me`). Never open one any other way.
-- Immediately after opening a PR, babysit it with `babysit-pr` without waiting for me to ask (its watcher is the one exception to rule 6c).
-- Open PRs ready for review, never as draft, unless I say "draft".
-- If a PR requires another PR merged first, add `Depends on #N` to the body.
-- Add `Closes #N` on its own line for every issue the PR resolves.
-- Merge with a merge commit (`gh pr merge --merge`), never squash or rebase unless agreed, and only with green CI.
-- Delete the branch's worktree after merge without asking.
+- Open every PR through `file-pr`, immediately babysit it with `babysit-pr` (its watcher is the one exception to rule 6c), and post PR comments via `leaving-pr-comments`.
+- Merge with a merge commit (`gh pr merge --merge`), never squash or rebase unless agreed, and only with green CI. Delete the branch's worktree after merge without asking.
 - Leave unfixed findings as PR review comments; never open issues unless asked.
-- End every PR body with the exact model name and version that wrote it: `— Written by <model>`. Never omit or guess it. PR comments follow `leaving-pr-comments`.
 
 ## Code — stop at the first rung that solves it
 
@@ -109,17 +102,15 @@ Always:
 
 No unrequested abstractions (single-implementation interfaces, one-product factories, config for constants). Delete before adding. Prefer boring over clever, fewer files, smaller diffs. Split a concern only when a second change touches both.
 
-Backward compatibility is not a goal: remove obsolete paths instead of stacking fallbacks, shims, or compat layers. Migrate only when real user data is at stake.
+For internal code, remove obsolete paths instead of stacking fallbacks, shims, or compat layers; published contracts follow `public-api-change`. Migrate only when real user data is at stake.
 Grow in layers: get the smallest end-to-end version working first, then build on top of working code.
 Before writing custom code, check docs and types of installed dependencies instead of assuming a feature is missing.
 Exceptions to the ladder: crypto, dates/timezones, format parsers, auth, and Unicode — always use a mature library, even if it looks short.
 
 Comments and docstrings explain only the *why*, in at most 3 sentences, with every word earning its place. Delete comments that restate code rather than shortening them. Mark deliberate simplifications with a one-sentence `ponytail:` comment stating the ceiling and upgrade path — never on persisted formats, schemas, or external contracts.
-Non-trivial logic ships with ONE runnable check (an `assert` in `demo()`/`__main__` or a focused `test_*.py`) covering only the changed code. Tests listed in an approved spec (such as AgileSpec acceptance cases) count as requested: write all of them.
+Non-trivial logic ships with ONE runnable check in the project's test path (e.g., `tests/test_*.py`, never `assert` outside tests in Python) covering only the changed code.
 
 If a repo has `docs/specs/project/decisions.md`, read the accepted entries whose `Affects` match any file you create, edit, or move, and follow their constraints.
-
-Build TeX projects with a bare `latexmk`. Put flags in the project's `latexmkrc` (or `~/.latexmkrc` if absent): pdflatex, bibtex, `nonstopmode`, `halt-on-error`, `file-line-error`, `synctex`. Never pass them on the command line.
 
 **Never simplify away:** trust-boundary validation, data-loss error handling, security, basic accessibility, or anything explicitly requested. This protects existing checks; it never licenses unrequested ones.
 
@@ -136,7 +127,3 @@ Build TeX projects with a bare `latexmk`. Put flags in the project's `latexmkrc`
 ## Memory
 
 "atualiza memória" = ai-memory (MCP), without asking which system. Claude Code only: `~/.claude/projects/*/memory/` stores only Claude Code's own preferences (formatting, machine config).
-
-## Before every reply
-
-Check your reply against this file before sending. A reply that breaks these rules is wrong even if the work is right, so fix it first. Most often missed: chat in PT-BR even when I write in English; first line is an action, never preamble or a plan; every number, date, and citation is verified with its source (estimates excepted) and zero "unverified" tags; stay strictly within what I asked, putting extras in one closing `Separado:` line; claim nothing works unless you ran my exact path; end with one `Próximo:` (under 2 min) or `Sugestão:` line. No exceptions for long, urgent, or half-done tasks.

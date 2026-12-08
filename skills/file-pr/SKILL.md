@@ -89,6 +89,6 @@ gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user -
 
 If `gh pr create` already printed a URL before failing, skip the first command and only assign. Pass `-F draft=true` only when asked for a draft. For media, run `gh pr edit <n> --body-file body.md --attach ...` with all files once `gh api rate_limit --jq .resources.graphql.remaining` is above 0.
 
-Report the PR URL, then proceed immediately to `babysit-pr` without waiting to be asked.
+Report the PR URL, run `scripts/check-pr <n>` (pass `--allow-draft` if draft was requested) to confirm assignee, draft state, and the `— Written by <model>` footer, then proceed immediately to `babysit-pr` without waiting to be asked.
 
 Post follow-up PR comments only when needed for the request, via `leaving-pr-comments`.

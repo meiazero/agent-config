@@ -94,7 +94,7 @@ Aim for ~25–40 words for a single-panel figure, plus one clause per subpanel i
 
 Build multi-panel layouts with `figure_grid(nrows, ncols, width=TEXT, sharey=True)` to size the entire grid to final print width.
 
-## Read exactly one reference
+## Read the matching reference(s)
 
 Choose by the question answered, not the chart type you pictured:
 
@@ -107,7 +107,7 @@ Choose by the question answered, not the chart type you pictured:
 | 2D grids, confusion matrices, or hyperparameter sweeps | [references/matrix.md](references/matrix.md) |
 | Method, architecture, or pipeline schematics | [references/diagram.md](references/diagram.md) |
 
-Read only the matching reference (located at `references/<name>.md` beside this file). Figures outside these six (photos, sample grids, maps) still obey the non-negotiables and style module.
+Read only the matching reference(s) (located at `references/<name>.md` beside this file; mixed multi-panel figures may need more than one). Figures outside these six (photos, sample grids, maps) still obey the non-negotiables and style module.
 
 ## Before you hand it over
 

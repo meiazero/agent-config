@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: Add a repository's contributor files and CI: PR template, issue templates, CONTRIBUTING, LICENSE, SECURITY, CODEOWNERS, and a CI workflow. Use when the user asks for a PR or issue template, a CONTRIBUTING guide, a license, a security policy, code owners, a CI workflow, or to set up a repo for contributors.
+description: Add contributor files and CI (PR/issue templates, CONTRIBUTING, LICENSE, SECURITY, CODEOWNERS, ci.yml). Use when setting up contributor docs, governance files, or CI workflows.
 ---
 
 # Repo setup
@@ -49,7 +49,7 @@ Stay under ~60 lines in this order:
 1. Setup: exact install commands matching the README.
 2. Checks: exact commands CI runs so contributors can run them locally.
 3. Commits: match git history, falling back to the `commit` skill format.
-4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method).
+4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method — on GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`).
 
 Link to existing docs rather than copying them.
 

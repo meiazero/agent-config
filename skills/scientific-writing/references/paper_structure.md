@@ -1,6 +1,6 @@
 # Paper Structure
 
-The venue's call and template take precedence. Below are defaults for both paper families covered by this skill, grounded in the provenance table and verified sources.
+The venue's call and template take precedence. Below are defaults for both paper families covered by this skill, grounded in the provenance table and verified sources. Maintain an academic register (not a technical report), and open any section that has subsections with a short introductory paragraph before the first subsection.
 
 ## Title and abstract (both)
 

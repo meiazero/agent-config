@@ -10,6 +10,7 @@ Versioned global instructions and skills installed across every coding agent on 
 | `skills/` | User-owned skills |
 | `scripts/install.sh` | Links both into each agent |
 | `scripts/test-install.sh` | Runs `install.sh` against a throwaway `HOME` |
+| `scripts/check.sh` | Runs all repo tests, validators, and doc/budget checks |
 
 ## Install
 
@@ -25,7 +26,7 @@ scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, t
 | `instructions.md` | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.config/opencode/AGENTS.md` | `~/.gemini/GEMINI.md` |
 | `skills/<name>` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.config/opencode/skills/` | `~/.gemini/skills/` |
 
-Every destination is a symlink, so edits to `instructions.md` or a skill take effect everywhere immediately. `skills/` is the single source of truth: any other skill in an agent's skills directory is moved to backup so every agent sees the same set.
+Every destination is a symlink, so edits to `instructions.md` or a skill update on disk everywhere immediately (clients that cache instructions at startup may need a reload). `skills/` is the single source of truth for user-owned skills: any unmanaged skill in an agent's skills directory is moved to backup so every agent sees the same set, though individual clients may still load built-in or external skills.
 
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
-`ai-memory-*` and `firecrawl*` skills (installed by their own tools), and memory.
+`ai-memory-*`, `firecrawl*`, and `synced` skills (installed by their own tools), and memory.

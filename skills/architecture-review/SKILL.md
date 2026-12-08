@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Check code against its intended architecture and weigh proposed patterns or styles against their cost, reporting before changing anything. Use when the user asks for an architecture review, where new code should live, whether one module may depend on another, whether a design pattern is justified, or to choose between a monolith and services or a queue and pub/sub.
+description: Audit code against its intended architecture and weigh proposed patterns or styles before changing anything. Use for architecture reviews, module boundary checks, pattern justification, or monolith vs. services / queue vs. pub-sub decisions.
 argument-hint: "[optional area, module, or proposal to judge]"
 ---
 
