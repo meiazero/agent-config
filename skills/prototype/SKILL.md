@@ -17,7 +17,7 @@ Hold every variant to Emil Kowalski's motion bar (`ease-out` entrances, never `e
 
 1. **Keep production untouched during exploration.** Build everything in an isolated prototype surface (Phase 4); integrate only the chosen winner in Phase 6.
 2. **Diverge on a named axis** (layout, density, personality, motion, interaction model). State each variant's axis before building; sharing product tokens is expected so variants look native.
-3. **Build every variant at full fidelity.** Working interactions, real motion, and realistic product-shaped data across every variant — no lorem ipsum, no dead buttons, no rough sketches next to polished favorites.
+3. **Build every variant at full fidelity.** Working interactions, real motion, and realistic product-shaped data across every variant — no lorem ipsum, no dead buttons, no rough sketches next to polished favorites. Use the same data at the same fidelity in every variant.
 4. **Keep the picker neutral chrome.** Copy markup, styles, and wiring from [PICKER.md](PICKER.md) verbatim; never restyle it to match the project.
 5. **Delete the prototype surface after promotion** unless the user asks to keep it.
 

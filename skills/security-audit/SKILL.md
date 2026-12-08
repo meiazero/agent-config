@@ -173,7 +173,7 @@ Run all six phases in order:
 1. **Reconnaissance**: map source, trust boundaries, local build paths, companion files, prior evidence, and initial deterministic coverage ledger ([RECONNAISSANCE.md](RECONNAISSANCE.md)).
 2. **Coverage-led hunting waves**: assign isolated hunters from the ledger and collect structured results ([HUNTING.md](HUNTING.md), [ATTACK-CLASSES.md](ATTACK-CLASSES.md), and selected companions).
 3. **Candidate validation**: deduplicate by fingerprint and hand every candidate to a fresh verifier ([VALIDATION-AND-REPORTING.md](VALIDATION-AND-REPORTING.md)).
-4. **Structured output**: write all `confirmed`, `needs_validation`, and `rejected` records to `findings.json`, validating with `report-schema.json`, `validate-findings.cjs`, and `validate-coverage-ledger.cjs`.
+4. **Structured output**: write all `confirmed`, `needs_validation`, and `rejected` records to `findings.json`. Validate `findings.json` against `report-schema.json` with `validate-findings.cjs`, and validate `coverage-ledger.json` with `validate-coverage-ledger.cjs`.
 5. **Independent record verification**: verify final source claims with fresh agents and reconcile any corrections or verdict changes.
 6. **Target-neutral report**: generate `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md` strictly from final records, with zero live-probe instructions.
 

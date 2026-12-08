@@ -69,7 +69,7 @@ Every catalog item is drawn, marked "doesn't apply" with a reason, or listed as 
 |---|---|
 | "I'll just design all the states in one go, it's faster" | Without an approved list you draw states nobody needs and miss the ones they do. List, stop, then draw. |
 | "Three sample orders show the idea" | Show forty, and show a customer called "Maria Fernanda de Albuquerque Santos". The overflow state is a real state. |
-| "Loading, empty, error, offline: covered" | Those are four of the catalogue's easiest items. Also check many/overflow, long text, someone-else-did-it, changed-while-viewing, permissions and slow. |
+| "Loading, empty, error, offline: covered" | Those are four of the catalog's easiest items. Also check many/overflow, long text, someone-else-did-it, changed-while-viewing, permissions and slow. |
 | "I'll put all the states on one page" | An unnamed pile can't be reviewed or handed off. Name and order the boards. |
 | "I couldn't render it, but it's fine" | Say what you couldn't check. Unverified layout is a guess. |
 

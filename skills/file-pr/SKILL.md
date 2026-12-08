@@ -47,7 +47,7 @@ Then add, each on its own line when applicable:
 - `Depends on #N` (when another PR must merge first).
 - One short line on how you verified the change.
 
-End with `— Written by <model>` using the exact public model name and version reported by the harness (also name subagent models that wrote code; fall back to the harness name if unavailable; never guess).
+End with `— Written by <model>` using the exact public model name and version reported by the harness (also name the models of subagents that wrote any part of the change; fall back to the harness name if unavailable; never guess).
 
 Write in English.
 

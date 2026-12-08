@@ -36,4 +36,4 @@ Put one at the top of every page with more than one row:
 
 ## Previous versions
 
-Keep a superseded screen only while helpful for comparison, labeled `(previous)`, and delete it once approved.
+Keep a superseded screen only while helpful for comparison, labeled `(previous)`, and delete the superseded screen once the replacement is approved.

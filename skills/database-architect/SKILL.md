@@ -72,7 +72,7 @@ Run what you wrote before reporting:
 
 - Spin up a scratch Postgres (local server, throwaway `postgres:16` container, `pg_ctl` with a temp data dir, or PGlite) and apply migrations in order exactly as the runner will (`psql -v ON_ERROR_STOP=1 -f file`). Fix all errors.
 - For changes to existing tables, run prior migrations first, insert sample rows, then apply yours.
-- For RLS, verify isolation under a non-superuser role (scratch superusers bypass RLS): create the app role `NOSUPERUSER NOBYPASSRLS` (non-owner, or owner with `FORCE` if matching production) and `SET ROLE` to it. Seed two tenants, set one tenant, verify `SELECT count(*)` sees only its rows and cross-tenant `INSERT` fails, then verify a fresh transaction with no tenant set returns 0 rows.
+- For RLS, verify isolation under a non-superuser role (scratch superusers bypass RLS): create the app role `NOSUPERUSER NOBYPASSRLS` (non-owner, or owner with `FORCE` if matching production) and `SET ROLE` to it. Seed two tenants and set one tenant. For each tenant table, verify that `SELECT count(*)` counts only the selected tenant's rows and that a cross-tenant `INSERT` fails. On the same connection, start a new transaction without setting the tenant and verify that `SELECT count(*)` returns `0` for every tenant table.
 - If [Squawk](https://squawkhq.com) (`squawk-cli`, pinned version) is available, lint the migration and fix or justify every warning.
 - Never touch production or shared databases, and never stop or reconfigure servers you did not start. Stop scratch servers by data directory (`pg_ctl -D <dir> stop`), never `pkill`/`killall`. Read credentials from the environment; never print or commit them.
 

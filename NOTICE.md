@@ -19,7 +19,7 @@ This repository includes third-party skills, some modified. Each keeps its origi
 
 ## Ideas from books
 
-`architecture-review`, `legacy-change`, `public-api-change`, `agents-md-audit`, the UML guidance in `engineering-docs`, and the story/requirements check in `agilespec` are original text based on ideas from two books by Marco Tulio Valente: [Engenharia de Software Moderna](https://engsoftmoderna.info/) (chapters 2–8) and [Fundamentos de Manutenção de Software](https://manutencaosoftware.org/) (chapters 2–5, 8, and 10). Both are licensed for personal use only, so no text is copied here.
+`architecture-review`, `legacy-change`, `public-api-change`, `agents-md-audit`, the UML guidance in `engineering-docs`, and the story/requirements check in `agilespec` are original text based on ideas from two books by Marco Tulio Valente: [Engenharia de Software Moderna](https://engsoftmoderna.info/) (chapters 2–8) and [Fundamentos de Manutenção de Software](https://manutencaosoftware.org/) (chapters 2–5, 8, and 10). Both are licensed for personal use only, without redistribution or modification, so no text is copied here.
 
 ## Ideas from other skills
 

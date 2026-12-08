@@ -88,4 +88,4 @@ ADRs usually live in external tools agents cannot read (wikis, Confluence, Notio
 - If source and summary conflict, the source wins: report the discrepancy and update the summary once confirmed.
 - If no tool can read a source, work from the summary and list unchecked entries. A summary binds only after the user or team confirms its constraint and `Affects`; until then, ask before making compliance-sensitive changes.
 
-**Enforcement.** Prose alone erodes. Report any constraint enforceable by an import rule, lint rule, or test as a proposed check (using `architecture-review` to implement if needed), and add it only after approval.
+**Enforcement.** Code can drift from decisions documented only in prose. Report any constraint enforceable by an import rule, lint rule, or test as a proposed check (using `architecture-review` to implement if needed), and add it only after approval.

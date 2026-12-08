@@ -1,6 +1,6 @@
 # Publish
 
-Argument: a draft ID (e.g., `ADR-DRAFT-42-1`), or a final ID if the published ADR was previously still proposed. Run after the team reviews the draft in its ADR space.
+Argument: a draft ID (e.g., `ADR-DRAFT-42-1`), or a final ID if the published ADR was previously still proposed. Run after the user brings the draft to the team's ADR space and the team decides its status.
 
 1. If not provided, ask for the outcome: final ID and link, or dropped.
 2. **Dropped:** remove the `decisions.md` entry, leave any superseded target untouched, mark the draft file `dropped`, and stop.

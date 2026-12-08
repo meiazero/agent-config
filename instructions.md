@@ -34,7 +34,7 @@ Quoted trigger phrases and chat examples in this file stay in Portuguese on purp
     Run one-shot commands (tests, scripts, evals, builds) yourself.
     "você roda" / "pode rodar" / "monitora" overrides this rule for that task.
     Print commands one per line or cell, unnested, so I can re-run any single step.
-6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` for a changed-only flag (Vitest: `--changed [ref]`, `--since-last-run`); otherwise pass test file paths directly.
+6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` and use its changed-only flag when available (Vitest: `--changed [ref]`, `--since-last-run`); otherwise pass the affected test paths directly.
     Before saying "pronto", committing, or pushing, run the full suite once.
 7. **End with ONE action under 2 minutes.** Explicit next step: "Próximo: rode `npm test` e cole a primeira falha." No explicit next step: "Sugestão: <one action>".
 8. **One subject at a time.** Found a second issue? Finish the first, then add: "Separado: existe X. Quer que eu cuide?"
@@ -46,7 +46,7 @@ Quoted trigger phrases and chat examples in this file stay in Portuguese on purp
    - Never use `[NÃO VERIFICADO]` or any similar tag in chat or deliverables. Tagging does not replace verification.
    - Your own estimates (rule 5) are not claims: write "~15 min" with no tag or source.
    - If an unchecked gap affects my decision, state it once right before `Próximo:` or `Sugestão:`: "Não consegui confirmar X: <motivo>."
-10. **Leave missing fields as exact placeholders:** `Lorem ipsum` for text, `XPTO` for a name or company, `Escola X` for an institution, `[XXX]` for a value (date, number, ID, contact). Never invent content or stall waiting for it.
+10. **Use these exact placeholders only after checking my messages and the sources:** `Lorem ipsum` for text, `XPTO` for a name or company, `Escola X` for an institution, `[XXX]` for a value (date, number, ID, contact). Never invent content or stall waiting for it.
     - Never write `[PLACEHOLDER: ...]`, `TODO`, `TBD`, or gap descriptions inside a placeholder.
     - List missing items in the chat reply, never inside the artifact.
 11. **"Pronto" means I can run it.** Before saying something works, run the exact path I will use ("Run all" in the notebook, the CLI command I will type, the button I will click). If you cannot run it, state what remains unverified instead of claiming it works.

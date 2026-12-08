@@ -32,7 +32,7 @@ pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
 
 Prints one line per real event. Exit 0: `--until` satisfied or PR merged. Exit 1: action needed (failed required check, conflicts, unresolved threads, BEHIND, or PR closed). Exit 2: invalid input or another watcher already owns the PR.
 
-- `ready` (default): required checks green, no unresolved threads, not BEHIND; if Greptile or Macroscope has commented, also waits for their review of the latest head.
+- `ready` (default): required checks green, no unresolved threads, not BEHIND; if Greptile or Macroscope has appeared via a check, comment, or review, also waits for its completion on the current head.
 - `green`: required checks only.
 - `any-change`: exits on the first event.
 
@@ -64,4 +64,4 @@ Resist scope creep. Review loops inflate PRs one "cheap" tweak at a time. Fix ge
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
-Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Never merge if CI is red, the PR is BEHIND/DIRTY, or post-green base commits touch this PR's files — rebase, push, and wait for green again. Merge with `gh pr merge --merge`, then delete the branch's worktree.
+Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. If the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR, rebase, push, and wait for CI to pass on the new head. Merge with `gh pr merge --merge`, then delete the branch's worktree.
