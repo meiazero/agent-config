@@ -11,33 +11,74 @@ import sys
 from pathlib import Path
 from typing import Any
 
-WRITTEN_BY_RE = re.compile(r"^— Written by \S.*$")
+WRITTEN_BY_RE = re.compile(r"^— Written by (\S.*)$")
+PLACEHOLDER_MODEL_RE = re.compile(r"^(?:<[^>]+>|\[[^\]]+\]|TBD|TODO|model|unknown)$", re.IGNORECASE)
 
 
-def validate_pr(data: dict[str, Any], *, allow_draft: bool = False) -> list[str]:
+def validate_pr(
+    data: Any,
+    *,
+    allow_draft: bool = False,
+    expected_assignee: str | None = None,
+    expected_model: str | None = None,
+) -> list[str]:
+    if not isinstance(data, dict):
+        return [f"PR JSON must be an object (got {type(data).__name__})"]
+
     errors: list[str] = []
 
-    if data.get("isDraft") and not allow_draft:
+    if "isDraft" in data:
+        draft_val = data["isDraft"]
+    elif "draft" in data:
+        draft_val = data["draft"]
+    else:
+        draft_val = None
+
+    if not isinstance(draft_val, bool):
+        errors.append("PR JSON must include boolean 'isDraft' (GraphQL) or 'draft' (REST)")
+    elif draft_val and not allow_draft:
         errors.append("PR is a draft (pass --allow-draft only when a draft was requested)")
 
     assignees = data.get("assignees")
-    if not isinstance(assignees, list) or len(assignees) == 0:
-        errors.append("PR must have at least one assignee (--assignee @me)")
+    valid_logins: list[str] = []
+    if not isinstance(assignees, list):
+        errors.append("PR JSON must include an 'assignees' list")
+    else:
+        for item in assignees:
+            if isinstance(item, dict) and isinstance(item.get("login"), str) and item["login"].strip():
+                valid_logins.append(item["login"].strip())
+            else:
+                errors.append("PR 'assignees' contains an invalid entry without a login string")
+        if not valid_logins:
+            errors.append("PR must have at least one assignee (--assignee @me)")
+        elif expected_assignee and expected_assignee not in valid_logins:
+            errors.append(
+                f"PR assignees {valid_logins!r} do not include expected login {expected_assignee!r}"
+            )
 
     body = data.get("body")
     if not isinstance(body, str) or not body.strip():
         errors.append("PR body is empty; must end with '— Written by <model>'")
     else:
         last_line = body.strip().splitlines()[-1].strip()
-        if not WRITTEN_BY_RE.match(last_line):
+        m = WRITTEN_BY_RE.match(last_line)
+        if not m:
             errors.append(
                 f"PR body must end with '— Written by <model>' (last line: {last_line!r})"
             )
+        else:
+            model_text = m.group(1).strip()
+            if PLACEHOLDER_MODEL_RE.match(model_text):
+                errors.append(f"PR footer contains placeholder model name: {model_text!r}")
+            elif expected_model and model_text != expected_model:
+                errors.append(
+                    f"PR footer model {model_text!r} does not match expected {expected_model!r}"
+                )
 
     return errors
 
 
-def load_pr_json(pr_ref: str | None, json_file: str | None) -> dict[str, Any]:
+def load_pr_json(pr_ref: str | None, json_file: str | None) -> Any:
     if json_file is not None:
         raw = sys.stdin.read() if json_file == "-" else Path(json_file).read_text(encoding="utf-8")
         return json.loads(raw)
@@ -57,6 +98,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("pr", nargs="?", help="PR number or URL (defaults to current branch PR)")
     parser.add_argument("--json-file", help="Read PR JSON from file (or '-' for stdin)")
     parser.add_argument("--allow-draft", action="store_true", help="Allow draft PRs")
+    parser.add_argument("--assignee", help="Require a specific GitHub assignee login")
+    parser.add_argument("--model", help="Require a specific model string after '— Written by '")
     args = parser.parse_args(argv[1:])
 
     try:
@@ -65,7 +108,12 @@ def main(argv: list[str]) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    errors = validate_pr(data, allow_draft=args.allow_draft)
+    errors = validate_pr(
+        data,
+        allow_draft=args.allow_draft,
+        expected_assignee=args.assignee,
+        expected_model=args.model,
+    )
     if errors:
         for err in errors:
             print(f"error: {err}", file=sys.stderr)

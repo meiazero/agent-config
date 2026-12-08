@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.machinery
 import importlib.util
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -16,8 +18,9 @@ LOADER.exec_module(check_msg)
 
 
 class CheckMsgTests(unittest.TestCase):
-    def test_valid_subject_and_cli_flag(self) -> None:
-        self.assertEqual(check_msg.validate_message("fix(cli): accept --fix flag on retry\n"), [])
+    def test_valid_subject_cli_flag_and_leading_blank_lines(self) -> None:
+        raw = "\n# editor comment\n\nfix(cli): accept --fix flag on retry\n\n"
+        self.assertEqual(check_msg.validate_message(raw), [])
 
     def test_valid_breaking_with_body_and_hyphenated_scope(self) -> None:
         msg = (
@@ -43,18 +46,39 @@ class CheckMsgTests(unittest.TestCase):
         errs = check_msg.validate_message(long_body)
         self.assertTrue(any("exceeds 72" in e for e in errs))
 
-    def test_rejects_ai_mentions_coauthor_emoji_and_dashes(self) -> None:
+    def test_rejects_ai_mentions_coauthor_emojis_and_dashes(self) -> None:
         for bad in (
             "docs: polish guide with Claude",
             "feat: let AI summarize diffs",
             "fix: drop broken agent loop",
             "chore: add helper\n\nCo-Authored-By: Bot <bot@example.com>",
             "feat: launch feature 🚀",
+            "feat: step 1️⃣ complete",
             "fix: tighten check — avoid drift",
             "fix: tighten check – avoid drift",
             "fix: tighten check -- avoid drift",
         ):
             self.assertTrue(check_msg.validate_message(bad), f"expected error for {bad!r}")
+
+    def test_cli_stdin_exit_codes(self) -> None:
+        ok = subprocess.run(
+            [sys.executable, str(SCRIPT_PATH)],
+            input="\nfix(cli): strip leading blank lines\n",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+
+        bad = subprocess.run(
+            [sys.executable, str(SCRIPT_PATH)],
+            input="feat: ship 1️⃣ release\n",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(bad.returncode, 1)
+        self.assertIn("emoji", bad.stderr)
 
 
 if __name__ == "__main__":

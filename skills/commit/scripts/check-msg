@@ -15,12 +15,17 @@ AI_MENTION_RE = re.compile(
     re.IGNORECASE,
 )
 CO_AUTHOR_RE = re.compile(r"(?im)^co-authored-by:")
-EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF]")
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF\u231A-\u23FA\u20E3\uFE0F]"
+)
 DOUBLE_DASH_RE = re.compile(r"(?:^|\s)--(?:\s|$)")
 
 
 def strip_comments(raw: str) -> str:
+    """Match git commit --cleanup=strip: drop # comments and outer blank lines."""
     lines = [line for line in raw.splitlines() if not line.startswith("#")]
+    while lines and not lines[0].strip():
+        lines.pop(0)
     while lines and not lines[-1].strip():
         lines.pop()
     return "\n".join(lines)

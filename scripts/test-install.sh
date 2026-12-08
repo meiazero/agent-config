@@ -2,7 +2,8 @@
 # Runs install.sh against a throwaway repo and HOME; never touches the real ones.
 set -uo pipefail
 
-T=$(mktemp -d)
+T=$(mktemp -d) || exit 1
+[[ -n "$T" && -d "$T" ]] || exit 1
 trap 'rm -rf -- "$T"' EXIT
 R=$T/repo
 H=$T/home

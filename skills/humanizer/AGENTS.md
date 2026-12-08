@@ -8,7 +8,9 @@ Humanizer is a Markdown agent skill with no build step; `SKILL.md` is the prompt
 
 ## Key files
 
-- `SKILL.md`: source of truth and only skill file (YAML metadata, 40 numbered patterns, examples).
+- `SKILL.md`: main skill prompt (YAML metadata, workflow, voice rules, false-positive guardrails, output modes).
+- `PATTERNS.md`: full reference catalog for all 40 numbered patterns and before/after examples.
+- `scripts/tells.py`: deterministic pre-pass for mechanical AI tells (§8, §15, §16, §18, §19, §20, §25, §26).
 - `README.md`: installation, usage, pattern tables, and changelog.
 - `.claude-plugin/plugin.json`: Claude plugin manifest pointing at root `SKILL.md`.
 - `.claude-plugin/marketplace.json`: Claude marketplace descriptor.

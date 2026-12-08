@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE_RE = re.compile(r"`+[^`]*`+")
+INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)*?\1")
 MD_LINK_URL_RE = re.compile(r"(\[[^\]]+\])\([^)]+\)")
 
 AI_WORDS_RE = re.compile(
@@ -24,7 +24,9 @@ EN_DASH_PUNCT_RE = re.compile(r"(?<!\d)–|–(?!\d)")
 DOUBLE_DASH_RE = re.compile(r"(?:^|\s)--(?:\s|$)")
 BOLD_SPAN_RE = re.compile(r"\*\*[^*\n]+\*\*")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
-EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF]")
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF\u231A-\u23FA\u20E3\uFE0F]"
+)
 CURLY_QUOTE_RE = re.compile(r"[“”‘’]")
 PLACEHOLDER_RE = re.compile(
     r"\[(?:Your Name|Article Title|link to [^\]]+|Describe [^\]]+)\]"
@@ -57,6 +59,7 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
     lines = text.splitlines()
     in_fence = False
     fence_char = ""
+    fence_len = 0
     start_idx = 0
 
     # Skip YAML frontmatter at top of file.
@@ -70,14 +73,21 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
         raw = lines[line_no - 1]
         fence_match = FENCE_RE.match(raw)
         if fence_match:
-            marker = fence_match.group(1)[0]
+            marker = fence_match.group(1)
             if not in_fence:
                 in_fence = True
-                fence_char = marker
-            elif marker == fence_char:
+                fence_char = marker[0]
+                fence_len = len(marker)
+                continue
+            if (
+                marker[0] == fence_char
+                and len(marker) >= fence_len
+                and not raw[fence_match.end() :].strip()
+            ):
                 in_fence = False
                 fence_char = ""
-            continue
+                fence_len = 0
+                continue
         if in_fence:
             continue
 
@@ -85,8 +95,12 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
         for m in TRACKING_RE.finditer(raw):
             findings.append(f"{label}:{line_no}:§26: tracking/citation artifact {m.group(0)!r}")
 
-        prose = INLINE_CODE_RE.sub("", raw)
-        prose = MD_LINK_URL_RE.sub(r"\1", prose)
+        # Strip inline code before prose/placeholder scans, but keep link targets for §25.
+        without_code = INLINE_CODE_RE.sub("", raw)
+        for m in PLACEHOLDER_RE.finditer(without_code):
+            findings.append(f"{label}:{line_no}:§25: placeholder {m.group(0)!r}")
+
+        prose = MD_LINK_URL_RE.sub(r"\1", without_code)
 
         for m in AI_WORDS_RE.finditer(prose):
             findings.append(f"{label}:{line_no}:§8: high-frequency AI word {m.group(0)!r}")
@@ -106,9 +120,6 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
 
         if CURLY_QUOTE_RE.search(prose):
             findings.append(f"{label}:{line_no}:§20: curly quotation mark")
-
-        for m in PLACEHOLDER_RE.finditer(prose):
-            findings.append(f"{label}:{line_no}:§25: placeholder {m.group(0)!r}")
 
     return findings
 

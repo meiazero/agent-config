@@ -33,8 +33,9 @@ REQUIRED_INSTRUCTIONS_TRIGGERS = (
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
-LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+REF_LINK_RE = re.compile(r"^[ ]{0,3}\[[^\]]+\]:\s*(.+?)\s*$")
 INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)*?\1")
+BLOCK_SCALAR_MARKERS = {"|", ">", "|-", ">-", "|+", ">+"}
 
 
 def iter_non_fenced_lines(text: str) -> list[tuple[int, str]]:
@@ -93,22 +94,111 @@ def collect_anchors(path: Path) -> set[str]:
     return anchors
 
 
-def parse_frontmatter(text: str) -> dict[str, str] | None:
+def _parse_single_line_scalar(raw: str, key: str) -> tuple[str | None, str | None]:
+    """Parse a strict single-line YAML scalar; reject block scalars and unclosed quotes."""
+    val = raw.strip()
+    if not val:
+        return None, None
+    if val in BLOCK_SCALAR_MARKERS:
+        return None, f"{key}: multiline block scalar {val!r} is not supported; use a single line"
+    if val[0] in ("'", '"'):
+        quote = val[0]
+        if len(val) < 2 or not val.endswith(quote):
+            return None, f"{key}: unclosed {quote} quote in frontmatter"
+        inner = val[1:-1]
+        if quote == "'" and "'" in inner.replace("''", ""):
+            return None, f"{key}: malformed single-quoted string in frontmatter"
+        if quote == '"' and re.search(r'(?<!\\)"', inner):
+            return None, f"{key}: malformed double-quoted string in frontmatter"
+        return inner, None
+    return val, None
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str] | None, list[str]]:
     m = re.match(r"\A---\n(.*?)\n---\n", text, re.DOTALL)
     if not m:
-        return None
+        return None, []
     fields: dict[str, str] = {}
-    for line in m.group(1).splitlines():
+    errors: list[str] = []
+    lines = m.group(1).splitlines()
+    for idx, line in enumerate(lines):
         if not line or line.startswith((" ", "\t", "#")):
             continue
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        val = value.strip()
-        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
-            val = val[1:-1]
-        fields[key.strip()] = val
-    return fields
+        key = key.strip()
+        if key in ("name", "description"):
+            parsed, err = _parse_single_line_scalar(value, key)
+            if err:
+                errors.append(err)
+                continue
+            if parsed is None:
+                if idx + 1 < len(lines) and lines[idx + 1].startswith((" ", "\t")):
+                    errors.append(f"{key}: multiline value is not supported; use a single line")
+                else:
+                    fields[key] = ""
+            else:
+                fields[key] = parsed
+    return fields, errors
+
+
+def _extract_target_token(raw: str) -> str:
+    s = raw.strip()
+    if not s:
+        return ""
+    if s.startswith("<") and ">" in s:
+        return s[1 : s.index(">")]
+    return s.split()[0]
+
+
+def extract_link_targets(line: str) -> list[str]:
+    """Extract inline [text](target) with balanced parens and [ref]: target definitions."""
+    targets: list[str] = []
+
+    ref_match = REF_LINK_RE.match(line)
+    if ref_match:
+        tok = _extract_target_token(ref_match.group(1))
+        if tok:
+            targets.append(tok)
+        return targets
+
+    i = 0
+    n = len(line)
+    while i < n:
+        if line[i] == "[" and (i == 0 or line[i - 1] != "!"):
+            # Find matching closing bracket on the same line.
+            close_b = line.find("]", i + 1)
+            if close_b != -1 and close_b + 1 < n and line[close_b + 1] == "(":
+                pos = close_b + 2
+                depth = 1
+                in_angle = False
+                while pos < n and depth > 0:
+                    ch = line[pos]
+                    if ch == "\\" and pos + 1 < n:
+                        pos += 2
+                        continue
+                    if ch == "<":
+                        in_angle = True
+                    elif ch == ">":
+                        in_angle = False
+                    elif not in_angle:
+                        if ch == "(":
+                            depth += 1
+                        elif ch == ")":
+                            depth -= 1
+                            if depth == 0:
+                                break
+                    pos += 1
+                if depth == 0:
+                    tok = _extract_target_token(line[close_b + 2 : pos])
+                    if tok:
+                        targets.append(tok)
+                    i = pos + 1
+                    continue
+        i += 1
+
+    return targets
 
 
 def check_skills(root: Path) -> list[str]:
@@ -124,9 +214,13 @@ def check_skills(root: Path) -> list[str]:
         if not skill_md.is_file():
             errors.append(f"{entry.relative_to(root)}: missing SKILL.md")
             continue
-        fm = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
+        fm, fm_errors = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
         if fm is None:
             errors.append(f"{skill_md.relative_to(root)}: missing YAML frontmatter")
+            continue
+        if fm_errors:
+            for err in fm_errors:
+                errors.append(f"{skill_md.relative_to(root)}: {err}")
             continue
         name = fm.get("name", "")
         if name != entry.name:
@@ -160,20 +254,12 @@ def check_markdown_links(root: Path) -> list[str]:
         rel_src = md_path.relative_to(root)
         for line_no, raw_line in iter_non_fenced_lines(text):
             line = INLINE_CODE_RE.sub("", raw_line)
-            for match in LINK_RE.finditer(line):
-                raw_target = match.group(1).strip()
-                if not raw_target:
-                    continue
-                if raw_target.startswith("<") and ">" in raw_target:
-                    target = raw_target[1 : raw_target.index(">")]
-                else:
-                    target = raw_target.split()[0]
-
+            for target in extract_link_targets(line):
                 if target.startswith(("http://", "https://", "mailto:", "tel:")):
                     continue
                 if any(ch in target for ch in ("<", ">", "{", "}")):
                     continue
-                # Skip illustrative example paths like `url` or `path/to/file`.
+                # Skip illustrative example paths like `url` or `link`.
                 if target in ("url", "link"):
                     continue
 

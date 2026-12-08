@@ -108,7 +108,7 @@ Before writing custom code, check docs and types of installed dependencies inste
 Exceptions to the ladder: crypto, dates/timezones, format parsers, auth, and Unicode — always use a mature library, even if it looks short.
 
 Comments and docstrings explain only the *why*, in at most 3 sentences, with every word earning its place. Delete comments that restate code rather than shortening them. Mark deliberate simplifications with a one-sentence `ponytail:` comment stating the ceiling and upgrade path — never on persisted formats, schemas, or external contracts.
-Non-trivial logic ships with ONE runnable check in the project's test path (e.g., `tests/test_*.py`, never `assert` outside tests in Python) covering only the changed code.
+Non-trivial logic ships with ONE runnable check in the project's test path (e.g., `tests/test_*.py`, never `assert` outside tests in Python) covering only the changed code, unless an approved specification requires its acceptance tests.
 
 If a repo has `docs/specs/project/decisions.md`, read the accepted entries whose `Affects` match any file you create, edit, or move, and follow their constraints.
 

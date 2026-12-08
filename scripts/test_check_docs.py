@@ -15,27 +15,48 @@ SPEC.loader.exec_module(check_docs)
 
 
 class CheckDocsTests(unittest.TestCase):
-    def test_catches_broken_link_and_anchor_while_ignoring_code_blocks(self) -> None:
+    def test_catches_broken_inline_and_reference_links_and_accepts_parens(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "foo_(bar).md").write_text("# Target\n\n## Section\n", encoding="utf-8")
             (root / "a.md").write_text(
                 "# Title\n\n"
-                "## Real section\n\n"
-                "Good [link](b.md#target-heading).\n"
+                "Good [parens](foo_(bar).md#section).\n"
                 "Bad [file](missing.md).\n"
-                "Bad [anchor](b.md#nope).\n"
+                "Bad [anchor](foo_(bar).md#nope).\n"
                 "`[ignored](does-not-exist.md)`\n\n"
+                "[good-ref]: foo_(bar).md#section\n"
+                "[bad-ref]: missing-ref.md\n\n"
                 "```markdown\n"
                 "[also ignored](does-not-exist.md#bad)\n"
                 "```\n",
                 encoding="utf-8",
             )
-            (root / "b.md").write_text("# Doc\n\n## Target heading\n", encoding="utf-8")
 
             errs = check_docs.check_markdown_links(root)
-            self.assertEqual(len(errs), 2)
+            self.assertEqual(len(errs), 3, errs)
             self.assertTrue(any("missing.md" in e for e in errs))
             self.assertTrue(any("#nope" in e for e in errs))
+            self.assertTrue(any("missing-ref.md" in e for e in errs))
+
+    def test_rejects_unclosed_quotes_and_block_scalars_in_frontmatter(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            s1 = root / "skills" / "unclosed"
+            s1.mkdir(parents=True)
+            (s1 / "SKILL.md").write_text(
+                '---\nname: unclosed\ndescription: "unclosed quote\n---\n',
+                encoding="utf-8",
+            )
+            s2 = root / "skills" / "multiline"
+            s2.mkdir(parents=True)
+            (s2 / "SKILL.md").write_text(
+                "---\nname: multiline\ndescription: |\n  a long block scalar\n---\n",
+                encoding="utf-8",
+            )
+            errs = check_docs.check_skills(root)
+            self.assertTrue(any("unclosed" in e for e in errs), errs)
+            self.assertTrue(any("multiline block scalar" in e for e in errs), errs)
 
     def test_catches_frontmatter_name_mismatch_and_long_description(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

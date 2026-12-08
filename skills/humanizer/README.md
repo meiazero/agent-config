@@ -213,4 +213,4 @@ The plugin command is `/humanizer:humanizer`.
 
 In Claude Desktop, download this repository as a ZIP and upload it as a skill.
 
-For a manual install, copy `SKILL.md` into the agent's skill folder.
+For a manual install, copy `SKILL.md`, `PATTERNS.md`, and `scripts/tells.py` into the agent's skill folder.

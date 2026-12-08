@@ -10,7 +10,9 @@ Refactor a codebase thoroughly from a ranked plan in `docs/refactor-map.md`, so 
 
 ## 0. Resume
 
-If `docs/refactor-map.md` exists, read it first and skip step 1 (its header holds the selected Additions). On `Status: approved`, resume from the first unchecked fix. On `Status: draft`, show the top 5 fixes and wait for approval (step 3). Never re-map unless asked.
+If the user asked only to map or analyze ("mapeia"/"analisa"), stay read-only: report findings and stop without editing code or writing `docs/refactor-map.md`, even if an approved map already exists.
+
+Otherwise, if `docs/refactor-map.md` exists, read it first and skip step 1 (its header holds the selected Additions). On `Status: approved`, resume from the first unchecked fix. On `Status: draft`, show the top 5 fixes and wait for approval (step 3). Never re-map unless asked.
 
 ## 1. Ask
 
