@@ -19,7 +19,7 @@ Never present a menu of motion options. Make the call, explain it in one line, a
 ## Hard Rules
 
 1. **Follow the sequence in order.** Gates 1 and 2 decide whether anything animates before you touch curves.
-2. **Never approximate values.** Pull every curve, duration, and spring config from the codebase's existing tokens or the tables below — never eyeball `cubic-bezier(0.4, 0, 0.2, 1)`.
+2. **Never approximate values.** Pull every curve, duration, and spring config from the codebase's existing tokens or [STANDARDS.md](../review-animations/STANDARDS.md) — never eyeball `cubic-bezier(0.4, 0, 0.2, 1)`.
 3. **Extend existing tokens; never fork them.** Reuse existing `--ease-out` or duration scales instead of adding a parallel system.
 4. **Ship reduced motion and hover gating together** with the animation, never as follow-up work.
 5. **Use the cheapest tool that works.** Never add a motion library for a simple fade.
@@ -88,48 +88,11 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 
 ### 5. Easing and duration — or a spring
 
-**Easing**, in decision order:
+Pull exact curves, duration budgets, and spring configs from [STANDARDS.md](../review-animations/STANDARDS.md) (`Easing`, `Duration`, `Springs`):
 
-| Situation | Easing |
-| --- | --- |
-| Entering or exiting | `ease-out` |
-| Moving / morphing on screen | `ease-in-out` |
-| Hover / color change | `ease` |
-| Constant motion (marquee, progress) | `linear` |
-| Default | `ease-out` |
-
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
-
-Built-in CSS easings are too weak. Use these:
-
-```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
-```
-
-Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/). Don't hand-roll one.
-
-**Duration:**
-
-| Element | Duration |
-| --- | --- |
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
-
-**UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions.** A 180ms dropdown feels more responsive than a 400ms one.
-
-**Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
-
-```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }        // Apple-style — easier to reason about
-{ type: "spring", mass: 1, stiffness: 100, damping: 10 }  // traditional physics — more control
-```
-
-Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to-dismiss and playful interactions.
+- **Easing:** `ease-out` for enter/exit (default), `ease-in-out` for on-screen movement/morphing, `ease` for hover/color, `linear` for constant motion. **Never `ease-in` on UI.** Replace weak built-in easings with the custom curves in `STANDARDS.md` (or pick from [easing.dev](https://easing.dev/) / [easings.co](https://easings.co/)).
+- **Duration:** **UI animations stay under 300ms** (modals, drawers, sheets, and Sonner-style toasts are the documented exceptions).
+- **Springs:** reach for a spring on drag with momentum, interruptible gestures, "alive" elements, or decorative mouse-tracking. Keep bounce at 0.1–0.3 and reserve it for drag-to-dismiss or playful UI.
 
 ### 6. Interruption and exit
 

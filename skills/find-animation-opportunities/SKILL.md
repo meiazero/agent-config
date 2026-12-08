@@ -50,17 +50,7 @@ The answer must be one of these, named explicitly:
 
 ### 3. Speed — can it stay inside budget?
 
-The suggestion must work within the standard budgets (UI under 300ms; modals, drawers, sheets, and toasts are the documented exceptions):
-
-| Element | Duration |
-| --- | --- |
-| Press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
-
-If the moment only "works" as a slow, showy animation, it fails the gate.
+The suggestion must work within the duration budgets in [STANDARDS.md](../review-animations/STANDARDS.md#duration) (UI under 300ms; modals, drawers, sheets, and toasts are the documented exceptions). If the moment only "works" as a slow, showy animation, it fails the gate.
 
 ### 4. Function — does motion help or hinder here?
 
@@ -111,7 +101,7 @@ One row per surviving suggestion, ordered by leverage:
 | 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; transform: translateY(100%)` → settled, `transition: transform 400ms ease, opacity 400ms ease` (the Sonner toast exception), exit same edge; reduced motion keeps the opacity fade only |
 | 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms var(--ease-out)` — subtle enough for the frequency tier |
 
-Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from these tokens (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
+Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from the repo's tokens or [STANDARDS.md](../review-animations/STANDARDS.md#easing), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
 
 ### Part 2 — Rejected candidates (REQUIRED)
 

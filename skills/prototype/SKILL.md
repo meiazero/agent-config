@@ -11,7 +11,7 @@ Build genuinely distinct versions of one UI piece ("a toast", "the pricing card"
 
 Optimize for **divergence**: three tints of one idea waste the picker. Every variant must represent a distinct, shippable direction.
 
-Hold every variant to Emil Kowalski's motion bar (`ease-out` entrances, never `ease-in`, sub-300ms UI except modals/drawers/sheets/toasts, proper `transform-origin`, `transform`/`opacity` preferred except clip-path and measured-height accordions, reduced motion). Sloppy execution biases the comparison.
+Hold every variant to Emil Kowalski's motion bar ([STANDARDS.md](../review-animations/STANDARDS.md): `ease-out` entrances, never `ease-in`, sub-300ms UI except modals/drawers/sheets/toasts, proper `transform-origin`, `transform`/`opacity` preferred except clip-path and measured-height accordions, reduced motion). Sloppy execution biases the comparison.
 
 ## Hard Rules
 
