@@ -14,7 +14,7 @@ Patterns come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/
 
 ## What to do
 
-1. **Spot AI patterns.** Run `scripts/tells.py <file>` (or pipe text via stdin) first to catch mechanical tells (§8, §15, §16, §18, §19, §20, §25, §26), then check the text against [PATTERNS.md](PATTERNS.md). Surface tells signal deeper issues (generic, unsupported, or fabricated content), so fix the underlying problem, not just synonyms.
+1. **Spot AI patterns.** Run `scripts/tells.py <file>` (or pipe text via stdin) first to catch mechanical tells (§8, §15, §16, §18, §19, §20, §25, §26), then check the text against [PATTERNS.md](PATTERNS.md). Add `--skip-frontmatter` only when the input has known YAML metadata; Markdown rules alone do not identify metadata. Surface tells signal deeper issues (generic, unsupported, or fabricated content), so fix the underlying problem, not just synonyms.
 2. **Preserve every claim.** Trim dull padding, expand useful points, and restructure paragraphs freely without dropping factual content.
 3. **Invent nothing.** Add no fact, name, number, date, quote, or citation unless provided by the source or user. If a sentence needs a missing detail, ask or simplify. Opinions and reactions are fine when the writer's voice calls for them; factual inventions are not (fiction excepted).
 4. **Match the voice.** Keep the appropriate register (formal, casual, technical) and add personality only where it fits.

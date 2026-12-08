@@ -159,7 +159,7 @@ Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate 
 <details>
 <summary>Show release notes</summary>
 
-- Local changes: keep prose between leading Markdown rules visible to `scripts/tells.py` instead of treating it as metadata.
+- Local changes: `scripts/tells.py` scans prose between leading Markdown rules by default. Pass `--skip-frontmatter` only for input with known YAML metadata.
 - **2.12.1** - Fixed examples that added facts missing from their Before text, including the README example. Kept en dashes in number ranges, clarified the file and embedded modes for §25 and §26, and ordered the README tables like `SKILL.md`. 40 patterns total.
 - **2.12.0** - Synced with the 13 November 2026 version of Wikipedia's page. Added patterns for vague connection (#7), mismatched markup (#21), placeholder text (#25), citation and link artifacts (#26), and canned change summaries (#27). Expanded word lists with 2025-2026 vocabulary, corrective disclaimers, record-based notability, recognition sections, and summary endings. Added the comma-and-period caveat to the dash rule and new false-positive checks. 40 patterns total.
 - **2.11.2** - Removed the plugin symlink and separate Claude Desktop package. Current Claude Code loads the root `SKILL.md` directly, so GitHub's source ZIP now works in Claude Desktop. No change to the 35 patterns.

@@ -55,7 +55,7 @@ def is_title_case_heading(heading_text: str) -> bool:
     return len(capitalized) >= 3 and len(capitalized) >= len(tail) * 0.6
 
 
-def scan_text(text: str, label: str = "<stdin>") -> list[str]:
+def scan_text(text: str, label: str = "<stdin>", *, skip_frontmatter: bool = False) -> list[str]:
     findings: list[str] = []
     lines = text.splitlines()
     in_fence = False
@@ -63,16 +63,11 @@ def scan_text(text: str, label: str = "<stdin>") -> list[str]:
     fence_len = 0
     start_idx = 0
 
-    # Markdown rules also use ---; only skip blocks that start with a metadata key.
-    if lines and lines[0].strip() == "---":
+    # Markdown rules and YAML metadata share delimiters, so exclusion must be explicit.
+    if skip_frontmatter and lines and lines[0].strip() == "---":
         for idx in range(1, len(lines)):
             if lines[idx].strip() == "---":
-                first_content = next(
-                    (line for line in lines[1:idx] if line.strip() and not line.lstrip().startswith("#")),
-                    "",
-                )
-                if re.match(r"^[A-Za-z_][\w-]*:(?:\s|$)", first_content):
-                    start_idx = idx + 1
+                start_idx = idx + 1
                 break
 
     for line_no in range(start_idx + 1, len(lines) + 1):
@@ -136,6 +131,11 @@ def main(argv: list[str]) -> int:
     )
     parser.add_argument("files", nargs="*", help="Files to scan (defaults to stdin)")
     parser.add_argument(
+        "--skip-frontmatter",
+        action="store_true",
+        help="Skip an initial --- block when the input is known to contain YAML metadata",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="Exit with code 1 if any findings are reported",
@@ -144,11 +144,13 @@ def main(argv: list[str]) -> int:
 
     all_findings: list[str] = []
     if not args.files or args.files == ["-"]:
-        all_findings.extend(scan_text(sys.stdin.read(), "<stdin>"))
+        all_findings.extend(scan_text(sys.stdin.read(), "<stdin>", skip_frontmatter=args.skip_frontmatter))
     else:
         for file_arg in args.files:
             path = Path(file_arg)
-            all_findings.extend(scan_text(path.read_text(encoding="utf-8"), str(path)))
+            all_findings.extend(
+                scan_text(path.read_text(encoding="utf-8"), str(path), skip_frontmatter=args.skip_frontmatter)
+            )
 
     for item in all_findings:
         print(item)
