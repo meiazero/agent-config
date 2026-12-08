@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Validate PR metadata against skills/file-pr/SKILL.md rules."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+WRITTEN_BY_RE = re.compile(r"^— Written by \S.*$")
+
+
+def validate_pr(data: dict[str, Any], *, allow_draft: bool = False) -> list[str]:
+    errors: list[str] = []
+
+    if data.get("isDraft") and not allow_draft:
+        errors.append("PR is a draft (pass --allow-draft only when a draft was requested)")
+
+    assignees = data.get("assignees")
+    if not isinstance(assignees, list) or len(assignees) == 0:
+        errors.append("PR must have at least one assignee (--assignee @me)")
+
+    body = data.get("body")
+    if not isinstance(body, str) or not body.strip():
+        errors.append("PR body is empty; must end with '— Written by <model>'")
+    else:
+        last_line = body.strip().splitlines()[-1].strip()
+        if not WRITTEN_BY_RE.match(last_line):
+            errors.append(
+                f"PR body must end with '— Written by <model>' (last line: {last_line!r})"
+            )
+
+    return errors
+
+
+def load_pr_json(pr_ref: str | None, json_file: str | None) -> dict[str, Any]:
+    if json_file is not None:
+        raw = sys.stdin.read() if json_file == "-" else Path(json_file).read_text(encoding="utf-8")
+        return json.loads(raw)
+
+    cmd = ["gh", "pr", "view"]
+    if pr_ref:
+        cmd.append(pr_ref)
+    cmd.extend(["--json", "body,isDraft,assignees"])
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or f"gh exited with {proc.returncode}")
+    return json.loads(proc.stdout)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Check PR assignee, draft state, and footer.")
+    parser.add_argument("pr", nargs="?", help="PR number or URL (defaults to current branch PR)")
+    parser.add_argument("--json-file", help="Read PR JSON from file (or '-' for stdin)")
+    parser.add_argument("--allow-draft", action="store_true", help="Allow draft PRs")
+    args = parser.parse_args(argv[1:])
+
+    try:
+        data = load_pr_json(args.pr, args.json_file)
+    except (OSError, json.JSONDecodeError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    errors = validate_pr(data, allow_draft=args.allow_draft)
+    if errors:
+        for err in errors:
+            print(f"error: {err}", file=sys.stderr)
+        return 1
+    print("ok")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
