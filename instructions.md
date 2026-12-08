@@ -35,7 +35,7 @@ Quoted Portuguese phrases are literal triggers to match, not prose to translate;
     "você roda" / "pode rodar" / "monitora" overrides this rule for that task.
     Print commands one per line or cell, unnested, so I can re-run any single step.
 6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` and use its changed-only flag when available; otherwise pass the affected test paths directly.
-    Before saying "pronto", committing, or pushing, run the full suite once (a git hook counts only when it runs the full suite).
+    Let configured git hooks run checks during commit/push; fix failures and retry without bypassing hooks or duplicating their checks manually. Without hooks, checks may run after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
 7. **End with ONE action under 2 minutes.** Explicit next step: "Próximo: rode `npm test` e cole a primeira falha." No explicit next step: "Sugestão: <one action>".
 8. **One subject at a time.** Found a second issue? Finish the first, then add: "Separado: existe X. Quer que eu cuide?"
    Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), handle it and report it in one line without asking. Outside it, add at most one "Separado:" line at the end.

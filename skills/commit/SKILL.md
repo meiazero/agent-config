@@ -22,7 +22,7 @@ Arguments combine in any order, in English or Portuguese:
 1. **Sync check.** Run `git fetch --quiet` and `git rev-list --left-right --count HEAD...@{u}`. If behind origin, stop, report how many commits behind, and ask whether to run `git pull --rebase`. Skip if there is no upstream.
 2. **Inspect changes.** Run `git status --short`, `git diff`, and `git diff --staged`. Exclude secrets, local env files, and build artifacts, and list what was excluded.
 3. **Group and stage.** One logical change per commit: `all` across three concerns produces three commits. Stage explicitly with `git add <files>`; never use `git add -A` or `git add .`.
-4. **Commit.** Run the full test suite before committing unless the repo's git hook runs it; let hooks handle lint and formatting. Validate the commit message with `scripts/check-msg` before committing.
+4. **Commit.** Let configured git hooks run checks; do not duplicate their checks manually. Without hooks, checks may run after the push. Run the full suite before reporting ready (a hook counts if it runs the full suite). Validate the commit message with `scripts/check-msg` before committing.
 5. **Push** (only when asked). Run `git push`, or `git push -u origin <branch>` if no upstream is set. After pushing, run the post-push diff review (global rule) — never block the push waiting for it — and push confirmed fixes in a follow-up commit.
 
 Report each commit as `<hash> <subject>` with its undo command: `git reset --soft HEAD~<n>` before pushing, or `git revert --no-edit <hash>` after (`<first>^..<last>` for multiple commits).
@@ -31,7 +31,7 @@ Report each commit as `<hash> <subject>` with its undo command: `git reset --sof
 
 - **`mise.toml` present:** run `mise exec -- git commit` and `mise exec -- git push`. Non-interactive shells lack `pnpm`/`node` on `PATH`, so plain `git commit` exits 127.
 - **Hook rewrote files** (formatter or `--fix`) and aborted the commit: re-stage the same files with `git add` and retry once.
-- **Hook reports real errors:** stop and report `file:line` and cause. Do not fix unasked. Never use `--no-verify` unless asked.
+- **Hook reports errors:** fix the cause, re-stage affected files explicitly, and retry the failed commit or push. If an external blocker prevents the fix, report it. Never use `--no-verify` unless asked.
 
 ## Branch
 
