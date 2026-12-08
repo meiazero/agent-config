@@ -52,7 +52,7 @@ With either watcher, end your turn silently when an event needs no action — ne
 
 Act on new checks and comments arriving after the latest push, and re-evaluate any still-unresolved review threads (which continue to block `ready`). Verify every finding (human or bot) against source code before editing. Fix real bugs and repo CI failures; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
 
-Every push goes through the pre-push rule: have a subagent review the diff for implementation bugs (including step 4's beyond-the-diff checks from `file-pr`), fix confirmed issues, then push.
+After every push, run the post-push review (never block the push): have a subagent review the diff for implementation bugs (including step 4's beyond-the-diff checks from `file-pr`), and push confirmed fixes in a follow-up commit.
 
 Post all comments via `leaving-pr-comments`. Reply with rationale before resolving declined findings. Leave a review comment for real findings you defer; never open an issue unless asked.
 

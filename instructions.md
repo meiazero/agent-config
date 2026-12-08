@@ -82,7 +82,7 @@ Default models when I do not specify:
 Always:
 
 - Keep decisions and integration in the main session; delegate implementation only for independent worktrees.
-- Before every push, have a subagent review the diff for implementation bugs. Fix confirmed issues, then push.
+- After pushing, have a subagent review the diff for implementation bugs — never block a push waiting for review. Fix confirmed issues in a follow-up commit and push.
 
 ## Git and PRs
 

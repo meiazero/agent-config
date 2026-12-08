@@ -23,7 +23,7 @@ Arguments combine in any order, in English or Portuguese:
 2. **Inspect changes.** Run `git status --short`, `git diff`, and `git diff --staged`. Exclude secrets, local env files, and build artifacts, and list what was excluded.
 3. **Group and stage.** One logical change per commit: `all` across three concerns produces three commits. Stage explicitly with `git add <files>`; never use `git add -A` or `git add .`.
 4. **Commit.** Run the full test suite before committing unless the repo's git hook runs it; let hooks handle lint and formatting. Validate the commit message with `scripts/check-msg` before committing.
-5. **Push** (only when asked). Run the pre-push diff review first (global rule), then run `git push`, or `git push -u origin <branch>` if no upstream is set.
+5. **Push** (only when asked). Run `git push`, or `git push -u origin <branch>` if no upstream is set. After pushing, run the post-push diff review (global rule) — never block the push waiting for it — and push confirmed fixes in a follow-up commit.
 
 Report each commit as `<hash> <subject>` with its undo command: `git reset --soft HEAD~<n>` before pushing, or `git revert --no-edit <hash>` after (`<first>^..<last>` for multiple commits).
 

@@ -9,8 +9,8 @@ description: Open a concise pull request, with screenshots or a recording when t
 
 1. If on the default branch, create a typed branch first (`feat/`, `fix/`, `docs/`...). Give independent items one worktree and one PR each.
 2. Check for an existing PR on this branch via `gh pr view --json number,url,isDraft`. If one exists, update it with `gh pr edit` instead of opening another.
-3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal.
-4. Run the pre-push review: have a subagent check the diff for implementation bugs, fix confirmed findings, then push. Ask it to check beyond the diff too:
+3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push.
+4. Run the post-push review (never block the push waiting for it): have a subagent check the pushed diff for implementation bugs, and push confirmed findings as follow-up commits. Ask it to check beyond the diff too:
    - **Bug fix:** search for other sites with the same mistake. Fix those inside the PR's scope; leave the rest as a review comment after opening.
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
