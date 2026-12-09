@@ -47,6 +47,14 @@ Hard cases:
 
 ## BibTeX entries
 
+Lint every `.bib` before submission with `scripts/bib_lint.py` (standard library only, no network). It reports duplicate keys and works, missing required fields (BibLaTeX `journaltitle`, `date`, and `crossref` count), malformed DOIs and years, single-dash page ranges, and acronyms that lose their capitals. It never edits the file. Fix errors before warnings, always from the opened record.
+
+```bash
+python3 -I <skill-dir>/scripts/bib_lint.py references.bib  # exit 1 = errors or warnings; info lines alone exit 0
+```
+
+The LaTeX build, not this linter, catches unbalanced quotes or missing commas.
+
 - Omit unconfirmed fields (volume, pages, publisher) rather than guessing; log incomplete entries in the reply or verification log until verified.
 - Match the record's entry type: `@inproceedings` for conferences, `@article` for journals, `@misc` or `@online` (with access date) for software, datasets, and web pages.
 - Prefer the published version over a preprint when both exist, and state which you cited.
