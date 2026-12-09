@@ -114,17 +114,28 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
         return "".join(parts), i
 
 
-def _block_end(text: str, i: int) -> int:
+def _block_end(text: str, i: int, quoted: bool) -> int:
     """Return the index after the block opened at text[i], so entries commented out inside it stay hidden.
 
-    An unclosed block ends at its opening delimiter, as classic BibTeX tolerates it.
+    Escaped delimiters never count; with `quoted`, neither do those inside "..." or nested braces
+    (@string and @preamble values). An unclosed block ends at its opening delimiter, as classic BibTeX tolerates it.
     """
     close = "}" if text[i] == "{" else ")"
-    depth = 0
-    for j in range(i, len(text)):
-        depth += (text[j] == text[i]) - (text[j] == close)
-        if depth == 0:
-            return j + 1
+    depth, braces, in_quote, j = 0, 0, False, i
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if quoted and c == '"' and braces == 0:
+            in_quote = not in_quote
+        elif quoted and close == ")" and c in "{}" and j > i:
+            braces += 1 if c == "{" else -1
+        elif not in_quote and braces == 0:
+            depth += (c == text[i]) - (c == close)
+            if depth == 0:
+                return j + 1
+        j += 1
     return i + 1
 
 
@@ -136,7 +147,7 @@ def parse_bib(text: str) -> list[Entry]:
         pos = m.end()
         etype = m.group(1).lower()
         if etype in ("comment", "preamble", "string"):
-            pos = _block_end(text, m.end() - 1)
+            pos = _block_end(text, m.end() - 1, quoted=etype != "comment")
             continue
         i = m.end()
         line = text.count("\n", 0, m.start()) + 1
@@ -163,7 +174,11 @@ def parse_bib(text: str) -> list[Entry]:
 def norm_title(t: str) -> str:
     """Handle norm title."""
     t = unicodedata.normalize("NFKD", re.sub(r"[{}\\]", "", t))
-    t = re.sub(r"(?<=[A-Za-z])[\u0300-\u036f]+", "", t).casefold()  # drop Latin accents only
+    kept: list[str] = []
+    for c in t:  # drop accents on Latin letters only; marks in other scripts are part of the letter
+        if not (unicodedata.combining(c) and kept and unicodedata.name(kept[-1], "").startswith("LATIN")):
+            kept.append(c)
+    t = "".join(kept).casefold()
     return " ".join("".join(c if unicodedata.category(c)[0] in "LNM" else " " for c in t).split())
 
 
@@ -183,6 +198,8 @@ def lint(entries: list[Entry]) -> list[dict]:
         f = e.fields
         parent = by_key.get(f.get("crossref", "").lower())
         inherited = {**parent.fields, **f} if parent else f
+        if parent and parent.type in ("proceedings", "book", "mvbook", "mvproceedings"):
+            inherited.setdefault("booktitle", parent.fields.get("title", ""))  # BibLaTeX maps parent title
         if e.key.lower() in seen_keys:
             add(e, "error", "duplicate-key", f"key also used at line {seen_keys[e.key.lower()].line}")
         seen_keys.setdefault(e.key.lower(), e)

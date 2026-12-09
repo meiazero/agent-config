@@ -42,6 +42,10 @@ class BibLintTests(unittest.TestCase):
             "@proceedings{proc, title = {Proc}, booktitle = {Proc}, year = {2020}}\n"
             "@comment(@misc{hidden2, title = {Hidden}})\n@misc(e, title = {T}, month = jan)@misc{f, title = {Visible}}\n"
             "@misc{g, title = {किताब}}\n@misc{h, title = {कुतुब}}\n"
+            "@inproceedings{i, author = {Doe, Ada}, title = {Keynote}, crossref = {p}}\n"
+            "@proceedings{p, title = {Proceedings}, year = {2020}}\n"
+            '@string(label = "literal (")\n@comment{literal \\} @misc{ghost, title = {Ghost}}}\n'
+            "@misc{visible, title = {A ) B}}\n"
             "@misc{c, title = {森林測量研究}}\n@misc{d, title = {森林測量研究}}\n"
         )
         entries = bib_lint.parse_bib(text)
@@ -49,8 +53,12 @@ class BibLintTests(unittest.TestCase):
         self.assertNotIn("hidden", keys)
         self.assertNotIn("hidden2", keys)
         self.assertIn("f", keys)
+        self.assertIn("visible", keys)
+        self.assertNotIn("ghost", keys)
         codes = [(f["key"], f["code"]) for f in bib_lint.lint(entries)]
         self.assertEqual(codes, [("d", "duplicate-work")])
+        accented = bib_lint.parse_bib("@misc{x, title = {ǿresund}}\n@misc{y, title = {øresund}}\n")
+        self.assertEqual([f["code"] for f in bib_lint.lint(accented)], ["duplicate-work"])
 
     def test_crossref_to_missing_parent_still_reports_missing_fields(self) -> None:
         entries = bib_lint.parse_bib("@article{a, crossref = {absent}}\n")
