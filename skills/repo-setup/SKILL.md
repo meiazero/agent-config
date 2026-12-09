@@ -69,7 +69,7 @@ Never write license text by hand. List GitHub's lowercase keys via `gh api licen
 
 - GitHub reads the first of `.github/CODEOWNERS`, `CODEOWNERS`, or `docs/CODEOWNERS`. Edit whichever exists; create `.github/CODEOWNERS` only if none exist. Last match wins, so put the catch-all `*` first.
 - Owners are GitHub handles or visible `@org/team` names with write access. Because GitHub notifies listed owners, confirm every handle with the user (`git shortlog -sn HEAD -- <path>` can suggest candidates).
-- Prefer directory patterns over file lists (e.g., `/apps/api/ @org/backend`).
+- Use directory patterns instead of file lists (e.g., `/apps/api/ @org/backend`).
 - After pushing, verify syntax via `gh api -X GET repos/<owner>/<repo>/codeowners/errors -f ref=<branch> --jq .errors`, which must return `[]` (404 means missing file, wrong ref, or no access).
 
 ## CI workflow

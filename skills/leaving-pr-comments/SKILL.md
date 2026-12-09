@@ -25,7 +25,7 @@ Apply this format to top-level PR comments, inline review comments, replies to r
 Write directly in English:
 
 - Lead with the conclusion.
-- Cite the relevant code, behavior, check, or reproduction.
+- Cite the code, behavior, check, or reproduction that supports the conclusion.
 - Skip filler, canned thanks, and status narration.
 - Separate verified facts from judgment.
 

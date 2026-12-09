@@ -14,7 +14,7 @@ Keep READMEs of 75 lines or fewer self-contained without `docs/`. Above 75 lines
 
 ## README skeleton
 
-Follow this section order. Drop empty sections; never pad them.
+Follow this section order. Drop empty sections.
 
 ```markdown
 # <repo-name>

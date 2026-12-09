@@ -10,14 +10,14 @@ description: Open a concise pull request, with screenshots or a recording when t
 1. If on the default branch, create a typed branch first (`feat/`, `fix/`, `docs/`...). Give independent items one worktree and one PR each.
 2. Check for an existing PR on this branch via `gh pr view --json number,url,isDraft`. If one exists, update it with `gh pr edit` instead of opening another.
 3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push with configured hooks enabled. Fix hook failures and retry; without hooks, checks may run after the push.
-4. Run the post-push review (never block the push waiting for it): have a subagent check the pushed diff for implementation bugs, and push confirmed findings as follow-up commits. Ask it to check beyond the diff too:
+4. Run the post-push review (never block the push waiting for it): have a subagent check the pushed diff for implementation bugs, and push confirmed findings as follow-up commits. Instruct it to also check beyond the diff:
    - **Bug fix:** search for other sites with the same mistake. Fix those inside the PR's scope; leave the rest as a review comment after opening.
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
 
 ## Title
 
-PR titles typically become merge commit subjects, so match the repo's history and recently merged PRs. Prefer concise, human-readable titles stating why the change matters:
+PR titles typically become merge commit subjects, so match the repo's history and recently merged PRs. Write concise, human-readable titles that state why the change matters:
 
 BAD
 
@@ -29,8 +29,8 @@ GOOD
 
 ## Description
 
-Open with a simple explanation of the problem based on the user's original
-prompt, then briefly explain the solution. Do not lead with an implementation
+Open with the problem in plain words, based on the user's original prompt,
+then explain the solution in a sentence or two. Never lead with an implementation
 inventory:
 
 BAD
@@ -55,7 +55,7 @@ Write in English.
 
 For visible changes (UI, layout, animation, user flow), attach visual proof; skip when there is nothing to show.
 
-1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Never start the dev server. Ask if it is not running.
+1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Never start the dev server. If it is not running, ask the user to start it.
 2. **Optimize images to WebP** via ImageMagick: `convert in.png -strip -resize '1600x>' -quality 80 -define webp:method=6 out.webp` (strips metadata, downscales only if wider than 1600 px). Check that the smallest text remains legible; rerun with `-quality 90` if not. Leave GIFs untouched.
 3. **Compress videos to VP9 WebM** via ffmpeg: `ffmpeg -i in.webm -vf "scale='min(1280,iw)':-2" -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -an out.webm` (caps width at 1280 px, strips audio). Extract one frame (`ffmpeg -ss <sec> -i out.webm -frames:v 1 frame.png`) to confirm legibility. If over 10 MB, try `-crf 42`, then `-r 15`, then trim to the relevant clip.
 4. **Embed in the body** using local paths: `![Login error state](./shots/login-error.webp)`. Put videos in their own paragraph (`![](./shots/flow.webm)`) so GitHub renders a player.

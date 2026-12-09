@@ -59,7 +59,7 @@ Keep story specs in `stories/` while they aid maintenance. Once a later story re
 
 Long specs stop getting reviewed.
 
-- Keep `architecture.md` under ~80 lines and each story file under ~40; merge entries or move detail down into stories if needed.
+- Keep `architecture.md` under ~80 lines and each story file under ~40; when a file exceeds its limit, merge entries or move detail down into stories.
 - Never repeat project specs inside a story; cite ADRs by ID only.
 - Match the language of existing repo docs (default: English).
 

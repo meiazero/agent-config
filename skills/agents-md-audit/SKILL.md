@@ -6,7 +6,7 @@ argument-hint: "[file, or all instruction files in the repo]"
 
 # Agent Instructions Audit
 
-An instruction file earns a line only when a fresh agent would make a concrete mistake without it. Every extra line steals attention on every task, and bloated files get ignored. Report first, change nothing, and apply only approved actions.
+An instruction file earns a line only when a fresh agent would make a concrete mistake without it. Every extra line costs attention on every task. Report first, change nothing, and apply only approved actions.
 
 ## 1. Find the files
 

@@ -6,7 +6,7 @@ argument-hint: "[symbol, endpoint, or package]"
 
 # Public API Change
 
-External consumers break silently. Apply this skill only to interfaces used outside the repo. For internal interfaces, update all callers in the same diff and skip deprecation: compatibility layers for code you own are pure drag.
+External consumers break silently. Apply this skill only to interfaces used outside the repo. For internal interfaces, update all callers in the same diff and skip deprecation and compatibility layers.
 
 ## 1. Find consumers
 

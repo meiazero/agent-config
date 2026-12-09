@@ -17,7 +17,7 @@ Patterns come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/
 1. **Spot AI patterns.** Run `scripts/tells.py <file>` (or pipe text via stdin) first to catch mechanical tells (§8, §15, §16, §18, §19, §20, §25, §26), then check the text against [PATTERNS.md](PATTERNS.md). Add `--skip-frontmatter` only when the input has known YAML metadata; Markdown rules alone do not identify metadata. Surface tells signal deeper issues (generic, unsupported, or fabricated content), so fix the underlying problem, not just synonyms.
 2. **Preserve every claim.** Trim dull padding, expand useful points, and restructure paragraphs freely without dropping factual content.
 3. **Invent nothing.** Add no fact, name, number, date, quote, or citation unless provided by the source or user. If a sentence needs a missing detail, ask or simplify. Opinions and reactions are fine when the writer's voice calls for them; factual inventions are not (fiction excepted).
-4. **Match the voice.** Keep the appropriate register (formal, casual, technical) and add personality only where it fits.
+4. **Match the voice.** Keep the source's register (formal, casual, technical) and add personality only where the next section allows it.
 
 Output format depends on input mode; see [How to return the result](#how-to-return-the-result). Run the same rewrite process in every mode.
 
@@ -33,7 +33,7 @@ A writing sample overrides default style rules. If it uses em dashes, keep them 
 
 ## Add personality only when it fits
 
-Stripping AI tells is half the job; the text still needs to sound human.
+Removing AI tells is not enough; the text must also read as human.
 
 Bring out personality in essays, blog posts, opinions, and personal prose when it fits the writer. Keep reference, technical, legal, and factual writing neutral; never inject opinions or first-person narration where they do not belong.
 

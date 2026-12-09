@@ -37,7 +37,7 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
    - Is that the most important element?
    - What is the single next action?
 
-   If unable to render, state that at the top and flag every finding needing a render to confirm.
+   If you cannot render, state that at the top and flag every finding needing a render to confirm.
 2. **Audit every rule group** in [rules.md](references/rules.md): hierarchy, space, stability, interaction feel, contrast and color, text, consistency, and motion. Check every visible state, not just the default.
 3. **Rank findings by impact:**
    - blocks or misleads;

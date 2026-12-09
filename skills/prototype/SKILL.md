@@ -11,7 +11,7 @@ Build genuinely distinct versions of one UI piece ("a toast", "the pricing card"
 
 Optimize for **divergence**: three tints of one idea waste the picker. Every variant must represent a distinct, shippable direction.
 
-Hold every variant to Emil Kowalski's motion bar ([STANDARDS.md](../review-animations/STANDARDS.md): `ease-out` entrances, never `ease-in`, sub-300ms UI except modals/drawers/sheets/toasts, proper `transform-origin`, `transform`/`opacity` preferred except clip-path and measured-height accordions, reduced motion). Sloppy execution biases the comparison.
+Hold every variant to Emil Kowalski's motion bar ([STANDARDS.md](../review-animations/STANDARDS.md): `ease-out` entrances, never `ease-in`, sub-300ms UI except modals/drawers/sheets/toasts, `transform-origin` at the trigger (modals stay centered), `transform`/`opacity` preferred except clip-path and measured-height accordions, reduced motion). Sloppy execution biases the comparison.
 
 ## Hard Rules
 
@@ -40,7 +40,7 @@ If there is no project (empty directory, or the user is just exploring), skip to
 
 ### Phase 3: Choose directions
 
-Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. More than 5 dilutes the comparison.
+Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. Never build more than 5.
 
 Before writing any code, list the set: a name and an axis for each. Names describe the direction ("Quiet", "Editorial", "Playful", "Dense"), never "Option A/B/C". If two proposed directions would differ only in accent color or copy, they are one direction; replace one with a real alternative (different layout, different interaction model, different motion story). Theme, typeface, and corner radius are not axes either, unless the user asks for visual styles. Make one variant deliberately bolder, so the set covers more than safe tweaks.
 
@@ -57,7 +57,7 @@ The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md
 
 ### Phase 5: Verify and hand off
 
-Never start a dev server yourself: open the harness against the one already running, or open the standalone HTML file. If no server is running, print the command for the user. With browser tooling, confirm every variant renders, every interaction responds, and the console is clean. Flip through all of them yourself before showing the user.
+Never start a dev server yourself: open the harness against the one already running, or open the standalone HTML file. If no server is running, print the command for the user. With browser tooling, confirm every variant renders, every interaction responds, and the console shows no errors. Flip through all of them yourself before showing the user.
 
 Exercise each variant's **full cycle**, not just its first run: trigger the action, reach the end state, then undo/reset/restore and trigger it again. A hold-to-delete that works once but can't start again after Restore is a broken variant. Also fire it rapidly twice in a row. Switch variants mid-animation too, to confirm nothing leaks state across runs. If browser tooling is available, screenshot each variant.
 
@@ -70,7 +70,7 @@ Then present your recommendation first, one sentence tied to the brief, then the
 
 Close with where the picker is running (URL or file path) and the keys to flip.
 
-**Completion criterion:** every variant is reachable from the picker and behaves correctly; no console errors; the table names each variant's tradeoff honestly.
+**Completion criterion:** every variant is reachable from the picker and behaves correctly; no console errors; the table names each variant's tradeoff.
 
 ### Phase 6: Promote on selection
 
@@ -90,4 +90,4 @@ When the user picks: integrate that variant where it belongs, following the proj
 
 ## Tone
 
-Sell each variant honestly: one line on when it wins, one on what it costs. Keep the table neutral and put the recommendation above it, with a reason rooted in the product's personality and frequency of use, not aesthetics alone. Withholding a recommendation isn't neutral, it hands the work back. If two variants converged while you built them, cut one and say so: a picker with two truly distinct directions beats one padded to three.
+Give each variant one line on when it wins and one on what it costs. Keep the table neutral and put the recommendation above it, with a reason rooted in the product's personality and frequency of use, not aesthetics alone. Never withhold a recommendation. If two variants converged while you built them, cut one and say so.

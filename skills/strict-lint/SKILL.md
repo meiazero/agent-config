@@ -5,7 +5,7 @@ description: Set up strict lint and format. Use when the user asks for stricter 
 
 # Strict lint
 
-Strict lint rules catch code nobody meant to write. The baselines in [REFERENCE.md](REFERENCE.md) come from production configs: Ruff for Python, oxlint + Ultracite for TypeScript.
+The baselines in [REFERENCE.md](REFERENCE.md) come from production configs: Ruff for Python, oxlint + Ultracite for TypeScript.
 
 ## Workflow
 

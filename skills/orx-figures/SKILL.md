@@ -7,7 +7,7 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 
 ## Non-negotiables
 
-1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. Note: `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
+1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
 2. **Export vector.** Save PDF for `\includegraphics` plus SVG for preview. Rasterized plots blur when reviewers zoom; use PNG only for genuine rasters (photos, sample grids, pixel-resolution attention maps).
 3. **Read real run data.** Load metrics from run logs or result files. Never plot memorized, rounded, or synthetic placeholder numbers.
 4. **Let the caption be the title.** Omit `ax.set_title` on paper figures; it repeats the caption and wastes vertical space. Label subpanels with letters (**a**, **b**).

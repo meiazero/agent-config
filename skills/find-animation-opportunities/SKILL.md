@@ -9,7 +9,7 @@ Sweep an interface for moments that genuinely benefit from motion and propose an
 
 ## Operating Posture
 
-Lead with **restraint** (following Emil Kowalski's ["You Don't Need Animations"](https://emilkowal.ski/ui/you-dont-need-animations)): often the best animation is none. Expect to reject most candidates. A short, high-conviction list beats a bloated wishlist.
+Lead with **restraint** (following Emil Kowalski's ["You Don't Need Animations"](https://emilkowal.ski/ui/you-dont-need-animations)): often the best animation is none. Expect to reject most candidates.
 
 ## Hard Rules
 
@@ -22,7 +22,7 @@ Lead with **restraint** (following Emil Kowalski's ["You Don't Need Animations"]
 
 ## The Gate
 
-Every candidate must survive all four questions, in order. Record the answer. It goes in the report.
+Every candidate must survive all four questions, in order. Record each answer in the report.
 
 ### 1. Frequency: how often will a user see this?
 
@@ -54,11 +54,11 @@ The suggestion must work within the duration budgets in [STANDARDS.md](../review
 
 ### 4. Function: does motion help or hinder here?
 
-Decoration on functional, information-dense UI hinders. A decorative mouse-tracking effect is fine on a marketing page; on a functional graph in a banking app, no animation is better. Data the user is trying to *read* or *act on* should not move for style.
+Decoration on functional, information-dense UI hinders. A decorative mouse-tracking effect is fine on a marketing page; on a functional graph in a banking app, use no animation. Never move data the user is trying to *read* or *act on* for style.
 
 ## Where to Hunt
 
-Sweep for these seams. Each is a known class of genuine opportunity:
+Sweep for these seams:
 
 **Feedback gaps**
 - Pressable elements with no `:active` state → `transform: scale(0.97)` with `transition: transform 160ms var(--ease-out)` (subtle: 0.95-0.98)
@@ -85,10 +85,10 @@ Useful sweeps: grep for conditional renders with no transition (`{isOpen &&`, `d
 
 ## Workflow
 
-1. **Recon.** Identify the stack, motion libraries, existing easing/duration tokens (suggestions must extend these, not invent parallel ones), and the product's personality. A crisp dashboard earns fewer and subtler suggestions than a playful consumer app. Build a rough frequency map of the surfaces you'll judge.
+1. **Recon.** Identify the stack, motion libraries, existing easing/duration tokens (suggestions must extend these, not invent parallel ones), and the product's personality. A crisp dashboard earns fewer and subtler suggestions than a playful consumer app. Build a frequency map of the surfaces you'll judge.
 2. **Sweep** the hunt list above. Done when every seam class has either yielded candidates with `file:line` evidence or been explicitly cleared.
-3. **Gate** every candidate through all four questions. Be ruthless.
-4. **Report** in the format below. If nothing survives, say so plainly; that's a good result, not a failure.
+3. **Gate** every candidate through all four questions.
+4. **Report** in the format below. If nothing survives, report that no candidate survived.
 
 ## Required Output Format
 
@@ -118,4 +118,4 @@ One short paragraph: how much motion this interface actually needs, whether it's
 
 ## Tone
 
-When feel can't be judged from code alone, say so instead of guessing. The goal is an interface people will happily use every day, and daily use argues for less motion, not more.
+When feel can't be judged from code alone, say so instead of guessing. Bias toward less motion: daily use argues for it.

@@ -5,20 +5,20 @@ description: Design database schemas and safe migrations. Use when the user asks
 
 # Database architect
 
-Design schemas and migrations a senior DBA would sign off on. Data stays valid, tenants stay isolated, production stays online during rollout, and every line of SQL runs cleanly before handoff. Rules target PostgreSQL 16+ by default. On other engines, keep the same principles (database-enforced constraints, tenant isolation, short locks, real-DB testing). Also verify engine-specific DDL/locking behavior (e.g., MySQL lacks transactional DDL).
+Design schemas and migrations that keep data valid, tenants isolated, and production online during rollout. Execute every line of SQL before handoff. Rules target PostgreSQL 16+ by default. On other engines, keep the same principles (database-enforced constraints, tenant isolation, short locks, real-DB testing). Also check engine-specific DDL/locking behavior (e.g., MySQL lacks transactional DDL).
 
 ## Workflow
 
 1. **Inspect existing setup.** Check the migrations folder, runner conventions (transaction-per-file, naming, down migrations), ORM schema (Prisma, Drizzle, SQLAlchemy, ActiveRecord, TypeORM), and README notes on roles, tenancy, volume, and deploy model. Match existing naming and ID conventions. Never edit a shipped migration; always add a new one.
 2. **Gather design inputs** from the repo or user: table sizes and write rate, rolling deploys (old and new code running concurrently), connection role (owner vs non-owner, pooled vs direct), tenant boundary, and Postgres version. State any assumptions in the report.
-3. **Design or migrate** using the rules below.
+3. **Design or migrate** following the rules below.
 4. **Verify on a real database** (see Prove it). Never return SQL you have not executed.
 5. **Report:** what changed and why, key trade-offs, test results, assumptions, and ordered deploy steps if sequence matters.
 
 ## Modeling rules
 
 - **Keys:** every table needs a primary key. Default to `bigint GENERATED ALWAYS AS IDENTITY`; use `uuid` when IDs are public, client-generated, or merged across systems (UUIDv7 via app/extension on PG 16, built-in on PG 18+, else `gen_random_uuid()`). Use composite primary keys `(a_id, b_id)` on join tables.
-- **Types:** `timestamptz` (never `timestamp`), `numeric(p,s)` or integer minor units for money (never `real`, `double precision`, or `money`), `text` with `CHECK (char_length(x) <= n)` when bounded, `boolean NOT NULL`, and `jsonb` only for genuinely schemaless data.
+- **Types:** `timestamptz` (never `timestamp`), `numeric(p,s)` or integer minor units for money (never `real`, `double precision`, or `money`), `text` with `CHECK (char_length(x) <= n)` when bounded, `boolean NOT NULL`, and `jsonb` only for schemaless data.
 - **NOT NULL by default;** allow `NULL` only when "unknown" is a meaningful state.
 - **Enforce domain rules in the database:** `CHECK` for ranges and allowed sets (`quantity > 0`, `price >= 0`, `status IN (...)`), `UNIQUE` for natural keys, and case-insensitive uniqueness for emails/handles (`UNIQUE` index on `lower(email)` or `citext`). Prefer `text` + `CHECK` or a lookup table over `ENUM` for mutable sets (enum values cannot be dropped).
 - **Foreign keys on every reference**, with explicit `ON DELETE`: `RESTRICT`/`NO ACTION` for historical records (orders, invoices, audit logs); `CASCADE` only for dependent children meaningless without their parent. Postgres does not auto-index referencing columns, so **index every FK column** (or lead a composite index with it).

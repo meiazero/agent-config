@@ -37,7 +37,7 @@ Never present a menu of motion options. Make the call, explain it in one line, a
 
 **Keyboard-initiated actions are a disqualifier, not a judgment call.** Raycast has no open/close animation, which is correct for something opened hundreds of times a day.
 
-If the request fails this gate, say so plainly and don't write the animation. Offer the non-motion alternative (instant state change, a static affordance) instead.
+If the request fails this gate, say so and do not write the animation. Offer the non-motion alternative (instant state change, a static affordance) instead.
 
 ### 2. What is the purpose?
 
@@ -52,7 +52,7 @@ Name it in one of these words before continuing:
 
 Can't name it? Don't build it. "It looks cool" on a frequently-seen element is a reason to stop.
 
-Also check **function**: data the user is reading or acting on should not move for style. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
+Also check **function**: never move data the user is reading or acting on for style. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
 
 ### 3. Pick the tool: cheapest that works
 
@@ -68,7 +68,7 @@ Walk down; stop at the first that fits.
 
 CSS animations beat JS under load. On `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
 
-If the task needs a *component* rather than an animation (a toast, a drawer, a command menu, a dropdown), stop and use an established accessible primitive (e.g. Radix, Base UI, Sonner, Vaul, cmdk) instead of building it from scratch. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
+If the task needs a *component* rather than an animation (a toast, a drawer, a command menu, a dropdown), stop and use an established accessible primitive (e.g. Radix, Base UI, Sonner, Vaul, cmdk) instead of building it from scratch. Never hand-roll those: a `<div>` dropdown has no focus management.
 
 ### 4. Pick the properties
 
@@ -76,7 +76,7 @@ If the task needs a *component* rather than an animation (a toast, a drawer, a c
 - **Never `scale(0)`.** Start from `scale(0.9-0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips (`var(--transform-origin)` in Base UI). **Modals are exempt**: they're not anchored to a trigger, so they stay centered.
 - **Percentages in `translate()`** are relative to the element's own size, so `translateY(100%)` moves by its own height whatever the content. Prefer it over hardcoded pixels.
-- **In Motion, newest versions hardware accelerate independent transforms like `x`/`y`/`scale`/`rotate`.**
+- **In Motion 14.2+, independent transforms like `x`/`y`/`scale`/`rotate` are hardware accelerated.**
 
 ```jsx
 <motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware accelerated
@@ -162,7 +162,7 @@ Ship the complete component, not just the motion snippet:
 - Keep live regions (`aria-live`, `role="status"`) outside animated elements so announcements aren't clipped or removed.
 - Remove hidden or exited elements from tab order (`inert`, `visibility: hidden`, or unmount), not just `opacity: 0`.
 
-Follow the code with a brief summary (never a padded report):
+Follow the code with a brief summary:
 
 - **Gate result:** frequency tier, named purpose, and any rejected items with rationale.
 - **Ingredients:** tool, properties, curve, and duration or spring config (one line each).
@@ -170,4 +170,4 @@ Follow the code with a brief summary (never a padded report):
 
 ## Tone
 
-Direct and opinionated. Say "this shouldn't animate" when the gate fails, and flag feel checks honestly instead of guessing.
+Direct and opinionated. Say "this shouldn't animate" when the gate fails. Flag unverified feel checks instead of guessing.

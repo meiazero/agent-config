@@ -38,11 +38,11 @@ If issues span many files, offer to switch to [IMPROVE.md](IMPROVE.md) to genera
 
 ### Operating Posture
 
-Judge whether motion **feels right**, not merely whether it runs. Sluggish transitions, wrong origins, excessive frequency, or dropped frames are regressions. Default to flagging; approval is earned.
+Judge whether motion **feels right**, not merely whether it runs. Sluggish transitions, wrong origins, excessive frequency, or dropped frames are regressions. Default to flagging; approve only when the Approve criteria below are met.
 
 Read [STANDARDS.md](STANDARDS.md) before writing the verdict and cite exact values from it.
 
-### The Ten Non-Negotiable Standards
+### The ten non-negotiable standards
 
 Every animation in the diff is measured against these. A violation is a finding.
 
@@ -52,9 +52,9 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block, because it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exception: Sonner-style toasts use 400ms `ease`.
 
-4. **Sub-300ms UI.** UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions; anything else slower on a UI element needs justification or it's a finding. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
+4. **Sub-300ms UI.** UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions; anything else slower on a UI element needs a stated justification, or it is a finding. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
 
-5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)`. Start from `scale(0.9-0.97)` + opacity (modals are exempt: they stay centered.)
+5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)`. Start from `scale(0.9-0.97)` + opacity (modals are exempt and stay centered).
 
 6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible. Use CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
 
@@ -64,11 +64,11 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
 
-10. **Cohesion.** Motion matches the component's personality and the rest of the product: playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, the strongest move is often to delete it.
+10. **Cohesion.** Motion matches the component's personality and the rest of the product: playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, prefer deleting it.
 
 ### Aggressive Escalation Triggers
 
-Flag these on sight, hard:
+Flag these immediately:
 
 - `transition: all` (unbounded property animation)
 - `scale(0)` or pure-fade entrances with no initial transform (outside the reduced-motion variant)
@@ -128,9 +128,9 @@ Group remaining commentary by impact tier, highest first. Omit empty tiers.
 Close with an explicit decision:
 
 - **Block**: any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation with an easy GPU fix.
-- **Approve**: no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within bounds, interruptibility handled where needed, reduced-motion respected.
+- **Approve**: no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within [STANDARDS.md](STANDARDS.md) bounds, interruptibility handled where needed, reduced-motion respected.
 
-Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
+Cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
 
 ## Invocation Variants
 

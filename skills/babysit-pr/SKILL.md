@@ -20,7 +20,7 @@ Handle existing checks and comments first, then call `watch_pull_request` and en
 - **Only the owning thread watches.** Delegated child tasks never call `watch_pull_request`; they return the PR URL, head SHA, and pending check/review state to the parent, which takes over watching.
 - **A wake is an event, not a merge signal.** Verify the merge gate yourself.
 - **Unwatch before handing off.** Call `unwatch_pull_request` before stopping (ready, blocked, or asking the user). Merging or closing ends the watch automatically.
-- **"Stopped watching, could not read it"** usually signals GitHub rate-limit exhaustion. Check `gh api rate_limit --jq .resources.graphql`; if `remaining` is near 0, wait for `reset` with one background command and re-watch. Never re-watch in a tight loop.
+- **"Stopped watching, could not read it"** signals GitHub rate-limit exhaustion. Check `gh api rate_limit --jq .resources.graphql`; if `remaining` is near 0, wait for `reset` with one background command and re-watch. Never re-watch in a tight loop.
 
 ### Everywhere else: `pr-wait`
 
@@ -56,11 +56,11 @@ After every push, run the post-push review (never block the push): have a subage
 
 Post all comments via `leaving-pr-comments`. Reply with rationale before resolving declined findings. Leave a review comment for real findings you defer; never open an issue unless asked.
 
-Resist scope creep. Review loops inflate PRs one "cheap" tweak at a time. Fix genuine bugs in the intended path; decline unneeded tests, irrelevant edge-case guards, extra compatibility shims, and micro-optimizations with a brief reason. Prefer fixes that delete or narrow code.
+Resist scope creep. Fix genuine bugs in the intended path; decline unneeded tests, irrelevant edge-case guards, extra compatibility shims, and micro-optimizations with a brief reason. Prefer fixes that delete or narrow code.
 
 ## Base branch and merging
 
-`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. Rebase when needed (babysit/merge authorization covers updating the PR branch; confirm before force-pushing if another contributor shares the branch).
+`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. Rebase when the PR is BEHIND or DIRTY (babysit/merge authorization covers updating the PR branch; confirm before force-pushing if another contributor shares the branch).
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 

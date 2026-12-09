@@ -35,7 +35,7 @@ Document any business rules you uncover, especially odd ones, in `docs/specs/` i
 3. Migrate callers in small steps, keeping characterization tests green after each.
 4. Delete the old implementation, and remove the seam once only one implementation remains.
 
-For high-risk swaps, propose a shadow run. Serve the old result, run the new implementation with isolated side effects, and swallow its errors so callers never see them. Log mismatches against agreed cases and tolerances. If side effects cannot be isolated, replay recorded inputs against throwaway state. Agree on rollback routing before switching.
+For high-risk swaps, propose a shadow run to the user. Serve the old result, run the new implementation with isolated side effects, and swallow its errors so callers never see them. Log mismatches against agreed cases and tolerances. If side effects cannot be isolated, replay recorded inputs against throwaway state. Agree on rollback routing with the user before switching.
 
 When two copies of the same logic exist, have one delegate to the other and verify tests pass, then point callers to the survivor and delete the delegate.
 

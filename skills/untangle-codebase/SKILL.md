@@ -6,7 +6,7 @@ argument-hint: "[optional area, concern, or migration target]"
 
 # Untangle Codebase
 
-Refactor a codebase thoroughly from a ranked plan in `docs/refactor-map.md`, so every session and agent knows what comes next and what remains.
+Refactor a codebase from a ranked plan in `docs/refactor-map.md`, so every session and agent knows what is next and what remains.
 
 ## 0. Resume
 
@@ -67,7 +67,7 @@ Test every proposed fix against the same rule: co-changing pieces belong togethe
 
 Rank fixes by dependency order first, then by problems solved per file touched. For migrations, put the migration seam first.
 
-Show the top 5 fixes and the count of remaining ones first. If the user asked only to map or analyze ("mapeia"/"analisa"), stop here without writing files. Otherwise write `docs/refactor-map.md` using [Map Format](#map-format) with `Status: draft` and **wait for approval before step 4.** Apply user edits, set `Status: approved`, and commit the map alone to the default branch so every fix branch starts from it.
+Show the top 5 fixes and the count of remaining ones first. If the user asked only to map or analyze ("mapeia"/"analisa"), stop here without writing files. Otherwise write `docs/refactor-map.md` using [Map Format](#map-format) with `Status: draft` and **wait for approval before step 4.** Apply the user's edits to the map, set `Status: approved`, and commit the map alone to the default branch so every fix branch starts from it.
 
 ## 4. Fix everything on the map
 
@@ -95,7 +95,7 @@ Done when:
 
 - Remaining special cases are minimal (the best measure of completeness).
 - Typical changes land in one place.
-- Imports are clean and nothing depends on more volatile code.
+- Imports point toward stability and nothing depends on more volatile code.
 - Subagents report no worthwhile structural issues left.
 - Intended behavior matches the starting baseline (minus fixed bugs), verified by tests.
 

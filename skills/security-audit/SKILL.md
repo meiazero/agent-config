@@ -11,7 +11,7 @@ Find vulnerabilities that break a real trust boundary, then deliver source evide
 
 Default to guidance mode: loading this skill never automatically triggers a full audit or creates files.
 
-- **Guidance mode**: for security questions, focused reviews, methodology, triage, or single-finding investigations, apply only the relevant sections without running all six phases or writing audit artifacts. Focused subagents may still return results inline.
+- **Guidance mode**: for security questions, focused reviews, methodology, triage, or single-finding investigations, apply only the sections matching the question, without running all six phases or writing audit artifacts. Focused subagents may still return results inline.
 - **Full audit mode**: use it when the user explicitly requests a codebase audit, pen test, end-to-end security review, or report artifacts. Read [FULL-AUDIT.md](FULL-AUDIT.md) for setup, write isolation, prior runs, profiles, and budget gates, then run all six phases.
 
 When ambiguous, ask one short question before creating files or launching the full workflow.
