@@ -77,6 +77,8 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
    grep -rnE '\\hl\{|\\todo\{|\\res\{|\[XXX\]|Lorem ipsum|XPTO|Escola X|NÃO VERIFICADO|\bTODO\b|\bTBD\b' --include='*.tex' .
    # Fabricated, mismatched, or retracted references (exit 1 = some entry needs a human)
    python3 -I <skill-dir>/scripts/verify_citations.py <file>.bib
+   # Duplicate keys, missing fields, malformed DOIs, lost acronym capitals
+   python3 -I <skill-dir>/scripts/bib_lint.py <file>.bib
    # Undefined citations and references in the last build log
    grep -nE "Citation .* undefined|Reference .* undefined" *.log
    # Double-blind leaks outside comments: fill the names from the project (authors, institutions, clusters, usernames)
