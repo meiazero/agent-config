@@ -34,10 +34,7 @@ data leaves that corner empty, and in a figure whose point is that your method
 reaches the good corner, it usually does not. Check the rendered figure before
 committing to one.
 
-Better where the plot area is crowded: tint the good and bad regions instead of
-labelling a point in them — `ax.axhspan`/`axvspan`, or a faint diagonal wash at
-very low alpha behind the data. A background carries the direction without
-competing for space with the markers, and it cannot collide with anything.
+In crowded plots, tint the good and bad regions (`ax.axhspan`/`axvspan` or a faint low-alpha diagonal wash) instead of labeling inside the plot area — background shading conveys direction without colliding with markers.
 
 Cost-like axes — FLOPs, latency, parameters, tokens — are usually log; a linear
 cost axis crushes the cheap end where the interesting trade-offs live.
@@ -52,8 +49,7 @@ flatters the authors' method without anyone lying.
 
 ## Encoding
 
-- **Shape for the method, hue for the method** — redundant on purpose, so the
-  figure survives greyscale printing and a colorblind reader.
+- **Shape + hue for the method** — intentional redundancy for grayscale and colorblind readers.
 - **Color by knob setting instead** only when the setting's *effect* is the
   story ("β controls how far the policy drifts"). It costs you one legend entry
   per value, which past about six becomes a lookup table nobody reads —

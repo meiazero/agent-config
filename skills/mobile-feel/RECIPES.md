@@ -1,6 +1,6 @@
 # Expo Animation Recipes
 
-Ready-to-build implementations for the cases that come up most in a React Native app. Start from the recipe, then adapt.
+Ready-to-use React Native motion recipes. Start here and adapt rather than building from scratch.
 
 ---
 
@@ -44,13 +44,13 @@ const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);  // on-screen movement
 const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS sheet curve
 ```
 
-Three conventions, explained once here instead of in every recipe:
+Three shared conventions across all recipes:
 
-- **Shared values are read and written with `.get()` / `.set()`**, the form the Reanimated docs recommend for React Compiler support. `.value` still works, but the compiler can't see through it.
-- **`scheduleOnRN(fn, ...args)` replaces the deprecated `runOnJS(fn)(...args)`** for calling back to the React Native runtime from a worklet.
-- **Gestures are wrapped in `useMemo`.** Rebuilding a gesture on every render can reattach the recognizer and drop a drag that's mid-flight.
+- **Use `.get()` / `.set()` on shared values** (React Compiler-safe; `.value` works but hides reads/writes from the compiler).
+- **Use `scheduleOnRN(fn, ...args)`** instead of deprecated `runOnJS(fn)(...args)` to call the RN runtime from a worklet.
+- **Wrap gestures in `useMemo`** so re-renders do not reattach recognizers mid-drag.
 
-**Gesture Handler v3:** Expo installs v2, and the recipes use its `Gesture.Pan()` builder. If the project is already on v3, the builder is legacy — each gesture is a hook taking one config object, with `onStart` → `onActivate`, `onEnd` → `onDeactivate`, and the `success` flag replaced by `event.canceled` (inverted). The hook manages its own identity, so drop the `useMemo`:
+**Gesture Handler v3:** Expo installs v2 (`Gesture.Pan()` builder). On v3, gestures are hooks taking a config object (`onStart` → `onActivate`, `onEnd` → `onDeactivate`, `success` → inverted `event.canceled`) and manage identity automatically, so drop `useMemo`:
 
 ```jsx
 const pan = usePanGesture({

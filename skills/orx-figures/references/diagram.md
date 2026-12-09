@@ -144,7 +144,7 @@ and the paper stops compiling: `trapezium`, `Stealth`, `fit=`, and
 - [ ] Every node placed with `positioning`, no absolute coordinates.
 - [ ] Exactly one accented element, and it is the contribution.
 - [ ] One flow direction; non-forward edges styled as such.
-- [ ] Edges labelled with shapes or quantities where it helps.
+- [ ] Edges labeled with shapes or quantities where helpful.
 - [ ] No `scale=`; the compiled PDF is already the target width.
 - [ ] No title node; the caption carries the explanation.
 - [ ] It compiles, and you have looked at the PDF.

@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the target speaks HTTP at a parsing, caching, browser-authentication, or identity boundary: web applications, APIs, reverse proxies, CDNs, gateways, custom HTTP servers, and services implementing sessions, JWT, OAuth/OIDC, SAML, password recovery, MFA, passkeys, API keys, or mTLS. Use this with `ATTACK-CLASSES.md`: access-control review asks whether a principal may perform an operation; this file asks whether the HTTP or identity layer can confuse which principal, request, assurance level, or token the operation belongs to.
+Use this file when the target speaks HTTP at a parsing, caching, browser-auth, or identity boundary: web apps, APIs, reverse proxies, CDNs, gateways, custom HTTP servers, and services using sessions, JWT, OAuth/OIDC, SAML, recovery, MFA, passkeys, API keys, or mTLS. Pair with `ATTACK-CLASSES.md`: access control checks whether a principal *may* act; this file checks whether HTTP or identity layers can confuse *which* principal, request, assurance level, or token owns the action.
 
-Pick classes from Phase 1. Split a large target into request framing and cache policy, browser authentication, federated identity, strong authentication and recovery, service credentials, and session lifecycle. A single server behind an unobserved managed proxy has little source-confirmable smuggling surface; a proxy or custom parser has much more.
+Select classes from Phase 1 and split large targets across request framing/caching, browser auth, federated identity, strong auth/recovery, service credentials, and session lifecycle. A server behind an unobserved managed proxy has little source-confirmable smuggling surface; proxies and custom parsers have far more.
 
 ## Core discipline (include in every agent prompt for this domain)
 

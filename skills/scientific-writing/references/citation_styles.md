@@ -2,37 +2,37 @@
 
 ## Verify before formatting
 
-Formatting cannot repair an unverified reference. For each cited source:
+Formatting cannot fix an unverified reference. For every cited work:
 
-1. Open the source or an authoritative record: the publisher page, DOI landing page, arXiv, DBLP, or the PDF.
-2. Confirm that it supports the exact proposition you cite it for.
-3. Confirm authors, title, venue, year, and version (preprint or published).
-4. Copy identifiers exactly from that record.
-5. Check for a correction, retraction, or a published version that supersedes a preprint.
+1. Open the source or an authoritative record (publisher page, DOI landing page, arXiv, DBLP, or PDF).
+2. Confirm it supports the exact claim you cite it for.
+3. Verify authors, title, venue, year, and version (preprint vs. published).
+4. Copy identifiers verbatim from that record.
+5. Check for errata, retractions, or a published version superseding a preprint.
 
-Do not cite a source nobody read for that proposition. Do not copy a DOI, quotation, or reference from generated text, a search snippet, or another paper's reference list without opening it.
+Never cite a source nobody read for that claim, and never copy a DOI, quote, or reference from generated text, search snippets, or another paper's bibliography without opening the original.
 
 ## BibTeX entries
 
-- Omit a field you cannot confirm (volume, pages, publisher) rather than guess it. List the entry in the reply, or in the project's verification log, until it is checked.
-- Use the entry type the record supports: `@inproceedings` for conference papers, `@article` for journals, `@misc` or `@online` for software, datasets, and web pages with an access date.
-- Cite a published version over its preprint when both exist and say which one you used.
-- One key per work. Find duplicate entries (the same DOI or title under two keys) and merge them.
-- Protect capitalization that must survive the style (`{GitHub}`, `{LLM}`) instead of relying on the style to keep it.
-- The venue's `.bst` or biblatex style renders the list. Do not hand-format references in the text.
+- Omit unconfirmed fields (volume, pages, publisher) rather than guessing; log incomplete entries in the reply or verification log until verified.
+- Match the record's entry type: `@inproceedings` for conferences, `@article` for journals, `@misc` or `@online` (with access date) for software, datasets, and web pages.
+- Prefer the published version over a preprint when both exist, and state which you cited.
+- Keep one key per work; merge duplicates sharing a DOI or title.
+- Protect required capitalization with braces (`{GitHub}`, `{LLM}`).
+- Let the venue's `.bst` or `biblatex` style format references; never hand-format them.
 
 ## Quotations and source choice
 
-- Verify every quotation character by character and record the page or section.
-- Paraphrase from understanding, not by swapping words.
-- Prefer the original source for a method, dataset, result, or tool. Cite a survey only for its synthesis.
-- Do not use citation counts, venue prestige, or recency targets as a substitute for relevance.
+- Verify every quote character-for-character and record its page or section.
+- Paraphrase from understanding, not word-swapping.
+- Cite the original source for a method, dataset, result, or tool; cite surveys only for their synthesis.
+- Judge relevance on content, never citation count, venue prestige, or recency quotas.
 
 ## Citation audit
 
-Before submission:
-- every factual claim from the literature maps to a `.bib` entry that was opened;
-- every in-text `\cite` key exists in the `.bib` (the build log reports undefined citations);
-- reused figures, tables, datasets, and tools are attributed;
-- quotations have locators;
-- no retracted or superseded source is cited without saying so.
+Before submission, verify that:
+- every literature claim maps to an opened `.bib` entry;
+- every `\cite` key resolves cleanly (check build logs for undefined citations);
+- all reused figures, tables, datasets, and tools are attributed;
+- every quotation includes a locator;
+- no retracted or superseded source is cited without disclosure.

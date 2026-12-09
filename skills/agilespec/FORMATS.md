@@ -38,7 +38,7 @@ ADRs that bind this repo. Each source is the source of truth; this file is the s
 
 ## definition-of-done.md
 
-A template applied to every story. Never check its boxes off. Add a line only for a requirement the user confirmed, never a placeholder, because consolidation needs every line met.
+Reusable template applied to every story — never check its boxes. Add only confirmed requirements (never placeholders), because consolidation requires every line to pass.
 
 ```md
 # Definition of Done
@@ -154,7 +154,7 @@ Create `subscriptions` if it does not exist.
 | `cover_url` | TEXT | nullable |
 ```
 
-Only the story that changes the schema has a `tables.md`; #42 deletes rows and has none.
+Add `tables.md` only for stories that change the schema; #42 only deletes rows, so it has none.
 
 ## glossary.md
 

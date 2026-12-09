@@ -19,7 +19,7 @@ symmetric (a confusion or correlation matrix at any size).
 
 | The data is | Use | Because |
 | --- | --- | --- |
-| A magnitude with a natural low end (loss, accuracy, count) | `viridis` (`SEQUENTIAL`) | Perceptually uniform: equal color steps mean equal value steps, and it survives greyscale |
+| A magnitude with a natural low end (loss, accuracy, count) | `viridis` (`SEQUENTIAL`) | Perceptually uniform: equal color steps match equal value steps, and it survives grayscale |
 | A signed difference, correlation, or delta to a baseline | `RdBu_r` (`DIVERGING`) with limits symmetric about zero | The midpoint color must land on zero, or the sign is unreadable |
 | Anything at all | Never `jet`, `rainbow`, `hsv` | They have bright bands at arbitrary values, inventing edges the data does not have |
 
@@ -29,11 +29,7 @@ is not zero, and the figure then claims sign changes that are not there.
 
 ## The colorbar is an axis
 
-Label it with the quantity and its units, exactly as you would label an x-axis.
-An unlabelled colorbar is the heatmap equivalent of an unlabelled axis. Keep it
-the height of the plot, and if several panels share a scale, give them one
-shared colorbar rather than one each — separate colorbars invite the reader to
-compare panels that are not on the same scale.
+Label it with quantity and units just like an x-axis — an unlabeled colorbar is an unlabeled axis. Match it to the plot height, and share one colorbar across panels on the same scale so readers never compare mismatched scales.
 
 ## Confusion matrices
 
@@ -53,7 +49,7 @@ compare panels that are not on the same scale.
 | Trap | Fix |
 | --- | --- |
 | Cells smoothed into each other | `interpolation="nearest"` — a heatmap is not an image |
-| Sweep axes labelled `0,1,2` | Label with the actual values; mark log-spaced axes as log |
+| Sweep axes labeled `0,1,2` | Label with actual values; mark log-spaced axes as log |
 | Annotations invisible on dark cells | Pick text color per cell by luminance (`annotate_matrix`) |
 | Best cell left for the reader to find | Outline it, or mark it |
 | NaNs rendered as the lowest color | Give failed runs an explicit color and say what it means |
@@ -161,7 +157,7 @@ three examples is not the same result as a 1.00 over three thousand.
 
 - [ ] The grid is big enough that a heatmap beats a line plot.
 - [ ] Sequential map for magnitudes, diverging *centered on zero* for signed data.
-- [ ] Colorbar labelled with quantity and units; shared across panels on one scale.
+- [ ] Colorbar labeled with quantity and units; shared across same-scale panels.
 - [ ] Axis ticks show real values, not indices.
 - [ ] `interpolation="nearest"`; no smoothing between cells.
 - [ ] Confusion matrix: normalization named in the caption, support reported.

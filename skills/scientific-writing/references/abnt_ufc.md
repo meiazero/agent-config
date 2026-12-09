@@ -1,31 +1,24 @@
 # ABNT LaTeX (UFCdoc)
 
-Load only for a document written in PT-BR under ABNT: a dissertação, tese, TCC, or relatório.
+Load only for PT-BR ABNT documents (dissertação, tese, TCC, relatório).
 
-Reference implementation: `~/Projects/personal/tex-ufc-gtel-abnt` (class `UFCdoc`, built on `memoir`).
-Command reference: its `docs/COMANDOS.md`. Read that before inventing a macro — the class already
-covers most ABNT elements. Live use: `~/Projects/mestrado/dissertacao-workspace/dissertacao-v4`.
+Reference implementation: `~/Projects/personal/tex-ufc-gtel-abnt` (`UFCdoc` class on `memoir`). Check `docs/COMANDOS.md` before inventing macros — most ABNT elements are built in. Live reference: `~/Projects/mestrado/dissertacao-workspace/dissertacao-v4`.
 
-Norms the class targets: NBR 14724:2024, 6023:2018, 6024:2012, 6027:2012, 6028:2021, 10520:2023,
-and the UFC guide (Resolução nº 17/CEPE, 2022).
+Target standards: NBR 14724:2024, 6023:2018, 6024:2012, 6027:2012, 6028:2021, 10520:2023, and UFC guide (Resolução nº 17/CEPE, 2022).
 
 ## Language
 
-Document language = `idioma=` class option (default `portugues`). Every caption, table header, axis
-label, algorithm keyword, and figure text follows it. A new figure or label in English inside a PT-BR
-document is a bug. Decimal comma in prose (`15,1\%`, `23.708`), `{,}` inside math (`$1{,}6$`).
+Follow the `idioma=` class option (default `portugues`) for every caption, table header, axis label, algorithm keyword, and figure text — English labels inside a PT-BR document are a bug. Use decimal commas in prose (`15,1\%`, `23.708`) and `{,}` in math (`$1{,}6$`).
 
 ## Citations — numeric system only
 
-The class supports only `abnt-numeric` (no author-date). Do not load another biblatex style.
+The class supports only `abnt-numeric` (never author-date). Do not load another `biblatex` style.
 
-- `~\cite{key}` → `[n]`; `\cites{a}{b}` for several; `\cite[p.~6]{key}` for a page.
-- Short direct quote (≤ 3 lines): inline, in quotes, with page.
-- Long direct quote (> 3 lines): `\begin{citacao} ... \cite[p.~6]{key}.\end{citacao}` — no quotes.
-- References: `\addbibresource{addons/<file>.bib}` in `preamble.tex`, printed by `\printbibliography`.
-  Build uses biber. Never hand-write a reference list.
-- Every number, year, or claim attributed to a source must come from a `.bib` entry you can point to.
-  No source → find one or cut the claim. Never fill it from memory.
+- `~\cite{key}` → `[n]`; `\cites{a}{b}` for multiple; `\cite[p.~6]{key}` for page numbers.
+- Short direct quote (≤ 3 lines): inline in quotes with page number.
+- Long direct quote (> 3 lines): `\begin{citacao} ... \cite[p.~6]{key}.\end{citacao}` without quotes.
+- Load `.bib` files via `\addbibresource{addons/<file>.bib}` in `preamble.tex` and print with `\printbibliography` (built via `biber`). Never write reference lists by hand.
+- Every sourced number, year, or claim must map to a `.bib` entry; verify or cut — never cite from memory.
 
 ## Siglas and symbols
 
@@ -78,15 +71,10 @@ Use the class float, not `figure`. Width argument confines caption and `\fonte` 
 \end{ufctable}
 ```
 
-Overflowing table, in this order: `\footnotesize` → `tabular*{\linewidth}` with `\extracolsep{\fill}`
-→ a `p{}` column for free text → split or transpose. Never `\resizebox` (shrinks the font below
-the norm unevenly). Tables spanning pages: `longtable`. booktabs rules only, no vertical lines.
-When fixing one overflow, check every other table in the document for the same problem.
+Fix overflowing tables in order: `\footnotesize` → `tabular*{\linewidth}` with `\extracolsep{\fill}` → a `p{}` column for free text → split or transpose. Never use `\resizebox` (it shrinks fonts unevenly below the norm). Use `longtable` across pages, `booktabs` rules only, and no vertical lines. When fixing one overflow, check all other tables too.
 
 ## Build
 
-`latexmkrc` (copy from the template): LuaLaTeX (`$pdf_mode = 4`), biber (`$bibtex_use = 2`),
-`makeglossaries` custom deps for `acn`/`glo`/`slo`. Build with `latexmk main.tex`; pinned TeX:
-`mise exec -- latexmk main.tex`. Clean: `latexmk -C`.
+Copy `latexmkrc` from the template: LuaLaTeX (`$pdf_mode = 4`), `biber` (`$bibtex_use = 2`), and `makeglossaries` custom deps for `acn`/`glo`/`slo`. Build via `latexmk main.tex` (or `mise exec -- latexmk main.tex`); clean via `latexmk -C`.
 
-The user runs the build. Print the command; do not run it unless asked.
+Print the build command for the user — do not run it unless asked.

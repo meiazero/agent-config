@@ -1,68 +1,68 @@
 ---
 name: public-api-change
-description: Change or document an interface that code outside the repo depends on, without surprising its consumers. Use when a change touches the signature or behavior of an exported function, class, package, CLI, or HTTP endpoint used by other teams or published, or when the user asks to document an API or write release notes.
+description: Evolve or document external-facing APIs safely without breaking consumers. Use when changing exported functions, packages, CLIs, or HTTP endpoints used outside the repo, or writing API docs/release notes.
 argument-hint: "[symbol, endpoint, or package]"
 ---
 
 # Public API Change
 
-Consumers you can't see break silently. This skill applies only to interfaces used outside the repo. For internal ones, change every caller in the same diff and skip deprecation: compatibility layers for code you control are only weight.
+External consumers break silently. Apply this skill only to interfaces used outside the repo. For internal interfaces, update all callers in the same diff and skip deprecation and compatibility layers.
 
-## 1. Find the consumers
+## 1. Find consumers
 
 - Inside the repo, `grep` for the symbol or route.
-- Outside it, look for an OpenAPI file, a published package, or the agent instruction files, and ask the user who calls it.
-- An interface whose consumers are unknown counts as public.
-- When `docs/specs/project/decisions.md` has an accepted entry that affects the interface, follow its constraint.
+- Outside it, check OpenAPI specs, published packages, and agent instruction files, and ask the user who calls it.
+- Treat any interface with unknown consumers as public.
+- Follow any accepted entry in `docs/specs/project/decisions.md` that affects the interface.
 
 ## 2. Classify the change
 
 | Kind | Example | What catches it |
 | --- | --- | --- |
-| Internal | Faster query, same results | Nothing changes for consumers |
-| Syntactic break | Renamed parameter, removed field, moved route | The consumer's compiler or its first call |
-| Behavioral break | Same signature, but a different result, side effect, or error | Only a test, so write one that pins the new behavior |
+| Internal | Faster query, same results | No impact on consumers |
+| Syntactic break | Renamed parameter, removed field, moved route | Consumer compiler or first call |
+| Behavioral break | Same signature, different result, side effect, or error | Only a test: write one pinning the new behavior |
 
-Compare the last released contract with the proposed one at the consumer's boundary, not just the signature: defaults, result and error shapes, exit codes, side effects, and any serialized data or events consumers store or receive. A behavioral break is the dangerous one, because it ships with no error.
+Compare the last released contract against the proposed one at the consumer boundary, not just the signature: defaults, response and error shapes, exit codes, side effects, and serialized data or events. Behavioral breaks are the most dangerous because they ship silently.
 
 ## 3. Break deliberately
 
-Ask the user which path to take, with your recommendation:
+Ask the user which path to take, with a recommendation:
 
-- **Evolve compatibly (preferred).** Add an optional parameter with the old default, an optional response field, or a new entry point, without changing what exists.
-- **Deprecate.** The old entry point stays and delegates to the new one. Mark it deprecated in the language's way, naming the replacement and the version that removes it. For HTTP, also send `Deprecation` and `Sunset` headers, and set `deprecated: true` in OpenAPI. Never delegate a behavioral break: the old entry point must keep the old behavior.
-- **Major bump.** Release it as a breaking version, with one line on how to migrate.
+- **Evolve compatibly (preferred).** Add an optional parameter with the previous default, an optional response field, or a new entry point without altering existing ones.
+- **Deprecate.** Keep the old entry point delegating to the new one, marked deprecated in the language's idiomatic way (e.g., JSDoc `@deprecated` in TypeScript, `@Deprecated` in Java, `warnings.warn(..., DeprecationWarning)` in Python) with the replacement and removal version. For HTTP, send `Deprecation` and `Sunset` headers and set `deprecated: true` in OpenAPI. Never delegate a behavioral break. The old entry point must keep the old behavior.
+- **Major bump.** Release a breaking version with a one-line migration note.
 
-Ask before implementing any confirmed break, or one you can't rule out. With deprecation, prove the old entry point still behaves as released with a test built from an existing consumer call or a contract fixture.
+Confirm before implementing any known or possible break. When deprecating, prove the old entry point still matches the released contract via a test built from an existing consumer call or contract fixture.
 
-Version packages with SemVer. For HTTP APIs, keep the repo's existing versioning scheme, in the path or a header.
+Version packages with SemVer. Keep the repo's existing HTTP versioning scheme (path or header).
 
-A break in a contract other teams rely on is usually worth an ADR. Propose one through `agilespec` when the repo uses it.
+Breaking a cross-team contract usually warrants an ADR; propose one via `agilespec` when the repo uses it.
 
-## 4. Don't leak the implementation
+## 4. Don't leak internals
 
-Signatures and errors use domain types, never ORM rows, driver exceptions, or internal structures. A leak turns every internal change into a break.
+Use domain types in signatures and errors, never ORM rows, driver exceptions, or internal collections. Leaks turn internal refactors into breaking changes.
 
 ## 5. Document what callers can't see
 
-**Each public contract you add or change**, or are asked to document, gets short reference docs. Leave out what the signature's types already say:
+Write brief reference docs for every public contract you add, change, or are asked to document. Skip what type signatures already state, and cover:
 
-- its purpose, in one or two sentences;
-- the parameters, the return value, and the errors;
-- its preconditions and side effects;
-- one example.
+- purpose in one or two sentences;
+- parameters, return value, and errors;
+- preconditions and side effects;
+- one concrete example.
 
-Leave the algorithm out: it changes without callers noticing, and a doc that describes it goes stale.
+Omit implementation details: they change without affecting callers and go stale fast.
 
-**Endpoints** also get:
+For **endpoints**, also document:
 
-- the method and path, and the auth;
-- a table of parameters with their type and whether each is required;
-- one request and one response;
-- the status codes and the rate limits.
+- HTTP method, path, and auth;
+- parameter table (type and required/optional);
+- one sample request and response;
+- status codes and rate limits.
 
-Update the OpenAPI, GraphQL, or Protobuf schema, or the CLI's `--help`, in the same diff.
+Update OpenAPI, GraphQL, Protobuf, or CLI `--help` in the same diff.
 
 ## 6. Release notes
 
-Add an entry in the repo's changelog format. Say what changed, whether it breaks, and how to migrate, in one line.
+Add a changelog entry in the repo's format stating what changed, whether it breaks, and a one-line migration step.

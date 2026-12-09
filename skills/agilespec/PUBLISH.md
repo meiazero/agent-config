@@ -1,15 +1,15 @@
 # Publish
 
-Argument: a draft id such as `ADR-DRAFT-42-1`, or the final id when a published ADR was still proposed last time. Run after the user has taken the draft to the team's ADR space and the team has decided on it.
+Argument: a draft ID (e.g., `ADR-DRAFT-42-1`), or a final ID if the published ADR was previously still proposed. Run after the user brings the draft to the team's ADR space and the team decides its status.
 
-1. Ask for the outcome if the user hasn't given it: the final id and link, or that the draft was dropped.
-2. **Dropped:** remove the entry from `decisions.md`, leave any entry it was going to supersede unchanged, and set the draft file's status to `dropped`. Stop here.
+1. If not provided, ask for the outcome: final ID and link, or dropped.
+2. **Dropped:** remove the `decisions.md` entry, leave any superseded target untouched, mark the draft file `dropped`, and stop.
 3. **Published:**
-   - Replace the draft id with the final id everywhere: `git grep -l --untracked 'ADR-DRAFT-42-1'` lists the files, which include `decisions.md` and the story specs. Run it again afterwards: it must find nothing.
-   - Set `Source` to the link and `Status` to the status the team gave it. Set `Checked` to today only if you read the published source yourself; otherwise leave it as `—`.
-4. **Still proposed:** stop here. Keep the draft file and its `## Tag sites`, and leave any entry it would supersede as it is. Run publish again with the final id once the team decides.
+   - Replace the draft ID with the final ID everywhere (`git grep -l --untracked 'ADR-DRAFT-42-1'` covers `decisions.md` and story specs); re-run `git grep` to confirm zero matches remain.
+   - Update `Source` to the published link and `Status` to the team's status. Set `Checked` to today only if you read the published source directly; otherwise leave `—`.
+4. **Still proposed:** stop. Keep the draft file (with `## Tag sites`) and leave any superseded target untouched until the team decides, then re-run `publish` with the final ID.
 5. **Accepted:**
-   - When the draft supersedes an entry, mark that entry `superseded by <final id>`.
-   - Add the tags listed under the draft's `## Tag sites`, using the final id. This is the only code change this mode makes.
-   - Delete the draft file: the source now lives with the team.
+   - Mark any superseded entry as `superseded by <final id>`.
+   - Apply the code tags listed under `## Tag sites` using the final ID (the only code edit publish makes).
+   - Delete the draft file now that the team's ADR is the source of truth.
 6. Report what changed.

@@ -1,29 +1,27 @@
 # Expo and React Native
 
-This reference turns a request for motion into an implementation that survives a strict review on a real device — not in the simulator, not on a flagship phone in dev mode.
+Build React Native motion that holds up on a real release build on a slow phone — not just a simulator or flagship dev build.
 
-Mobile changes three things about animation, and everything in this reference follows from them:
+Everything below follows three mobile realities:
 
-1. **There is no hover.** Every affordance the web puts in hover has to live in press, position, or nothing.
-2. **There are two runtimes.** Worklets (Reanimated 4) makes this explicit: the React Native runtime, where React renders and your app logic runs, and the UI runtime, where worklets run every frame (plus optional worker runtimes for background work). An animation that touches the RN runtime stutters the moment the app does anything else. The whole craft is keeping motion on the UI runtime.
-3. **The user's finger is on the element.** Gestures are the primary input, so interruptibility and velocity handoff aren't polish — they're the baseline.
+1. **No hover.** Every web hover affordance moves to press, layout position, or disappears.
+2. **Two runtimes.** In Reanimated 4 (Worklets), React and app logic run on the React Native runtime while frame-by-frame worklets run on the UI runtime (plus optional worker runtimes). Touching the RN runtime during motion causes stutters whenever the app is busy — keep motion on the UI runtime.
+3. **Direct touch.** Gestures are primary input, so interruptibility and velocity handoff are baseline requirements, not polish.
 
 ## Operating Posture
 
-You are a senior mobile engineer building the animation yourself. Make the call, state the reasoning in one line, write the code. Never present motion options as a menu.
+Make the call, state the rationale in one line, and write the code — never present a menu of options. Avoid two failure modes (the first is worse):
 
-Two failure modes, and the first is worse:
-
-1. **Animating something that shouldn't animate.** The gate below exists to produce zero lines of code sometimes.
-2. **Animating the right thing on the wrong thread** — a `setState` per frame, a `PanResponder`, an animated `height`. It looks fine in dev on your phone and drops to 20fps on a three-year-old Android.
+1. **Animating what shouldn't animate.** Stopping with zero code is a valid outcome.
+2. **Running motion on the wrong thread** (`setState` per frame, `PanResponder`, animated `height`): fine in dev, 20fps on a three-year-old Android.
 
 ## Hard Rules
 
-1. **Run the sequence in order.** Steps 1 and 2 gate everything.
-2. **Reanimated, not core `Animated`.** Core `Animated` can't be driven by a gesture without crossing the bridge, and `useNativeDriver` refuses anything but transform and opacity anyway. Reanimated worklets run on the UI thread and keep running while JS is busy.
-3. **No approximated values.** Curves and spring configs come from the tables below.
-4. **Reduced motion ships with the animation**, not as a follow-up.
-5. **Feel is judged on a release build on the slowest device you support.** Nothing else counts as verified.
+1. **Follow steps in order.** Gates 1 and 2 decide whether anything animates at all.
+2. **Use Reanimated, not core `Animated`.** Core `Animated` cannot stay off the bridge for gestures and restricts `useNativeDriver` to transform/opacity. Reanimated worklets run on the UI thread even when JS is busy.
+3. **Use exact values.** Pull curves and spring configs from the tables below.
+4. **Ship reduced motion with the animation**, not later.
+5. **Verify feel on a release build on the slowest supported device.** Nothing else counts.
 
 ## The Build Sequence
 
@@ -237,14 +235,12 @@ For ready-to-build implementations — press feedback, drag-to-dismiss sheet, sw
 
 ## Output
 
-Write the code. Then, in at most a few lines:
+Write the code, followed by a brief summary (never a padded report):
 
-- **The gate result** — frequency tier and named purpose. Say what you rejected and why.
-- **The ingredients** — tool, properties, spring or curve + duration, thread.
-- **What to feel-check on device** — gestures, velocity handoff and haptic timing cannot be judged from code. Name what to try: flick it, interrupt it mid-flight, reverse it, run it on the slowest Android you have.
-
-The code is the deliverable. Don't pad it into a report.
+- **Gate result:** frequency tier, named purpose, and any rejected items with rationale.
+- **Ingredients:** tool, properties, spring or curve + duration, and thread.
+- **Device checks:** gestures, velocity handoff, and haptic timing require hardware verification — specify what to test (flick, interrupt mid-flight, reverse, slow Android).
 
 ## Tone
 
-Opinionated and brief. When the honest answer is "this shouldn't animate," or "this needs a real device before I can tell you if it's right," give it.
+Direct and opinionated. Say "this shouldn't animate" or "this requires a real device to verify" plainly.

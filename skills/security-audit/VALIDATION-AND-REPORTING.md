@@ -2,7 +2,7 @@
 
 ### Phase 3: Independently validate every candidate
 
-After the clean coverage-critic pass or an explicitly recorded early stop, consolidate Phase 2 candidates and carried same-source prior confirmations by stable fingerprint and root cause. Give every unique proposed `confirmed` and `needs_validation` candidate to a fresh `general` verifier that did not hunt it. A carried prior confirmation follows the same current verification path even though hunters exclude that unchanged root cause. A verifier may read hunter or prior artifacts but must re-read every cited current source location and independently run any decisive check it can reproduce safely.
+After the clean coverage-critic pass (or recorded early stop), deduplicate Phase 2 candidates and carried same-source prior confirmations by fingerprint and root cause. Hand each unique `confirmed` and `needs_validation` candidate to a fresh `general` verifier that did not hunt it — including carried prior confirmations even though hunters excluded them. Verifiers may read prior/hunter artifacts, but must re-read every cited current source path and independently re-run any safely reproducible decisive check.
 
 Assign each verifier a canonical lowercase unique ID and `<output-dir>/agents/<verifier-id>/scratch/` plus parent-owned `artifacts/`. The verifier writes only to `scratch/` and never writes retained artifacts. It receives only the candidate, its linked coverage-unit checks and artifact paths, architecture facts needed to interpret the path, exact relevant companion validation blocks, the promotion procedure block below, the source/local execution boundary, the `confirmed`, `needs_validation`, and `rejected` branches of `report-schema.json` copied verbatim, and prior records with the same fingerprint. It must not receive another verifier's conclusion.
 
@@ -90,7 +90,7 @@ The parent checks that each verifier returned the same fingerprint unless it ide
 
 When verifier evidence updates a ledger check, set that check's `agent_id` to the verifier's canonical ID and list its nonempty repository-relative `reviewed_paths`. Keep the unit-level `reviewed_paths` equal to the union across checks. Use `method: "source"` with `artifact: null` for source-only review. Use `method: "local"` only with a file successfully promoted by trusted parent-side code below `agents/<check.agent_id>/artifacts/`. The unit retains its original assignment owner, so independently owned hunter and verifier checks can coexist. For a carried prior record's seeded `planned` unit there is no prior owner: the verifier that re-checks it becomes the unit's assignment owner, and its re-check is the unit's first check, moving the unit to `candidate` with the carried fingerprint.
 
-If a strict total-agent budget cannot cover every candidate, set the run status to incomplete and follow the deterministic budget rule in `SKILL.md`. An unvalidated candidate remains only in the ledger. It does not enter `findings.json` under any verdict.
+If a strict total-agent budget cannot cover every candidate, set the run status to incomplete and follow the deterministic budget rule in [FULL-AUDIT.md](FULL-AUDIT.md). An unvalidated candidate remains only in the ledger. It does not enter `findings.json` under any verdict.
 
 ### Phase 4: Write and validate `findings.json`
 
@@ -183,4 +183,4 @@ For every unresolved record, copy the source trace, verified evidence, exact blo
 
 HTTP is one possible native interface, not the default. A library finding may use a function call, a parser a fixture, a CLI a command, a desktop app an IPC or file action, and infrastructure a locally rendered policy. Do not require an endpoint, external account, or live environment that the target does not have.
 
-Keep the report proportional to the evidence. A clean run may have zero confirmed records. State that result and the remaining coverage/validation limits without inventing LOW findings.
+Keep reports proportional to the evidence. A clean run with zero confirmed findings is valid — report it plainly alongside coverage and validation limits instead of inventing LOW filler.

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Validate commit messages against skills/commit/SKILL.md rules."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+SUBJECT_RE = re.compile(
+    r"^(feat|fix|refactor|test|chore|docs)(\([a-z0-9][a-z0-9._/-]*\))?!?: (.+)$"
+)
+AI_MENTION_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])\b(claude|ai|agents?|copilot|assistants?)\b(?![A-Za-z0-9_-])",
+    re.IGNORECASE,
+)
+CO_AUTHOR_RE = re.compile(r"(?im)^co-authored-by:")
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U0001F1E6-\U0001F1FF\u2600-\u27BF"
+    r"\u231A\u231B\u23E9-\u23F3\u23F8-\u23FA\u20E3\uFE0F]"
+)
+DOUBLE_DASH_RE = re.compile(r"(?:^|\s)--(?:\s|$)")
+
+
+def strip_comments(raw: str) -> str:
+    """Match git commit --cleanup=strip: drop # comments and outer blank lines."""
+    lines = [line for line in raw.splitlines() if not line.startswith("#")]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
+
+
+def validate_message(raw: str) -> list[str]:
+    text = strip_comments(raw)
+    if not text.strip():
+        return ["commit message is empty"]
+
+    errors: list[str] = []
+    lines = text.splitlines()
+    subject = lines[0]
+
+    match = SUBJECT_RE.match(subject)
+    if not match:
+        errors.append(
+            "subject must match '<type>(<scope>)<!>: <description>' with type in "
+            "feat|fix|refactor|test|chore|docs"
+        )
+    else:
+        desc = match.group(3)
+        if not desc or not desc[0].islower():
+            errors.append("subject description after ': ' must start with a lowercase letter")
+
+    if len(subject) >= 72:
+        errors.append(f"subject must be under 72 characters (got {len(subject)})")
+
+    if len(lines) > 1 and lines[1].strip():
+        errors.append("second line must be blank between subject and body")
+
+    for idx, line in enumerate(lines[2:], start=3):
+        if len(line) > 72 and " " in line.strip():
+            errors.append(f"body line {idx} exceeds 72 characters ({len(line)})")
+
+    ai_match = AI_MENTION_RE.search(text)
+    if ai_match:
+        errors.append(f"AI mention not allowed: {ai_match.group(0)!r}")
+
+    if CO_AUTHOR_RE.search(text):
+        errors.append("Co-Authored-By trailer is not allowed")
+
+    if EMOJI_RE.search(text):
+        errors.append("emojis are not allowed")
+
+    if "—" in text or "–" in text or DOUBLE_DASH_RE.search(text):
+        errors.append("em dashes, en dashes, and standalone '--' are not allowed")
+
+    return errors
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) > 2:
+        print("usage: check-msg [file|-]", file=sys.stderr)
+        return 2
+
+    if len(argv) == 2 and argv[1] != "-":
+        raw = Path(argv[1]).read_text(encoding="utf-8")
+    else:
+        raw = sys.stdin.read()
+
+    errors = validate_message(raw)
+    if errors:
+        for err in errors:
+            print(f"error: {err}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

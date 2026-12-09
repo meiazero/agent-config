@@ -1,119 +1,112 @@
 ---
 name: untangle-codebase
-description: Map a codebase into a ranked refactor map, then refactor it to the end in that order. Use when the user asks for a refactor, a migration, a restructure, or to untangle or clean up a codebase or area.
+description: Map a codebase or subsystem into a ranked refactor map, then refactor it in order. Use when the user asks to refactor, restructure, or migrate a whole codebase or multi-file area (not a single function or DB migration).
 argument-hint: "[optional area, concern, or migration target]"
 ---
 
 # Untangle Codebase
 
-A thorough refactor of the codebase, completed to the end. It always maps before it changes anything: the map is written to `docs/refactor-map.md`, so every agent and every session knows what to fix first and what is left.
-
-Why do this at all:
-
-- **Better output:** agents write better code in a well-structured codebase.
-- **Cheaper, faster changes:** agents spend fewer tokens searching and more on the problem.
-- **Fewer silent breaks:** agents break less without noticing.
-- **Faster debugging:** agents find root causes faster.
+Refactor a codebase from a ranked plan in `docs/refactor-map.md`, so every session and agent knows what is next and what remains.
 
 ## 0. Resume
 
-If `docs/refactor-map.md` exists, read it first and skip step 1: its header holds the Additions. With `Status: approved`, continue from its first unchecked fix. With `Status: draft`, show its top 5 fixes and wait for approval as in step 3. Do not map again unless the user asks.
+If the user asked only to map or analyze ("mapeia"/"analisa"), stay read-only: report findings and stop without editing code or writing `docs/refactor-map.md`, even if an approved map already exists.
+
+Otherwise, if `docs/refactor-map.md` exists, read it first and skip step 1 (its header holds the selected Additions). On `Status: approved`, resume from the first unchecked fix. On `Status: draft`, show the top 5 fixes and wait for approval (step 3). Never re-map unless asked.
 
 ## 1. Ask
 
-Besides untangling the codebase, there are two other things you may do:
+Offer these two optional additions with their exact descriptions and run only what the user selects:
 
 | Addition | What it does |
 | --- | --- |
 | **Comments** | Remove comments that only restate the code. |
 | **Tests** | Remove tests that wouldn't catch a real bug, and fix the ones that fail without one. |
 
-List these with their exact descriptions and ask which ones to do. Then do only those.
-
 ## 2. Map every problem
 
-Change no code in this step.
+Change no code here.
 
-Scope: the area the user named plus everything it is linked to, or the whole codebase when none was named. Go through it asking one thing: **should these pieces change together?** Use `git log` as evidence for what changes together and how often. Write down every place the code gets the answer wrong. There are only three ways to get it wrong.
+Cover the named area plus everything coupled to it (or the whole codebase if unnamed). Use `git log` to see what co-changes and how often, asking one question throughout: **should these pieces change together?** Record every violation under three categories:
 
-**Hidden links:** pieces that must change together, where the code doesn't show it.
+**Hidden links:** pieces that must change together without visible coupling.
 
-- Copies of logic or values: change one and the others must change too, but nothing says so.
-- A module that reads a global or file set by another module: change that module and this one breaks, but nothing shows it.
-- A feature split across folders by layer, or related code in different folders: one change needs all of them, but the layout hides that.
-- A call order or convention callers just have to know: change it and callers break, but nothing warns them.
+- Duplicated logic or constants that drift unless updated in sync.
+- Modules reading globals or files written by another module.
+- One feature scattered across layer folders so a single edit spans multiple directories.
+- Undocumented call orders or conventions callers just have to know.
 
-**Needless links:** pieces tied together that change for different reasons.
+**Needless links:** pieces coupled together that change for different reasons.
 
-- Callers that depend on internals: the internals change for their own reasons, and the callers break anyway.
-- Stable code that imports something more volatile: the stable code has to change whenever the volatile code does.
-- A general function with a parameter only one workflow understands: the function has to change whenever that workflow does.
-- A shallow module: its interface changes whenever its internals do, so its callers change with it.
+- Callers depending on internals that break on internal changes.
+- Stable code importing volatile code.
+- Generic functions taking flags only one workflow understands.
+- Shallow modules whose interface changes whenever internals do.
 
-**Surplus:** pieces with no reason of their own to change.
+**Surplus:** pieces with no independent reason to exist.
 
-- Wrappers that only change when the thing they wrap does.
-- Extension points and config for things that never vary.
+- Pass-through wrappers that change only when what they wrap changes.
+- Extension points and config for values that never vary.
 - Dead code.
 
-Also write down every **special case**: code that exists for one situation instead of following from how the system works. Each one is a requirement the design never accounted for, so use them to work out what the system needs to be.
+Also list every **special case** (code built for one scenario instead of emerging from the design), because each marks an unmodeled requirement:
 
-- An `if` for one value
-- A parameter for a specific caller
-- A swallowed exception
-- A retry or sleep
-- A disabled test
+- Single-value `if` branches
+- Caller-specific parameters
+- Swallowed exceptions
+- Retries or sleeps
+- Disabled tests
 
-**Migrations.** When the task is a migration (library, framework, API, or schema), also list every call site of the old path. The end state has no old path: no shims, no compat layers, no fallbacks. When real user data is at stake, the data migration is its own fix, designed with the `database-architect` skill.
+**Migrations.** When migrating a library, framework, API, or schema, list every call site of the old path. The end state removes the old path completely (no shims, compat layers, or fallbacks). When real user data is at stake, isolate the data migration as its own fix designed via `database-architect`.
 
 ## 3. Redesign and rank
 
-Work out the fixes as if the system had known today's requirements from the start. Look for the one fix behind several problems, which often looks nothing like them. Don't fix special cases one by one.
+Design fixes as if today's requirements were known from day one. Seek single root fixes that dissolve multiple symptoms rather than patching special cases individually.
 
-Ask the same thing of every fix, even one that looks better in the code: pieces that change together end up together, pieces that don't aren't tied, and everything depends on what changes less.
+Test every proposed fix against the same rule: co-changing pieces belong together, independent pieces stay separate, and dependencies point toward stability.
 
-Rank the fixes. First come the ones other fixes depend on, then the ones that solve the most problems for the fewest files touched. For a migration, the first fix is the seam that lets every call site move.
+Rank fixes by dependency order first, then by problems solved per file touched. For migrations, put the migration seam first.
 
-Write the map to `docs/refactor-map.md` in the [map format](#map-format) with `Status: draft`, and show the user the top 5 fixes with a count of the rest. **Wait for approval before step 4.** The user may reorder, cut, or add fixes; update the map to match, set `Status: approved`, and commit it on its own to the default branch, so every fix branch and every later session starts from it.
+Show the top 5 fixes and the count of remaining ones first. If the user asked only to map or analyze ("mapeia"/"analisa"), stop here without writing files. Otherwise write `docs/refactor-map.md` using [Map Format](#map-format) with `Status: draft` and **wait for approval before step 4.** Apply the user's edits to the map, set `Status: approved`, and commit the map alone to the default branch so every fix branch starts from it.
 
 ## 4. Fix everything on the map
 
-Go through the approved fixes in map order and don't stop between them:
+Work through approved fixes in order without pausing between them:
 
-1. Make the fix. Remove the special cases it makes unnecessary, and keep the ones the system still needs.
-2. Run the tests, lint, and typecheck. Behavior must not change, apart from bugs the fix removes.
-3. Check off only that fix's line in the map, in the same PR. When PRs conflict on the map, keep every check.
+1. Apply the fix, removing special cases it obsoletes while keeping ones still needed.
+2. Run tests, lint, and typecheck; preserve behavior except for bugs the fix resolves.
+3. Check off only that fix in the map in the same PR (keep all checks when resolving map conflicts).
 
-Each independent fix gets its own branch from the default branch and its own PR; a fix that needs an earlier one names it with "Depends on #N". Don't go looking for bugs separately. A structural fix may fix some along the way, which is fine.
+Give each independent fix its own branch from the default branch and its own PR; mark dependent fixes with `Depends on #N`. Do not hunt for unrelated bugs separately.
 
-If the user chose Comments, apply the `remove-dumb-comments` criteria, plus:
+If **Comments** was selected, apply `remove-dumb-comments` plus:
 
-- Comments that restate the implementation, like `// sort first so the binary search works`, only change when it does. Remove them, even if they're phrased as a why.
-- Comments about something outside the code, like `// the proxy drops websockets, so we poll`, change when that does, and the code can't show it. Keep them.
-- Comments that explain a workaround in the codebase, like `// wait 100ms because the cache isn't ready yet`, go when the redesign removes the problem behind the workaround.
+- Remove comments restating implementation even if phrased as a *why* (`// sort first so binary search works`).
+- Keep comments about external constraints invisible in code (`// proxy drops websockets, so we poll`).
+- Remove workaround comments (`// wait 100ms because cache isn't ready`) once the redesign eliminates the workaround.
 
-If the user chose Tests, do them last, because tests are the regression safety net. Apply the `prune-tests` criteria: a test should fail on a regression, and only then.
+If **Tests** was selected, run it last so tests protect the refactor. Apply `prune-tests`: keep only tests that fail on regressions and nothing else.
 
-## 5. Check, and repeat until done
+## 5. Check and repeat until done
 
-Have subagents sweep the scope again for special cases, hidden links, needless links, and surplus. Append what they find worth fixing to the map, ranked, and go back to step 4. **Do not stop until there is nothing worth fixing left.**
+Send subagents to sweep the scope again for special cases, hidden links, needless links, and surplus. Append worthwhile findings to the map, ranked, and loop back to step 4 until nothing worth fixing remains.
 
 Done when:
 
-- As few special cases are left as possible. How many remain is the best measure of how close you are.
-- A typical change lands in one place.
-- Every import is reasonable, and nothing imports anything more volatile than itself.
-- Subagents have no issues left that are worth fixing.
-- Intended behavior is the same as when you started, apart from bugs the refactor fixed. Test this at the end.
+- Remaining special cases are minimal (the best measure of completeness).
+- Typical changes land in one place.
+- Imports point toward stability and nothing depends on more volatile code.
+- Subagents report no worthwhile structural issues left.
+- Intended behavior matches the starting baseline (minus fixed bugs), verified by tests.
 
-Then delete `docs/refactor-map.md` in the last PR.
+Delete `docs/refactor-map.md` in the final PR.
 
 ## Tips
 
-- **Start from a skeleton:** script away the function bodies, so the whole scope fits in context.
-- **Summarize with subagents:** have fast subagents summarize parts of the codebase, so you can reason across all of it at once. Decisions and edits stay with you.
-- **Check the dependency graph often:** script one that shows what imports what, and rerun it as you go.
-- **The map is the decision log:** after a compaction, reread it before continuing.
+- **Start from a skeleton:** strip function bodies with a quick script so the full scope fits in context.
+- **Summarize with subagents:** delegate read-only summaries to fast subagents while keeping decisions and edits in the main session.
+- **Track the dependency graph:** script an import graph and rerun it as you go.
+- **Reread the map after compaction:** it is your persistent decision log.
 
 <a id="map-format"></a>
 ## Map Format

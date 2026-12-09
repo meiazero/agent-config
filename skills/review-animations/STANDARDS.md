@@ -1,6 +1,6 @@
 # Animation Standards Reference
 
-The precise values, curves, and rules behind the craft review and the Improve audit. Cite these in findings and plans instead of approximating. Each **Hunt for** line lists what to grep and inspect during an audit. Distilled from Emil Kowalski's design engineering philosophy.
+Exact curves, durations, and rules backing craft reviews and Improve audits (distilled from Emil Kowalski's design engineering philosophy). Cite values directly rather than approximating; use each **Hunt for** line to guide audit sweeps.
 
 ## Should it animate? (frequency table)
 

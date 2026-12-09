@@ -7,61 +7,61 @@ description: List every state a screen can be in, get the list approved, then dr
 
 ## Overview
 
-A screen is not designed until every state it can be in is designed. The happy path is one state out of twenty. **List the states in words first, get the list approved, then draw.** Agreeing on a list costs a minute. Discovering a missing state in code costs a day.
+Design every state a screen can reach, not only the happy path. **List all states first, get approval, then draw.**
 
 ## When to use
 
-- A new screen, flow or component, or a redesign of one.
+- Designing or redesigning a screen, flow, or component.
 - "Cover all the states", "what are we missing?", "is this ready for dev?"
-- The design shows one perfect case: three orders, short names, everything loaded.
+- Mocks showing only one tidy case (three short items, everything loaded).
 
 ## When NOT to use
 
-- A small edit to an existing screen ("make the button 2px taller", "fix this typo"). Make the edit and stop.
-- Pure copy changes, or a question about the design.
+- Small tweaks ("make the button 2px taller", "fix this typo"): make the edit and stop.
+- Pure copy edits or general design questions.
 
 ## Before you start
 
-0. Read `DESIGN.md` at the project root if it exists: it is the project's design brief. Never require one.
-1. Read the project's design system and existing screens. They win on look: reuse their empty state, banner and loading pieces instead of inventing new ones.
-2. Pick the adapter in `references/adapters/`: `figma.md` when the work lives in Figma, `html.md` otherwise (plain HTML/CSS or the project's own UI code). If an image is all you have, say that values read from it are estimates.
-3. Know the screen's job: who uses it, what they came to do, and what the one next action is.
+0. Read `DESIGN.md` at the project root if present (never require one).
+1. Inspect the design system and existing screens; reuse their empty states, banners, and loaders rather than inventing new ones.
+2. Pick an adapter in `references/adapters/`: `figma.md` for Figma, `html.md` otherwise (HTML/CSS or app code). If working only from an image, note that values are estimates.
+3. Clarify the screen's job: who uses it, what they came to do, and the single next action.
 
 ## Steps
 
-1. **Write the state list.** Walk every group in [the state catalogue](references/state-catalog.md): Data, System, Activity, People, Interaction. Mark each item in one of three ways:
-   - **applies**, with a one-line description of what the screen shows;
-   - **doesn't apply**, with a reason;
-   - **open question** for the person.
+1. **List every state.** Walk all five groups in [state-catalog.md](references/state-catalog.md) (Data, System, Activity, People, Interaction) and mark each:
+   - **applies** (one-line description of what renders);
+   - **doesn't apply** (with reason);
+   - **open question** for the user.
 
-   **Stop and show the person the list.** Do not draw yet.
-2. **Draw the main state** with realistic invented data: the most complex realistic case, not the tidiest. Use long names, many items, and mixed statuses. Build it one section at a time, and check each section rendered before the next.
-3. **Draw every other state that applies:**
-   - a state that changes the whole screen (empty, offline, couldn't load) gets a full board;
-   - a state that changes one part (a failed row, a saving button, a stale banner) goes on a state sheet that shows just that part.
-4. **Check every state:**
-   - Does it offer the action that resolves it, and say who does it?
-   - Does moving between states keep the layout still (same widths and heights, no jumping)?
-5. **Name and order the boards** as described in [naming and sheets](references/naming-and-sheets.md): `<number> · <screen> · <state>`, the main state first, the other states next, sheets last, and a cover note at the start of each row.
-6. **Look at what you made.** Run `design-critique` in self-check mode on every board, then compare the boards with the list. If you cannot render, say so plainly, and name what wasn't checked.
+   **Stop and wait for approval** before drawing.
+2. **Draw the main state** with realistic, messy data (long names, many items, mixed statuses), building and inspecting one section at a time.
+3. **Draw all other applicable states:**
+   - Full-screen changes (empty, offline, failed load) → full board.
+   - Localized changes (failed row, saving button, stale banner) → state sheet showing only the changed parts.
+4. **Verify every state:**
+   - Confirm it offers a next action and states who acts.
+   - Confirm widths and heights stay stable across transitions (no layout shift).
+5. **Name and order boards** per [naming-and-sheets.md](references/naming-and-sheets.md): `<number> · <screen> · <state>`. Put the main state first, other states next, sheets last, with a cover note leading each row.
+6. **Self-check.** Run `design-critique` in self-check mode on every board and reconcile against the approved list. If you cannot render, state which boards went unchecked.
 
 ## Rules
 
 | Rule | Why |
 |---|---|
-| The list comes before any drawing, and the person approves it | It's the cheapest moment to find a missing state or one that doesn't apply |
-| Sample data is long, many and messy | Short tidy data hides truncation, overflow and wrapping bugs |
-| Assume more than one person uses it | "Someone else already did it" and "changed while you looked" happen every day |
-| No state without a way out: what to do next and who does it | A dead end makes people call support |
-| A failure is worded as a failure, never as a deliberate pause | "Stopped" reads like someone chose it; "Couldn't save" tells the truth |
-| One standard empty-state piece across the product | Ten bespoke empty states drift apart and cost ten times more |
-| A whole-app problem goes in a top banner; a problem with one item goes inline on that item | A banner for one row's error shouts at everyone about nothing |
-| Loading and label swaps keep the element's size | Layout shift makes people click the wrong thing |
-| Interaction states (hover, focus, disabled…) come from the design system's states matrix | Redrawing them on every screen creates drift; draw them once, in the system |
+| List and approve before drawing | Cheapest point to catch missing or unnecessary states |
+| Use long, numerous, messy sample data | Tidy mocks hide truncation, overflow, and wrapping bugs |
+| Assume multi-user concurrency | "Already done by someone else" and "changed while viewing" happen daily |
+| Every state needs a way out (next step + actor) | Dead ends drive support tickets |
+| Phrase failures as failures, never intentional pauses | "Stopped" sounds voluntary; "Couldn't save" tells the truth |
+| Share one empty-state pattern product-wide | Bespoke empty states drift and multiply maintenance |
+| App-wide issues → top banner; item issues → inline | Don't shout globally about a single row |
+| Keep element size stable during loading and label swaps | Layout shift causes misclicks |
+| Pull interaction states from the design system matrix | Redrawing hover/focus/disabled per screen guarantees drift |
 
 ## Done when
 
-Every catalogue item is drawn, marked "doesn't apply" with a reason, or listed as an open question. The boards are named and ordered, and you looked at each one or said which you couldn't.
+Every catalog item is drawn, marked "doesn't apply" with a reason, or listed as an open question. Boards are named and ordered. Every board is visually checked or explicitly marked unchecked.
 
 ## Common mistakes
 
@@ -69,7 +69,7 @@ Every catalogue item is drawn, marked "doesn't apply" with a reason, or listed a
 |---|---|
 | "I'll just design all the states in one go, it's faster" | Without an approved list you draw states nobody needs and miss the ones they do. List, stop, then draw. |
 | "Three sample orders show the idea" | Show forty, and show a customer called "Maria Fernanda de Albuquerque Santos". The overflow state is a real state. |
-| "Loading, empty, error, offline: covered" | Those are four of the catalogue's easiest items. Also check many/overflow, long text, someone-else-did-it, changed-while-viewing, permissions and slow. |
+| "Loading, empty, error, offline: covered" | Those are four of the catalog's easiest items. Also check many/overflow, long text, someone-else-did-it, changed-while-viewing, permissions and slow. |
 | "I'll put all the states on one page" | An unnamed pile can't be reviewed or handed off. Name and order the boards. |
 | "I couldn't render it, but it's fine" | Say what you couldn't check. Unverified layout is a guess. |
 

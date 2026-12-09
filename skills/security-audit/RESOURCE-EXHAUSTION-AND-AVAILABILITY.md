@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when untrusted requests, messages, files, tenant state, or agent work can consume CPU, memory, disk, connections, worker slots, paid APIs, or queue capacity, or can deadlock/crash a shared service. This domain distinguishes a source-reviewable availability vulnerability from a general performance issue. Never validate by stressing a shared or live service.
+Use this file when untrusted requests, messages, files, tenant state, or agent work can exhaust shared CPU, memory, disk, connections, worker slots, paid APIs, or queues, or crash/deadlock a shared service. Separate source-reviewable availability defects from general performance issues, and never stress a shared or live service.
 
-Use `MEMORY-SAFETY-AND-BINARY.md` for memory-integrity defects and `PROTOCOLS-RPC-AND-MESSAGING.md` for broker delivery logic. A reachable fatal error belongs here for shared impact even when the underlying parser is covered elsewhere.
+Pair with `MEMORY-SAFETY-AND-BINARY.md` (memory integrity) and `PROTOCOLS-RPC-AND-MESSAGING.md` (broker delivery). Reachable fatal errors with shared impact belong here even when the underlying parser sits elsewhere.
 
 ## Core discipline (include in every agent prompt for this domain)
 

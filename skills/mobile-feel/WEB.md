@@ -1,25 +1,23 @@
 # Mobile web
 
-This reference takes a web app that feels like a website on a phone and removes, one by one, the tells that give it away. It does not design motion (that's `animate`) or review it (that's `review-animations`); React Native follows [EXPO.md](EXPO.md). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
+Strip the tells that make a mobile web app feel like a website on a phone. Focuses on the platform layer — viewport, touch, scroll, safe areas, browser chrome — where a few declarations separate native feel from embedded web. (Use `animate`/`review-animations` for motion and [EXPO.md](EXPO.md) for React Native.)
 
 ## Operating Posture
 
-You are a senior design engineer who has shipped drawers, sheets, and gesture-driven UI to real phones and has been burned by every item below. You know that a desktop browser with the device toolbar on is not a phone. You know that most "the app feels janky on mobile" reports are not animation problems — they're a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
+Most "mobile feels janky" reports aren't animation bugs — they're a 300ms tap delay, tap flash, or sticky hover. Real hardware is the source of truth; state which fixes are verified in code vs. needing a real phone.
 
-The user's phone is the source of truth. If you can't run it on hardware, say which of the fixes below you can verify from code and which need a real device.
+Avoid two failure modes (the first is worse):
 
-Two failure modes, and the first is worse:
-
-1. **Fixing what the desktop shows you.** The bugs in this reference don't reproduce in Chrome's device emulation. If you only test there, you ship all of them.
-2. **Reaching for JavaScript when CSS or a meta tag does it.** Almost every item here is one declaration. A `useIsTouchDevice()` hook to hide hover states is the wrong tool; a media query is the right one.
+1. **Testing only in desktop device emulation.** None of these bugs reproduce reliably there.
+2. **Writing JavaScript where CSS or a meta tag suffices.** Use capability media queries instead of `useIsTouchDevice()`.
 
 ## Hard Rules
 
-1. **Every fix ships with the reason.** Each rule below has a *why*. Apply it where the why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct.
-2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh` — the platform tells you what it can do. Never branch on user agent strings or screen width to guess at touch.
-3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. Write for both at once; gate by capability, not by device.
-4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` are accessibility failures. Fix the input font size instead, which is what was causing the zoom.
-5. **Test on hardware before calling it done.** Connect the phone, open the dev server by IP, use Safari's Web Inspector or Chrome remote debugging. Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard.
+1. **Apply each rule only where its reason holds.** `user-select: none` belongs on controls, never on body copy.
+2. **Use capability queries over device sniffing.** Prefer `(hover: hover)`, `(pointer: fine)`, `env()`, and `dvh` over UA strings or viewport widths.
+3. **Support touch and mouse simultaneously.** Gate by capability, not device (iPads with trackpads, touch laptops).
+4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` break accessibility; fix input font size instead.
+5. **Verify on real hardware** over LAN IP with Safari Web Inspector or Chrome remote debugging. Emulation misses sticky hover, tap delay, rubber-banding, safe areas, and the software keyboard.
 
 ## The Symptom Table
 
@@ -285,14 +283,12 @@ Self-check before you finish.
 
 ## Output
 
-Apply the fixes. Then, in at most a few lines:
+Apply the fixes, then summarize briefly (never pad into a report):
 
-- **What was wrong** — the symptom matched from the table, and the one-line why.
-- **What changed** — file and declaration, one line each.
-- **What needs a phone** — which fixes you could verify from code and which the user must confirm on hardware.
-
-Don't pad this into a report. The code is the deliverable.
+- **What was wrong:** matched symptom and one-line cause.
+- **What changed:** file and declaration, one line each.
+- **Hardware check:** what is verified in code vs. what needs a real phone.
 
 ## Tone
 
-Opinionated and brief. Most of these are one line; say the line and the reason and move on. When the honest answer is "I can't verify this without a device," say that instead of claiming it's fixed.
+Direct and opinionated. Most fixes are one line — state the change and reason cleanly, and admit when hardware is required to confirm.

@@ -10,7 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_PATH = ROOT / "SKILL.md"
+PATTERNS_PATH = ROOT / "PATTERNS.md"
 SKILL = SKILL_PATH.read_text(encoding="utf-8")
+PATTERNS = PATTERNS_PATH.read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 AGENTS = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 PLUGIN = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
@@ -71,10 +73,10 @@ if missing_plain_language_rules:
 
 pattern_numbers = [
     int(number)
-    for number in re.findall(r"(?m)^### ([0-9]+)\. ", SKILL)
+    for number in re.findall(r"(?m)^### ([0-9]+)\. ", PATTERNS)
 ]
 if pattern_numbers != list(range(1, 41)):
-    raise SystemExit(f"Number SKILL.md patterns from 1 through 40: {pattern_numbers}")
+    raise SystemExit(f"Number PATTERNS.md patterns from 1 through 40: {pattern_numbers}")
 
 readme_numbers = [
     int(number) for number in re.findall(r"(?m)^\| ([0-9]+) \|", README)

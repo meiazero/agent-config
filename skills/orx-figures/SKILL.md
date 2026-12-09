@@ -3,120 +3,57 @@ name: orx-figures
 description: Make publication figures and diagrams in matplotlib or TikZ. Use when the user asks to plot results, draw a method diagram, or add a figure to a paper, dissertation, or report.
 ---
 
-A figure in a paper is an argument, not a screenshot of an array. It makes one
-claim, and a reader who skips the prose should still get that claim right.
-Default matplotlib output does not clear that bar: it is sized for a screen,
-titled where a caption belongs, colored from a cycle that collapses in
-greyscale, and rasterized where the document wants vector.
-
-Everything below is what separates a figure that survives review from one that
-gets remade the week before the deadline.
+A paper figure is an argument, not a data dump. It makes one claim that survives even if the reader skips the prose. Default matplotlib output misses that bar: sized for a screen, titled where a caption belongs, colored with cycles that collapse in grayscale, and rasterized where the paper expects vector.
 
 ## Non-negotiables
 
-1. **Build at the final printed size.** A figure drawn 8 inches wide and shrunk
-   to a 3.25-inch column has 3pt tick labels. Pick the width from the document
-   (`COLUMN`, `TEXT`, `WIDE` in the style module), then include it with
-   `width=\linewidth`, which scales by 1.0 once the size is right (see *Where
-   the figure goes*). Never build big and rescale to fit. A `WIDE` figure only
-   gets a 6.75-inch `\linewidth` inside a `figure*` — in a plain `figure` in a
-   two-column paper it silently scales to about a half.
-2. **Vector out.** Write PDF for `\includegraphics` and SVG alongside it for
-   preview. A rasterized *plot* — axes, lines, text — is a defect: it blurs
-   under the zoom every reviewer uses. PNG is correct only for genuinely
-   raster content: a photograph, a sample image grid, an attention map at
-   pixel resolution.
-3. **Every number comes from a run.** Read metrics from the run's log or
-   results files. Never plot a remembered, rounded, or plausible
-   number, and never leave synthetic demo data in a script that ships.
-4. **The caption is the title.** No `ax.set_title` on a paper figure — a title
-   duplicates the caption and steals vertical space. Panel letters (**a**,
-   **b**) are how you name parts of a multi-panel figure.
-5. **Show the uncertainty, or say there is none.** One seed is an anecdote.
-   Plot the interval across seeds and state the seed count in the caption; if
-   you only have one run, say "single seed" rather than implying more.
-6. **Label the axes with units.** "Loss" is a label; "step" without knowing
-   whether it counts optimizer steps or tokens is not.
-7. **Colorblind-safe, greyscale-safe.** Use the module's palette. Never `jet`,
-   `rainbow`, or `hsv` — they invent structure that is not in the data.
-8. **Sans-serif text, and the same face in every figure.** `use_style()`
-   defaults to a Helvetica-metric sans, which is what Nature and Science
-   require in figures and what survives the 5-8pt sizes tick labels print at.
-   Figure text is its own register — it does not have to match the body font,
-   but it must match across your figures, diagrams included. Pass
-   `use_style(family="serif")` only for a figure carrying heavy math that
-   should read as part of a serif-set page.
-9. **Never alter the data to improve the figure.** No hidden or selectively
-   dropped points, no line drawn across missing observations, no upsampled
-   image passed off as more detail. Keep the raw data and every transformation
-   (filter, aggregation, normalization, binning, smoothing, seed) in the
-   script, so the figure can be rebuilt and audited.
+1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
+2. **Export vector.** Save PDF for `\includegraphics` plus SVG for preview. Rasterized plots blur when reviewers zoom; use PNG only for genuine rasters (photos, sample grids, pixel-resolution attention maps).
+3. **Read real run data.** Load metrics from run logs or result files. Never plot memorized, rounded, or synthetic placeholder numbers.
+4. **Let the caption be the title.** Omit `ax.set_title` on paper figures; it repeats the caption and wastes vertical space. Label subpanels with letters (**a**, **b**).
+5. **Show uncertainty or state its absence.** One seed is an anecdote. Plot cross-seed intervals and state `n` in the caption; if only one run exists, write "single seed".
+6. **Label axes with units.** "Loss" is clear; "step" without specifying optimizer steps vs. tokens is not.
+7. **Stay colorblind- and grayscale-safe.** Use the style module's palette; never `jet`, `rainbow`, or `hsv` (they invent visual artifacts).
+8. **Use consistent sans-serif typography.** `use_style()` uses a Helvetica-metric sans that stays legible at 5–8pt tick sizes and matches Nature/Science conventions. Keep the same font across every figure and diagram; pass `use_style(family="serif")` only for math-heavy figures matching serif body text.
+9. **Never alter data for visual appeal.** Drop no points silently, draw no lines across missing observations, and never upsample images to imply extra detail. Keep raw data loading and every transform (filtering, aggregation, normalization, binning, smoothing, seed) inside the script for full reproducibility.
 
 ## Honest encoding
 
-Check these before coding; the references repeat the ones specific to each
-figure type.
+Check before coding (figure references repeat type-specific rules):
 
-- **Missing is not zero.** Keep missing, zero, censored, and excluded values
-  visually distinct: a gap, an explicit color, or a marker, named in the caption.
-- **Area and volume:** scale the area, not the radius. No decorative 3D.
-- **Dual axes:** prefer two aligned panels. If a twin axis is unavoidable,
-  justify the units and do not tune the limits to manufacture a correlation.
-- **Binning and smoothing:** record the bin edges, bandwidth, or window, and
-  check the claim survives a different choice.
-- **Color normalization matches the meaning:** `TwoSlopeNorm` or
-  `CenteredNorm` for signed data around a reference, `LogNorm` only for
-  positive data spanning decades, `BoundaryNorm` for real categories. Set the
-  bad color explicitly (`cmap.with_extremes(bad="#777777")`) and keep the
-  same limits across compared panels.
-- **Color is never the only cue.** Pair it with marker, line style, hatching,
-  or a direct label.
-- **Images:** keep the original, disclose whole-image adjustments, and show a
-  scale bar.
+- **Missing ≠ zero.** Distinguish missing, zero, censored, and excluded values via gaps, explicit colors, or markers explained in the caption.
+- **Scale area, not radius** for 2D/3D marks; never use decorative 3D.
+- **Avoid dual axes.** Prefer stacked aligned panels; if a twin axis is unavoidable, justify units and never tune limits to imply correlation.
+- **Document binning and smoothing** (edges, bandwidth, window) and check that claims hold under alternative settings.
+- **Match color normalization to data:** `TwoSlopeNorm`/`CenteredNorm` for signed data around a reference value (e.g., zero, the baseline, or the control), `LogNorm` only for positive multi-decade data, `BoundaryNorm` for discrete categories. Set explicit `bad` colors (`cmap.with_extremes(bad="#777777")`) and share limits across compared panels.
+- **Never rely on color alone.** Pair with markers, line styles, hatching, or direct labels.
+- **Images:** preserve originals, disclose whole-image adjustments, and include a scale bar.
 
 ## Set up once per project
 
-Vendor the style module next to the figure scripts so a figure stays
-reproducible after this session ends. `<orx-figures>` is the base directory of the
-`orx-figures` skill, wherever the agent installed it:
+Vendor the style module alongside figure scripts so figures stay reproducible after this session (`<orx-figures>` is this skill's directory):
 
 ```sh
 mkdir -p figs && cp <orx-figures>/assets/orx_figstyle.py figs/orx_figstyle.py
 ```
 
-Vendor it next to each figure script: a script in another directory needs its
-own copy there, or the import fails.
+Copy it next to any script in another directory so imports resolve cleanly, and verify the copy is non-empty.
 
-(Check the copy is non-empty before importing it.)
-
-Then run the figure script with `uv`, which resolves matplotlib and numpy into
-a throwaway environment — nothing is installed into the project:
+Run scripts with `uv` in a throwaway environment so nothing pollutes the project environment:
 
 ```sh
 uv run --no-project --with matplotlib --with numpy python figs/loss_curve.py
 ```
 
-Add one `--with` per extra import the script needs (`--with pandas`,
-`--with scipy`, `--with seaborn`). A script with inline dependency metadata
-runs as `uv run --no-project figs/loss_curve.py`, so uv reads that metadata.
-A plot that imports project code runs in the project environment instead.
-Do not `pip install` into the project's environment, and do not create a
-`.venv-figs`.
+Add `--with` flags for extra packages (`--with pandas`, `--with scipy`, `--with seaborn`), or run `uv run --no-project figs/loss_curve.py` when the script carries inline dependency metadata. Run plots that import project code in the project environment. Never `pip install` into the project or create `.venv-figs`.
 
 ## Where the figure goes
 
-Write the figure and the script that makes it to `figs/` beside the document
-source (`figs/loss_curve.py` → `figs/loss_curve.pdf`, `figs/loss_curve.svg`):
-`\includegraphics` resolves paths relative to the `.tex`. With no document
-(a report or a chat answer), use `figs/` at the project root or the path the
-user names, and hand the figure over by its path.
+Save scripts and outputs in `figs/` beside the document source (`figs/loss_curve.py` → `figs/loss_curve.pdf`, `figs/loss_curve.svg`) so `\includegraphics` resolves relative to `.tex`. Without a document, write to `figs/` at the project root (or a user-specified path) and return the path.
 
-Never leave a finished figure only in `/tmp` or a scratch directory. Pulling
-logs or intermediate data into `/tmp` is fine; the figure and its script are
-not intermediate. A figure whose script is gone cannot be corrected when a
-reviewer asks for one more seed.
+Never leave finished figures or scripts only in `/tmp`. Scratch logs belong in `/tmp`, reproducible scripts do not.
 
-Build the figure at the column width, **and** still write `width=\linewidth`:
+Build at print width **and** include with `width=\linewidth`:
 
 ```latex
 \begin{figure}[t]          % figure* for a WIDE figure in a two-column paper
@@ -127,21 +64,11 @@ Build the figure at the column width, **and** still write `width=\linewidth`:
 \end{figure}
 ```
 
-The two together are the point. Sized correctly, `width=\linewidth` scales by
-1.0 and changes nothing — but it still fits if the venue's column turns out
-narrower than you assumed. What it cannot do is rescue a figure built at the
-wrong size: a 15-inch canvas dropped into a 5.5-inch column is scaled to 0.35,
-and 11pt tick labels land at 4pt. That is the most common reason a real paper's
-figures are unreadable, and `width=\linewidth` is what hides it until print.
+Sized right, `width=\linewidth` scales by 1.0 while protecting against narrower venue columns. It cannot save an oversized canvas: a 15-inch plot shrunk to 5.5 inches turns 11pt ticks into illegible 4pt type.
 
 ## Write the caption with the figure
 
-Every reference below tells you to "state it in the caption". This is what that
-means, and the caption is written *with* the figure, not after the draft.
-
-Captions in current papers run a median of about 28 words, and half are three
-sentences or more. The dominant shape is a **short bold phrase naming the
-claim, then the detail a reader needs to trust it**:
+Write the caption alongside the script, not after drafting prose. Lead with a **short bold takeaway, followed by the details needed to trust it**:
 
 ```latex
 \caption{\textbf{LPO reaches the reward plateau in a third of the compute.}
@@ -149,90 +76,45 @@ Held-out reward against training compute for LPO and two baselines; mean of 5
 seeds, bands are 95\% intervals. The dotted line is the pretrained model.}
 ```
 
-- **Lead with the finding, not the setup.** "Training curves for LPO and
-  baselines" names the axes, which the axes already do. The caption's first
-  clause should be the thing you want remembered.
-- **The figure must stand alone.** A reader who skips your Section 4 should
-  still get the claim right. That is the whole job.
-- **Put the method facts here**, because nowhere else in the figure has room:
-  seed count, what the band or bar means, any smoothing, any normalization,
-  which points were fitted and which excluded, and whether a frontier line is
-  measured or a guide.
-- **Say what is not shown** when it matters — a single seed, a truncated axis,
-  a run cut short.
-- **Do not restate the axis labels** in prose, and do not repeat the caption as
-  an axes title. The title is the caption's job.
+- **Lead with the finding, not the setup.** "Training curves for LPO and baselines" just repeats the axes.
+- **Make the figure standalone.** A reader skipping Section 4 should still grasp the claim.
+- **Include method details:** seed count, interval/bar definition, smoothing, normalization, fitted vs. excluded points, and whether frontiers are measured or guides.
+- **Disclose omissions:** single seed, truncated axis, or terminated runs.
+- **Never restate axis labels** or duplicate the caption in an axes title.
 
-A one-panel figure earns roughly 25-40 words; a multi-panel figure earns more,
-and each panel needs its own clause.
+Aim for ~25–40 words for a single-panel figure, plus one clause per subpanel in multi-panel figures.
 
 ## Multi-panel figures
 
-Roughly a quarter of figures in current ML papers are multi-panel — `(a)`/`(b)`
-subpanels, or a `Left:`/`Right:` pair. Panels are a composition choice that cuts
-across every figure type below, and they go wrong in consistent ways.
+- **Label every panel** `(a)`, `(b)`, … at top-left (`panel_labels()`) so prose cites "Fig. 2b" rather than fragile spatial positions.
+- **Share scales for shared metrics** (`sharey=True`) with a single shared axis label; mismatched ranges across panels mislead like truncated bars.
+- **Use one shared legend** below the panels or outside the last panel.
+- **Order panels with the narrative** (left-to-right, top-to-bottom) so `(a)` is discussed first.
+- **Split unrelated plots into separate figures.** If panels do not back one claim, they belong apart.
 
-- **Label every panel** `(a)`, `(b)`, … at the top-left (`panel_labels()`).
-  Prose refers to "Fig. 2b"; without letters the only way to name a panel is by
-  position, which breaks the moment one moves.
-- **Share the axis when panels share a quantity** (`sharey=True`), and let the
-  shared axis carry one label on the panel that shows the ticks. Two panels of
-  the same metric on silently different ranges is the multi-panel version of a
-  truncated bar axis — the reader compares heights that are not comparable.
-- **One legend for the figure**, not one per panel. Put it under the panels or
-  outside the last one.
-- **Panels read in argument order**: left to right, top to bottom. Panel (a)
-  should be the one the text discusses first.
-- **If the panels do not support one claim, they are separate figures.** A
-  2×3 grid of unrelated plots is a contact sheet, and its caption will read as
-  a list rather than a sentence.
+Build multi-panel layouts with `figure_grid(nrows, ncols, width=TEXT, sharey=True)` to size the entire grid to final print width.
 
-Build them with `figure_grid(nrows, ncols, width=TEXT, sharey=True)`, which
-sizes the whole grid to the final printed width.
+## Read the matching reference(s)
 
-## Read exactly one reference
+Choose by the question answered, not the chart type you pictured:
 
-Pick by the question the figure answers, not by the shape you have in mind.
-
-| The figure answers | Read |
+| Question answered | Reference |
 | --- | --- |
-| How does a metric move over training, and is the gap bigger than seed noise? | [references/curves.md](references/curves.md) |
-| How does performance change with scale, and what does the trend predict? | [references/scaling.md](references/scaling.md) |
-| Which method wins across benchmarks, or which ablated component mattered? | [references/comparison.md](references/comparison.md) |
-| What is traded off against what — reward vs KL, quality vs cost or latency? | [references/pareto.md](references/pareto.md) |
-| What does this 2D grid, confusion matrix, or sweep look like? | [references/matrix.md](references/matrix.md) |
-| What is the method, architecture, or pipeline? | [references/diagram.md](references/diagram.md) |
+| How a metric evolves over training and whether gaps exceed seed noise | [references/curves.md](references/curves.md) |
+| How performance scales and what the trend predicts | [references/scaling.md](references/scaling.md) |
+| Which method wins across benchmarks or which ablated component matters | [references/comparison.md](references/comparison.md) |
+| Trade-offs (reward vs. KL, quality vs. cost or latency) | [references/pareto.md](references/pareto.md) |
+| 2D grids, confusion matrices, or hyperparameter sweeps | [references/matrix.md](references/matrix.md) |
+| Method, architecture, or pipeline schematics | [references/diagram.md](references/diagram.md) |
 
-Do not read references for figures you are not making. If an installed
-reference cannot be read, it is at `references/<name>.md` next to this `SKILL.md`.
-
-Anything genuinely outside those six — a photograph, a qualitative sample
-grid, a map — still obeys the non-negotiables above and the style module.
+Read only the matching reference(s) (located at `references/<name>.md` beside this file; mixed multi-panel figures may need more than one). Figures outside these six (photos, sample grids, maps) still obey the non-negotiables and style module.
 
 ## Before you hand it over
 
-- **Read the audit line `save()` prints.** It checks the printed width, the
-  Type 42 font embedding, stray axes titles, missing axis labels, text below
-  the 5pt floor, text that overlaps other text, and text running off the
-  canvas. `clean` is the bar; anything else is a defect to fix, not a warning
-  to note and move past.
-- One audit finding is not yours to fix: if it reports no publication font on
-  the machine, say so when you hand the figure over rather than installing
-  fonts, which is a change to the environment you should ask about first.
-- A label placed at a reference line or a data point is the usual source of an
-  overlap — it lands on a tick label at some data ranges and not others. Move
-  it or change the axis limits. `backgroundcolor="white"` hides a line behind
-  the text, but the audit still counts text over text as an overlap.
-- Open the PDF and read it at printed size. If a tick label is unreadable on
-  screen at 100%, it is unreadable on paper.
-- Every axis labelled, with units. No stray `ax.set_title`.
-- The claim in the caption is visible in the figure without the prose.
-- Uncertainty shown, with n stated.
-- No unexplained series, no legend entry for something that was cut.
-- The script reruns from scratch and reproduces the same file.
-- **A venue's figure rules come from its live author guide.** Never infer DPI,
-  format, width, or font rules for a journal; check the exact journal, article
-  type, and submission phase, and say so when they are unverified.
-- **For web or slides:** write alt text, and give a longer description or the
-  data table for a complex figure. Use an opaque background unless
-  transparency is required, since blending changes the apparent contrast.
+- **Check the `save()` audit line.** It verifies print width, Type 42 font embedding, stray titles, missing axis labels, text under 5pt, text collisions, and clipped text. Fix everything until it prints `clean`.
+- If the audit flags missing publication fonts, report it to the user rather than installing fonts unasked.
+- Reference-line and data labels often collide with ticks on some ranges, so reposition them or adjust limits (`backgroundcolor="white"` masks lines behind text, not text-on-text collisions).
+- Inspect the PDF at 100% print size: if tick labels strain on screen, they fail in print.
+- Confirm: all axes labeled with units, zero stray `ax.set_title`, caption claim visible without prose, uncertainty + `n` shown, no orphan legend entries, and script reproduces cleanly from scratch.
+- **Verify venue rules against the live author guide** (exact journal, article type, submission stage) rather than guessing DPI, format, width, or font rules; note anything unverified.
+- **Web or slides:** include alt text (plus a long description or data table for complex figures) and an opaque background unless transparency is explicitly needed.

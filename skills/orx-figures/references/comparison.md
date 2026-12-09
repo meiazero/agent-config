@@ -18,67 +18,39 @@ legitimately, and a bar is the right mark for them.
 
 ## Grouped bars across benchmarks
 
-**Hue is the method family, shade is the variant.** Grey for the untuned base
-model, one hue for prior work, one hue for yours, shaded light-to-dark within
-each (`family()` in the style module). A reader separates "theirs" from "ours"
-before reading a single legend entry. Seven arbitrary colors communicate
-nothing.
+**Hue = method family; shade = variant.** Gray for the untuned base model, one hue for prior work, one hue for yours, shaded light-to-dark within each (`family()`). Readers separate "theirs" from "ours" before reading the legend; seven unrelated colors hide structure.
 
-**Keep the method order identical in every group,** and keep it in the legend
-order. The figure is read by scanning one method's bar position across groups;
-re-sorting per group destroys that.
+**Keep method order identical across groups and legend** so readers can scan one method across benchmarks.
 
-**Label every bar with its value.** It makes the figure do the results table's
-job as well, and a reader quoting your numbers does not have to squint at the
-axis. This is the one place type may go below the 7pt tick size, down to the
-5pt floor: the label
-is redundant with the bar's height, so a reader who cannot read it still
-recovers the value from the axis. Around 5pt at full text width; if bars get
-so dense the labels collide, that is the signal to drop a method or split the
-figure, not to shrink further.
+**Label every bar with its value** so readers can read exact numbers directly. Because bar labels are redundant with bar height, this is the one exception where type can drop from 7pt down to the 5pt floor at full text width. If labels collide, drop a method or split the figure rather than shrinking text further.
 
-**Order the benchmark groups deliberately** — by difficulty, by size, or to
-match the results table. Alphabetical is a missed opportunity.
+**Order benchmark groups intentionally** (by difficulty, size, or table order) — never alphabetically by default.
 
-**Frame the legend when it sits over the plot area** and place it where the
-bars are shortest. The house style leaves legends unframed, which is right when
-they sit outside the axes; a legend floating over data needs an opaque box so
-it does not read as part of the chart.
+**Frame legends that overlap the plot area** and place them over the shortest bars (unframed legends work only outside the axes).
 
-A grouped chart tops out around 6 methods × 6 groups. Past that, no amount of
-styling saves it — use a table.
+Past ~6 methods × 6 groups, switch to a table.
 
 ## Ablations: plot the difference
 
-When the claim is "this component matters", plot `variant − baseline` with a
-line at zero, sorted by effect. The reader sees sign, size, and whether the
-interval crosses zero, which is the entire question.
+To show a component matters, plot `variant − baseline` with a zero line, sorted by effect, so sign, magnitude, and whether the CI crosses zero jump out immediately.
 
-Show the interval **of the difference** (`diff_ci`). Two overlapping
-per-variant intervals do **not** mean the difference is indistinguishable from
-zero — a widely repeated error. If a variant's interval crosses zero, the
-honest reading is "no detectable effect at this seed count".
+Plot the interval **of the difference** (`diff_ci`). Overlapping per-variant intervals do **not** prove no difference. If a difference CI crosses zero, report "no detectable effect at this seed count." With one seed, note "single seed" in the caption and draw no whiskers.
 
-With one seed per variant there is no interval. Say "single seed" in the
-caption and do not draw whiskers that imply otherwise.
+## When to use a table instead
 
-## When the figure should be a table
-
-If the reader needs exact numbers, or there are more than ~8 variants, or the
-differences are within noise, a `booktabs` table communicates better than any
-chart.
+Switch to a `booktabs` table when exact numbers matter, variants exceed ~8, or differences sit within noise.
 
 ## Traps
 
 | Trap | Fix |
 | --- | --- |
 | Bar chart with a truncated y-axis | Start at zero, or switch to a delta dot plot |
-| Every method a different hue | Grey base, one hue per family, shade within |
-| Method order varies per group | Fix the order; match the legend |
-| Error bars of unstated meaning | State it: "95% CI over 5 seeds". SD, SEM, and CI differ by large factors |
-| Rotated 45° tick labels | Horizontal dots with left-aligned names, or a wider figure |
-| "Ours" first regardless of score | Sort honestly; losing on a subset is a result |
-| Bar labels colliding | Fewer methods or a split figure — not smaller type |
+| Every method a different hue | Gray base, one hue per family, shade within |
+| Method order varies per group | Fix order and match the legend |
+| Error bars of unstated meaning | Specify ("95% CI over 5 seeds"); SD, SEM, and CI differ sharply |
+| Rotated 45° tick labels | Horizontal dot plot with left-aligned names, or wider figure |
+| "Ours" first regardless of score | Sort honestly; losing on a subset is a real result |
+| Bar labels colliding | Fewer methods or split figure — never smaller type |
 
 ## Template — grouped benchmark bars
 
@@ -250,9 +222,9 @@ if __name__ == "__main__":
 ## Checklist
 
 - [ ] Bars start at zero; nothing is truncated.
-- [ ] Hue is the method family, shade the variant; grey for the base model.
-- [ ] Method order identical across groups and matching the legend.
-- [ ] Every bar labelled, and no labels collide.
+- [ ] Hue = method family, shade = variant; gray for base model.
+- [ ] Method order identical across groups and legend.
+- [ ] Every bar labeled with zero collisions.
 - [ ] Deltas: intervals are *of the difference*, with n and their meaning in the caption.
 - [ ] Legend framed only where it sits over data, placed clear of the tallest bars.
 - [ ] More than ~8 variants, or numbers needed exactly? Table instead.

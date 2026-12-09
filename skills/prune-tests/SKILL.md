@@ -20,47 +20,47 @@ A path, alone or after the limit, restricts the search to that path.
 
 ## What Stays
 
-Keep a test only if it depends on the intended behavior: it should change only when that behavior changes, and fail only when it regresses.
+Keep a test only if it guards intended behavior: it should change only when behavior changes, and fail only on regressions.
 
-If another test already guards the same behavior, prune the copy.
+Prune duplicates when another test already guards the same behavior.
 
 ## What Goes
 
-Prune tests that depend on:
+Prune tests coupled to:
 
-**The past:** it guards code that no longer exists, so it has no reason of its own to change.
+**The past:** guards removed code that can never regress.
 
-- A feature was removed, and tests assert it's gone. Removed code never changes, so they can't catch a regression.
-- A module was moved, and a test asserts it's absent from its old path.
+- Asserting a removed feature stays gone.
+- Asserting a moved module is absent from its old path.
 
-**Nothing:** no change to the code can make it fail.
+**Nothing:** no production change can break it.
 
-- It tests the platform: a `<button>` renders, or a click event fires. The browser is already tested.
-- It mocks the unit under test, then asserts what the mock returns.
-- It asserts what the type system already guarantees.
+- Testing platform guarantees (a `<button>` renders, a click fires).
+- Mocking the unit under test and asserting the mock's return value.
+- Re-checking what the type system already enforces.
 
-**The implementation:** it changes whenever the code does, even when behavior didn't.
+**The implementation:** breaks on refactors without behavioral change.
 
-- The expected value is derived from the same logic as the code, so a wrong result still passes.
-- It asserts private state, internal call order, or which helper was invoked.
+- Deriving expected values with the same formula as production code.
+- Asserting private state, internal call order, or which helper ran.
 
 When unsure, keep it. A missing test costs more than a redundant one.
 
 ## Workflow
 
-1. Resolve the limit and path from the invocation (default 10, whole repo).
-2. Run the test suite, lint, and typecheck once; record the baseline.
-3. Search test files; skip generated output, vendored dependencies, and fixtures.
-4. Rank candidates from weakest to strongest.
-5. Present the table below, then ask whether to apply all recommended (see Feedback).
-6. If yes, treat every `Delete` and `Rewrite` item as approved. If no, ask `Delete`, `Rewrite`, or `Keep` for each, naming it by its test name, not its location.
-7. Apply only the approved items:
+1. Resolve limit and path (default: 10, whole repo).
+2. Run tests, lint, and typecheck once to establish a baseline.
+3. Scan test files, skipping generated output, vendored dependencies, and fixtures.
+4. Rank candidates weakest to strongest.
+5. Show the table below and ask whether to apply all recommendations (see Feedback).
+6. If yes, apply every `Delete` and `Rewrite`. If no, ask `Delete`, `Rewrite`, or `Keep` per test by test name, not path.
+7. Apply approved actions:
    - `Delete`: remove the test.
-   - `Rewrite`: the test also covers behavior something relies on, so rewrite it against that behavior instead.
-   - Delete production code that only existed for the tests you removed.
-8. Run the test suite, lint, and typecheck. Fix anything the changes broke; results must match the baseline minus the pruned tests.
+   - `Rewrite`: test the underlying behavior instead of implementation details.
+   - Delete production code that existed solely for removed tests.
+8. Re-run tests, lint, and typecheck; fix any breakage so results match baseline minus pruned tests.
 
-Delegate the read-only search to a fast, low-reasoning subagent when one is available: request at most the limit, each with exact path, line, test name, and its assertions. Otherwise search directly.
+Delegate the read-only scan to a fast, low-reasoning subagent when available (requesting at most the limit with exact path, line, test name, and assertions); otherwise search directly.
 
 ## Required Output
 
@@ -85,7 +85,7 @@ After presenting the table, ask:
 
 > **Apply all recommended?**
 > - Yes, apply all recommended
-> - No, I want to review each test
+> - No, review each test
 
 ## Example
 

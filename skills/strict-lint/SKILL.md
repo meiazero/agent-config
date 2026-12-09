@@ -5,31 +5,31 @@ description: Set up strict lint and format. Use when the user asks for stricter 
 
 # Strict lint
 
-A strict rule set rejects code that nobody decided to write. The baselines in [REFERENCE.md](REFERENCE.md) come from configs already running in real projects: Ruff for Python, oxlint + Ultracite for TypeScript.
+The baselines in [REFERENCE.md](REFERENCE.md) come from production configs: Ruff for Python, oxlint + Ultracite for TypeScript.
 
 ## Workflow
 
-1. **Detect the stack.** `pyproject.toml` → Ruff. `package.json` → oxlint + oxfmt. Both → both. An existing linter (ESLint, Biome, flake8, black) → propose replacing it; never run two linters over the same files.
-2. **Install, then read what is installed.** Add the dev dependencies from REFERENCE.md if missing. Check the installed version, its docs, and the preset list in `node_modules/ultracite/config/oxlint/` before writing config: rule names and preset paths change between versions. In a repo with `mise.toml`, run Node tooling through `mise exec --`.
-3. **Write the config from the baseline.** Keep every enabled family and every limit. Change only what REFERENCE.md marks as per project.
-4. **Measure before fixing.** Run `ruff check --statistics` or `oxlint`, and report the finding count per rule.
-5. **Fix, then wire the hooks.** Autofix first (`ruff check --fix`, `oxlint --fix`), then fix the rest by hand. The hooks use the same config as the editor and CI.
+1. **Detect the stack.** `pyproject.toml` → Ruff; `package.json` → oxlint + oxfmt; both → both. If another linter exists (ESLint, Biome, flake8, black), propose replacing it. Never run two linters on the same files.
+2. **Install and inspect.** Add missing dev dependencies from `REFERENCE.md`. Check installed versions, docs, and presets in `node_modules/ultracite/config/oxlint/` before writing config, as rule names and paths shift across versions. Use `mise exec --` for Node tools when `mise.toml` is present.
+3. **Apply the baseline.** Keep all enabled rule families and limits; adjust only items marked *per project* in `REFERENCE.md`.
+4. **Measure first.** Run `ruff check --statistics` or `oxlint` and report findings per rule.
+5. **Fix and wire hooks.** Autofix first (`ruff check --fix`, `oxlint --fix`), fix the rest manually, and point hooks at the same config used by editor and CI.
 
 ## Config rules
 
-- **Fix the code, not the rule.** Turning a rule off needs a comment naming what the rule gets wrong in this repo: generated files, a framework convention, a deliberate style. "Too many findings" is not a reason.
-- **Limits never rise to let a change pass.** Existing code over a baseline limit → list the offenders and ask whether to refactor now or start the ceiling at today's maximum.
-- **No blanket suppressions.** Every `# noqa` or `oxlint-disable` names its rule. Ruff `PGH` and `RUF100` enforce this, as does oxlint `reportUnusedDisableDirectives: "error"`.
-- **Warnings fail.** oxlint runs with `denyWarnings: true`.
-- **Only tests get test ignores** (`assert`, magic numbers, private access). Outside tests, `assert` is an error: `python -O` deletes it.
-- **Ignore what a tool regenerates:** vendored UI primitives, route trees, `wrangler types` output, migrations, agent directories. One comment names the generator.
-- **Config comments:** one line per enabled family saying what it catches, at most 3 sentences for a disabled rule.
+- **Fix code, not rules.** Disabling a rule requires a comment explaining why it misfires here (generated files, framework convention, deliberate style). "Too many findings" is never a valid reason.
+- **Never raise limits to pass a check.** If existing code exceeds a baseline ceiling, list the offenders and ask whether to refactor now or cap at today's maximum.
+- **No blanket suppressions.** Every `# noqa` or `oxlint-disable` must name a rule (enforced by Ruff `PGH`/`RUF100` and oxlint `reportUnusedDisableDirectives: "error"`).
+- **Warnings fail.** Run oxlint with `denyWarnings: true`.
+- **Keep test ignores in tests only** (`assert`, magic numbers, private access). Outside tests, `assert` is an error because `python -O` strips it.
+- **Ignore generated files only:** vendored UI primitives, route trees, `wrangler types`, migrations, agent directories, each with a one-line comment naming the generator.
+- **Comment budget:** one line per enabled family explaining what it catches; at most 3 sentences per disabled rule.
 
 ## Hooks
 
-- **Python:** `.pre-commit-config.yaml` with local hooks that call `uv run ruff check --fix` and `uv run ruff format`, so the hook uses the project's pinned Ruff.
-- **Node:** lefthook, or husky + lint-staged if the repo already has them. Pre-commit runs lint `--fix` and format on staged files. Pre-push runs the type check.
+- **Python:** `.pre-commit-config.yaml` with local hooks calling `uv run ruff check --fix` and `uv run ruff format` so hooks match the pinned Ruff.
+- **Node:** `lefthook`, or existing `husky` + `lint-staged`. Pre-commit runs lint `--fix` and format on staged files; pre-push runs typecheck.
 
 ## Done
 
-Report the finding count before and after, every disabled rule with its reason, and what each hook runs.
+Report before/after finding counts, every disabled rule with rationale, and what each hook runs.

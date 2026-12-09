@@ -1,0 +1,386 @@
+# Humanizer Pattern Catalog
+
+Full reference for the 40 AI writing patterns from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Read alongside [SKILL.md](SKILL.md).
+
+## Content patterns
+
+### 1. Inflated claims about importance and legacy
+
+**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted, distinction [matters/is important] because
+**Problem:** AI writing often claims that ordinary details mark a major change, prove a legacy, or reflect a broad trend.
+**Before:**
+> The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain. This initiative was part of a broader movement across Spain to decentralize administrative functions and enhance regional governance.
+**After:**
+> The Statistical Institute of Catalonia was established in 1989, part of a wider decentralization of administrative functions in Spain.
+
+### 2. Name-dropping to prove importance
+
+**Words to watch:** independent coverage, local/regional/national/[country] media outlets, music/business/tech outlets, trade publications, cited/featured/profiled in, written by a leading expert, active social media presence
+**Problem:** AI writing often lists well-known publications or follower counts to prove that a person matters. The list usually gives no useful context.
+**Before:**
+> Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
+**After:**
+> Her views have been cited in The New York Times and the BBC.
+
+If the source explains what the person said and where, keep that useful citation. Do not invent context for a shorter version.
+
+**Also watch:** databases/records/listings/filings identify/list/describe [subject] as, was identified by [source] as, is listed in, his/her professional profile lists. State the fact and cite the record: "Company filings identify Rao as the founder" becomes "Rao founded the company."
+
+### 3. Shallow analysis with -ing phrases
+
+**Words to watch:** highlighting/underscoring/emphasizing..., ensuring..., reflecting/symbolizing..., contributing to..., cultivating/fostering..., encompassing..., enhancing..., showcasing..., valuable insights, align/resonate with
+**Problem:** AI writing often adds an -ing phrase to make a simple fact sound deeper than it is.
+**Before:**
+> The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes, reflecting the community's deep connection to the land.
+**After:**
+> The temple is painted blue, green, and gold, colors meant to evoke Texas bluebonnets and the Gulf of Mexico.
+
+### 4. Sales language
+
+**Words to watch:** boasts a, vibrant, rich (figurative), profound, enhancing its, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking (figurative), renowned, featuring, diverse array, breathtaking, must-visit, stunning
+**Problem:** AI writing often sounds like an advertisement, especially when it describes places, culture, products, or organizations.
+**Before:**
+> Nestled within the breathtaking region of Gonder in Ethiopia, Alamata Raya Kobo stands as a vibrant town with a rich cultural heritage and stunning natural beauty.
+**After:**
+> Alamata Raya Kobo is a town in the Gonder region of Ethiopia.
+
+Newer models use fewer sales words. Their promotion shows in what they choose to include, such as an awards section (§6).
+
+### 5. Vague sources
+
+**Words to watch:** Industry reports, Observers have cited, Experts argue, Some critics argue, several sources/publications (when few cited), such as (before a list that is complete)
+**Problem:** AI writing often assigns a claim to unnamed experts, critics, reports, or observers. It also inflates its sources: one review becomes "critics," and one source's view becomes widely held.
+**Before:**
+> Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.
+**After:**
+> Researchers and conservationists study the Haolai River for its unusual characteristics.
+
+Name a real source when the source text provides one. Otherwise, remove the unsupported claim. Never invent a source.
+
+### 6. Formulaic challenges, outlook, and recognition sections
+
+**Words to watch:** Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook, Awards and recognition, Recognition, other "X and Y" headings
+**Problem:** AI articles often add a stock section about challenges, future prospects, continued growth, or recognition. These sections usually repeat vague claims instead of adding facts. The formula is the sign, not the mention of a challenge or an award.
+**Before:**
+> Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.
+**After:**
+> Korattur has traffic congestion and water shortages.
+
+Add details such as dates or public actions only when they come from the source or the user.
+
+### 7. Vague connection or association
+
+**Words to watch:** in connection with/to, connected with/to, in association with, associated with
+**Problem:** AI writing says two things are "connected" or "associated" instead of naming the relationship. It is one of the most common current signs.
+**Before:**
+> The foundation operates in association with the University of Ghana and is connected to several health programs.
+**After:**
+> (Name the relationship the source states, such as "The University of Ghana funds the foundation." If the source does not say, ask the user or keep the weaker claim.)
+
+## Language and grammar patterns
+
+### 8. Overused AI words
+
+**High-frequency AI words:** Actually, additionally (especially to open a sentence), align with, boasts, bolstered, crucial, deep dive, delve, emphasizing, enduring, enhance, fostering, garner, gate/gated/gating (figurative; preserve established technical usage), highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, quietly, robust, showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant
+**Newer words (mid-2026 on):** challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, steady, universally. Grok also overuses causal, empirical, and correlate.
+**Problem:** AI writing uses these words much more often than most people do, especially in groups. One or two can be chance; many in one passage is a strong sign. Literal senses do not count (an underscore character). Synonyms of these words are not suspect. Newer models also write even runs of 8 to 20 word sentences with heavy commas and periods. Vary the length.
+**Before:**
+> Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
+**After:**
+> Somali cuisine also includes camel meat. Pasta, introduced during Italian colonization, is now part of the traditional diet.
+
+### 9. Avoiding is and are
+
+**Words to watch:** serves as/stands as/marks/functions as/operates as/represents [a], boasts/features/maintains/offers [a], refers to (opening a topic that is not a term)
+**Problem:** AI writing often replaces simple verbs such as *is*, *are*, and *has* with longer phrases. Plain verbs read human: *wrote* (not authored), *moved* (not relocated), *used* (not utilized), *tried* (not attempted), *died* (not passed away). Present perfect such as "has been featured" is not this pattern.
+**Before:**
+> Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
+**After:**
+> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four separate spaces and over 3,000 square feet.
+
+### 10. Not X but Y and clipped negative endings
+**Problem:** AI writing overuses forms such as "Not only...but...", "It's not just X, it's Y," "no X, no Y, just Z," and the reversed "Y rather than X."
+
+It also adds clipped endings such as "no guessing" instead of writing a clear clause.
+**Before:**
+> It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
+**After:**
+> The beat under the vocals adds to the aggression and atmosphere.
+**Before (tailing negation):**
+> The options come from the selected item, no guessing.
+**After:**
+> The options come from the selected item without forcing the user to guess.
+
+### 11. Forced groups of three
+**Problem:** AI writing often forces ideas into groups of three to sound complete.
+**Before:**
+> The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
+**After:**
+> The event has keynotes, panels, and time for networking.
+
+### 12. Changing names and repeating sentence openings
+**Problem:** AI writing handles repetition by rule instead of by ear. It may keep renaming the same person or thing. It may also start several sentences with the same subject, often *she* or *he*.
+
+Use one clear name for the same subject. For repeated openings, merge sentences, change the subject when that helps, or begin with the action.
+**Before (synonym cycling):**
+> The protagonist faces many challenges. The main character must overcome obstacles. The central figure eventually triumphs. The hero returns home.
+**After:**
+> The protagonist faces many challenges but eventually triumphs and returns home.
+**Before (repeated openings):**
+> She noted the door. She noted the lock on it. She filed both away.
+**After:**
+> She noted the door and its lock, then filed both away.
+
+Do not ban the repeated word. Fix the repeated sentence pattern. The remaining sentence may still start with "She."
+
+### 13. False from X to Y ranges
+**Problem:** AI writing often uses "from X to Y" when X and Y do not form a real range.
+**Before:**
+> Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.
+**After:**
+> We covered the Big Bang, the cosmic web, the life and death of stars, and dark matter.
+
+### 14. Passive voice and missing subjects
+**Problem:** AI writing often hides who acts or drops the subject. Use active voice when it makes the actor and action clearer.
+**Before:**
+> No configuration file needed. The results are preserved automatically.
+**After:**
+> You do not need a configuration file. The system preserves the results automatically.
+
+## Style patterns
+
+### 15. Em and en dashes
+
+**Rule:** The final rewrite must not use em dashes (—), en dashes (–), or double hyphens (` -- `) as clause punctuation, unless the writer's sample does. Keep en dashes in number and date ranges (1989–1995, pages 10–15). Replace a dash with a period, comma, colon, or parentheses, or rewrite the sentence.
+**Before:**
+> The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.
+**After:**
+> The term is primarily promoted by Dutch institutions, not by the people themselves. You don't say "Netherlands, Europe" as an address, yet this mislabeling continues in official documents.
+**Before:**
+> The new policy — announced without warning — affects thousands of workers. The changes -- long overdue according to critics -- will take effect immediately.
+**After:**
+> The new policy, announced without warning, affects thousands of workers. Critics say the changes are long overdue, and they take effect immediately.
+
+Before returning the rewrite, search for `—`, `–`, and ` -- `. Remove each one used as clause punctuation unless the writer's sample uses that mark. In that case, match the sample's rate.
+
+Do not swap every dash for a comma or period. Some newer models avoid dashes and overuse commas and periods instead, which is its own sign. Rewrite the sentence when a plain swap makes it choppy.
+
+### 16. Too much bold text
+**Problem:** AI chatbots often bold words and phrases without a clear reason.
+**Before:**
+> It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
+**After:**
+> It blends OKRs, KPIs, and visual strategy tools like the Business Model Canvas and Balanced Scorecard.
+
+### 17. Lists with bold mini-headings
+**Problem:** AI writing often uses vertical lists in which every item starts with a bold label and a colon.
+**Before:**
+> - **User Experience:** The user experience has been significantly improved with a new interface.
+> - **Performance:** Performance has been enhanced through optimized algorithms.
+> - **Security:** Security has been strengthened with end-to-end encryption.
+**After:**
+> The update adds a new interface, faster algorithms, and end-to-end encryption.
+
+### 18. Title case in headings
+**Problem:** AI chatbots often capitalize every main word in a heading.
+**Before:**
+> ## Strategic Negotiations And Global Partnerships
+**After:**
+> ## Strategic negotiations and global partnerships
+
+### 19. Emojis
+**Problem:** AI chatbots often add emojis to headings and list items as decoration.
+**Before:**
+> 🚀 **Launch Phase:** The product launches in Q3
+> 💡 **Key Insight:** Users prefer simplicity
+> ✅ **Next Steps:** Schedule follow-up meeting
+**After:**
+> The product launches in Q3. Users prefer simplicity. Next step: schedule a follow-up meeting.
+
+### 20. Curly quotation marks
+**Problem:** ChatGPT often uses curly quotes (“...”) and apostrophes (’) where the writer or target format uses straight ones ("..." and ').
+**Before:**
+> He said “the project is on track” but others disagreed.
+**After:**
+> He said "the project is on track" but others disagreed.
+
+### 21. Markup that does not fit the target
+**Signs to watch:** Markdown in plain text, email, or wikitext (`**bold**`, `#` headings, `---` dividers, `[text](url)` links); prose wrapped in a code block; an H1 that repeats the title; several H1s; canned headings such as "About Me" and "Let's Connect!"
+**Problem:** Chatbots write Markdown by default and paste it into places that do not render it. Use the target format's markup, or plain text. Keep Markdown when the target is Markdown.
+
+## Chatbot patterns
+
+### 22. Chatbot text left in the answer
+
+**Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., Want me to...?, Want me to give examples?, Should I continue?, is there anything else, let me know, more detailed breakdown, here is a..., a Wikipedia-style article, check/verify ... before publishing, In this section, we will discuss, as an AI language model, I'm sorry, I cannot offer ... but I can
+**Problem:** A chatbot's greeting, offer, refusal, or closing sometimes remains in text that should stand on its own. Check HTML comments (`<!-- -->`) for drafting notes and leaked reasoning. If the text stops mid-sentence, tell the user. Do not finish it with invented content.
+**Before:**
+> Here is an overview of the French Revolution: it began in 1789 when financial crisis and food shortages led to widespread unrest. I hope this helps! Let me know if you'd like me to expand on any section.
+**After:**
+> The French Revolution began in 1789 when financial crisis and food shortages led to widespread unrest.
+
+### 23. Knowledge-limit disclaimers and guesses
+
+**Words to watch:** as of [date], Up to my last training update, as of my last knowledge update, While specific details are limited/scarce..., not widely available/documented/disclosed, in the provided/available sources/search results, based on available information, not publicly available, It is important to note/remember, It is crucial to differentiate, maintains a low profile, keeps personal details private, prefers to stay out of the spotlight, likely [grew up/studied/began], it is believed that
+**Problem:** Older models may mention the date when their knowledge ends. A model may also explain that it could not find a source, then fill the gap with a plausible guess. State what the source does not show, or remove the sentence. Do not present a guess as a fact.
+**Before (cutoff disclaimer):**
+> While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.
+**After:**
+> The company's founding date is not documented in the available sources. (Or cut the sentence. State a date only if a source provides one.)
+**Before (speculative gap-fill):**
+> Information about her early life is not publicly available, suggesting she maintains a low profile and keeps personal details private. She likely grew up in a middle-class household, which shaped her later interest in education reform.
+**After:**
+> Her early life is not documented in the available sources. (Or omit the section.)
+
+**Corrective framing (mid-2026 on):** [claim] should be treated/presented as... rather than..., does not by itself establish, should not be confused with (weaker sign). Newer models tell the reader how to read a source. Remove the advice unless the text is about judging sources. Before mid-2026 this framing is rarely AI.
+
+### 24. Overly agreeable or customer-service tone
+**Words to watch:** Great question!, carefully reviewed, I apologize for any inconvenience I may have caused, If there are specific issues, please point them out
+**Problem:** AI assistants often praise the user or agree before giving the answer. In replies and comments they sound like a clerk: they assure the reader of care and ask to be told what to fix.
+**Before:**
+> Great question! You're absolutely right that this is a complex topic. That's an excellent point about the economic factors.
+**After:**
+> The economic factors you mentioned are relevant here.
+
+### 25. Placeholder text
+**Signs to watch:** [Your Name], [Article Title], [link to ...], [Describe ...], (Add your URL here), (If available), dates such as 2025-XX-XX, INSERT_SOURCE_URL_30, PASTE_..._URL_HERE, SOURCE_PUBLISHER, example.com/source1
+**Problem:** Chatbots write fill-in templates and users forget the blanks. Never fill a blank yourself. Ask the user or remove the line, and list each blank in your report. Check first whether the text is a real template's boilerplate.
+
+### 26. Citation and link artifacts
+**Signs to watch:** `utm_source=chatgpt.com`, `utm_source=openai`, `utm_source=copilot.com`, `referrer=grok.com`, `contentReference[oaicite:1]`, ↩ markers copied from a chat, references defined but never cited (or cited but never defined), book citations without page numbers, dead links, invalid ISBN checksums, DOIs that resolve to an unrelated paper
+**Problem:** Chatbots leave tracking parameters and citation markup, and they make up references. Remove the tracking parameter and the `oaicite` markup; this is the one link-target change allowed. List any citation you suspect is made up or cannot be checked. Never repair one by inventing a page, DOI, or URL.
+
+### 27. Canned change summaries
+**Words to watch:** ensured ... adheres to, refined, enhanced, enriched, streamlined, improved clarity/flow, neutral/encyclopedic tone, in compliance with [guidelines/standards], while preserving/retaining, avoided, aimed to, added sourced/verified content, improved attribution, with independent/secondary sources, addressing reviewer feedback
+**Problem:** Commit messages, PR descriptions, changelogs, and edit summaries written by AI assure the reader of compliance, list what stayed the same, and name parameters. People say what changed.
+**Before:**
+> Refined the introduction to enhance clarity and flow while preserving the original meaning, ensuring adherence to the style guide.
+**After:**
+> (State the actual change, such as "Cut the second intro paragraph." Take it from the diff. Do not invent.)
+
+## Filler and hedging
+
+### 28. Filler phrases
+
+**Before → After:**
+- "In order to achieve this goal" → "To achieve this"
+- "Due to the fact that it was raining" → "Because it was raining"
+- "At this point in time" → "Now"
+- "In the event that you need help" → "If you need help"
+- "The system has the ability to process" → "The system can process"
+- "It is important to note that the data shows" → "The data shows"
+
+These are style trims, not AI signs. Wikipedia lists "in order to", "the fact that", and "as a result of" as more common in human writing. Trim when it helps; do not strip all of them.
+
+### 29. Too many qualifiers
+
+**Phrases to watch:** to be fair, it's also possible, could potentially, might arguably, in some cases it may, this is an inference
+**Problem:** Repeated editing can add one qualifier after another until every claim sounds uncertain. Keep a qualifier only when the source supports it and the meaning needs it. Remove caveats that only repair an earlier overstatement.
+**Before:**
+> It could potentially possibly be argued that the policy might have some effect on outcomes.
+**After:**
+> The policy may affect outcomes.
+
+### 30. Generic positive endings and summaries
+**Words to watch:** In summary, In conclusion, Overall, a "Conclusion" section
+**Problem:** AI writing often ends with vague optimism or a summary that restates the point instead of the last useful fact.
+**Before:**
+> The future looks bright for the company. Exciting times lie ahead as they continue their journey toward excellence. This represents a major step in the right direction.
+**After:**
+> (Cut the paragraph. End on the last concrete fact instead of a send-off. If the source states real plans, use those.)
+
+### 31. Too many hyphenated word pairs
+
+**Words to watch:** third-party, cross-functional, client-facing, data-driven, decision-making, well-known, high-quality, real-time, long-term, end-to-end
+**Problem:** AI writing often hyphenates these pairs everywhere. Keep the hyphen before a noun when grammar needs it, as in `a high-quality report`. Drop it after the noun, as in `the report is high quality`.
+**Before:**
+> The cross-functional team delivered a high-quality, data-driven report. The team is cross-functional, the report is high-quality, and the methodology is data-driven.
+**After:**
+> The cross-functional team delivered a high-quality, data-driven report. The team is cross functional, the report is high quality, and the methodology is data driven.
+
+### 32. Pretending to reveal a deeper truth
+
+**Phrases to watch:** The real question is, at its core, in reality, what really matters, fundamentally, the deeper issue, the heart of the matter
+**Problem:** AI writing uses these phrases to make an ordinary point sound like a hidden truth.
+**Before:**
+> The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
+**After:**
+> The question is whether teams can adapt, which depends on whether the organization is ready.
+
+### 33. Announcing the next point
+
+**Phrases to watch:** Let's dive in, let's explore, let's break this down, here's what you need to know, now let's look at, without further ado, heads up, quick note, before I forget
+**Problem:** AI writing often announces the next point instead of stating it. A casual phrase such as "one thing that bit me" can have the same problem. Remove the announcement, not just its formal tone.
+**Before:**
+> One thing that bit me hard, so pay attention to this part: the webpack dev server doesn't send the CORS header by default.
+**After:**
+> The webpack dev server doesn't send the CORS header by default.
+
+### 34. A heading repeated in the first sentence
+
+**Signs to watch:** A heading followed by a one-line paragraph that simply restates the heading before the real content begins.
+**Problem:** AI writing often follows a heading with a sentence that only repeats the heading. Remove the repeated sentence.
+**Before:**
+> ## Performance
+>
+> Speed matters.
+>
+> When users hit a slow page, they leave.
+**After:**
+> ## Performance
+>
+> When users hit a slow page, they leave.
+
+### 35. Writing about the previous version
+**Problem:** Documentation and comments should describe the current behavior. Mention the previous version only in change logs, release notes, migration guides, and other documents about change.
+**Before:**
+> This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance. It uses a hash map for O(1) lookups.
+**After:**
+> This function uses a hash map for O(1) lookups.
+
+### 36. Forced punchlines and dramatic fragments
+**Problem:** AI writing often turns each sentence into a dramatic closing line. One short sentence can add emphasis. A row of short fragments usually feels forced.
+**Before:**
+> Then AlphaEvolve arrived. It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone.
+**After:**
+> AlphaEvolve had no preference for symmetry or for designs that suit human taste, so the old rules stopped applying.
+
+### 37. Formulaic sayings
+
+**Words to watch:** X is the Y of Z, X becomes a trap, X is not a tool but a mirror, the language of, the currency of, the architecture of
+**Problem:** AI writing often turns an ordinary claim into a saying that sounds deep but adds no detail. Replace the saying with the specific claim.
+**Before:**
+> Symmetry is the language of trust. Efficiency becomes a trap when teams forget the human layer.
+**After:**
+> Symmetric layouts make users trust a design. Teams that chase efficiency can forget the people who use what they build.
+
+### 38. Fake-candid openings
+
+**Phrases to watch:** Honestly?, Look, Here's the thing, The thing is, Let's be honest, Real talk, when used as standalone hooks or fake-candid pauses before an ordinary point.
+**Problem:** AI writing often starts with a staged pause or claim of honesty before making a routine point. State the point directly.
+**Before:**
+> Is it worth the price? Honestly? It depends on how often you'll use it.
+**After:**
+> Whether it's worth the price depends on how often you'll use it.
+
+### 39. Answering objections no one raised
+
+**Phrases to watch:** This isn't (mainly/really) about, I'm not saying/arguing/trying to, To be clear, Don't get me wrong, This is not to say, You could argue/frame this differently but, Some might say... but
+**Problem:** AI writing may answer an objection that does not appear in the text. Watch for an unattributed statement about what the writer does not mean, especially when the topic appears nowhere else. A direct claim such as "the API is not thread-safe" is not this pattern.
+**Before:**
+> This isn't mainly about prompt length, and I'm not arguing that documentation doesn't matter. You could categorize the problem another way, but the issue is whether the agent can use the instruction when it acts.
+**After:**
+> The issue is whether the agent can use the instruction when it acts.
+
+Remove only the unsupported defense. If it contains a real claim, state that claim directly. Keep an objection when the text names its source or answers it in full.
+
+### 40. Rejecting fake alternatives
+
+**Phrases to watch:** A tempting option/approach would be, One might be tempted to, An obvious approach would be, You might think... but, It would be easy to just, Some would suggest
+**Problem:** AI writing may introduce an option that no reader would consider, reject it in a clause, and never mention it again. This often leaves an old drafting idea in the final text. Remove the fake option and state the real constraint directly.
+**Before:**
+> Session tokens are rotated every 24 hours. A tempting approach would be to rotate them by restarting the auth service on a cron job, but that would drop every active session. Rotation happens in place, and clients refresh transparently.
+**After:**
+> Session tokens are rotated every 24 hours, in place, and clients refresh transparently.
+
+One rejected option may be valid. Several short, unrelated rejections are a stronger sign. Ask what new information each sentence adds. If it only records an earlier edit, rewrite the paragraph around its main point.

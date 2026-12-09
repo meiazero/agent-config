@@ -1,28 +1,28 @@
 ---
 name: agilespec
-description: Specify, implement, consolidate, and publish user stories with living specs, binding ADRs stored outside the repo to the code they constrain. Use when the user asks to set up specs, specify, implement, or consolidate a story, or publish an ADR draft, mentions AgileSpec, or works in a repo with a docs/specs/ folder.
+description: Specify, implement, consolidate, and publish user stories with living specs and external ADR bindings. Use when setting up specs, running story modes, publishing an ADR draft, or doing story/feature work in a repo with docs/specs/.
 argument-hint: "setup | specify <story> | implement <story> | consolidate <story> | publish <draft-id>"
 ---
 
 # AgileSpec
 
-Short, living specs for projects where engineering decisions outside the code shape the code. You draft and the user approves every step. Each story's decisions flow back into the project specs, so the next story starts from them.
+Short, living specs for projects where external engineering decisions shape the code. You draft and the user approves each step; every story's decisions fold back into the project specs for the next story.
 
-Run when the user asks for it, or for story and feature work in a repo with a `docs/specs/` folder. A quick fix or chore outside a story starts no mode: it only follows `decisions.md`, through the line that setup adds to the repo's agent instructions. Never start the skill unasked in a repo without `docs/specs/`.
+Run when requested, or for story/feature work in a repo with `docs/specs/`. Quick fixes and chores outside a story skip modes and only obey `decisions.md` via the line `setup` adds to the repo's agent instructions. Never start unasked in a repo without `docs/specs/`.
 
 ## Modes
 
 | Mode | Writes | Read first |
 | --- | --- | --- |
-| `setup` | `docs/specs/project/`, one line in the agent instruction files | [SETUP.md](SETUP.md) |
+| `setup` | `docs/specs/project/`, one line in agent instruction files | [SETUP.md](SETUP.md) |
 | `specify <story>` | `docs/specs/stories/<id>-<slug>/` | [SPECIFY.md](SPECIFY.md) |
 | `implement <story>` | code and tests | [IMPLEMENT.md](IMPLEMENT.md) |
 | `consolidate <story>` | project specs, ADR drafts, archived story folders | [CONSOLIDATE.md](CONSOLIDATE.md) |
 | `publish <draft-id>` | `decisions.md`, ADR tags in code | [PUBLISH.md](PUBLISH.md) |
 
-Every mode ends by waiting for the user's approval. A request names the modes it authorizes: "specify 42" allows only the specs, while "specify and implement 42" allows both once the user approves the specs. With no mode given, read `backlog.md` and the story folders, then report each open story's current mode and what comes next, plus every `proposed` entry in `decisions.md`, with the id to pass to publish.
+Every mode stops for user approval. A request authorizes only the modes it names ("specify 42" stops after specs; "specify and implement 42" runs both once specs are approved). With no mode given, read `backlog.md` and story folders, then report each open story's current mode and next step, plus every `proposed` entry in `decisions.md` with its publish ID.
 
-Templates for every file: [FORMATS.md](FORMATS.md).
+File templates: [FORMATS.md](FORMATS.md).
 
 ## Layout
 
@@ -53,39 +53,39 @@ Create optional files only when a story first needs them.
 
 ## Archive
 
-Story specs stay in `stories/` while they help someone maintain the feature. When a later story rewrites that feature and the old specs no longer describe the code, propose moving the folder to `archive/` with `git mv`. Never archive an open story, or one that still holds an `adr-draft-<n>.md` not marked `dropped`, because publish reads the draft's tag sites from that folder. The no-mode report ignores `archive/`.
+Keep story specs in `stories/` while they aid maintenance. Once a later story replaces that feature and old specs go stale, propose moving the folder to `archive/` via `git mv`. Never archive an open story or one containing a non-`dropped` `adr-draft-<n>.md` (publish reads tag sites from it). The no-mode report skips `archive/`.
 
 ## Size
 
-People read these files to approve them, and a spec that is too long to read stops being reviewed.
+Long specs stop getting reviewed.
 
-- Keep `architecture.md` under about 80 lines and each story file under about 40. Past that, merge entries or move the detail down into the story.
-- Never repeat in a story what the project specs already say. Cite ADRs by id and nothing more.
-- Write specs in the language of the repo's existing docs. Use English when there are none.
+- Keep `architecture.md` under ~80 lines and each story file under ~40; when a file exceeds its limit, merge entries or move detail down into stories.
+- Never repeat project specs inside a story; cite ADRs by ID only.
+- Match the language of existing repo docs (default: English).
 
 ## Decisions live outside the repo
 
-ADRs are usually shared with other teams in a place the agent cannot read: a wiki, Confluence, Notion, or a docs repository. That document stays the source of truth for people. `decisions.md` binds each decision to the code in both directions, and every mode follows these rules.
+ADRs usually live in external tools agents cannot read (wikis, Confluence, Notion, docs repos). Those remain the human source of truth; `decisions.md` binds them to code in both directions across all modes.
 
 **Decision to code.**
-- Each entry's `Affects` lists paths from the repo root: a file path matches that file, a directory ending in `/` matches everything below it, and a glob matches as `git ls-files ':(top,glob)<pattern>'` does, so `**` covers the whole repo. Prefer a directory to a list of files.
-- Before editing, check the file's current path, its new path when you move or create it, and any `ADR-` tag inside it. Before reporting done, check the final diff the same way, and report a changed file that a decision should cover but no `Affects` matches.
-- Only `accepted` entries bind. Follow the `Constraint` of every accepted entry that affects a file you edit.
-- A `proposed` entry is a warning, not a rule. Mention it to the user when it affects the work.
+- `Affects` lists repo-root paths: exact files, directories ending in `/`, or globs matching `git ls-files ':(top,glob)<pattern>'` (`**` covers the whole repo). Prefer directories over file lists.
+- Before editing, check the file's current path, destination path (if moving/creating), and any `ADR-` tag inside it. Re-check the final diff before reporting done, flagging any changed file a decision should cover but no `Affects` matches.
+- Only `accepted` entries bind. Obey every matching `Constraint`.
+- Treat `proposed` entries as warnings; mention them when they touch current work.
 
 **Code to decision.**
-- Where code would look wrong to someone who doesn't know the decision, add one comment tagged with the ADR id, like `# ADR-0007: episodes are never stored, see decisions.md`. Then `grep -rn ADR-0007` finds every place the decision shaped.
-- Code that reads fine on its own gets no tag.
+- Where code would surprise a reader unaware of a decision, add one tagged comment (`# ADR-0007: episodes are never stored, see decisions.md`) so `grep -rn ADR-0007` finds every affected site.
+- Skip tags where code is self-explanatory.
 
-**Ids.**
-- Keep the team's ids exactly as they are, and never renumber.
-- An unpublished draft is `ADR-DRAFT-<story>-<n>`, as in `ADR-DRAFT-42-1`, until the team assigns its id. Never guess the team's next number.
+**IDs.**
+- Preserve team IDs verbatim; never renumber.
+- Name unpublished drafts `ADR-DRAFT-<story>-<n>` (e.g., `ADR-DRAFT-42-1`) until the team assigns an ID; never guess the next number.
 
 **Sources.**
-- Never copy a full ADR into the repo. The summary and the constraint are enough, and a full copy drifts from the source.
-- When a tool can read an entry's `Source` (an MCP server, `gh` for another repository, a URL), read it for every entry that affects the work.
-- A login page, an empty response, or a truncated page means the source was not read. Do not update `Checked` in that case.
-- When the source and the summary disagree, the source wins. Report the difference and update the summary after the user confirms.
-- When no tool can read a source, work from the summary and list the entries you could not check. A summary counts only when the user or the team confirmed its constraint and its `Affects`; until then, ask before any change whose compliance depends on that entry.
+- Never copy full ADRs into the repo. A summary and constraint suffice, and copies drift.
+- Whenever a tool can read an entry's `Source` (MCP, `gh`, URL), read it for every relevant entry.
+- Treat login screens, empty responses, or truncated pages as unread and leave `Checked` unchanged.
+- If source and summary conflict, the source wins: report the discrepancy and update the summary once confirmed.
+- If no tool can read a source, work from the summary and list unchecked entries. A summary binds only after the user or team confirms its constraint and `Affects`; until then, ask before making compliance-sensitive changes.
 
-**Enforcement.** Prose alone does not stop code from drifting away from a decision. A constraint that an import rule, a lint rule, or a test could enforce goes into the report as a proposed check, which the `architecture-review` skill can help write. Add the check only after the user approves it.
+**Enforcement.** Code can drift from decisions documented only in prose. Report any constraint enforceable by an import rule, lint rule, or test as a proposed check (using `architecture-review` to implement if needed), and add it only after approval.

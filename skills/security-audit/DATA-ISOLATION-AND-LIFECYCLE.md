@@ -2,9 +2,9 @@
 
 #### When to use this file
 
-Reach for this file when the target stores multi-tenant or access-controlled data, derives search/index/cache/analytics copies, issues object links, exports or restores records, migrates schemas, or promises deletion, revocation, and retention behavior. This domain follows one data item through every copy and state transition. Use `ATTACK-CLASSES.md` for endpoint-level access control and `CLOUD-AND-DEPLOYMENT.md` for provider-level storage policy.
+Use this file when the target stores multi-tenant or access-controlled data, derives search/index/cache/analytics copies, issues object links, exports/restores records, migrates schemas, or enforces deletion, revocation, and retention contracts. Follow a single item across every copy and lifecycle transition. Pair with `ATTACK-CLASSES.md` (endpoint authz) and `CLOUD-AND-DEPLOYMENT.md` (cloud storage policy).
 
-Split large targets by primary storage, cache/search, object/blob storage, analytics/logging, export/backup, deletion/revocation, and migration.
+Split large targets across primary storage, cache/search, object storage, analytics/logging, export/backup, deletion/revocation, and migration.
 
 ## Core discipline (include in every agent prompt for this domain)
 

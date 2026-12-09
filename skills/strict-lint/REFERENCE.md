@@ -109,7 +109,7 @@ ban-relative-imports = "all"
 "scripts/*" = ["T201"]
 ```
 
-**Per project, only with the reason written next to it.** These were justified in the source project:
+**Per project (document the reason inline).** Examples justified in the reference project:
 
 | Rule | Reason there |
 | --- | --- |
@@ -246,4 +246,4 @@ pre-push:
       run: pnpm check-types
 ```
 
-With husky already in the repo, keep it and put the same two commands in `lint-staged`.
+If `husky` is already installed, keep it and put the same two commands in `lint-staged`.

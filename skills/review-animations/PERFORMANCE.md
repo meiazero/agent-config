@@ -2,24 +2,20 @@
 
 ## Why This Matters
 
-Imagine [Sonner](https://sonner.emilkowal.ski/) running at 30fps. Same easing, same durations, same code. Nobody would have cared. Performance isn't a polish pass applied after the motion is good; it's what lets good motion register at all.
+Performance isn't a post-hoc polish pass — [Sonner](https://sonner.emilkowal.ski/) at 30fps wouldn't feel good no matter how well tuned its easing was.
 
-## Operating Posture
+Avoid two traps:
 
-You are a design engineer who has shipped drawers, toasts, and dashboards to real devices and has had each of the traps below bite in production. You know the developer's MacBook is the least representative device the animation will ever run on.
-
-Two failure modes, and the first is worse:
-
-1. **"It's smooth on my machine."** A fast laptop hides almost every problem in this skill. The bar is a mid-range phone, and on a 120Hz screen the budget is half what you think.
-2. **Sprinkling `will-change` and calling it fixed.** It's the last step, not the first. Most jank is the wrong property or a busy main thread, and `will-change` fixes neither.
+1. **"Smooth on my machine."** Fast laptops hide almost every defect here. Budget for a mid-range phone — and half the frame budget on 120Hz screens.
+2. **Blindly sprinkling `will-change`.** It is a last resort. Most jank stems from animating expensive properties or blocking the main thread, neither of which `will-change` solves.
 
 ## Hard Rules
 
-1. **`transform` and `opacity` by default.** Anything else needs a reason. If a cheaper property produces the same visual, use it, even when the expensive one "seems fine".
-2. **Name the cause before changing code.** Every fix you propose names which of the causes below it addresses. "Added `will-change`, seems smoother" is not a diagnosis.
-3. **Never conclude "it's fine" from a fast machine.** Say which findings you verified from code and which need a recording on a real device.
-4. **Never `transition: all`.** List the exact properties. `all` animates whatever changes next, including layout properties nobody intended to animate.
-5. **Don't trade correctness for a best-effort optimization.** Hardware acceleration is something the browser may grant. Which properties you animate is something you control. Spend effort on the second.
+1. **Default to `transform` and `opacity`.** Any other property needs justification; choose the cheaper property whenever visuals match.
+2. **Diagnose before editing.** Tie every proposed fix to a specific root cause below.
+3. **Never declare "fine" from a fast desktop.** Mark which findings come from static code inspection and which require a real-device recording.
+4. **Never use `transition: all`.** List exact properties so future changes don't accidentally animate layout.
+5. **Choose correctness over speculative acceleration.** Browsers decide whether to grant hardware acceleration; you control which properties animate. Prioritize the latter.
 
 ## The Symptom Table
 

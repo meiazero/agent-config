@@ -6,17 +6,15 @@ allowed-tools: Bash, Read, Edit, Write
 
 # README and docs layout
 
-A README is the entry point, not the manual. Someone landing on it must learn what the repo is,
-install it, and run it within one screen; everything else is one link away in `docs/`.
+A README is an entry point, not a manual. Readers should understand what the repo does, install it, and run it within one screen; everything deeper lives one link away in `docs/`.
 
 ## When to split
 
-A README of 75 lines or fewer stays whole, with no `docs/`. Above 75 lines, apply the skeleton
-below and move the rest into `docs/`. A repo that already has `docs/` keeps using it at any size.
+Keep READMEs of 75 lines or fewer self-contained without `docs/`. Above 75 lines, apply the skeleton below and move details into `docs/`. Repos that already have `docs/` keep using it at any size.
 
 ## README skeleton
 
-Sections in this order. Drop a section that has nothing real to say; never pad one.
+Follow this section order. Drop empty sections.
 
 ```markdown
 # <repo-name>
@@ -50,51 +48,36 @@ the command does not say it. One closing line linking the doc with the details.>
 non-obvious rules (toolchain, release process).>
 ```
 
-- The title is the repo's name, matching the package name; if they differ, give the package
-  name in parentheses.
-- Optional sections, between Quick start and Documentation, only when the repo has them: one
-  integration snippet (e.g. `## GitHub Action`), and for research or analysis repos
-  `## Reproducing the numbers`, a table of number → script → output (→ LaTeX label when a text
-  consumes it). `## Attribution and licenses` goes last when third-party code or data needs
-  crediting.
-- The README is for people. Rules for coding agents live in `AGENTS.md` / `CLAUDE.md`; neither
-  file repeats the other, and the README links to `AGENTS.md` only from Development, if at all.
+- Use the repo name as the title; if the package name differs, put it in parentheses.
+- Optional sections between Quick start and Documentation (only when applicable): one integration snippet (e.g. `## GitHub Action`), and for research/analysis repos `## Reproducing the numbers` (a table mapping number → script → output → optional LaTeX label). Put `## Attribution and licenses` last when crediting third-party code or data.
+- README is for humans. Agent rules live in `AGENTS.md` / `CLAUDE.md`; never duplicate content between them, and link to `AGENTS.md` only from Development if needed.
 
 ## docs/ files
 
-`docs/specs/` belongs to the `agilespec` skill. None of the rules in this skill apply to it.
+`docs/specs/` belongs to `agilespec`; none of the rules here apply to it.
 
-- One topic per file, lowercase kebab-case names (`install.md`, `full-run.md`, `data-layout.md`).
-  `ARCHITECTURE.md` is the one uppercase exception.
-- Each file starts with a single `# Title`, then one sentence saying when to read it. Subsections
-  are `##`.
-- Each file is one Diátaxis type, and its name says which:
-  - **Tutorial**: a first run, start to finish, every step known to work.
-  - **How-to**: numbered steps for one task (`full-run.md`, `install.md`).
-  - **Reference**: tables and facts shaped like the thing described (`stages.md`, `rules.md`),
-    no instructions inside.
-  - **Explanation**: why the design is what it is (`ARCHITECTURE.md`).
-  A how-to that needs a reference table links to it instead of holding it.
-- Link between docs with relative links (`[data-layout.md](data-layout.md)`), never "see below"
-  across files.
+- One topic per file, lowercase kebab-case (`install.md`, `full-run.md`, `data-layout.md`). Only `ARCHITECTURE.md` is uppercase.
+- Open every file with `# Title`, one sentence stating when to read it, and `##` subsections.
+- Match each file to one Diátaxis type reflected in its name:
+  - **Tutorial**: end-to-end first run with every step verified.
+  - **How-to**: numbered steps for a single task (`full-run.md`, `install.md`).
+  - **Reference**: tables and facts mirroring the subject (`stages.md`, `rules.md`), with no procedural steps.
+  - **Explanation**: design rationale (`ARCHITECTURE.md`).
+  Link to a reference table from a how-to rather than embedding it.
+- Use relative links (`[data-layout.md](data-layout.md)`) across files, never "see below".
 
 ## Keeping docs current
 
-- A change that alters a documented command, flag, path, or output updates the doc in the same
-  commit.
-- A new file in `docs/` gets its row in the README's Documentation table in the same commit; a
-  deleted one loses it.
+- Update docs in the same commit whenever a command, flag, path, or output changes.
+- Add or remove a file's row in the README's Documentation table in the same commit it is created or deleted.
 
 ## Restructuring an existing README
 
-1. Read the whole README and any `docs/`. Map each section to a target file and Diátaxis type;
-   present the map only if a section has no obvious home or would mix two types.
-2. Move text verbatim: slice it by line range with a script, do not retype it. Only headings
-   change level, and "below"/"above" references that now cross files become links.
-3. Grep the repo for the README's section names and the word `README` (code comments, scripts,
-   configs) and repoint each reference to the new doc.
-4. Run both checks below; fix what they print.
-5. Report the section → file map and the checks' output.
+1. Read the entire README and any `docs/`. Map each section to a target file and Diátaxis type; present the map only if a section lacks an obvious home or mixes types.
+2. Move text verbatim by line range with a script. Do not retype. Adjust heading levels and convert cross-file "below"/"above" references into links.
+3. Grep the repo for old README section names and `README` (comments, scripts, configs) and repoint every reference.
+4. Run both checks below and fix any issues reported.
+5. Report the section → file map and check output.
 
 ## Checks
 
@@ -126,11 +109,8 @@ done
 
 ## Rules
 
-- Language follows the repo: an English repo gets English docs; a file already in another
-  language keeps it.
-- Wrap prose at the repo's line length (ruff `line-length`, `.editorconfig`, or the existing
-  README's width).
-- Every command in the README must run as written from the repo root, with placeholders in
-  `<ANGLE_BRACKETS>`.
-- No badges, emojis, tables of contents, or marketing language. Facts and commands only.
-- Do not invent content to fill a section; a missing install step is a question for the user.
+- Match the repo's language; preserve the existing language of any file you edit.
+- Wrap prose to the repo's line length (ruff `line-length`, `.editorconfig`, or existing README width).
+- Every README command must run verbatim from the repo root, using `<ANGLE_BRACKETS>` for placeholders.
+- No badges, emojis, tables of contents, or marketing copy; facts and commands only.
+- Never invent content to pad a section; ask the user if an install step is missing.
