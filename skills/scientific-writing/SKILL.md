@@ -1,9 +1,9 @@
 ---
 name: scientific-writing
-description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, responses to reviewers, availability statements, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
+description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, refereeing others' manuscripts, responses to reviewers, availability statements, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
 license: MIT
 metadata:
-  version: "3.3"
+  version: "3.4"
   skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
@@ -50,7 +50,9 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 - References: [references/paper_structure.md](references/paper_structure.md) (structure), [references/writing_principles.md](references/writing_principles.md) (prose), [references/figures_tables.md](references/figures_tables.md) (tables).
 - For systematic reviews or mapping studies, read and follow the applicable guideline: PRISMA 2020 or the Kitchenham and Petersen guidelines.
 
-### Audit (revisar, auditar, parecer, pre-submission)
+### Audit (revisar, auditar, pre-submission)
+
+For the authors' own paper. To referee someone else's manuscript, use Referee.
 
 Change no files. Rank findings as Critical, Important, or Minor, citing `file:line`, evidence, and affected core claim.
 
@@ -89,6 +91,10 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
 
    Also verify `\author`, acknowledgments, and PDF metadata under double-blind review; a working artifact availability link (anonymous hosting like 4open.science or anonymized Zenodo when blind); and any required GenAI disclosure.
 
+### Referee (parecer, peer review of someone else's manuscript)
+
+Before opening the manuscript, confirm the user is the assigned reviewer and that the venue's policy allows this assistance; many venues forbid uploading submissions to AI tools. If either is unclear, stop and ask. Never send manuscript text, figures, or its reference list to web search, citation APIs, or subagents on other services. Apply the Audit checks (core claims, counter-check, unit of inference, leakage), then write the report per [references/peer_review.md](references/peer_review.md). The user reads the full submission, verifies every point, and signs the report; never draft an accept/reject decision for them.
+
 ### Respond to reviewers (rebuttal, resposta aos revisores)
 
 Triage every comment into a table before writing. Make the agreed manuscript changes first, then answer each comment in its first sentence with the location of the change, or of the existing text when no change is needed. Follow [references/reviewer_response.md](references/reviewer_response.md). Never promise an experiment the authors have not agreed to run.
@@ -109,6 +115,7 @@ Match the file's language: American English for international venues, PT-BR for 
 - [references/writing_principles.md](references/writing_principles.md): precision, hedging, verb tense by section, and complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries, including `verify_citations.py` statuses.
 - [references/figures_tables.md](references/figures_tables.md): building or auditing tables.
+- [references/peer_review.md](references/peer_review.md): refereeing someone else's manuscript: confidentiality, comment format, and proportionate requests.
 - [references/reviewer_response.md](references/reviewer_response.md): triaging reviews, response letters, and conference rebuttals.
 - [references/availability_statements.md](references/availability_statements.md): data and code availability, replication packages, compute, and venue checklists.
 - [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class): citations, acronyms, `\fonte` floats, table overflow, and builds.
