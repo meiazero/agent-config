@@ -178,7 +178,8 @@ def norm_title(t: str) -> str:
     for c in unicodedata.normalize("NFC", re.sub(r"[{}\\]", "", t)):
         # Fold precomposed Latin accents (é -> e); keep marks with no precomposed form, as in IPA or Devanagari.
         d = unicodedata.normalize("NFKD", c)
-        kept.append(d[0] if len(d) > 1 and unicodedata.name(d[0], "").startswith("LATIN") else d)
+        latin = unicodedata.name(d[0], "").startswith("LATIN")
+        kept.append("".join(x for x in d if not unicodedata.combining(x)) if latin else d)
     t = "".join(kept).casefold()
     return " ".join("".join(c if unicodedata.category(c)[0] in "LNM" else " " for c in t).split())
 

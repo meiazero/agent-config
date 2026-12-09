@@ -48,6 +48,8 @@ class BibLintTests(unittest.TestCase):
             "@misc{visible, title = {A ) B}}\n"
             '@string{smallpipe = {A 6" pipe}}\n@misc{survey, title = {Field survey}}\n@string{largepipe = {A 12" pipe}}\n'
             "@misc{low, title = {Phonetics of [ɛ̀]}}\n@misc{high, title = {Phonetics of [ɛ́]}}\n"
+            "@misc{v1, title = {Papers, Volume Ⅰ}}\n@misc{v4, title = {Papers, Volume Ⅳ}}\n"
+            "@misc{fl, title = {ﬂight in birds}}\n@misc{fi, title = {Fight in birds}}\n"
             "@misc{c, title = {森林測量研究}}\n@misc{d, title = {森林測量研究}}\n"
         )
         entries = bib_lint.parse_bib(text)
