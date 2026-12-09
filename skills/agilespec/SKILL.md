@@ -74,7 +74,7 @@ ADRs usually live in external tools agents cannot read (wikis, Confluence, Notio
 - Treat `proposed` entries as warnings; mention them when they touch current work.
 
 **Code to decision.**
-- Where code would surprise a reader unaware of a decision, add one tagged comment (`# ADR-0007: episodes are never stored, see decisions.md`) so `grep -rn ADR-0007` finds every affected site.
+- Where code departs from the framework default or the repo's usual pattern because of a decision, add one tagged comment (`# ADR-0007: episodes are never stored, see decisions.md`) so `grep -rn ADR-0007` finds every affected site.
 - Skip tags where code is self-explanatory.
 
 **IDs.**

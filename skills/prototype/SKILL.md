@@ -40,7 +40,7 @@ If there is no project (empty directory, or the user is just exploring), skip to
 
 ### Phase 3: Choose directions
 
-Default **3 variants**; up to 5 when the user asks or the design space is genuinely wide. Build more than 5 only when the user asks for a specific larger number.
+Default **3 variants**; up to 5 when the user asks or the brief leaves 2 or more independent axes open (e.g., layout and interaction). Build more than 5 only when the user asks for a specific larger number.
 
 Before writing any code, list the set: a name and an axis for each. Names describe the direction ("Quiet", "Editorial", "Playful", "Dense"), never "Option A/B/C". If two proposed directions would differ only in accent color or copy, they are one direction; replace one with a real alternative (different layout, different interaction model, different motion story). Theme, typeface, and corner radius are not axes either, unless the user asks for visual styles. Make one variant deliberately bolder, so the set covers more than safe tweaks.
 

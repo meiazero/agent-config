@@ -30,7 +30,7 @@ Compare the last released contract against the proposed one at the consumer boun
 Ask the user which path to take, with a recommendation:
 
 - **Evolve compatibly (preferred).** Add an optional parameter with the previous default, an optional response field, or a new entry point without altering existing ones.
-- **Deprecate.** Keep the old entry point delegating to the new one, marked deprecated in the language's idiomatic way with the replacement and removal version. For HTTP, send `Deprecation` and `Sunset` headers and set `deprecated: true` in OpenAPI. Never delegate a behavioral break. The old entry point must keep the old behavior.
+- **Deprecate.** Keep the old entry point delegating to the new one, marked deprecated in the language's idiomatic way (e.g., JSDoc `@deprecated` in TypeScript, `@Deprecated` in Java, `warnings.warn(..., DeprecationWarning)` in Python) with the replacement and removal version. For HTTP, send `Deprecation` and `Sunset` headers and set `deprecated: true` in OpenAPI. Never delegate a behavioral break. The old entry point must keep the old behavior.
 - **Major bump.** Release a breaking version with a one-line migration note.
 
 Confirm before implementing any known or possible break. When deprecating, prove the old entry point still matches the released contract via a test built from an existing consumer call or contract fixture.

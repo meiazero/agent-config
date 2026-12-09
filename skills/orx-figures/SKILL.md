@@ -25,7 +25,7 @@ Check before coding (figure references repeat type-specific rules):
 - **Scale area, not radius** for 2D/3D marks; never use decorative 3D.
 - **Avoid dual axes.** Prefer stacked aligned panels; if a twin axis is unavoidable, justify units and never tune limits to imply correlation.
 - **Document binning and smoothing** (edges, bandwidth, window) and check that claims hold under alternative settings.
-- **Match color normalization to data:** `TwoSlopeNorm`/`CenteredNorm` for signed data around the relevant reference value, `LogNorm` only for positive multi-decade data, `BoundaryNorm` for discrete categories. Set explicit `bad` colors (`cmap.with_extremes(bad="#777777")`) and share limits across compared panels.
+- **Match color normalization to data:** `TwoSlopeNorm`/`CenteredNorm` for signed data around a reference value (e.g., zero, the baseline, or the control), `LogNorm` only for positive multi-decade data, `BoundaryNorm` for discrete categories. Set explicit `bad` colors (`cmap.with_extremes(bad="#777777")`) and share limits across compared panels.
 - **Never rely on color alone.** Pair with markers, line styles, hatching, or direct labels.
 - **Images:** preserve originals, disclose whole-image adjustments, and include a scale bar.
 

@@ -60,7 +60,7 @@ Keep markup Word-transferable:
 - Follow the `.docx` ADR template if present; otherwise use a metadata table (status, date, supersedes, affected code) followed by Context, Decision, Alternatives, and Consequences.
 - Never include `docs/specs/` paths.
 - Include story/issue numbers only when requested and cleared for sharing.
-- Include ADR tag sites in code only when needed or requested.
+- Include ADR tag sites in code only where the code departs from the framework default or the repo's usual pattern because of the ADR, or when the user asks.
 - External readers always get team ADR IDs and repository paths under affected code.
 - Apply `humanizer` to the prose before showing it.
 

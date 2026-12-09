@@ -17,7 +17,7 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
 
 ## When NOT to use
 
-- Specific targeted edits ("fix the typo", "make it blue"): apply them directly, noting any serious issue you spot in one line without changing it.
+- Specific targeted edits ("fix the typo", "make it blue"): apply them directly, noting in one line any issue you spot that breaks accessibility, layout, or the screen's main action, without changing it.
 - Motion-only reviews: use `review-animations`.
 
 ## Before you start

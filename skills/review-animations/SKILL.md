@@ -32,7 +32,7 @@ Otherwise read [IMPROVE.md](IMPROVE.md) and run its workflow. Reuse the Step 1 i
 
 Run [Craft review](#craft-review) against the ten standards and issue Block/Approve, carrying any paint-only or unverified Step 1 items into Performance.
 
-If issues span many files, offer to switch to [IMPROVE.md](IMPROVE.md) to generate executable plans instead of a long table.
+If findings span more than 5 files or more than 15 table rows, offer to switch to [IMPROVE.md](IMPROVE.md) to generate executable plans instead of a long table.
 
 ## Craft review
 
@@ -127,7 +127,7 @@ Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
 Close with an explicit decision:
 
-- **Block**: any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation with an easy GPU fix.
+- **Block**: any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation whose effect `transform`/`opacity` alone can reproduce.
 - **Approve**: no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within [STANDARDS.md](STANDARDS.md) bounds, interruptibility handled where needed, reduced-motion respected.
 
 Cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
