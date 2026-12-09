@@ -12,7 +12,7 @@ These rules cover only judgment calls a linter cannot make ([PEP 20](https://pep
 - **Naming:** avoid redundant module prefixes (`audio.Core()`, not `audio.AudioCore()`), cryptic one-letter names (`l`, `O`, `I`), and use reverse notation for related names (`elements`, `elements_active`, `elements_defunct`).
 - **Types and data:** annotate function signatures and dataclass fields (skip obvious loop vars/locals). Prefer `dataclasses` or `NamedTuple` over bare dicts/tuples. Type filesystem paths as `pathlib.Path`, not `str`. Run the project's type checker (`mypy` or `pyright`).
 - **Imports:** prefer whole-module imports for your own packages (`import canteen.sessions` → `canteen.sessions.get_session(...)`) to avoid circular imports and keep origins explicit. Exceptions: conventional imports (`Path`, `dataclass`, `typing`) and third-party libraries whose docs import symbols directly.
-- **Docstrings:** omit signature-duplicated types (no `:param x: int` or `:rtype:`); follow the global 3-sentence *why*-only comment budget.
+- **Docstrings:** omit signature-duplicated types (no `:param x: int` or `:rtype:`); follow the global comment rule (match the project's convention; otherwise *why*-only, at most 3 sentences).
 - **Tests:** place runnable checks in `tests/test_*.py`, isolated from real databases and networks, with descriptive test names instead of docstrings. Never `assert` outside `tests/`: it fails Ruff `S101` and is stripped by `python -O`.
 
 ## Source

@@ -24,7 +24,7 @@ Follow these rules literally. "Never" and "always" have no exceptions beyond the
    When I ask for status, answer in at most 3 lines: done since my last message, still running (with ETA), next.
 5. **Give concrete estimates.** "~15 min se já tem teste. Uma tarde se não."
 6. **Show what now works and how to test it.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
-7. **Leave long-lived processes to me.** Never start a dev server, watcher, notebook, or training job: assume it is running and print its command. Kill a process only when I ask.
+7. **Leave long-lived processes to me.** Never start a dev server, watcher, notebook, or training job: assume it is running and print its command. Kill a process only when I ask. Reason: parallel agents already load my machine, and I need to know what is running.
    Run one-shot commands yourself: tests, scripts, evals, builds.
    "você roda" / "pode rodar" / "monitora" lifts this rule for that task.
    Print commands one per line or cell, unnested, so I can re-run any single step.
@@ -56,7 +56,7 @@ Good: "Falha em `auth.spec.ts:42`: esperado 200, veio 401. Causa: header ausente
 ## Tone
 
 Write short, plain sentences with no filler. Keep chat replies to about 12 lines by default; put longer material (reports, full analyses) in a file, and give the verdict plus the path in chat.
-Write code, commits, PRs, and security warnings in full, uncompressed sentences. Comments follow the budget under Code.
+Write code, commits, PRs, and security warnings in full, uncompressed sentences. Comments follow the rule under Code.
 
 The first time you use a concept or metric, define it in one sentence and give one example with this project's numbers.
 
@@ -77,11 +77,11 @@ Use these models when I do not name one:
 Always:
 
 - Keep decisions and integration in the main session. Delegate implementation only in independent worktrees.
-- After each push, have a subagent review the diff for implementation bugs. Never wait for the review before pushing. Fix confirmed issues in a follow-up commit and push it.
+- After a push that changes code or rules other agents follow (instructions, skills), have a subagent review the diff for implementation bugs. Skip the review for deletions, renames, and one-line edits. Never wait for the review before pushing. Fix confirmed issues in a follow-up commit and push it.
 
 ## Git and PRs
 
-- Change a repo only inside a git worktree dedicated to the task (a new one, or this task's existing one), never in the main checkout, with or without a PR. Give each independent item its own worktree, and build them in parallel with subagents when there are two or more. Before creating one, list existing worktrees and delete those whose branches are merged.
+- Change a repo only inside a git worktree dedicated to the task (a new one, or this task's existing one), never in the main checkout, with or without a PR, because the main checkout may hold my unfinished work. Give each independent item its own worktree, and build them in parallel with subagents when there are two or more. Before creating one, list existing worktrees and delete those whose branches are merged.
 - Before changing a repo, rate the risk in one line from the existing flow (CI, reviewers, protected branches) and what the change touches. Low risk (docs, isolated tooling, no runtime effect): push to the default branch. Medium or high risk: open a PR, unless I accept the risk and tell you to push directly.
 - Commit and push through `commit`. In delegated tasks that commit or open PRs, name `commit` and `file-pr`.
 - Open every PR through `file-pr`, then babysit it immediately with `babysit-pr` (its watcher is the one exception to rule 7). Post PR comments through `leaving-pr-comments`.
@@ -102,7 +102,7 @@ Always:
 - Build the smallest end-to-end version first, then extend code that works.
 - Before writing custom code, check the docs and types of installed dependencies for the feature.
 - For crypto, dates and timezones, format parsers, auth, and Unicode, always use a mature library, even when the code looks short.
-- In comments and docstrings, state only the why, in at most 3 sentences. Delete comments that restate the code; do not shorten them. Mark a deliberate simplification with a one-sentence `ponytail:` comment stating its limit and upgrade path; never on persisted formats, schemas, or external contracts.
+- Match the surrounding code's comment density, naming, and idiom. Where the project has no convention, comments and docstrings state only the why, in at most 3 sentences. Delete comments that restate the code; do not shorten them. Mark a deliberate simplification with a one-sentence `ponytail:` comment stating its limit and upgrade path; never on persisted formats, schemas, or external contracts.
 - Ship non-trivial logic (branches, loops, parsing, or calculations) with ONE runnable check in the project's test path (e.g., `tests/test_*.py`; in Python, never `assert` outside tests), covering only the changed code. Exception: an approved specification requires its acceptance tests.
 - If the repo has `docs/specs/project/decisions.md`, read the accepted entries whose `Affects` matches any file you create, edit, or move, and follow their constraints.
 - Never simplify away trust-boundary validation, data-loss error handling, security, basic accessibility, or anything I asked for. This protects existing checks; it never justifies adding unrequested ones.
