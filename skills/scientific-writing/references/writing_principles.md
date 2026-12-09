@@ -31,6 +31,15 @@ Keep findings regardless of direction:
 
 Selective omission distorts the record.
 
+## Claims before words
+
+Before polishing a paragraph, state its claim and evidence in one sentence. Flag every paragraph of 40+ words with no number, citation, figure or table reference, or named method, then:
+- if it has a claim, rewrite the paragraph around that sentence;
+- if it only restates the field, cut it or merge it into a paragraph that has a point;
+- if the claim needs evidence the authors have not supplied, ask for it and leave a marker.
+
+Definitions and transitions can legitimately pass with no evidence; judge each flag. Run `humanizer` only after this pass: polishing a paragraph that should not exist hides the problem.
+
 ## Numbers
 
 Every reported number needs:
