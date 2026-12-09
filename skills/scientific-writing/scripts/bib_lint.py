@@ -9,7 +9,6 @@ arXiv preprints that should cite a published version.
 Usage:
     python bib_lint.py refs.bib                 # human-readable report
     python bib_lint.py refs.bib --json          # machine-readable
-    python bib_lint.py refs.bib --fix out.bib   # write normalized copy (safe fixes only)
 
 Exit codes: 0 clean, 1 findings, 2 bad input. Standard library only.
 """
@@ -41,6 +40,14 @@ REQUIRED = {
     "misc": ["title"],
     "online": ["title", "url"],
 }
+# BibLaTeX names that satisfy a required BibTeX field.
+ALIASES = {
+    "author": ("author", "editor"),
+    "journal": ("journal", "journaltitle"),
+    "year": ("year", "date"),
+    "school": ("school", "institution"),
+}
+ENTRY_RE = re.compile(r"@(\w+)\s*([{(])")
 DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
 ACRONYM_RE = re.compile(r"(?<![{\\\w])([A-Z][A-Za-z]*[A-Z][A-Za-z]*|[A-Z]{2,}\d*)(?![}\w])")
 
@@ -110,9 +117,13 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
 def parse_bib(text: str) -> list[Entry]:
     """Parse bib."""
     entries: list[Entry] = []
-    for m in re.finditer(r"@(\w+)\s*([{(])", text):
+    pos = 0
+    while m := ENTRY_RE.search(text, pos):
+        pos = m.end()
         etype = m.group(1).lower()
         if etype in ("comment", "preamble", "string"):
+            if m.group(2) == "{":  # skip the whole block so entries commented out inside it stay hidden
+                _, pos = _read_value(text, m.end() - 1)
             continue
         i = m.end()
         line = text.count("\n", 0, m.start()) + 1
@@ -132,13 +143,15 @@ def parse_bib(text: str) -> list[Entry]:
                 break
             i += cm.end()
         entries.append(entry)
+        pos = i
     return entries
 
 
 def norm_title(t: str) -> str:
     """Handle norm title."""
-    t = unicodedata.normalize("NFKD", re.sub(r"[{}\\]", "", t)).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+    t = unicodedata.normalize("NFKD", re.sub(r"[{}\\]", "", t))
+    t = "".join(c for c in t if not unicodedata.combining(c)).casefold()
+    return re.sub(r"[\W_]+", " ", t).strip()
 
 
 def lint(entries: list[Entry]) -> list[dict]:
@@ -157,8 +170,8 @@ def lint(entries: list[Entry]) -> list[dict]:
         if e.key.lower() in seen_keys:
             add(e, "error", "duplicate-key", f"key also used at line {seen_keys[e.key.lower()].line}")
         seen_keys.setdefault(e.key.lower(), e)
-        for req in REQUIRED.get(e.type, ["title"]):
-            if not f.get(req) and not (req == "author" and f.get("editor")):
+        for req in [] if f.get("crossref") else REQUIRED.get(e.type, ["title"]):
+            if not any(f.get(name) for name in ALIASES.get(req, (req,))):
                 add(e, "error", "missing-field", f"@{e.type} is missing '{req}'")
         doi = f.get("doi", "")
         if doi:
@@ -176,7 +189,10 @@ def lint(entries: list[Entry]) -> list[dict]:
             if nt and nt in seen_title and seen_title[nt].key != e.key:
                 add(e, "warning", "duplicate-work", f"same title as '{seen_title[nt].key}'")
             seen_title.setdefault(nt, e)
-            unprotected = sorted(set(ACRONYM_RE.findall(re.sub(r"\{[^{}]*\}", "", title))))
+            bare_title = title
+            while (stripped := re.sub(r"\{[^{}]*\}", "", bare_title)) != bare_title:
+                bare_title = stripped
+            unprotected = sorted(set(ACRONYM_RE.findall(bare_title)))
             if unprotected:
                 add(e, "warning", "title-case",
                     f"protect capitals with braces so styles keep them: {', '.join(unprotected)}")
@@ -197,30 +213,11 @@ def lint(entries: list[Entry]) -> list[dict]:
     return out
 
 
-def normalized_bib(entries: list[Entry]) -> str:
-    """Handle normalized bib."""
-    chunks = []
-    order = ["author", "editor", "title", "journal", "booktitle", "publisher", "school", "institution", "year",
-             "volume", "number", "pages", "doi", "url", "eprint", "archiveprefix", "primaryclass", "note"]
-    for e in entries:
-        f = dict(e.fields)
-        if "doi" in f:
-            f["doi"] = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", f["doi"], flags=re.I)
-        if "pages" in f and re.fullmatch(r"\d+\s*[-–]\s*\d+", f["pages"]):
-            f["pages"] = re.sub(r"\s*[-–]\s*", "--", f["pages"])
-        keys = [k for k in order if k in f] + sorted(k for k in f if k not in order)
-        width = max((len(k) for k in keys), default=0)
-        body = ",\n".join(f"  {k.ljust(width)} = {{{f[k]}}}" for k in keys)
-        chunks.append(f"@{e.type}{{{e.key},\n{body}\n}}\n")
-    return "\n".join(chunks)
-
-
 def main() -> int:
     """Run the command-line interface."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("bib")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--fix", metavar="OUT", help="write a normalized copy (bare DOIs, en-dash pages, field order)")
     args = ap.parse_args()
     try:
         with open(args.bib, encoding="utf-8") as fh:
@@ -229,9 +226,6 @@ def main() -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     findings = lint(entries)
-    if args.fix:
-        with open(args.fix, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(normalized_bib(entries))
     if args.json:
         print(json.dumps({"entries": len(entries), "findings": findings}, indent=2))
     else:

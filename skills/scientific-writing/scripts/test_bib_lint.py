@@ -33,6 +33,19 @@ class BibLintTests(unittest.TestCase):
         errors = [f for f in bib_lint.lint(bib_lint.parse_bib(text)) if f["severity"] == "error"]
         self.assertEqual(errors, [])
 
+    def test_biblatex_comments_unicode_and_nested_braces_raise_no_false_alarms(self) -> None:
+        text = (
+            "@comment{@misc{hidden, title = {Hidden}}}\n"
+            "@article{a, author = {Doe, Jane}, title = {Upper {The NASA Study {term}}},\n"
+            "  journaltitle = {J}, date = {2020-05}}\n"
+            "@inproceedings{b, author = {Roe, Rick}, title = {Talk}, crossref = {proc}}\n"
+            "@misc{c, title = {森林測量研究}}\n@misc{d, title = {森林測量研究}}\n"
+        )
+        entries = bib_lint.parse_bib(text)
+        self.assertNotIn("hidden", [e.key for e in entries])
+        codes = [(f["key"], f["code"]) for f in bib_lint.lint(entries)]
+        self.assertEqual(codes, [("d", "duplicate-work")])
+
 
 if __name__ == "__main__":
     unittest.main()
