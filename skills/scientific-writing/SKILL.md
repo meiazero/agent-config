@@ -1,9 +1,9 @@
 ---
 name: scientific-writing
-description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
+description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, responses to reviewers, availability statements, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
 license: MIT
 metadata:
-  version: "3.2"
+  version: "3.3"
   skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
@@ -89,6 +89,10 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
 
    Also verify `\author`, acknowledgments, and PDF metadata under double-blind review; a working artifact availability link (anonymous hosting like 4open.science or anonymized Zenodo when blind); and any required GenAI disclosure.
 
+### Respond to reviewers (rebuttal, resposta aos revisores)
+
+Triage every comment into a table before writing, change the manuscript first, then answer each comment in its first sentence with the location of the change. Follow [references/reviewer_response.md](references/reviewer_response.md). Never promise an experiment the authors have not agreed to run.
+
 ## Language
 
 Match the file's language: American English for international venues, PT-BR for Brazilian dissertations/proposals (decimal comma `15,1\%` in prose, `$1{,}6$` in math). Never translate unless asked.
@@ -105,4 +109,6 @@ Match the file's language: American English for international venues, PT-BR for 
 - [references/writing_principles.md](references/writing_principles.md): precision, hedging, verb tense by section, and complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries, including `verify_citations.py` statuses.
 - [references/figures_tables.md](references/figures_tables.md): building or auditing tables.
+- [references/reviewer_response.md](references/reviewer_response.md): triaging reviews, response letters, and conference rebuttals.
+- [references/availability_statements.md](references/availability_statements.md): data and code availability, replication packages, compute, and venue checklists.
 - [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class): citations, acronyms, `\fonte` floats, table overflow, and builds.
