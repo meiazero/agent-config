@@ -1,9 +1,9 @@
 ---
 name: scientific-writing
-description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, responses to reviewers, availability statements, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
+description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, refereeing others' manuscripts, responses to reviewers, availability statements, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
 license: MIT
 metadata:
-  version: "3.3"
+  version: "3.4"
   skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
@@ -35,9 +35,10 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 ## Before writing
 
+0. Pick the mode from the user's role before opening any file: their own paper goes to Draft, Audit, or Respond; someone else's submission they were assigned to review (alone or as an authorized co-reviewer) goes to Referee and its gate. If the role is unclear ("revisa este PDF"), ask first.
 1. Read `README.md`, `AGENTS.md`, the provenance table (`EVIDENCE.md` or README section), `main.tex`, and the target section.
 2. Open the reply with: `Base: <paths>. Plano: <one line>.`
-3. Ask only about open scientific decisions not recorded in the repo.
+3. Draft first, then ask with the draft. Make wording, ordering, framing, and result-selection choices yourself and list each under the reply in one line ("Framed the contribution as X; correct if wrong"). Stop to ask before drafting only when the target venue is unknown (it sets limits and framing), two contradictory framings are equally supported, or results look incomplete or disagree with the provenance table. Never invent a missing fact to keep drafting; leave a marker.
 
 ## Modes
 
@@ -50,7 +51,9 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 - References: [references/paper_structure.md](references/paper_structure.md) (structure), [references/writing_principles.md](references/writing_principles.md) (prose), [references/figures_tables.md](references/figures_tables.md) (tables).
 - For systematic reviews or mapping studies, read and follow the applicable guideline: PRISMA 2020 or the Kitchenham and Petersen guidelines.
 
-### Audit (revisar, auditar, parecer, pre-submission)
+### Audit (revisar, auditar, pre-submission)
+
+For the authors' own paper. To referee someone else's manuscript, use Referee.
 
 Change no files. Rank findings as Critical, Important, or Minor, citing `file:line`, evidence, and affected core claim.
 
@@ -89,6 +92,10 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
 
    Also verify `\author`, acknowledgments, and PDF metadata under double-blind review; a working artifact availability link (anonymous hosting like 4open.science or anonymized Zenodo when blind); and any required GenAI disclosure.
 
+### Referee (parecer, peer review of someone else's manuscript)
+
+Before opening the manuscript, confirm the user is the assigned reviewer or an authorized co-reviewer and that the venue's policy allows this assistance; many venues forbid uploading submissions to AI tools. If either is unclear, stop and ask. Confidentiality here overrides every other rule in this skill: skip `verify_citations.py`, Audit step 2 (novelty subagents), and any web search, citation API, or subagent that would receive manuscript text, figures, or its reference list. Run only the local Audit checks: core claims with counter-checks, steps 1 and 3-5, and the step 6 greps. Then write the report per [references/peer_review.md](references/peer_review.md). The user reads the full submission, verifies every point, and signs the report; never draft an accept/reject decision for them.
+
 ### Respond to reviewers (rebuttal, resposta aos revisores)
 
 Triage every comment into a table before writing. Make the agreed manuscript changes first, then answer each comment in its first sentence with the location of the change, or of the existing text when no change is needed. Follow [references/reviewer_response.md](references/reviewer_response.md). Never promise an experiment the authors have not agreed to run.
@@ -109,6 +116,7 @@ Match the file's language: American English for international venues, PT-BR for 
 - [references/writing_principles.md](references/writing_principles.md): precision, hedging, verb tense by section, and complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries, including `verify_citations.py` statuses.
 - [references/figures_tables.md](references/figures_tables.md): building or auditing tables.
+- [references/peer_review.md](references/peer_review.md): refereeing someone else's manuscript: confidentiality, comment format, and proportionate requests.
 - [references/reviewer_response.md](references/reviewer_response.md): triaging reviews, response letters, and conference rebuttals.
 - [references/availability_statements.md](references/availability_statements.md): data and code availability, replication packages, compute, and venue checklists.
 - [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class): citations, acronyms, `\fonte` floats, table overflow, and builds.

@@ -2,11 +2,30 @@
 
 The venue's call and template take precedence. Below are defaults for both paper families covered by this skill, grounded in the provenance table and verified sources. Maintain an academic register (not a technical report), and open any section that has subsections with a short introductory paragraph before the first subsection.
 
-## Title and abstract (both)
+## Title, abstract, and keywords (both)
 
-- Name what was studied without unsupported novelty, causality, or scope claims.
-- Write the abstract last, mirroring the paper: problem, approach, data, headline result with uncertainty, and a conclusion scoped to that result.
+Before writing, collect the single main finding with its key number and `n`, and the venue's or institution's limits (abstract words, structured or not, title length, keyword count). Look the limits up in the current call or norm; never assume them.
+
+**Abstract.** Write it last, in five moves, structured or not:
+
+| Move | Length | Content |
+| --- | --- | --- |
+| Context | 1 sentence | The problem, in terms this venue's readers care about |
+| Gap | 1 sentence | What is unknown or wrong, named concretely |
+| Approach | 1-2 sentences | Design, data, and method, with scale (`n`, datasets, repositories) |
+| Results | 2-3 sentences | Main findings with numbers and uncertainty, most important first |
+| Implication | 1 sentence | What changes, bounded by the evidence |
+
+- Numbers beat adjectives ("reduced error by 23%", not "substantially reduced error").
+- No citations, claims absent from the body, or abbreviations used only once.
 - Match every abstract number to the exact concept and subset in the body.
+- Over the limit, cut context before results.
+
+**Title.** Draft 5-10 candidates, then pick one that names what was studied without unsupported novelty, causality, or scope claims; contains the 2-3 terms readers search for; and fits the length limit. Prefer descriptive titles (topic and method) in CS and SE; use a declarative title (states the finding) only when the evidence is strong. Search for near-identical existing titles before settling.
+
+**Keywords.** Choose free keywords not already in the title: synonyms, the broader field, method names. Classification is a separate field: ACM templates take CCS concepts in their own `CCSXML`/`\ccsdesc` block, not in the keywords; for IEEE, follow the publication's instructions on index terms. Ask the authors which applies when the template does not say.
+
+**Final check.** Count the words with a tool, never by eye. Title, abstract, contribution list, and conclusion must tell the same story with the same numbers.
 
 ## Empirical software engineering and MSR papers
 
