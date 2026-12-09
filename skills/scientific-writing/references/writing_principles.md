@@ -36,7 +36,7 @@ Selective omission distorts the record.
 Before polishing a paragraph, state its claim and evidence in one sentence. Flag every paragraph of 40+ words with no number, citation, figure or table reference, or named method, then:
 - if it has a claim, rewrite the paragraph around that sentence;
 - if it only restates the field, cut it or merge it into a paragraph that has a point;
-- if the claim needs evidence the authors have not supplied, ask for it and leave a marker.
+- if the claim needs evidence the authors have not supplied, ask for it in chat; a pending run value may stay as `[XXX]` per the SKILL.md marker rule, but an unsupported claim or citation is verified or cut, never marked.
 
 Definitions and transitions can legitimately pass with no evidence; judge each flag. Run `humanizer` only after this pass: polishing a paragraph that should not exist hides the problem.
 

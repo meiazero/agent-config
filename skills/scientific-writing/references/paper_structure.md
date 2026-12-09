@@ -23,7 +23,7 @@ Before writing, collect the single main finding with its key number and `n`, and
 
 **Title.** Draft 5-10 candidates, then pick one that names what was studied without unsupported novelty, causality, or scope claims; contains the 2-3 terms readers search for; and fits the length limit. Prefer descriptive titles (topic and method) in CS and SE; use a declarative title (states the finding) only when the evidence is strong. Search for near-identical existing titles before settling.
 
-**Keywords.** Choose terms not already in the title: synonyms, the broader field, method names. Use the venue's controlled vocabulary when it has one (ACM CCS, IEEE Taxonomy).
+**Keywords.** Choose free keywords not already in the title: synonyms, the broader field, method names. Classification is a separate field: ACM templates take CCS concepts in their own `CCSXML`/`\ccsdesc` block, not in the keywords; for IEEE, follow the publication's instructions on index terms. Ask the authors which applies when the template does not say.
 
 **Final check.** Count the words with a tool, never by eye. Title, abstract, contribution list, and conclusion must tell the same story with the same numbers.
 

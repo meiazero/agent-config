@@ -6,9 +6,9 @@ For reviewing someone else's submission as an assigned referee. The user is acco
 
 Before opening any file:
 
-1. Confirm the user is the assigned reviewer (or an authorized co-reviewer) for this submission.
+1. Confirm the user is the assigned reviewer or an authorized co-reviewer for this submission.
 2. Confirm the venue's reviewer policy allows AI assistance for this task. Many venues forbid uploading submissions to AI tools; if the policy forbids it or is unclear, stop and tell the user.
-3. Note conflicts of interest and topics outside the user's competence; the report names them instead of guessing.
+3. Ask about conflicts of interest. If one requires recusal under the venue's policy (recent collaboration, same institution, personal or financial ties), stop and tell the user to contact the editor; do not review. Note topics outside the user's competence so the report names them instead of guessing.
 
 While reviewing:
 - Keep the manuscript, supplements, and draft report local. Never send their text, figures, or reference list to web search, citation APIs (including `verify_citations.py`), grammar or plagiarism tools, or subagents on other services.

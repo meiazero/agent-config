@@ -35,6 +35,7 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 ## Before writing
 
+0. Pick the mode from the user's role before opening any file: their own paper goes to Draft, Audit, or Respond; someone else's submission they were assigned to review (alone or as an authorized co-reviewer) goes to Referee and its gate. If the role is unclear ("revisa este PDF"), ask first.
 1. Read `README.md`, `AGENTS.md`, the provenance table (`EVIDENCE.md` or README section), `main.tex`, and the target section.
 2. Open the reply with: `Base: <paths>. Plano: <one line>.`
 3. Draft first, then ask with the draft. Make wording, ordering, framing, and result-selection choices yourself and list each under the reply in one line ("Framed the contribution as X; correct if wrong"). Stop to ask before drafting only when the target venue is unknown (it sets limits and framing), two contradictory framings are equally supported, or results look incomplete or disagree with the provenance table. Never invent a missing fact to keep drafting; leave a marker.
@@ -93,7 +94,7 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
 
 ### Referee (parecer, peer review of someone else's manuscript)
 
-Before opening the manuscript, confirm the user is the assigned reviewer and that the venue's policy allows this assistance; many venues forbid uploading submissions to AI tools. If either is unclear, stop and ask. Never send manuscript text, figures, or its reference list to web search, citation APIs, or subagents on other services. Apply the Audit checks (core claims, counter-check, unit of inference, leakage), then write the report per [references/peer_review.md](references/peer_review.md). The user reads the full submission, verifies every point, and signs the report; never draft an accept/reject decision for them.
+Before opening the manuscript, confirm the user is the assigned reviewer or an authorized co-reviewer and that the venue's policy allows this assistance; many venues forbid uploading submissions to AI tools. If either is unclear, stop and ask. Confidentiality here overrides every other rule in this skill: skip `verify_citations.py`, Audit step 2 (novelty subagents), and any web search, citation API, or subagent that would receive manuscript text, figures, or its reference list. Run only the local Audit checks: core claims with counter-checks, steps 1 and 3-5, and the step 6 greps. Then write the report per [references/peer_review.md](references/peer_review.md). The user reads the full submission, verifies every point, and signs the report; never draft an accept/reject decision for them.
 
 ### Respond to reviewers (rebuttal, resposta aos revisores)
 
