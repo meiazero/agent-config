@@ -127,7 +127,8 @@ def _block_end(text: str, i: int, quoted: bool) -> int:
         if c == "\\":
             j += 2
             continue
-        if quoted and c == '"' and braces == 0:
+        top = depth == 1 if close == "}" else braces == 0  # directly inside the block, not in a value's braces
+        if quoted and c == '"' and top:
             in_quote = not in_quote
         elif quoted and close == ")" and c in "{}" and j > i:
             braces += 1 if c == "{" else -1
@@ -173,11 +174,11 @@ def parse_bib(text: str) -> list[Entry]:
 
 def norm_title(t: str) -> str:
     """Handle norm title."""
-    t = unicodedata.normalize("NFKD", re.sub(r"[{}\\]", "", t))
     kept: list[str] = []
-    for c in t:  # drop accents on Latin letters only; marks in other scripts are part of the letter
-        if not (unicodedata.combining(c) and kept and unicodedata.name(kept[-1], "").startswith("LATIN")):
-            kept.append(c)
+    for c in unicodedata.normalize("NFC", re.sub(r"[{}\\]", "", t)):
+        # Fold precomposed Latin accents (é -> e); keep marks with no precomposed form, as in IPA or Devanagari.
+        d = unicodedata.normalize("NFKD", c)
+        kept.append(d[0] if len(d) > 1 and unicodedata.name(d[0], "").startswith("LATIN") else d)
     t = "".join(kept).casefold()
     return " ".join("".join(c if unicodedata.category(c)[0] in "LNM" else " " for c in t).split())
 

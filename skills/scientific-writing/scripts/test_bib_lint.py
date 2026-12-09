@@ -46,6 +46,8 @@ class BibLintTests(unittest.TestCase):
             "@proceedings{p, title = {Proceedings}, year = {2020}}\n"
             '@string(label = "literal (")\n@comment{literal \\} @misc{ghost, title = {Ghost}}}\n'
             "@misc{visible, title = {A ) B}}\n"
+            '@string{smallpipe = {A 6" pipe}}\n@misc{survey, title = {Field survey}}\n@string{largepipe = {A 12" pipe}}\n'
+            "@misc{low, title = {Phonetics of [ɛ̀]}}\n@misc{high, title = {Phonetics of [ɛ́]}}\n"
             "@misc{c, title = {森林測量研究}}\n@misc{d, title = {森林測量研究}}\n"
         )
         entries = bib_lint.parse_bib(text)
@@ -55,6 +57,7 @@ class BibLintTests(unittest.TestCase):
         self.assertIn("f", keys)
         self.assertIn("visible", keys)
         self.assertNotIn("ghost", keys)
+        self.assertIn("survey", keys)
         codes = [(f["key"], f["code"]) for f in bib_lint.lint(entries)]
         self.assertEqual(codes, [("d", "duplicate-work")])
         accented = bib_lint.parse_bib("@misc{x, title = {ǿresund}}\n@misc{y, title = {øresund}}\n")
