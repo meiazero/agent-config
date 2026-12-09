@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: Open a concise pull request, with screenshots or a recording when the change is visual. Use when the user asks to file, open, or create a PR.
+description: Open a concise pull request, with screenshots or a recording when the change is visual. Use before opening any pull request (`gh pr create` or a PR tool), whether the user asked or you decided to.
 ---
 
 # File PR

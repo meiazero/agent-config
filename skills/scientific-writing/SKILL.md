@@ -1,6 +1,6 @@
 ---
 name: scientific-writing
-description: Draft or audit scientific text bound to its evidence. Use when the user asks for a paper, dissertation, proposal, or pre-submission review, ABNT included.
+description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, and for pre-submission reviews, ABNT included.
 license: MIT
 metadata:
   version: "3.1"

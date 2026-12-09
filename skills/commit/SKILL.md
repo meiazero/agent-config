@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit with conventional, human-written messages. Use when the user asks to commit or push.
+description: Commit and push with conventional, human-written messages. Use before any git commit or push, whether the user asked or you decided to, including as a subagent.
 allowed-tools: Bash, Read
 ---
 

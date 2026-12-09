@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: Rewrite AI-sounding prose. Use when the user asks to humanize, de-slop, or naturalize text.
+description: Rewrite AI-sounding prose. Use before showing or editing a prose deliverable (paper, dissertation, proposal, spec, ADR, deck, .tex), asked or not, and when the user asks to humanize, de-slop, or naturalize text.
 license: MIT
 metadata:
   version: "2.12.1"
