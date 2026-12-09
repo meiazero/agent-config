@@ -5,6 +5,16 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 const schema = require("./report-schema.json");
+
+test("keeps artifact promotion guidance synchronized", () => {
+  const blocks = ["HUNTING.md", "VALIDATION-AND-REPORTING.md"].map((name) => {
+    const text = fs.readFileSync(path.join(__dirname, name), "utf8");
+    const match = text.match(/```[^\n]*\n(Artifact promotion procedure \(trusted parent-side code only\):[\s\S]*?)```/);
+    assert.ok(match, `${name}: missing artifact promotion procedure`);
+    return match[1];
+  });
+  assert.equal(blocks[0], blocks[1]);
+});
 const {
   LIMITS,
   collect,

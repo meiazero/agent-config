@@ -10,7 +10,10 @@ Versioned global instructions and skills installed across every coding agent on 
 | `skills/` | User-owned skills |
 | `scripts/install.sh` | Links both into each agent |
 | `scripts/test-install.sh` | Runs `install.sh` against a throwaway `HOME` |
-| `scripts/check.sh` | Runs all repo tests, validators, and doc/budget checks |
+| `scripts/check.sh` | Runs local tests and validators; requires Python, Node.js, and uv |
+| `scripts/check-docs.py` | Checks local Markdown links, heading anchors, and skill metadata in a directory |
+
+Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with another directory to check a different documentation tree. uv installs the script's declared parser dependencies in an isolated environment. No instruction text, file-size limits, or repository layout is required.
 
 ## Install
 

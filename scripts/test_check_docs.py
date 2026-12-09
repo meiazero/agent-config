@@ -1,8 +1,14 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["markdown-it-py==4.3.0", "mdit-py-plugins==0.7.0", "PyYAML==6.0.4"]
+# ///
 """Tests for scripts/check-docs.py."""
 
 from __future__ import annotations
 
 import importlib.util
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,13 +21,15 @@ SPEC.loader.exec_module(check_docs)
 
 
 class CheckDocsTests(unittest.TestCase):
-    def test_catches_broken_inline_and_reference_links_and_accepts_parens(self) -> None:
+    def test_catches_broken_links_and_accepts_markdown_syntax(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "foo_(bar).md").write_text("# Target\n\n## Section\n", encoding="utf-8")
+            (root / "foo_(bar).md").write_text("Target\n======\n\n## Section\n\n## Section\n", encoding="utf-8")
             (root / "a.md").write_text(
                 "# Title\n\n"
                 "Good [parens](foo_(bar).md#section).\n"
+                "Good [duplicate heading](foo_(bar).md#section-1).\n"
+                "Good [query](foo_(bar).md?raw=1#target).\n"
                 "Bad [file](missing.md).\n"
                 "Bad [apostrophe](owner's-guide.md).\n"
                 'Bad [titled](missing-title.md "Open (draft").\n'
@@ -38,80 +46,52 @@ class CheckDocsTests(unittest.TestCase):
                 "Valid after fence [ok](foo_(bar).md#section).\n",
                 encoding="utf-8",
             )
+            errors = check_docs.run_all(root)
+            self.assertEqual(len(errors), 6, errors)
+            for target in ("missing.md", "owner's-guide.md", "missing-title.md", "#nope", "missing-ref.md", "missing-next-line.md"):
+                self.assertTrue(any(target in error for error in errors), errors)
 
-            errs = check_docs.check_markdown_links(root)
-            self.assertEqual(len(errs), 6, errs)
-            self.assertTrue(any("missing.md" in e for e in errs))
-            self.assertTrue(any("owner's-guide.md" in e for e in errs))
-            self.assertTrue(any("missing-title.md" in e for e in errs))
-            self.assertTrue(any("#nope" in e for e in errs))
-            self.assertTrue(any("missing-ref.md" in e for e in errs))
-            self.assertTrue(any("missing-next-line.md" in e for e in errs))
-
-    def test_rejects_unclosed_quotes_and_block_scalars_in_frontmatter(self) -> None:
+    def test_rejects_invalid_yaml_and_missing_skill_fields(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            s1 = root / "skills" / "unclosed"
-            s1.mkdir(parents=True)
-            (s1 / "SKILL.md").write_text(
-                '---\nname: unclosed\ndescription: "unclosed quote\n---\n',
-                encoding="utf-8",
-            )
-            s2 = root / "skills" / "multiline"
-            s2.mkdir(parents=True)
-            (s2 / "SKILL.md").write_text(
-                "---\nname: multiline\ndescription: |2- # comment\n  a long block scalar\n---\n",
-                encoding="utf-8",
-            )
-            s3 = root / "skills" / "escaped"
-            s3.mkdir(parents=True)
-            (s3 / "SKILL.md").write_text(
-                '---\nname: escaped\ndescription: "unclosed escape\\"\n---\n',
-                encoding="utf-8",
-            )
-            s4 = root / "skills" / "valid-comment"
-            s4.mkdir(parents=True)
-            (s4 / "SKILL.md").write_text(
-                '---\nname: valid-comment\ndescription: "Valid description" # trailing comment\n---\n',
-                encoding="utf-8",
-            )
-            errs = check_docs.check_skills(root)
-            self.assertEqual(len(errs), 3, errs)
-            self.assertTrue(any("unclosed" in e for e in errs), errs)
-            self.assertTrue(any("multiline block scalar" in e for e in errs), errs)
-            self.assertFalse(any("valid-comment" in e for e in errs), errs)
+            for name, metadata in (
+                ("unclosed", 'name: demo\ndescription: "unclosed quote'),
+                ("missing", "description: valid description"),
+                ("wrong-type", "name: demo\ndescription: []"),
+            ):
+                skill = root / name / "SKILL.md"
+                skill.parent.mkdir()
+                skill.write_text(f"---\n{metadata}\n---\n", encoding="utf-8")
+            errors = check_docs.run_all(root)
+            self.assertEqual(len(errors), 3, errors)
+            self.assertTrue(any("invalid YAML" in error for error in errors), errors)
+            self.assertTrue(any("nonempty string: name" in error for error in errors), errors)
+            self.assertTrue(any("nonempty string: description" in error for error in errors), errors)
 
-    def test_catches_frontmatter_name_mismatch_and_long_description(self) -> None:
+    def test_accepts_multiline_metadata_without_editorial_limits(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            skill = root / "skills" / "demo"
-            skill.mkdir(parents=True)
-            (skill / "SKILL.md").write_text(
-                "---\n"
-                "name: wrong-name\n"
-                f"description: {'x' * 360}\n"
-                "---\n\n# Demo\n",
+            skill = root / "SKILL.md"
+            skill.write_text(
+                "---\nname: arbitrary-name\ndescription: >\n  " + "long description " * 100 + "\n---\n",
                 encoding="utf-8",
             )
-            errs = check_docs.check_skills(root)
-            self.assertEqual(len(errs), 2)
+            (root / "instructions.md").write_text("Plain text.\n" * 2000, encoding="utf-8")
+            self.assertEqual(check_docs.run_all(root), [])
 
-    def test_catches_security_audit_promotion_block_drift(self) -> None:
+    def test_cli_checks_an_arbitrary_tree_and_reports_broken_images(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            sa = root / "skills" / "security-audit"
-            sa.mkdir(parents=True)
-            (sa / "HUNTING.md").write_text(
-                "```text\nArtifact promotion procedure (trusted parent-side code only):\nstep 1\n```\n",
-                encoding="utf-8",
-            )
-            (sa / "VALIDATION-AND-REPORTING.md").write_text(
-                "```text\nArtifact promotion procedure (trusted parent-side code only):\nstep 2\n```\n",
-                encoding="utf-8",
-            )
-            errs = check_docs.check_security_audit_sync(root)
-            self.assertEqual(len(errs), 1)
-            self.assertIn("differs", errs[0])
+            doc = root / "index.md"
+            doc.write_text("# Documentation\n", encoding="utf-8")
+            command = [sys.executable, str(SCRIPT_PATH), str(root)]
+            good = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(good.returncode, 0, good.stderr)
+            doc.write_text("![Missing image](missing.png)\n[Outside](../outside.md)\n", encoding="utf-8")
+            bad = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(bad.returncode, 1, bad.stderr)
+            self.assertIn("broken relative link: missing.png", bad.stderr)
+            self.assertIn("link escapes checked directory", bad.stderr)
 
 
 if __name__ == "__main__":
