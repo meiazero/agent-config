@@ -37,7 +37,7 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 1. Read `README.md`, `AGENTS.md`, the provenance table (`EVIDENCE.md` or README section), `main.tex`, and the target section.
 2. Open the reply with: `Base: <paths>. Plano: <one line>.`
-3. Ask only about open scientific decisions not recorded in the repo.
+3. Draft first, then ask with the draft. Make wording, ordering, framing, and result-selection choices yourself and list each under the reply in one line ("Framed the contribution as X; correct if wrong"). Stop to ask before drafting only when the target venue is unknown (it sets limits and framing), two contradictory framings are equally supported, or results look incomplete or disagree with the provenance table. Never invent a missing fact to keep drafting; leave a marker.
 
 ## Modes
 
