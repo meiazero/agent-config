@@ -6,7 +6,7 @@ allowed-tools: Bash, Read
 
 # Commit
 
-Small conventional commits on the current branch. Optionally push.
+Small conventional commits in the task's worktree. Optionally push.
 
 ## Usage
 
