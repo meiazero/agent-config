@@ -35,7 +35,7 @@ Report each commit as `<hash> <subject>` with its undo command: `git reset --sof
 
 ## Branch
 
-Commit on the current branch, `main`/`master` included. Create a branch only when I ask.
+Commit in the task's worktree. Whether the branch goes straight to the default branch or through a PR follows the risk rule in the global instructions.
 
 ## Commit format
 

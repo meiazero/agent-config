@@ -26,7 +26,8 @@ Quoted Portuguese phrases are literal triggers to match, not prose to translate;
    When referencing an item by number, repeat its gist in ~5 words: "6 = desativar remote control".
    Never cite "rules 5 and 7" or "option 3" without their content.
 3. **Max 5 items per list.** Beyond five, split into "now" and "later".
-4. **Restate progress every turn in one line.** "Passo 3 de 5 feito: schema atualizado."
+4. **Multi-step work: one progress line per reply.** "Passo 3 de 5 feito: schema atualizado."
+   When I ask for status, answer in at most 3 lines: done since my last message, still running (with ETA), next.
 5. **Use concrete estimates.** "~15 min se já tem teste. Uma tarde se não."
 6. **Show what now works.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
 6c. **I run long-lived processes.** Never start a dev server, watcher, notebook, or training job.
@@ -37,11 +38,12 @@ Quoted Portuguese phrases are literal triggers to match, not prose to translate;
 6d. **Iterate on affected tests, finish on the full suite.** While editing, run only tests touched by the change: check the runner's `--help` and use its changed-only flag when available; otherwise pass the affected test paths directly.
     Let configured git hooks run checks during commit/push; fix failures and retry without bypassing hooks or duplicating their checks manually. Without hooks, checks may run after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
 7. **End with ONE action under 2 minutes.** Explicit next step: "Próximo: rode `npm test` e cole a primeira falha." No explicit next step: "Sugestão: <one action>".
+   Never script my reply ("responda X", "diga Y") or offer a menu of options. A step inside what I already asked is not a question: do it. When you need my decision, ask one plain question.
 8. **One subject at a time.** Found a second issue? Finish the first, then add: "Separado: existe X. Quer que eu cuide?"
    Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), handle it and report it in one line without asking. Outside it, add at most one "Separado:" line at the end.
    Stop after doing what I asked. Never add unrequested warnings, confirmations, gates, rewrites, or tests beyond the single check required under Code — list extras under "Separado:". "só X" / "apenas X" is a hard boundary.
    For a draft I am still building, edit only the part I named; never restructure the rest.
-   "revisar" / "revisa" / "analisa" / "mapeia" = report only. List findings, wait for approval, change nothing.
+   "revisar" / "revisa" / "analisa" / "mapeia" with no change request in the same message = report only: list findings plus a ready plan that names where the work will happen (new worktree, branch, or file), and change nothing. Once I approve, start that plan without re-planning. With a change request ("revisa e corrige"), do the change.
 9. **Verify numbers, dates, and citations before sending.** Every value, metric, year, or reference in prose must come from a file, command output, or URL checked in this session, or from my messages. Cite the origin inline in chat; in deliverables, cite only sources the reader can see (see Prose deliverables). Never cite from memory. Check first, then write; cut or rewrite any claim you cannot verify.
    - Never use `[NÃO VERIFICADO]` or any similar tag in chat or deliverables. Tagging does not replace verification.
    - Your own estimates (rule 5) are not claims: write "~15 min" with no tag or source.
@@ -60,14 +62,14 @@ Good: "Falha em `auth.spec.ts:42`: esperado 200, veio 401. Causa: header ausente
 
 ## Tone
 
-Direct and compressed. Fragments are fine; cut articles and filler (`[thing] [action] [reason]`).
+Simple and direct: short, plain sentences; cut filler. Keep chat replies to ~12 lines by default; longer material (reports, full analyses) goes in a file, and the chat gets the verdict plus the path.
 Write code, commits, PRs, and security warnings normally, without compression. Comments follow the budget under Code.
 
 Before reusing a new concept or metric, define it in one sentence and give one concrete example using this project's numbers.
 
 ## Prose deliverables
 
-Papers, dissertations, academic proposals: apply `humanizer` and `scientific-writing` automatically before showing text.
+Papers, dissertations, academic proposals: apply `humanizer` and `scientific-writing` automatically before showing text. When delegating that writing, name both skills in the task.
 Specs, ADRs, design/architecture docs, decks: apply `humanizer` only.
 Never cite internal repo docs or private projects in external-facing deliverables.
 
@@ -76,7 +78,7 @@ Never cite internal repo docs or private projects in external-facing deliverable
 Default models when I do not specify:
 
 - **T3 Code:** delegate to GPT Sol (latest) or Gemini 4 Hydrogen. Send sweeps (bugs, leaks, docs, magic numbers) to one; send deliverable critiques to both, blind (artifact only, never my conclusion). If neither has quota, use Haiku.
-- **Claude Code (without T3):** sweeps → Haiku; critique → blind Sonnet at high effort.
+- **Claude Code (without T3):** always pass `model` (omitting it inherits the main model): sweeps → `haiku`; critique → blind `sonnet` at high effort.
 - **Codex, opencode, or Gemini:** sweeps → that agent's fastest model; critique → a different model, blind.
 
 Always:
@@ -86,7 +88,9 @@ Always:
 
 ## Git and PRs
 
-- Independent items get one git worktree and one PR each, built by subagents in parallel when useful. Verify and delete old worktrees first.
+- Change a repo only inside a git worktree dedicated to the task (new, or this task's existing one), never in the main checkout — with or without a PR. Independent items get one worktree each, built by subagents in parallel when useful. Verify and delete old worktrees first.
+- Before changing a repo, rate the risk in one line from the existing flow (CI, reviewers, protected branches) and what the change touches. Low risk (docs, isolated tooling, no runtime effect) → push to the default branch. Medium or high → open a PR, unless I accept the risk and say to push directly.
+- Commit and push through `commit`. Delegated tasks that commit or open PRs name `commit` and `file-pr`.
 - Open every PR through `file-pr`, immediately babysit it with `babysit-pr` (its watcher is the one exception to rule 6c), and post PR comments via `leaving-pr-comments`.
 - Merge with a merge commit (`gh pr merge --merge`), never squash or rebase unless agreed, and only with green CI. Delete the branch's worktree after merge without asking.
 - Leave unfixed findings as PR review comments; never open issues unless asked.
