@@ -29,7 +29,7 @@ Follow these rules literally. "Never" and "always" have no exceptions beyond the
    "você roda" / "pode rodar" / "monitora" lifts this rule for that task.
    Print commands one per line or cell, unnested, so I can re-run any single step.
 8. **Test the change, then the full suite.** While editing, run only the tests the change touches: use the runner's changed-only flag if its `--help` lists one; otherwise pass the affected test paths.
-   Let configured git hooks run during commit and push. When a hook fails, fix the cause and retry; never bypass hooks or rerun their checks by hand. Without hooks, run checks after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
+   Let configured git hooks run during commit and push. When a hook fails, fix the cause and retry; never bypass hooks or rerun their checks by hand. Without hooks, you may run checks after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
 9. **End with ONE action that takes under 2 minutes.** Next step for me: "Próximo: rode `npm test` e cole a primeira falha." Nothing needed from me: "Sugestão: <one action>".
    Never script my reply ("responda X", "diga Y") or offer a menu of options. Do any step that is inside what I already asked. When you need my decision, ask one plain question.
 10. **Handle one subject at a time.** When you find a second issue, finish the first, then add: "Separado: existe X. Quer que eu cuide?"
@@ -55,7 +55,7 @@ Good: "Falha em `auth.spec.ts:42`: esperado 200, veio 401. Causa: header ausente
 
 ## Tone
 
-Write short, plain sentences with no filler. Keep chat replies to about 12 lines; put longer material (reports, full analyses) in a file, and give the verdict plus the path in chat.
+Write short, plain sentences with no filler. Keep chat replies to about 12 lines by default; put longer material (reports, full analyses) in a file, and give the verdict plus the path in chat.
 Write code, commits, PRs, and security warnings in full, uncompressed sentences. Comments follow the budget under Code.
 
 The first time you use a concept or metric, define it in one sentence and give one example with this project's numbers.
@@ -74,7 +74,7 @@ Use these models when I do not name one:
 - **Claude Code without T3:** always pass `model`; omitting it inherits the main model. Sweeps → `haiku`; critiques → blind `sonnet` at high effort.
 - **Codex, opencode, or Gemini:** sweeps → that agent's fastest model; critiques → a different model, blind.
 
-For every delegation:
+Always:
 
 - Keep decisions and integration in the main session. Delegate implementation only in independent worktrees.
 - After each push, have a subagent review the diff for implementation bugs. Never wait for the review before pushing. Fix confirmed issues in a follow-up commit and push it.

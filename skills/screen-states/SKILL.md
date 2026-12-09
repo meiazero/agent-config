@@ -25,7 +25,7 @@ Design every state a screen can reach, not only the happy path. **List all state
 0. Read `DESIGN.md` at the project root if present (never require one).
 1. Inspect the design system and existing screens; reuse their empty states, banners, and loaders rather than inventing new ones.
 2. Pick an adapter in `references/adapters/`: `figma.md` for Figma, `html.md` otherwise (HTML/CSS or app code). If working only from an image, note that values are estimates.
-3. Write down the screen's job: who uses it, what they came to do, and the single next action.
+3. Clarify the screen's job: who uses it, what they came to do, and the single next action.
 
 ## Steps
 

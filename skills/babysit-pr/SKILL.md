@@ -20,7 +20,7 @@ Handle existing checks and comments first, then call `watch_pull_request` and en
 - **Only the owning thread watches.** Delegated child tasks never call `watch_pull_request`; they return the PR URL, head SHA, and pending check/review state to the parent, which takes over watching.
 - **A wake is an event, not a merge signal.** Verify the merge gate yourself.
 - **Unwatch before handing off.** Call `unwatch_pull_request` before stopping (ready, blocked, or asking the user). Merging or closing ends the watch automatically.
-- **"Stopped watching, could not read it"** signals GitHub rate-limit exhaustion. Check `gh api rate_limit --jq .resources.graphql`; if `remaining` is near 0, wait for `reset` with one background command and re-watch. Never re-watch in a tight loop.
+- **"Stopped watching, could not read it"** usually signals GitHub rate-limit exhaustion. Check `gh api rate_limit --jq .resources.graphql`; if `remaining` is near 0, wait for `reset` with one background command and re-watch. Never re-watch in a tight loop.
 
 ### Everywhere else: `pr-wait`
 
