@@ -127,7 +127,7 @@ Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
 Close with an explicit decision:
 
-- **Block**: any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation whose effect `transform`/`opacity` alone can reproduce.
+- **Block**: any feel-breaking regression, animation on a keyboard/high-frequency action, `scale(0)`/`ease-in` on UI, or a non-GPU animation with an easy GPU fix.
 - **Approve**: no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within [STANDARDS.md](STANDARDS.md) bounds, interruptibility handled where needed, reduced-motion respected.
 
 Cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
