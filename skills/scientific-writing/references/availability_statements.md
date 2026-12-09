@@ -5,7 +5,7 @@ Treat each statement as a verifiable claim that must be true at submission time.
 ## Workflow
 
 1. List every statement and checklist the venue's current call requires (ML venues: paper checklist; ACL/ARR: Responsible NLP checklist and Limitations; SE venues: data availability and open-science policy).
-2. Deposit data and code and obtain persistent identifiers before writing the statements.
+2. Confirm with the authors what they may share and how. Deposit what is shareable and obtain persistent identifiers before writing; describe restricted data by its access route.
 3. Write each statement with concrete locations, licenses, and access conditions.
 4. Open every link and accession logged out (private window). Never claim availability that does not exist yet.
 5. Answer checklists honestly; justify every "No".

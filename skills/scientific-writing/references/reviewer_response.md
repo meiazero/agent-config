@@ -19,7 +19,7 @@ Types: misunderstanding (the text was unclear), missing analysis or experiment, 
 
 ## 2. Change the manuscript, then write
 
-Run the experiments and edit the manuscript before drafting replies, so every reply points to a concrete change. Keep a change log with section, page, and line. Bind every new number to the provenance table.
+Run the agreed experiments and make the agreed edits before drafting replies, so every reply points to a concrete location. When the reviewer missed something already in the paper, point to that passage instead; still clarify the text if the miss suggests it was hard to find. Follow the venue's stage rules: many conference rebuttals allow only promised camera-ready changes. Keep a change log with section, page, and line. Bind every new number to the provenance table.
 
 ## 3. Reply patterns
 

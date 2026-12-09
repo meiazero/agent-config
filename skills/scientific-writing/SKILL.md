@@ -91,7 +91,7 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
 
 ### Respond to reviewers (rebuttal, resposta aos revisores)
 
-Triage every comment into a table before writing, change the manuscript first, then answer each comment in its first sentence with the location of the change. Follow [references/reviewer_response.md](references/reviewer_response.md). Never promise an experiment the authors have not agreed to run.
+Triage every comment into a table before writing. Make the agreed manuscript changes first, then answer each comment in its first sentence with the location of the change, or of the existing text when no change is needed. Follow [references/reviewer_response.md](references/reviewer_response.md). Never promise an experiment the authors have not agreed to run.
 
 ## Language
 
