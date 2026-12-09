@@ -5,15 +5,15 @@ description: Write idiomatic Python. Use when the user asks to write, review, or
 
 # Python Style Guide
 
-**Check Ruff first.** If the repo has a `pyproject.toml` without Ruff configured, ask the user whether to set up Ruff (via `strict-lint`) before applying manual style fixes. When Ruff is present, let `ruff check --fix` and `ruff format` enforce mechanical rules (`N` naming, `UP` typing syntax, `I` import order, `SIM115`/`PLW1514` `with` + UTF-8 encoding, `PTH` `pathlib`, `D401` imperative docstrings, `S101` no `assert` outside tests).
+**Check Ruff first.** If the repo has a `pyproject.toml` without Ruff configured, ask the user whether to set up Ruff (via `strict-lint`) before applying manual style fixes. When Ruff is present, let `ruff check --fix` and `ruff format` enforce mechanical rules. These include (`N` naming, `UP` typing syntax, `I` import order, `SIM115`/`PLW1514` `with` + UTF-8 encoding, `PTH` `pathlib`, `D401` imperative docstrings, `S101` no `assert` outside tests).
 
 These rules cover only judgment calls a linter cannot make ([PEP 20](https://peps.python.org/pep-0020/): *explicit beats implicit, readability counts*):
 
 - **Naming:** avoid redundant module prefixes (`audio.Core()`, not `audio.AudioCore()`), cryptic one-letter names (`l`, `O`, `I`), and use reverse notation for related names (`elements`, `elements_active`, `elements_defunct`).
-- **Types and data:** annotate function signatures and dataclass fields (skip obvious loop vars/locals); prefer `dataclasses` or `NamedTuple` over bare dicts/tuples; type filesystem paths as `pathlib.Path`, not `str`; run the project's type checker (`mypy` or `pyright`).
+- **Types and data:** annotate function signatures and dataclass fields (skip obvious loop vars/locals). Prefer `dataclasses` or `NamedTuple` over bare dicts/tuples. Type filesystem paths as `pathlib.Path`, not `str`. Run the project's type checker (`mypy` or `pyright`).
 - **Imports:** prefer whole-module imports for your own packages (`import canteen.sessions` → `canteen.sessions.get_session(...)`) to avoid circular imports and keep origins explicit. Exceptions: conventional imports (`Path`, `dataclass`, `typing`) and third-party libraries whose docs import symbols directly.
 - **Docstrings:** omit signature-duplicated types (no `:param x: int` or `:rtype:`); follow the global 3-sentence *why*-only comment budget.
-- **Tests:** place runnable checks in `tests/test_*.py` (never `assert` outside `tests/`, which fails Ruff `S101` and is stripped by `python -O`), isolated from real databases and networks, with descriptive test names instead of docstrings.
+- **Tests:** place runnable checks in `tests/test_*.py`, isolated from real databases and networks, with descriptive test names instead of docstrings. Never `assert` outside `tests/`: it fails Ruff `S101` and is stripped by `python -O`.
 
 ## Source
 

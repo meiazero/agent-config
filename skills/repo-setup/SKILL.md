@@ -24,14 +24,14 @@ Create only requested files. Edit existing files rather than replacing them.
 ## Workflow
 
 1. **Inspect the repo.** Run `ls -a . .github docs 2>/dev/null` and `git log --oneline -20`. Read task runners (`package.json`, `Makefile`, `mise.toml`, `pyproject.toml`) and recent merged PRs (`gh pr list --state merged --limit 5 --json title,body`) to derive checks, commit style, and PR shape.
-2. **Ask for missing facts in one message:** SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners — only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
+2. **Ask for missing facts in one message:** SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners, only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
 3. **Draft and confirm.** Show all drafts and wait for approval before writing.
 4. **Write files.** If creating `LICENSE` or `CONTRIBUTING.md`, update only the corresponding README line per `readme-docs`: `License:` for `LICENSE`, and a Development link for `CONTRIBUTING.md`. Link only existing files, touch nothing else in README, and never duplicate `CONTRIBUTING.md`.
-5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install), and run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Run `actionlint` if installed, then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes.
+5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install). Run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Run `actionlint` if installed, then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes.
 
 ## PR template
 
-Match `file-pr` order: problem, solution, `Closes #N`, `Depends on #N`, and verification. Use HTML comment hints (`<!-- What broke, in one or two sentences. -->`) so unedited sections stay invisible. Omit checklists — people check boxes without verifying.
+Match `file-pr` order: problem, solution, `Closes #N`, `Depends on #N`, and verification. Use HTML comment hints (`<!-- What broke, in one or two sentences. -->`) so unedited sections stay invisible. Omit checklists: people check boxes without verifying.
 
 ## Issue templates
 
@@ -49,7 +49,7 @@ Stay under ~60 lines in this order:
 1. Setup: exact install commands matching the README.
 2. Checks: exact commands CI runs so contributors can run them locally.
 3. Commits: match git history, falling back to the `commit` skill format.
-4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method — on GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`).
+4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 
 Link to existing docs rather than copying them.
 
@@ -63,7 +63,7 @@ Never write license text by hand. List GitHub's lowercase keys via `gh api licen
 - Specify required details: affected version/commit, reproduction steps, and impact.
 - Add a supported-versions table only if the repo publishes releases (`gh release list --limit 5`).
 - State a response time only if provided by the user.
-- Enabling private reporting (`gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting`) mutates repo settings and applies only to public repos — ask first. A 404 indicates a private repo or insufficient permissions.
+- Enabling private reporting (`gh api -X PUT repos/<owner>/<repo>/private-vulnerability-reporting`) mutates repo settings and applies only to public repos, so ask first. A 404 indicates a private repo or insufficient permissions.
 
 ## CODEOWNERS
 

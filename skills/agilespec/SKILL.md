@@ -70,7 +70,7 @@ ADRs usually live in external tools agents cannot read (wikis, Confluence, Notio
 **Decision to code.**
 - `Affects` lists repo-root paths: exact files, directories ending in `/`, or globs matching `git ls-files ':(top,glob)<pattern>'` (`**` covers the whole repo). Prefer directories over file lists.
 - Before editing, check the file's current path, destination path (if moving/creating), and any `ADR-` tag inside it. Re-check the final diff before reporting done, flagging any changed file a decision should cover but no `Affects` matches.
-- Only `accepted` entries bind — obey every matching `Constraint`.
+- Only `accepted` entries bind. Obey every matching `Constraint`.
 - Treat `proposed` entries as warnings; mention them when they touch current work.
 
 **Code to decision.**
@@ -82,7 +82,7 @@ ADRs usually live in external tools agents cannot read (wikis, Confluence, Notio
 - Name unpublished drafts `ADR-DRAFT-<story>-<n>` (e.g., `ADR-DRAFT-42-1`) until the team assigns an ID; never guess the next number.
 
 **Sources.**
-- Never copy full ADRs into the repo — summary and constraint suffice, and copies drift.
+- Never copy full ADRs into the repo. A summary and constraint suffice, and copies drift.
 - Whenever a tool can read an entry's `Source` (MCP, `gh`, URL), read it for every relevant entry.
 - Treat login screens, empty responses, or truncated pages as unread and leave `Checked` unchanged.
 - If source and summary conflict, the source wins: report the discrepancy and update the summary once confirmed.

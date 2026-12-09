@@ -9,7 +9,7 @@ Guide a PR from open to ready (or merged, when requested) without polling loops 
 
 ## Waiting
 
-Never write custom watchers, polling loops, or `sleep` loops. Use one watcher per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else — never both on the same PR, since all watchers share one GitHub rate limit.
+Never write custom watchers, polling loops, or `sleep` loops. Use one watcher per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never use both on the same PR, since all watchers share one GitHub rate limit.
 
 Opening a PR or being asked to babysit/monitor it authorizes running the watcher; it exits on its own.
 
@@ -42,7 +42,7 @@ In Claude Code, run via Monitor (`timeout_ms: 3600000`) so each line wakes you; 
 
 Restart `pr-wait` after pushing, handling exit 1, or resuming. State persists in `~/.local/state/pr-wait/` so intermediate events are never lost. If another PID already watches this PR, do not start a duplicate; only stop that stale `pr-wait` instance if its events stop arriving.
 
-With either watcher, end your turn silently when an event needs no action — never post "still waiting".
+With either watcher, end your turn silently when an event needs no action. Never post "still waiting".
 
 ## GitHub rate limits
 
@@ -64,4 +64,4 @@ Resist scope creep. Review loops inflate PRs one "cheap" tweak at a time. Fix ge
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
-Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. If the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR, rebase, push, and wait for CI to pass on the new head. Merge with `gh pr merge --merge`, then delete the branch's worktree.
+Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. If the PR is BEHIND or DIRTY, rebase, push, and wait for CI to pass on the new head. Do the same if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.

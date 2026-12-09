@@ -7,9 +7,9 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 
 ## Non-negotiables
 
-1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. Note: `WIDE` requires `figure*` in two-column layouts — in a single-column `figure`, it silently shrinks in half.
+1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. Note: `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
 2. **Export vector.** Save PDF for `\includegraphics` plus SVG for preview. Rasterized plots blur when reviewers zoom; use PNG only for genuine rasters (photos, sample grids, pixel-resolution attention maps).
-3. **Read real run data.** Load metrics from run logs or result files — never plot memorized, rounded, or synthetic placeholder numbers.
+3. **Read real run data.** Load metrics from run logs or result files. Never plot memorized, rounded, or synthetic placeholder numbers.
 4. **Let the caption be the title.** Omit `ax.set_title` on paper figures; it repeats the caption and wastes vertical space. Label subpanels with letters (**a**, **b**).
 5. **Show uncertainty or state its absence.** One seed is an anecdote. Plot cross-seed intervals and state `n` in the caption; if only one run exists, write "single seed".
 6. **Label axes with units.** "Loss" is clear; "step" without specifying optimizer steps vs. tokens is not.
@@ -51,7 +51,7 @@ Add `--with` flags for extra packages (`--with pandas`, `--with scipy`, `--with 
 
 Save scripts and outputs in `figs/` beside the document source (`figs/loss_curve.py` → `figs/loss_curve.pdf`, `figs/loss_curve.svg`) so `\includegraphics` resolves relative to `.tex`. Without a document, write to `figs/` at the project root (or a user-specified path) and return the path.
 
-Never leave finished figures or scripts only in `/tmp` — scratch logs belong in `/tmp`, reproducible scripts do not.
+Never leave finished figures or scripts only in `/tmp`. Scratch logs belong in `/tmp`, reproducible scripts do not.
 
 Build at print width **and** include with `width=\linewidth`:
 
@@ -113,7 +113,7 @@ Read only the matching reference(s) (located at `references/<name>.md` beside th
 
 - **Check the `save()` audit line.** It verifies print width, Type 42 font embedding, stray titles, missing axis labels, text under 5pt, text collisions, and clipped text. Fix everything until it prints `clean`.
 - If the audit flags missing publication fonts, report it to the user rather than installing fonts unasked.
-- Reference-line and data labels often collide with ticks on some ranges — reposition them or adjust limits (`backgroundcolor="white"` masks lines behind text, not text-on-text collisions).
+- Reference-line and data labels often collide with ticks on some ranges, so reposition them or adjust limits (`backgroundcolor="white"` masks lines behind text, not text-on-text collisions).
 - Inspect the PDF at 100% print size: if tick labels strain on screen, they fail in print.
 - Confirm: all axes labeled with units, zero stray `ax.set_title`, caption claim visible without prose, uncertainty + `n` shown, no orphan legend entries, and script reproduces cleanly from scratch.
 - **Verify venue rules against the live author guide** (exact journal, article type, submission stage) rather than guessing DPI, format, width, or font rules; note anything unverified.

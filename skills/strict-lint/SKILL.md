@@ -9,7 +9,7 @@ Strict lint rules catch code nobody meant to write. The baselines in [REFERENCE.
 
 ## Workflow
 
-1. **Detect the stack.** `pyproject.toml` → Ruff; `package.json` → oxlint + oxfmt; both → both. If another linter exists (ESLint, Biome, flake8, black), propose replacing it — never run two linters on the same files.
+1. **Detect the stack.** `pyproject.toml` → Ruff; `package.json` → oxlint + oxfmt; both → both. If another linter exists (ESLint, Biome, flake8, black), propose replacing it. Never run two linters on the same files.
 2. **Install and inspect.** Add missing dev dependencies from `REFERENCE.md`. Check installed versions, docs, and presets in `node_modules/ultracite/config/oxlint/` before writing config, as rule names and paths shift across versions. Use `mise exec --` for Node tools when `mise.toml` is present.
 3. **Apply the baseline.** Keep all enabled rule families and limits; adjust only items marked *per project* in `REFERENCE.md`.
 4. **Measure first.** Run `ruff check --statistics` or `oxlint` and report findings per rule.
@@ -22,7 +22,7 @@ Strict lint rules catch code nobody meant to write. The baselines in [REFERENCE.
 - **No blanket suppressions.** Every `# noqa` or `oxlint-disable` must name a rule (enforced by Ruff `PGH`/`RUF100` and oxlint `reportUnusedDisableDirectives: "error"`).
 - **Warnings fail.** Run oxlint with `denyWarnings: true`.
 - **Keep test ignores in tests only** (`assert`, magic numbers, private access). Outside tests, `assert` is an error because `python -O` strips it.
-- **Ignore generated files only:** vendored UI primitives, route trees, `wrangler types`, migrations, agent directories — each with a one-line comment naming the generator.
+- **Ignore generated files only:** vendored UI primitives, route trees, `wrangler types`, migrations, agent directories, each with a one-line comment naming the generator.
 - **Comment budget:** one line per enabled family explaining what it catches; at most 3 sentences per disabled rule.
 
 ## Hooks

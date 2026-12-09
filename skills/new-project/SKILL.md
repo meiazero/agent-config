@@ -5,7 +5,7 @@ description: Start a project from the owner's GitHub templates. Use when the use
 
 # New project
 
-Start every new project from a template repository — never from a blank folder or hand-written scaffold. The template already passes its checks; copy it, rename it, and verify it still passes.
+Start every new project from a template repository, never from a blank folder or hand-written scaffold. The template already passes its checks; copy it, rename it, and verify it still passes.
 
 ## Templates
 

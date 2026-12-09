@@ -85,7 +85,7 @@ After presenting the table, ask:
 
 > **Apply all recommended?**
 > - Yes, apply all recommended
-> - No, I want to review each test
+> - No, review each test
 
 ## Example
 

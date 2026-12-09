@@ -1,6 +1,6 @@
 ---
 name: legacy-change
-description: Change code that has no tests, or that nobody understands, without breaking what it does today. Use when the user asks to modify, fix, extend, or replace legacy code or code without tests, or to rewrite a legacy system or extract a service from it.
+description: Change untested or poorly understood code without breaking current behavior. Use when the user asks to modify, fix, extend, or replace legacy or untested code, or to rewrite a legacy system or extract a service from it.
 argument-hint: "[area or change]"
 ---
 
@@ -20,7 +20,7 @@ For an approved bug fix, the new test must fail on unchanged code and pass after
 
 Keep suspected bugs pinned as they are; list them for the user and change them only if approved.
 
-Document any business rules you uncover — especially odd ones — in `docs/specs/` if present, otherwise in the PR body. Ask before changing any rule that looks wrong.
+Document any business rules you uncover, especially odd ones, in `docs/specs/` if present, otherwise in the PR body. Ask before changing any rule that looks wrong.
 
 ## 2. Add beside, not inside
 
@@ -33,9 +33,9 @@ Document any business rules you uncover — especially odd ones — in `docs/spe
 1. Put one interface in front of the old implementation and route all callers through it.
 2. Build and test the new implementation behind that interface.
 3. Migrate callers in small steps, keeping characterization tests green after each.
-4. Delete the old implementation — and remove the seam once only one implementation remains.
+4. Delete the old implementation, and remove the seam once only one implementation remains.
 
-For high-risk swaps, propose a shadow run: serve the old result, run the new implementation with isolated side effects, swallow its errors so callers never see them, and log mismatches against agreed cases and tolerances. If side effects cannot be isolated, replay recorded inputs against throwaway state. Agree on rollback routing before switching.
+For high-risk swaps, propose a shadow run. Serve the old result, run the new implementation with isolated side effects, and swallow its errors so callers never see them. Log mismatches against agreed cases and tolerances. If side effects cannot be isolated, replay recorded inputs against throwaway state. Agree on rollback routing before switching.
 
 When two copies of the same logic exist, have one delegate to the other and verify tests pass, then point callers to the survivor and delete the delegate.
 

@@ -6,7 +6,7 @@ argument-hint: "[symbol, endpoint, or package]"
 
 # Public API Change
 
-External consumers break silently. Apply this skill only to interfaces used outside the repo. For internal interfaces, update all callers in the same diff and skip deprecation — compatibility layers for code you own are pure drag.
+External consumers break silently. Apply this skill only to interfaces used outside the repo. For internal interfaces, update all callers in the same diff and skip deprecation: compatibility layers for code you own are pure drag.
 
 ## 1. Find consumers
 
@@ -21,7 +21,7 @@ External consumers break silently. Apply this skill only to interfaces used outs
 | --- | --- | --- |
 | Internal | Faster query, same results | No impact on consumers |
 | Syntactic break | Renamed parameter, removed field, moved route | Consumer compiler or first call |
-| Behavioral break | Same signature, different result, side effect, or error | Only a test — write one pinning the new behavior |
+| Behavioral break | Same signature, different result, side effect, or error | Only a test: write one pinning the new behavior |
 
 Compare the last released contract against the proposed one at the consumer boundary, not just the signature: defaults, response and error shapes, exit codes, side effects, and serialized data or events. Behavioral breaks are the most dangerous because they ship silently.
 
@@ -30,7 +30,7 @@ Compare the last released contract against the proposed one at the consumer boun
 Ask the user which path to take, with a recommendation:
 
 - **Evolve compatibly (preferred).** Add an optional parameter with the previous default, an optional response field, or a new entry point without altering existing ones.
-- **Deprecate.** Keep the old entry point delegating to the new one, marked deprecated in the language's idiomatic way with the replacement and removal version. For HTTP, send `Deprecation` and `Sunset` headers and set `deprecated: true` in OpenAPI. Never delegate a behavioral break — the old entry point must keep the old behavior.
+- **Deprecate.** Keep the old entry point delegating to the new one, marked deprecated in the language's idiomatic way with the replacement and removal version. For HTTP, send `Deprecation` and `Sunset` headers and set `deprecated: true` in OpenAPI. Never delegate a behavioral break. The old entry point must keep the old behavior.
 - **Major bump.** Release a breaking version with a one-line migration note.
 
 Confirm before implementing any known or possible break. When deprecating, prove the old entry point still matches the released contract via a test built from an existing consumer call or contract fixture.
@@ -41,7 +41,7 @@ Breaking a cross-team contract usually warrants an ADR; propose one via `agilesp
 
 ## 4. Don't leak internals
 
-Use domain types in signatures and errors — never ORM rows, driver exceptions, or internal collections. Leaks turn internal refactors into breaking changes.
+Use domain types in signatures and errors, never ORM rows, driver exceptions, or internal collections. Leaks turn internal refactors into breaking changes.
 
 ## 5. Document what callers can't see
 
@@ -52,7 +52,7 @@ Write brief reference docs for every public contract you add, change, or are ask
 - preconditions and side effects;
 - one concrete example.
 
-Omit implementation details — they change without affecting callers and go stale fast.
+Omit implementation details: they change without affecting callers and go stale fast.
 
 For **endpoints**, also document:
 

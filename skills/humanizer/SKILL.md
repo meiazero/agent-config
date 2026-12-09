@@ -98,7 +98,7 @@ These details often carry the writer's voice. Keep them unless they hurt the mea
 
 **File mode.** Run the full process, but write only the final text back to the file. Edit prose only; leave code blocks, YAML metadata, data, and link targets intact (except tracking parameters stripped under §26). Reply with a brief summary listing any placeholders (§25) and suspect citations (§26).
 
-**Embedded mode.** When invoked inside another task (PR, commit, document), return only the final text, plus one short note if you found truncated text (§22), placeholders (§25), or suspect citations (§26).
+**Embedded mode.** When invoked inside another task (PR, commit, document), return only the final text. Add one short note if you found truncated text (§22), placeholders (§25), or suspect citations (§26).
 
 ## Rewrite process
 

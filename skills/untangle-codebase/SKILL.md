@@ -49,7 +49,7 @@ Cover the named area plus everything coupled to it (or the whole codebase if unn
 - Extension points and config for values that never vary.
 - Dead code.
 
-Also list every **special case** — code built for one scenario instead of emerging from the design — because each marks an unmodeled requirement:
+Also list every **special case** (code built for one scenario instead of emerging from the design), because each marks an unmodeled requirement:
 
 - Single-value `if` branches
 - Caller-specific parameters

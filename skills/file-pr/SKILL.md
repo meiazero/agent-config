@@ -39,7 +39,7 @@ BAD
 
 GOOD
 
-> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
+> ✅ The user's "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now the user's preferences always apply.
 
 Then add, each on its own line when applicable:
 
@@ -47,7 +47,7 @@ Then add, each on its own line when applicable:
 - `Depends on #N` (when another PR must merge first).
 - One short line on how you verified the change.
 
-End with `— Written by <model>` using the exact public model name and version reported by the harness (also name the models of subagents that wrote any part of the change; fall back to the harness name if unavailable; never guess).
+End with `— Written by <model>` using the exact public model name and version reported by the harness. Also name the models of subagents that wrote any part of the change. Fall back to the harness name if unavailable, and never guess.
 
 Write in English.
 
@@ -55,7 +55,7 @@ Write in English.
 
 For visible changes (UI, layout, animation, user flow), attach visual proof; skip when there is nothing to show.
 
-1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Never start the dev server — ask if it is not running.
+1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Never start the dev server. Ask if it is not running.
 2. **Optimize images to WebP** via ImageMagick: `convert in.png -strip -resize '1600x>' -quality 80 -define webp:method=6 out.webp` (strips metadata, downscales only if wider than 1600 px). Check that the smallest text remains legible; rerun with `-quality 90` if not. Leave GIFs untouched.
 3. **Compress videos to VP9 WebM** via ffmpeg: `ffmpeg -i in.webm -vf "scale='min(1280,iw)':-2" -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -an out.webm` (caps width at 1280 px, strips audio). Extract one frame (`ffmpeg -ss <sec> -i out.webm -frames:v 1 frame.png`) to confirm legibility. If over 10 MB, try `-crf 42`, then `-r 15`, then trim to the relevant clip.
 4. **Embed in the body** using local paths: `![Login error state](./shots/login-error.webp)`. Put videos in their own paragraph (`![](./shots/flow.webm)`) so GitHub renders a player.
@@ -64,7 +64,7 @@ Keep capture files out of git.
 
 ## Filing
 
-Before submitting, check the title, description, quotes, and every attachment for secrets or private details — anyone with repo access can view uploads.
+Before submitting, check the title, description, quotes, and every attachment for secrets or private details: anyone with repo access can view uploads.
 
 Open ready for review, never as draft, unless the user explicitly said "draft". In T3 Code, `pull_request_create` does not take an assignee, so follow immediately with `gh pr edit <n> --add-assignee @me`.
 
@@ -89,6 +89,6 @@ gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user -
 
 If `gh pr create` already printed a URL before failing, skip the first command and only assign. Pass `-F draft=true` only when asked for a draft. For media, run `gh pr edit <n> --body-file body.md --attach ...` with all files once `gh api rate_limit --jq .resources.graphql.remaining` is above 0.
 
-Report the PR URL, run `scripts/check-pr <n> --assignee "$(gh api user --jq .login)"` (pass `--allow-draft` if draft was requested; under GraphQL rate limits pipe REST JSON via `gh api repos/<owner>/<repo>/pulls/<n> | scripts/check-pr --json-file - --assignee "$(gh api user --jq .login)"`) to confirm assignee, draft state, and the `— Written by <model>` footer, then proceed immediately to `babysit-pr` without waiting to be asked.
+Report the PR URL, run `scripts/check-pr <n> --assignee "$(gh api user --jq .login)"` (pass `--allow-draft` if draft was requested; under GraphQL rate limits pipe REST JSON via `gh api repos/<owner>/<repo>/pulls/<n> | scripts/check-pr --json-file - --assignee "$(gh api user --jq .login)"`) to confirm assignee, draft state, and the `— Written by <model>` footer. Then proceed immediately to `babysit-pr` without waiting to be asked.
 
 Post follow-up PR comments only when needed for the request, via `leaving-pr-comments`.

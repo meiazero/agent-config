@@ -64,7 +64,7 @@ non-obvious rules (toolchain, release process).>
   - **Reference**: tables and facts mirroring the subject (`stages.md`, `rules.md`), with no procedural steps.
   - **Explanation**: design rationale (`ARCHITECTURE.md`).
   Link to a reference table from a how-to rather than embedding it.
-- Use relative links (`[data-layout.md](data-layout.md)`) across files — never "see below".
+- Use relative links (`[data-layout.md](data-layout.md)`) across files, never "see below".
 
 ## Keeping docs current
 
@@ -74,7 +74,7 @@ non-obvious rules (toolchain, release process).>
 ## Restructuring an existing README
 
 1. Read the entire README and any `docs/`. Map each section to a target file and Diátaxis type; present the map only if a section lacks an obvious home or mixes types.
-2. Move text verbatim by line range with a script — do not retype. Adjust heading levels and convert cross-file "below"/"above" references into links.
+2. Move text verbatim by line range with a script. Do not retype. Adjust heading levels and convert cross-file "below"/"above" references into links.
 3. Grep the repo for old README section names and `README` (comments, scripts, configs) and repoint every reference.
 4. Run both checks below and fix any issues reported.
 5. Report the section → file map and check output.
@@ -112,5 +112,5 @@ done
 - Match the repo's language; preserve the existing language of any file you edit.
 - Wrap prose to the repo's line length (ruff `line-length`, `.editorconfig`, or existing README width).
 - Every README command must run verbatim from the repo root, using `<ANGLE_BRACKETS>` for placeholders.
-- No badges, emojis, tables of contents, or marketing copy — facts and commands only.
+- No badges, emojis, tables of contents, or marketing copy; facts and commands only.
 - Never invent content to pad a section; ask the user if an install step is missing.

@@ -1,13 +1,13 @@
 ---
 name: screen-states
-description: List every state a screen can be in, get the list approved, then draw each one. Use when the user asks to design or redesign a screen, flow, or component, to cover all states or find missing ones, or before handing a screen to code.
+description: List every state a screen can be in, get approval, then draw each. Use when the user asks to design or redesign a screen, flow, or component, to find missing states, or before handing a screen to code.
 ---
 
 # Screen states
 
 ## Overview
 
-A screen isn't designed until every state it can reach is designed — the happy path is just one state out of twenty. **List all states first, get approval, then draw.** Agreeing on a list takes a minute; catching a missing state in code takes a day.
+A screen isn't designed until every state it can reach is designed. The happy path is just one state out of twenty. **List all states first, get approval, then draw.** Agreeing on a list takes a minute; catching a missing state in code takes a day.
 
 ## When to use
 
@@ -42,7 +42,7 @@ A screen isn't designed until every state it can reach is designed — the happy
 4. **Verify every state:**
    - Offers a clear next action and states who acts.
    - Keeps widths and heights stable across transitions (no layout shift).
-5. **Name and order boards** per [naming-and-sheets.md](references/naming-and-sheets.md): `<number> · <screen> · <state>` — main state first, other states next, sheets last, with a cover note leading each row.
+5. **Name and order boards** per [naming-and-sheets.md](references/naming-and-sheets.md): `<number> · <screen> · <state>`. Put the main state first, other states next, sheets last, with a cover note leading each row.
 6. **Self-check.** Run `design-critique` in self-check mode on every board and reconcile against the approved list. If unable to render, state clearly what went unchecked.
 
 ## Rules
@@ -61,7 +61,7 @@ A screen isn't designed until every state it can reach is designed — the happy
 
 ## Done when
 
-Every catalog item is drawn, marked "doesn't apply" with a reason, or listed as an open question; boards are named and ordered; every board was visually checked (or explicitly marked unchecked).
+Every catalog item is drawn, marked "doesn't apply" with a reason, or listed as an open question. Boards are named and ordered. Every board was visually checked (or explicitly marked unchecked).
 
 ## Common mistakes
 

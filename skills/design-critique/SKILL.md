@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Render a design, check it against ranked rules, and report before changing anything. Use when the user asks to review, critique, refine, or polish a design or screen, says it "feels off", or before showing or handing off a screen you built.
+description: Render a design, check it against ranked rules, and report before editing. Use when the user asks to review, critique, or polish a screen, says it "feels off", or before showing or handing off a screen you built.
 ---
 
 # Design critique
@@ -23,7 +23,7 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
 ## Before you start
 
 0. Read `DESIGN.md` at the project root if present.
-1. Read the project's design system. **Where it intentionally differs from a default rule, the project wins** — note the difference once instead of flagging it.
+1. Read the project's design system. **Where it intentionally differs from a default rule, the project wins**. Note the difference once instead of flagging it.
 2. Pick an adapter in `references/adapters/`: `figma.md` for Figma, `html.md` otherwise (HTML/CSS or app code). If working from a static image, state that extracted values are estimates.
 3. Choose the mode:
    - **review:** user asks for feedback ("review", "critique", "what's wrong") → report only.
@@ -38,7 +38,7 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
    - What is the single next action?
 
    If unable to render, state that at the top and flag every finding needing a render to confirm.
-2. **Audit every rule group** in [rules.md](references/rules.md): hierarchy, space, stability, interaction feel, contrast and color, text, consistency, and motion — across every visible state, not just the default.
+2. **Audit every rule group** in [rules.md](references/rules.md): hierarchy, space, stability, interaction feel, contrast and color, text, consistency, and motion. Check every visible state, not just the default.
 3. **Rank findings by impact:**
    - blocks or misleads;
    - slows down;
@@ -76,9 +76,9 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
 | Thought | Reality |
 |---|---|
 | "I can read the HTML/CSS, that's enough" | People see pixels. Wrapped titles, overlaps and shifts only show when rendered. Render, or say you couldn't. |
-| "I'll include a fixed version so they see the result" | In review mode that's choosing for them. Report; fix what they pick. |
+| "I'll include a fixed version so they see the result" | In review mode that's choosing for the user. Report; fix what the user picks. |
 | "The loading button looks broken" | Name the class of problem: it **changes width**. Layout shift is the finding, and the fix is a fixed width with the label hidden under a spinner. |
 | "The headline is long" | Check *how* it breaks: a one-word last line is a finding on its own. Balance the lines. |
 | "While refining, I'll also add a max width, a phone layout and split the CSS" | Refine fixes the findings. Anything else is a new proposal: list it, don't do it. |
 | "I couldn't render after the fixes" (when the first render worked) | Run the same command again. The re-check is the point of refining. |
-| "Their hover equals their selected, that's a bug" | Check the project's guide first. If it says so on purpose, it's their rule. Note it, don't flag it. |
+| "Hover equals selected, that's a bug" | Check the project's guide first. If it says so on purpose, it's the user's rule. Note it, don't flag it. |

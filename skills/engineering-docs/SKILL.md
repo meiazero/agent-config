@@ -29,7 +29,7 @@ Each claim type has a single authority:
 
 - Match the target `.docx`: section order, heading levels, language, and naming.
 
-Every statement must trace to these sources or the user. For anything missing, insert `\placeholder{}` (prints a red `[XXX]`) for values or `Lorem ipsum.` for missing prose — keep the braces empty, as anything inside prints in the PDF — and list what each placeholder needs in the reply. If a source is unreadable, say so in the reply (not the document) and use a placeholder. Never invent dates, owners, numbers, or decision rationales.
+Every statement must trace to these sources or the user. For anything missing, insert `\placeholder{}` (prints a red `[XXX]`) for values or `Lorem ipsum.` for missing prose. Keep the braces empty, as anything inside prints in the PDF. List what each placeholder needs in the reply. If a source is unreadable, say so in the reply (not the document) and use a placeholder. Never invent dates, owners, numbers, or decision rationales.
 
 ## 2. Write the TeX
 
@@ -51,7 +51,7 @@ Start from the assets:
 - Copy [assets/](assets/) into the document folder to establish this layout.
 - Copy [figures/c4-context.tex](assets/figures/c4-context.tex) per figure, prefixed with `c4-` or `uml-` so `figures/latexmkrc` picks it up.
 - Assets contain a sample project (PodLite). Before the first build, replace every sample title, ADR field, sentence, path, node, and edge with verified content or a placeholder, and delete unused sample sections.
-- Write all visible strings in the language of the `.docx` (or project docs for a new document): headings, table headers, captions, ADR field names, and bracketed C4 types (e.g., `[Pessoa]` for `[Person]`). Configure `babel` to match.
+- Write all visible strings in the language of the `.docx` (or project docs for a new document). This covers headings, table headers, captions, ADR field names, and bracketed C4 types (e.g., `[Pessoa]` for `[Person]`). Configure `babel` to match.
 - Preserve `.docx` heading order; mark requested sections with no `.docx` counterpart as new.
 
 Keep markup Word-transferable:

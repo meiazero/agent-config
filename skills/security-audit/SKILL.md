@@ -9,10 +9,10 @@ Find vulnerabilities that break a real trust boundary, then deliver source evide
 
 ## Operating modes
 
-Default to guidance mode — loading this skill never automatically triggers a full audit or creates files.
+Default to guidance mode: loading this skill never automatically triggers a full audit or creates files.
 
 - **Guidance mode**: for security questions, focused reviews, methodology, triage, or single-finding investigations, apply only the relevant sections without running all six phases or writing audit artifacts. Focused subagents may still return results inline.
-- **Full audit mode**: when the user explicitly requests a codebase audit, pen test, end-to-end security review, or report artifacts, read [FULL-AUDIT.md](FULL-AUDIT.md) for setup, write isolation, prior runs, profiles, and budget gates, then run all six phases.
+- **Full audit mode**: use it when the user explicitly requests a codebase audit, pen test, end-to-end security review, or report artifacts. Read [FULL-AUDIT.md](FULL-AUDIT.md) for setup, write isolation, prior runs, profiles, and budget gates, then run all six phases.
 
 When ambiguous, ask one short question before creating files or launching the full workflow.
 
@@ -37,7 +37,7 @@ Applies in both modes. Source inspection is read-only. Run target-controlled bui
 - read-only target and toolchain, with target-controlled writes confined to the agent's assigned `scratch/` directory;
 - explicit low CPU, memory, process, file-size, disk, and wall-clock limits.
 
-Outside target-controlled processes, an agent may place a disposable source copy in its assigned `scratch/` when a build must write beside source. Never retain target-controlled files in guidance mode; in full audit mode, only trusted parent-side code promotes minimal non-secret outputs into `artifacts/` per [FULL-AUDIT.md#write-isolation](FULL-AUDIT.md#write-isolation). Never expose retained output dirs, peer agent dirs, host home, credentials, sockets, or shared services to target code. Never install or fetch dependencies — use only local tools. If any sandbox control is unavailable, skip execution, record the exact missing control as a `needs_validation` blocker, and provide a safe validation plan.
+Outside target-controlled processes, an agent may place a disposable source copy in its assigned `scratch/` when a build must write beside source. Never retain target-controlled files in guidance mode; in full audit mode, only trusted parent-side code promotes minimal non-secret outputs into `artifacts/` per [FULL-AUDIT.md#write-isolation](FULL-AUDIT.md#write-isolation). Never expose retained output dirs, peer agent dirs, host home, credentials, sockets, or shared services to target code. Never install or fetch dependencies. Use only local tools. If any sandbox control is unavailable, skip execution, record the exact missing control as a `needs_validation` blocker, and provide a safe validation plan.
 
 Use dummy principals, fixtures, and secrets only. Never probe deployed endpoints, external services, shared infrastructure, production identities, other users' data, or live control planes; never stress live/shared availability, publish artifacts, mutate releases, spend paid API quota, or go past the minimum local effect needed to prove the defect. If the decisive fact lies outside source or sandboxed fixtures, mark it `needs_validation`.
 
@@ -49,11 +49,11 @@ Every candidate must name the lower-trust principal, accepted input/action, inte
 
 ### Use bounded local evidence
 
-Static analysis maps the source path; sandboxed local tests resolve behavior when all sandbox controls hold (minimal harness, unit test, small parser fixture, dummy-tenant test, rendered config, or isolated-loopback client). Stop at the minimum boundary effect (wrong return value, unauthorized dummy record, sanitizer hit, policy mismatch) — never build persistence, post-fault, or concealment material.
+Static analysis maps the source path; sandboxed local tests resolve behavior when all sandbox controls hold (minimal harness, unit test, small parser fixture, dummy-tenant test, rendered config, or isolated-loopback client). Stop at the minimum boundary effect (wrong return value, unauthorized dummy record, sanitizer hit, policy mismatch). Never build persistence, post-fault, or concealment material.
 
 ### Respect source visibility
 
-Deployment controls, proxies, provider settings, browser headers, identity policies, broker ACLs, packaging, and topology are real controls. When required and absent from source, never guess either way — emit `needs_validation` with the exact missing fact and a safe owner-observed or local check.
+Deployment controls, proxies, provider settings, browser headers, identity policies, broker ACLs, packaging, and topology are real controls. When required and absent from source, never guess either way. Emit `needs_validation` with the exact missing fact and a safe owner-observed or local check.
 
 ### Separate priority from certainty
 

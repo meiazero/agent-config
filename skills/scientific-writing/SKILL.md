@@ -15,7 +15,7 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 ## Non-negotiable rules
 
-**No fabrication.** Never invent or autocomplete citations, DOIs, URLs, quotations, results, values, denominators, sample sizes, units, effect sizes, tests, software/model versions, dataset snapshot dates, methods, deviations, approvals, author roles, funding, conflicts, availability statements, or AI-use disclosures. Insert a marker (see Draft and revise) instead of plausible boilerplate.
+**No fabrication.** Never invent or autocomplete citations, DOIs, URLs, quotations, results, values, denominators, sample sizes, units, effect sizes, or tests. Never invent software/model versions, dataset snapshot dates, methods, deviations, approvals, author roles, funding, conflicts, availability statements, or AI-use disclosures. Insert a marker (see Draft and revise) instead of plausible boilerplate.
 
 **Evidence binding.** Every empirical number must trace to a script and output file logged in the provenance table. Every literature claim must trace to a `.bib` entry whose source you or the authors opened. Search snippets, memory, generated summaries, and other papers' reference lists are discovery aids, never support.
 
@@ -25,13 +25,13 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 - Accompany every number with its concept name, unit/scale, denominator, `n`, analysis subset, and uncertainty where applicable. Distinguish zero from missing, unmeasured, and not applicable.
 - Non-significance is not equivalence; crossing a threshold is not practical importance.
 - Report negative, null, failed, and inconclusive results belonging to the study record, including falsified hypotheses.
-- Name specific sources of bias, error, or transportability limits and their likely direction — never a generic "more research is needed" paragraph.
+- Name specific sources of bias, error, or transportability limits and their likely direction. Never write a generic "more research is needed" paragraph.
 
 **Citations.** Verify every `.bib` entry against an opened authoritative record (publisher page, DOI landing page, arXiv, DBLP, or PDF). Omit unconfirmed fields rather than guessing. Cite the original source for any method, dataset, or result. Details: [references/citation_styles.md](references/citation_styles.md).
 
 **Outside readers.** Never cite internal repo docs, notes, brainstorm/review files, or private projects in reader-facing text. Under double-blind review, write self-citations in the third person ("Author et al. showed"), never "our prior work".
 
-**AI use and contributions.** Never add or delete an AI-use disclosure unilaterally: ask the authors which tools were used, for what, and how outputs were verified, then place it per venue policy. For contribution statements, use exact CRediT role names confirmed by the authors.
+**AI use and contributions.** Never add or delete an AI-use disclosure unilaterally. Ask the authors which tools were used, for what, and how outputs were verified, then place the disclosure per venue policy. For contribution statements, use exact CRediT role names confirmed by the authors.
 
 ## Before writing
 
@@ -44,9 +44,9 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 ### Draft and revise (default)
 
 - Edit `.tex` or `.md` in place, keeping the document's language and touching only the requested part.
-- Bind every new number to the provenance table. If none exists and editing `README.md` is in scope, add `## Where each number comes from` next to `main.tex` (`Number in the text | Where | Script → Output`); otherwise report the missing provenance table in chat.
+- Bind every new number to the provenance table. If none exists and editing `README.md` is in scope, add `## Where each number comes from` next to `main.tex` (`Number in the text | Where | Script → Output`). Otherwise, report the missing provenance table in chat.
 - Build TeX projects with a bare `latexmk`; keep engine and flags in `latexmkrc` (or `~/.latexmkrc`), never on the CLI.
-- Markers: use existing preamble macros (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`), defaulting to `[XXX]` for pending run values. Verify or cut unsupported claims and citations — never tag them.
+- Markers: use existing preamble macros (`\hl{}`, `\todo{}`, `\res{}`, `[XXX]`), defaulting to `[XXX]` for pending run values. Verify or cut unsupported claims and citations; never tag them.
 - References: [references/paper_structure.md](references/paper_structure.md) (structure), [references/writing_principles.md](references/writing_principles.md) (prose), [references/figures_tables.md](references/figures_tables.md) (tables).
 - For systematic reviews or mapping studies, read and follow the applicable guideline: PRISMA 2020 or the Kitchenham and Petersen guidelines.
 
@@ -54,22 +54,22 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 Change no files. Rank findings as Critical, Important, or Minor, citing `file:line`, evidence, and affected core claim.
 
-**Core claims first.** Identify at most three core claims — the ones without which the paper is not worth publishing — and the table, figure, or theorem supporting each. Rank findings strictly by impact on a core claim, never by volume:
-- **Critical:** breaks the evidence chain so current evidence no longer supports the claim (main result contradicts its table, gain disappears under equal training data, test-set tuning drives the headline number, main proof breaks).
+**Core claims first.** Identify at most three core claims (the ones without which the paper is not worth publishing) and the table, figure, or theorem supporting each. Rank findings strictly by impact on a core claim, never by volume:
+- **Critical:** breaks the evidence chain, so current evidence no longer supports the claim (main result contradicts its table, gain disappears under equal training data, test-set tuning drives the headline number, main proof breaks).
 - **Important:** narrows the claim so it holds over a smaller scope or leaves a piece unverified (missing strongest baseline or key ablation, single dataset backing a broad claim).
 - **Minor:** leaves all claims intact (overstated wording, non-consequential numeric typo, missing minor detail). A confirmed typo is still Minor.
 
 Submission blockers (step 6) sit outside this scale: double-blind leaks or page-limit overflows are Critical with core claim `none`.
 
-After findings and withdrawn candidates, close by rewriting each core claim as the strongest statement the evidence actually supports (e.g., "state of the art on all datasets" → "best on two of three datasets, tied with the strongest baseline on the third").
+After findings and withdrawn candidates, close by rewriting each core claim. Make it the strongest statement the evidence actually supports (e.g., "state of the art on all datasets" → "best on two of three datasets, tied with the strongest baseline on the third").
 
-**Counter-check every candidate finding.** Search the body, appendix, and supplementary material for existing defenses, then write the authors' strongest defense in one sentence. Report only findings whose evidence overcomes that defense. Turn "not reported" into an author question rather than assuming "not done". List withdrawn candidates at the end (one line each with reason). Base severity solely on evidence — never soften it for deadlines or acceptance odds.
+**Counter-check every candidate finding.** Search the body, appendix, and supplementary material for existing defenses, then write the authors' strongest defense in one sentence. Report only findings whose evidence overcomes that defense. Turn "not reported" into an author question rather than assuming "not done". List withdrawn candidates at the end (one line each with reason). Base severity solely on evidence. Never soften it for deadlines or acceptance odds.
 
 1. **Framing vs. data.** Check whether title, abstract, introduction, or conclusion still asserts claims weakened or disproved by the results.
-2. **Novelty per contribution.** Split contributions into atomic items C1…Cn with page and verbatim sentence, skipping pure result claims ("best on X"). For each novelty claim ("first", "only", "new"), launch one read-only subagent per item in parallel, briefed with the item and cutoff date (submission deadline, preprint date, or today's date stated in the report) — never your opinion. Each returns the closest pre-cutoff prior work and what the item adds. Open both texts yourself and quote overlapping passages before reporting any novelty finding.
-3. **Numbers across sections.** Reconcile abstract, introduction, results, tables, figures, and conclusion against the provenance table — including denominators, percentages, units, time spans, and boundary inequalities (`<` vs `<=`).
+2. **Novelty per contribution.** Split contributions into atomic items C1…Cn with page and verbatim sentence, skipping pure result claims ("best on X"). For each novelty claim ("first", "only", "new"), launch one read-only subagent per item in parallel. Brief each with the item and the cutoff date (submission deadline, preprint date, or today's date stated in the report), never your opinion. Each returns the closest pre-cutoff prior work and what the item adds. Open both texts yourself and quote overlapping passages before reporting any novelty finding.
+3. **Numbers across sections.** Reconcile abstract, introduction, results, tables, figures, and conclusion against the provenance table, including denominators, percentages, units, time spans, and boundary inequalities (`<` vs `<=`).
 4. **Unit of inference.** Verify confidence intervals and tests resample the independent unit (repo, project, scene, region, subject), not correlated sub-items. Report tiny-`n` strata descriptively and verify claimed significance is mathematically reachable at that `n`.
-5. **Construct validity and leakage.** Check for oracle circularity (ground truth derived from the evaluated tool), selection filters using a compared tool's features, test data used for tuning, and spatial or temporal split overlap.
+5. **Construct validity and leakage.** Check for oracle circularity (ground truth derived from the evaluated tool). Check for selection filters using a compared tool's features, test data used for tuning, and spatial or temporal split overlap.
 6. **Submission blockers.** Run from the paper root and report counts and locations:
 
    ```bash
@@ -101,4 +101,4 @@ Match the file's language: American English for international venues, PT-BR for 
 - [references/writing_principles.md](references/writing_principles.md): precision, hedging, verb tense by section, and complete reporting.
 - [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries.
 - [references/figures_tables.md](references/figures_tables.md): building or auditing tables.
-- [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class) — citations, acronyms, `\fonte` floats, table overflow, and builds.
+- [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class): citations, acronyms, `\fonte` floats, table overflow, and builds.

@@ -73,4 +73,4 @@ After presenting the table, ask:
 
 > **Remove all recommended?**
 > - Yes, remove all recommended
-> - No, I want to review each comment
+> - No, review each comment

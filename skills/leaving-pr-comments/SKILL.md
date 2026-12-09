@@ -14,7 +14,7 @@ Prefix every agent-authored comment posted on the user's behalf with this GitHub
 Actual comment starts here.
 ```
 
-Use the verified public name of the authoring model (or the harness name if unavailable — never guess) and the user's name or GitHub login.
+Use the verified public name of the authoring model (or the harness name if unavailable; never guess) and the user's name or GitHub login.
 
 Before posting, inspect the comment, quotes, and attachments for secrets or private details.
 

@@ -22,7 +22,7 @@ State it as testable rules:
 
 Use what the repo already has (`dependency-cruiser`, `import-linter`, `madge`, `pydeps`, `go list -deps`). Otherwise write an uncommitted throwaway script over imports.
 
-Resolve imports through path aliases and module config. Where imports miss an edge, inspect runtime wiring: dependency injection, plugin registries, routes, and data ownership. Dependencies go beyond calls — importing, extending, catching or throwing another module's exception, and referencing its types in signatures all count.
+Resolve imports through path aliases and module config. Where imports miss an edge, inspect runtime wiring: dependency injection, plugin registries, routes, and data ownership. Dependencies go beyond calls. Importing, extending, catching or throwing another module's exception, and referencing its types in signatures all count.
 
 Overlay a co-change graph from roughly the last 200 commits (`git log -200 --name-only`), skipping lockfiles and bulk commits touching more than 20 files. Files that change together without an import often share a hidden coupling. Treat each pair as a lead and verify it in code before reporting.
 
