@@ -39,12 +39,22 @@ class BibLintTests(unittest.TestCase):
             "@article{a, author = {Doe, Jane}, title = {Upper {The NASA Study {term}}},\n"
             "  journaltitle = {J}, date = {2020-05}}\n"
             "@inproceedings{b, author = {Roe, Rick}, title = {Talk}, crossref = {proc}}\n"
+            "@proceedings{proc, title = {Proc}, booktitle = {Proc}, year = {2020}}\n"
+            "@comment(@misc{hidden2, title = {Hidden}})\n@misc(e, title = {T}, month = jan)@misc{f, title = {Visible}}\n"
+            "@misc{g, title = {किताब}}\n@misc{h, title = {कुतुब}}\n"
             "@misc{c, title = {森林測量研究}}\n@misc{d, title = {森林測量研究}}\n"
         )
         entries = bib_lint.parse_bib(text)
-        self.assertNotIn("hidden", [e.key for e in entries])
+        keys = [e.key for e in entries]
+        self.assertNotIn("hidden", keys)
+        self.assertNotIn("hidden2", keys)
+        self.assertIn("f", keys)
         codes = [(f["key"], f["code"]) for f in bib_lint.lint(entries)]
         self.assertEqual(codes, [("d", "duplicate-work")])
+
+    def test_crossref_to_missing_parent_still_reports_missing_fields(self) -> None:
+        entries = bib_lint.parse_bib("@article{a, crossref = {absent}}\n")
+        self.assertIn("missing-field", {f["code"] for f in bib_lint.lint(entries)})
 
 
 if __name__ == "__main__":

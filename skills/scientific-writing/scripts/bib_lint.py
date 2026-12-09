@@ -101,7 +101,7 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
             parts.append(text[i + 1:j])
             i = j + 1
         else:
-            m = re.match(r"[^,}\s#]+", text[i:])
+            m = re.match(r"[^,})\s#]+", text[i:])
             if not m:
                 raise BibError("empty field value")
             parts.append(m.group(0))
@@ -114,6 +114,20 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
         return "".join(parts), i
 
 
+def _block_end(text: str, i: int) -> int:
+    """Return the index after the block opened at text[i], so entries commented out inside it stay hidden.
+
+    An unclosed block ends at its opening delimiter, as classic BibTeX tolerates it.
+    """
+    close = "}" if text[i] == "{" else ")"
+    depth = 0
+    for j in range(i, len(text)):
+        depth += (text[j] == text[i]) - (text[j] == close)
+        if depth == 0:
+            return j + 1
+    return i + 1
+
+
 def parse_bib(text: str) -> list[Entry]:
     """Parse bib."""
     entries: list[Entry] = []
@@ -122,8 +136,7 @@ def parse_bib(text: str) -> list[Entry]:
         pos = m.end()
         etype = m.group(1).lower()
         if etype in ("comment", "preamble", "string"):
-            if m.group(2) == "{":  # skip the whole block so entries commented out inside it stay hidden
-                _, pos = _read_value(text, m.end() - 1)
+            pos = _block_end(text, m.end() - 1)
             continue
         i = m.end()
         line = text.count("\n", 0, m.start()) + 1
@@ -150,8 +163,8 @@ def parse_bib(text: str) -> list[Entry]:
 def norm_title(t: str) -> str:
     """Handle norm title."""
     t = unicodedata.normalize("NFKD", re.sub(r"[{}\\]", "", t))
-    t = "".join(c for c in t if not unicodedata.combining(c)).casefold()
-    return re.sub(r"[\W_]+", " ", t).strip()
+    t = re.sub(r"(?<=[A-Za-z])[\u0300-\u036f]+", "", t).casefold()  # drop Latin accents only
+    return " ".join("".join(c if unicodedata.category(c)[0] in "LNM" else " " for c in t).split())
 
 
 def lint(entries: list[Entry]) -> list[dict]:
@@ -165,13 +178,16 @@ def lint(entries: list[Entry]) -> list[dict]:
     seen_keys: dict[str, Entry] = {}
     seen_doi: dict[str, Entry] = {}
     seen_title: dict[str, Entry] = {}
+    by_key = {e.key.lower(): e for e in entries}
     for e in entries:
         f = e.fields
+        parent = by_key.get(f.get("crossref", "").lower())
+        inherited = {**parent.fields, **f} if parent else f
         if e.key.lower() in seen_keys:
             add(e, "error", "duplicate-key", f"key also used at line {seen_keys[e.key.lower()].line}")
         seen_keys.setdefault(e.key.lower(), e)
-        for req in [] if f.get("crossref") else REQUIRED.get(e.type, ["title"]):
-            if not any(f.get(name) for name in ALIASES.get(req, (req,))):
+        for req in REQUIRED.get(e.type, ["title"]):
+            if not any(inherited.get(name) for name in ALIASES.get(req, (req,))):
                 add(e, "error", "missing-field", f"@{e.type} is missing '{req}'")
         doi = f.get("doi", "")
         if doi:
