@@ -1,6 +1,6 @@
 ---
 name: legacy-change
-description: Change untested or poorly understood code without breaking current behavior. Use when the user asks to modify, fix, extend, or replace legacy or untested code, or to rewrite a legacy system or extract a service from it.
+description: Change code that has no tests, or that nobody understands, without breaking what it does today. Use when the user asks to modify, fix, extend, or replace legacy code or code without tests, or to rewrite a legacy system or extract a service from it.
 argument-hint: "[area or change]"
 ---
 

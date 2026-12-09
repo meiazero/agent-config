@@ -25,7 +25,7 @@ Hold every variant to Emil Kowalski's motion bar ([STANDARDS.md](../review-anima
 
 ### Phase 1: Scope
 
-One thing per run. If the description spans multiple components ("the dashboard"), narrow it: pick the single highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence: what the thing is, where it will live, what it must do. When the request is only "make it better" or says the user dislikes the current design, name the problem you see and stop to confirm it before building.
+One thing per run. If the description spans multiple components ("the dashboard"), narrow it: pick the single highest-leverage piece, say which and why, and offer the rest as follow-up runs. Restate the brief in one sentence: what the thing is, where it will live, what it must do. When the request is only "make it better" or "I don't like it", name the problem you see and stop to confirm it before building.
 
 ### Phase 2: Recon
 

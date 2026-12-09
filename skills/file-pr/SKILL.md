@@ -39,7 +39,7 @@ BAD
 
 GOOD
 
-> ✅ The user's "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now the user's preferences always apply.
+> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
 Then add, each on its own line when applicable:
 

@@ -1,6 +1,6 @@
 ---
 name: screen-states
-description: List every state a screen can be in, get approval, then draw each. Use when the user asks to design or redesign a screen, flow, or component, to find missing states, or before handing a screen to code.
+description: List every state a screen can be in, get the list approved, then draw each one. Use when the user asks to design or redesign a screen, flow, or component, to cover all states or find missing ones, or before handing a screen to code.
 ---
 
 # Screen states

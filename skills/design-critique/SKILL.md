@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Render a design, check it against ranked rules, and report before editing. Use when the user asks to review, critique, or polish a screen, says it "feels off", or before showing or handing off a screen you built.
+description: Render a design, check it against ranked rules, and report before changing anything. Use when the user asks to review, critique, refine, or polish a design or screen, says it "feels off", or before showing or handing off a screen you built.
 ---
 
 # Design critique

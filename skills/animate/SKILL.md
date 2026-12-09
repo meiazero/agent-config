@@ -166,7 +166,7 @@ Follow the code with a brief summary (never a padded report):
 
 - **Gate result:** frequency tier, named purpose, and any rejected items with rationale.
 - **Ingredients:** tool, properties, curve, and duration or spring config (one line each).
-- **Feel checks:** whenever feel cannot be verified from code (crossfades, spring bounce, entering list height/opacity balance), note what to check. Use 2-5× slow-mo, frame-by-frame in DevTools, a real device for gestures, and fresh eyes.
+- **Feel checks:** whenever feel cannot be verified from code (crossfades, spring bounce, entering list height/opacity balance), note what the user should check: 2-5× slow-mo, frame-by-frame in DevTools, a real device for gestures, and a second look with fresh eyes.
 
 ## Tone
 

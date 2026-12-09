@@ -64,4 +64,4 @@ Resist scope creep. Review loops inflate PRs one "cheap" tweak at a time. Fix ge
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
-Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. If the PR is BEHIND or DIRTY, rebase, push, and wait for CI to pass on the new head. Do the same if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.
+Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. Rebase, push, and wait for CI to pass on the new head if the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.
