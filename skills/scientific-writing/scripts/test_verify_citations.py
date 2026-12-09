@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
@@ -77,6 +78,39 @@ class CheckEntryTests(unittest.TestCase):
         down = urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
         res = self.check({**NO_HITS, "https://api.openalex.org/": down}, UNKNOWN)
         self.assertEqual(res["status"], "uncertain")
+
+    def test_skipped_retraction_check_is_uncertain(self) -> None:
+        hit = {"message": {"items": [crossref_msg("A study of things", 2020, "Smith")["message"]]}}
+        down = urllib.error.URLError("down")
+        no_doi = {k: v for k, v in ENTRY.items() if k != "doi"}
+        res = self.check({"https://api.crossref.org/works?": hit, "https://api.crossref.org/works/": down}, no_doi)
+        self.assertEqual(res["status"], "uncertain")
+
+    def test_broken_arxiv_response_counts_as_failed_source(self) -> None:
+        def broken_arxiv(*args, **kwargs):
+            return vc.ET.fromstring(b"<feed")
+
+        with mock.patch.object(vc, "http_json", fake_http(NO_HITS)), \
+                mock.patch.object(vc, "arxiv_search", broken_arxiv):
+            res = vc.check_entry(UNKNOWN)
+        self.assertEqual(res["status"], "uncertain")
+
+
+class CliTests(unittest.TestCase):
+    def run_cli(self, bib_text: str, *flags: str) -> int:
+        with tempfile.TemporaryDirectory() as tmp:
+            bib = Path(tmp) / "refs.bib"
+            bib.write_text(bib_text, encoding="utf-8")
+            with mock.patch("sys.argv", ["verify_citations.py", str(bib), "--delay", "0", *flags]), \
+                    mock.patch.object(vc, "http_json", fake_http({})), \
+                    mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+                return vc.main()
+
+    def test_bib_without_entries_is_bad_input(self) -> None:
+        self.assertEqual(self.run_cli("not a bib file\n"), 2)
+
+    def test_unknown_key_is_bad_input(self) -> None:
+        self.assertEqual(self.run_cli("@article{k, title={T}, doi={10.1/x}}\n", "--keys", "missing"), 2)
 
 
 if __name__ == "__main__":

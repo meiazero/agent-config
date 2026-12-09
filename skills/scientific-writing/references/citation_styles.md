@@ -23,15 +23,15 @@ python3 -I <skill-dir>/scripts/verify_citations.py --doi 10.1038/nature14539    
 python3 -I <skill-dir>/scripts/verify_citations.py references.bib --json report.json # full report
 ```
 
-Exit code `0` means every entry is `verified` or `found-add-doi`, `1` means at least one needs a human, and `2` means bad input. A resolving DOI alone proves nothing: `verified` requires matching title, first author, and year.
+Exit code `0` means every entry is `verified` or `found-add-doi`, `1` means at least one needs a human, and `2` means bad input (unreadable file, no entries, or unknown `--keys`). A resolving DOI alone proves nothing: for a `.bib` entry, `verified` compares title, first author, and year against the record. A bare `--doi` has none of these to compare, so there `verified` only means the DOI resolves and carries no retraction notice.
 
 | Status | Action |
 | --- | --- |
 | `verified` | None. |
-| `found-add-doi` | Add the suggested `doi` field; the only fix to apply without asking. |
+| `found-add-doi` | In Draft and revise, add the suggested `doi` field; the only fix to apply without asking. In Audit, report it instead. |
 | `mismatch` | DOI resolves to a different work, or year/author disagree. Ask the authors which paper they meant. |
 | `doi-not-found` | Typo or fabricated DOI. Search by title, then ask. |
-| `uncertain` | Weak title match, year/author disagreement, expression of concern, or a source was down. Check by hand or re-run. |
+| `uncertain` | Weak title match, year/author disagreement, expression of concern, or a source or retraction check was down. Check by hand or re-run. |
 | `not-found` | Treat as fabricated until an opened record proves otherwise. Theses, reports, and grey literature may be legitimately absent. |
 | `retracted` | Never cite as support. Replace it, or cite it explicitly as retracted. |
 | `unverifiable` | Entry has no DOI and no title. Complete it, then re-run. |

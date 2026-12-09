@@ -27,6 +27,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET  # export.arxiv.org responses use no DTDs or entities
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -163,8 +164,6 @@ def openalex_search(title: str) -> list[dict]:
 
 def arxiv_search(title: str, author: str) -> list[dict]:
     """arXiv Atom API; many ML/physics papers exist only as preprints or DOI-less proceedings."""
-    import xml.etree.ElementTree as ET  # response from export.arxiv.org (trusted, no DTDs/entities used)
-
     query = f'ti:"{" ".join(norm(title).split()[:15])}"' + (f" AND au:{author}" if author else "")
     url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"search_query": query, "max_results": 5})
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -302,7 +301,7 @@ def _check_by_doi(res: dict, title: str, doi: str, year: str, author: str) -> di
     return res
 
 
-SOURCE_ERRORS = (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError)
+SOURCE_ERRORS = (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, ET.ParseError)
 
 
 def _title_candidates(title: str, author: str) -> tuple[list[dict], list[str]]:
@@ -360,16 +359,18 @@ def _classify_title_match(res: dict, best: dict, title: str, year: str, author: 
     res["suggestion"] = best
     if year_ok and author_ok:
         notices = best.get("notices") or []
+        skipped = False
         if best.get("doi") and not notices and not best["doi"].startswith("10.48550/"):
             # Title-search candidates skip the DOI lookup, so check for a retraction now. Best effort: a rate-limited
             # or failed secondary lookup must not turn an otherwise matched entry into an error.
             try:
                 notices = (_lookup_doi(best["doi"]) or {}).get("notices") or []
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+                skipped = True
                 res["problems"].append("retraction check skipped (lookup failed); re-run to confirm")
         problems, retracted = _notice_problems({"notices": notices})
         res["problems"].extend(problems)
-        res["status"] = "retracted" if retracted else "uncertain" if problems else (
+        res["status"] = "retracted" if retracted else "uncertain" if problems or skipped else (
             "found-add-doi" if best.get("doi") else "verified")
         return res
     res["status"] = "uncertain"
@@ -442,7 +443,14 @@ def main() -> int:
             return 2
     if args.keys:
         wanted = set(args.keys.split(","))
+        missing = wanted - {e["_key"] for e in entries}
+        if missing:
+            print(f"error: unknown keys: {', '.join(sorted(missing))}", file=sys.stderr)
+            return 2
         entries = [e for e in entries if e["_key"] in wanted]
+    if not entries:
+        print("error: no entries to check", file=sys.stderr)
+        return 2
     report = []
     for e in entries:
         try:
