@@ -11,6 +11,7 @@ python3 -B skills/commit/scripts/test_check_msg.py
 python3 -B skills/file-pr/scripts/test_check_pr.py
 python3 -B skills/humanizer/scripts/test_tells.py
 python3 -B skills/humanizer/scripts/validate-package.py
+python3 -B skills/scientific-writing/scripts/test_verify_citations.py
 node --test \
   skills/security-audit/validate-findings.test.cjs \
   skills/security-audit/validate-coverage-ledger.test.cjs

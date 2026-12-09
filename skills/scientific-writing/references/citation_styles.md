@@ -12,6 +12,39 @@ Formatting cannot fix an unverified reference. For every cited work:
 
 Never cite a source nobody read for that claim, and never copy a DOI, quote, or reference from generated text, search snippets, or another paper's bibliography without opening the original.
 
+## Automated first pass
+
+Run `scripts/verify_citations.py` (standard library only; queries Crossref, DataCite, OpenAlex, and arXiv) before opening sources by hand. It proves a reference exists and matches its metadata; it never proves the source supports your sentence, so step 2 above still applies. Replace `<skill-dir>` with this skill's absolute path.
+
+```bash
+python3 -I <skill-dir>/scripts/verify_citations.py references.bib                    # every entry
+python3 -I <skill-dir>/scripts/verify_citations.py references.bib --keys a2020,b2021 # subset
+python3 -I <skill-dir>/scripts/verify_citations.py --doi 10.1038/nature14539         # bare DOIs
+python3 -I <skill-dir>/scripts/verify_citations.py references.bib --json report.json # full report
+```
+
+Exit code `0` means every entry is `verified` or `found-add-doi`, `1` means at least one needs a human, and `2` means bad input. A resolving DOI alone proves nothing: `verified` requires matching title, first author, and year.
+
+| Status | Action |
+| --- | --- |
+| `verified` | None. |
+| `found-add-doi` | Add the suggested `doi` field; the only fix to apply without asking. |
+| `mismatch` | DOI resolves to a different work, or year/author disagree. Ask the authors which paper they meant. |
+| `doi-not-found` | Typo or fabricated DOI. Search by title, then ask. |
+| `uncertain` | Weak title match, year/author disagreement, expression of concern, or a source was down. Check by hand or re-run. |
+| `not-found` | Treat as fabricated until an opened record proves otherwise. Theses, reports, and grey literature may be legitimately absent. |
+| `retracted` | Never cite as support. Replace it, or cite it explicitly as retracted. |
+| `unverifiable` | Entry has no DOI and no title. Complete it, then re-run. |
+| `error` | Lookup failed (network, rate limit). Re-run; never evidence of a bad reference. |
+
+Report results in chat as a table (key, status, problem, proposed fix). Never write verification markers into the `.bib` or the text; fix, ask, or cut.
+
+Hard cases:
+- **Conferences without DOIs** (NeurIPS, ICML, ICLR): the script falls back to arXiv. Cite the proceedings version with a `url` to the official page, and keep `eprint` for the arXiv ID.
+- **Books and chapters**: Crossref misses many; check the ISBN at the publisher or Open Library.
+- **Software Heritage IDs** (`swh:1:...`): not covered; check them at the archive.
+- **Non-English or old literature**: often absent from these indexes; confirm in a library catalog.
+
 ## BibTeX entries
 
 - Omit unconfirmed fields (volume, pages, publisher) rather than guessing; log incomplete entries in the reply or verification log until verified.

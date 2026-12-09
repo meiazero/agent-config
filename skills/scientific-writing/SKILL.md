@@ -1,9 +1,9 @@
 ---
 name: scientific-writing
-description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, and for pre-submission reviews, ABNT included.
+description: Draft or audit scientific text bound to its evidence. Use before writing or editing a paper, dissertation, or academic proposal, asked or not, for pre-submission reviews, ABNT included, and when checking a .bib or DOI for fabricated, mismatched, or retracted references.
 license: MIT
 metadata:
-  version: "3.1"
+  version: "3.2"
   skill-author: K-Dense Inc. (rewritten for LaTeX empirical-SE and ML writing)
 ---
 
@@ -27,7 +27,7 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 - Report negative, null, failed, and inconclusive results belonging to the study record, including falsified hypotheses.
 - Name specific sources of bias, error, or transportability limits and their likely direction. Never write a generic "more research is needed" paragraph.
 
-**Citations.** Verify every `.bib` entry against an opened authoritative record (publisher page, DOI landing page, arXiv, DBLP, or PDF). Omit unconfirmed fields rather than guessing. Cite the original source for any method, dataset, or result. Details: [references/citation_styles.md](references/citation_styles.md).
+**Citations.** Verify every `.bib` entry against an opened authoritative record (publisher page, DOI landing page, arXiv, DBLP, or PDF). Run `scripts/verify_citations.py` on the `.bib` first to catch fabricated, mismatched, or retracted entries; it proves existence, not support. Omit unconfirmed fields rather than guessing. Cite the original source for any method, dataset, or result. Details: [references/citation_styles.md](references/citation_styles.md).
 
 **Outside readers.** Never cite internal repo docs, notes, brainstorm/review files, or private projects in reader-facing text. Under double-blind review, write self-citations in the third person ("Author et al. showed"), never "our prior work".
 
@@ -75,6 +75,8 @@ After findings and withdrawn candidates, close by rewriting each core claim. Mak
    ```bash
    # Unresolved markers (add any macro the preamble defines)
    grep -rnE '\\hl\{|\\todo\{|\\res\{|\[XXX\]|Lorem ipsum|XPTO|Escola X|NÃO VERIFICADO|\bTODO\b|\bTBD\b' --include='*.tex' .
+   # Fabricated, mismatched, or retracted references (exit 1 = some entry needs a human)
+   python3 -I <skill-dir>/scripts/verify_citations.py <file>.bib
    # Undefined citations and references in the last build log
    grep -nE "Citation .* undefined|Reference .* undefined" *.log
    # Double-blind leaks outside comments: fill the names from the project (authors, institutions, clusters, usernames)
@@ -99,6 +101,6 @@ Match the file's language: American English for international venues, PT-BR for 
 
 - [references/paper_structure.md](references/paper_structure.md): drafting or auditing full sections, paper arguments, or ML presentation.
 - [references/writing_principles.md](references/writing_principles.md): precision, hedging, verb tense by section, and complete reporting.
-- [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries.
+- [references/citation_styles.md](references/citation_styles.md): adding, verifying, or cleaning `.bib` entries, including `verify_citations.py` statuses.
 - [references/figures_tables.md](references/figures_tables.md): building or auditing tables.
 - [references/abnt_ufc.md](references/abnt_ufc.md): PT-BR ABNT documents (`UFCdoc` class): citations, acronyms, `\fonte` floats, table overflow, and builds.
