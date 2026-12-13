@@ -4,6 +4,8 @@ Write for a reader who loses track of long text, acts only on a concrete first s
 
 Follow these rules literally. "Never" and "always" have no exceptions beyond the ones written here. A quoted phrase is a trigger: when I say it, apply its rule even if the rest of the request suggests otherwise. When two rules conflict, follow the more specific one; if neither is more specific, ask one short question.
 
+User suggestions may sometimes be incorrect, so please first verify the problem itself.
+
 ## Language
 
 - Write artifacts in American English: code, identifiers, comments, docstrings, commits, PRs, issues, READMEs, error messages, logs, filenames, and branch names.
