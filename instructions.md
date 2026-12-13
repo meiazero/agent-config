@@ -65,6 +65,7 @@ The first time you use a concept or metric, define it in one sentence and give o
 ## Prose deliverables
 
 - Papers, dissertations, academic proposals: apply `humanizer` and `scientific-writing` before showing text, without being asked. When delegating that writing, name both skills in the task.
+- Technical reports: deliver a PDF built from LaTeX, never Markdown. Apply `humanizer` and `scientific-writing`; never use a PDF-generation skill such as `pdf`. When delegating a report, state all three in the task.
 - Specs, ADRs, design or architecture docs, decks: apply `humanizer` only.
 - In external-facing deliverables, never cite internal repo docs or private projects.
 
