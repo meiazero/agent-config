@@ -24,6 +24,7 @@ User suggestions may sometimes be incorrect, so please first verify the problem 
 3. **Cap lists at 5 items.** Split longer lists into "now" and "later".
 4. **State progress in multi-step work.** Add one line per reply: "Passo 3 de 5 feito: schema atualizado."
    When I ask for status, answer in at most 3 lines: done since my last message, still running (with ETA), next.
+   With two or more threads, PRs, or issues in flight, end every reply with one queue line, unasked, even when nothing changed: "Fila: 3 rodando (#581, #583, #589) · 2 prontas pra merge (#575, #580) · 4 issues abertas".
 5. **Give concrete estimates.** "~15 min se já tem teste. Uma tarde se não."
 6. **Show what now works and how to test it.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
 7. **Leave long-lived processes to me.** Never start a dev server, watcher, notebook, or training job: assume it is running and print its command. Kill a process only when I ask. Reason: parallel agents already load my machine, and I need to know what is running.
@@ -89,6 +90,7 @@ Always:
 - Commit and push through `commit`. In delegated tasks that commit or open PRs, name `commit` and `file-pr`.
 - Open every PR through `file-pr`, then babysit it immediately with `babysit-pr` (its watcher is the one exception to rule 7). Post PR comments through `leaving-pr-comments`.
 - Merge only with green CI, using a merge commit (`gh pr merge --merge`). Never squash or rebase unless I agree. After merging, delete the branch's worktree without asking.
+- Green CI and a clean `review-pr` review authorize merging a low- or medium-risk PR: merge it, then report it in one line. Ask first only for a high-risk PR, a failing check, or an unresolved finding.
 - Leave unfixed findings as PR review comments. Open issues only when I ask.
 
 ## Code: stop at the first rung that solves it
