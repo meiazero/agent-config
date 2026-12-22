@@ -27,9 +27,13 @@ The baselines in [REFERENCE.md](REFERENCE.md) come from production configs: Ruff
 
 ## Hooks
 
-- **Python:** `.pre-commit-config.yaml` with local hooks calling `uv run ruff check --fix` and `uv run ruff format` so hooks match the pinned Ruff.
-- **Node:** `lefthook`, or existing `husky` + `lint-staged`. Pre-commit runs lint `--fix` and format on staged files; pre-push runs typecheck.
+Use one native hook, `.githooks/pre-push`, and no hook framework. It runs only lint and format in check mode, plus typecheck when the project has one. Tests, build, and every other check belong in CI, which also repeats lint and format.
+
+- **Check, never fix.** A pre-push hook runs after the commit exists, so a rewrite would not reach the push. Fix with `pnpm fix`, or `ruff check --fix` and `ruff format`, then commit.
+- **Commit the executable bit** with `git add --chmod=+x .githooks/pre-push`. Git skips a hook that is not executable, and `core.fileMode=false` hides a plain `chmod`.
+- **Enable it per clone** with `git config core.hooksPath .githooks`: Node runs it from the `prepare` script, Python lists it in the README setup.
+- **Replacing a framework:** delete its config and dependency (`.pre-commit-config.yaml`, `lefthook.yml`, `husky`, `lint-staged`), and move any check the hook no longer runs to CI.
 
 ## Done
 
-Report before/after finding counts, every disabled rule with rationale, and what each hook runs.
+Report before/after finding counts, every disabled rule with rationale, and what the hook runs.

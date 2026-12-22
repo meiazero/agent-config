@@ -120,33 +120,21 @@ ban-relative-imports = "all"
 | `TRY003` | the raise message belongs at the raise |
 | `D401`, `N818` | naming conventions of that codebase |
 
-Hook (`.pre-commit-config.yaml`):
+Hook (`.githooks/pre-push`):
 
-```yaml
-default_install_hook_types: [pre-commit, pre-push]
-
-repos:
-  - repo: local
-    hooks:
-      - id: ruff-check
-        name: ruff check
-        entry: uv run ruff check --force-exclude --fix
-        language: system
-        types_or: [python, pyi]
-        require_serial: true
-      - id: ruff-format
-        name: ruff format
-        entry: uv run ruff format --force-exclude
-        language: system
-        types_or: [python, pyi]
-        require_serial: true
+```sh
+#!/bin/sh
+# Lint and format only; tests and the remaining checks run in CI.
+set -e
+uv run ruff check .
+uv run ruff format --check .
 ```
 
-Install once per clone: `uv add --dev ruff pre-commit && uv run pre-commit install`.
+Install the linter with `uv add --dev ruff`, then enable the hook once per clone: `git config core.hooksPath .githooks`. If the project has a type checker, add its command as the last line.
 
 ## TypeScript / JavaScript: oxlint + oxfmt + Ultracite
 
-Dev dependencies: `oxlint`, `oxlint-tsgolint` (required by `typeAware`), `oxfmt`, `ultracite`, `lefthook`.
+Dev dependencies: `oxlint`, `oxlint-tsgolint` (required by `typeAware`), `oxfmt`, `ultracite`.
 
 `oxlint.config.ts`:
 
@@ -158,7 +146,7 @@ import core from "ultracite/oxlint/core";
 import react from "ultracite/oxlint/react";
 
 export default defineConfig({
-  // In the config rather than CLI flags, so the editor and the hooks are as strict as `check`.
+  // In the config rather than CLI flags, so the editor and the hook are as strict as `check`.
   // Without type information the `typescript/no-unsafe-*` and `no-floating-promises` rules never fire.
   options: {
     typeAware: true,
@@ -218,32 +206,17 @@ export default defineConfig({
 ```json
 "lint": "oxlint",
 "check-types": "tsc --noEmit",
-"prepare": "lefthook install",
+"prepare": "git config core.hooksPath .githooks",
 "check": "oxlint && oxfmt --check .",
 "fix": "oxlint --fix && oxfmt --write ."
 ```
 
-`lefthook.yml`:
+`.githooks/pre-push`:
 
-```yaml
-# oxlint and oxfmt exit non-zero when every file they receive is ignored, so a commit
-# touching only docs or only ignored files would fail without the globs and the flag.
-pre-commit:
-  parallel: true
-  jobs:
-    - name: oxlint
-      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
-      run: pnpm lint --fix --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
-    - name: oxfmt
-      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}"
-      run: pnpm oxfmt --write --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
-
-pre-push:
-  jobs:
-    - name: check-types
-      run: pnpm check-types
+```sh
+#!/bin/sh
+# Types, lint, and format only; tests and the remaining checks run in CI.
+set -e
+pnpm check-types
+pnpm check
 ```
-
-If `husky` is already installed, keep it and put the same two commands in `lint-staged`.
