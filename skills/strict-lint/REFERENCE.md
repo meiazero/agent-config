@@ -126,8 +126,8 @@ Hook (`.githooks/pre-push`):
 #!/bin/sh
 # Lint and format only; tests and the remaining checks run in CI.
 set -e
-uv run ruff check .
-uv run ruff format --check .
+uv run --locked ruff check .
+uv run --locked ruff format --check .
 ```
 
 Install the linter with `uv add --dev ruff`, then enable the hook once per clone: `git config core.hooksPath .githooks`. If the project has a type checker, add its command as the last line.
