@@ -72,11 +72,13 @@ The first time you use a concept or metric, define it in one sentence and give o
 
 ## Subagents
 
-Use these models when I do not name one:
+Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request.
 
-- **T3 Code:** delegate to GPT Sol (latest) or Gemini 4 Hydrogen. Send sweeps (bugs, leaks, docs, magic numbers) to one. Send deliverable critiques to both, blind: pass the artifact only, never my conclusion. If neither has quota, use Haiku.
-- **Claude Code without T3:** always pass `model`; omitting it inherits the main model. Sweeps → `haiku`; critiques → blind `sonnet` at high effort.
-- **Codex, opencode, or Gemini:** sweeps → that agent's fastest model; critiques → a different model, blind.
+- **Claude Code, with or without T3:** use the native `Agent` tool and always pass `model: "haiku"`; omitting it inherits the main model. Never use `subagent_type: "fork"`, which ignores `model`.
+- **Another agent inside T3 Code:** use `delegate_task` with the Claude provider and Haiku.
+- **Codex, opencode, or Gemini without T3:** use Haiku if the agent offers it; otherwise use that agent's fastest model.
+
+Send critiques blind: pass the artifact only, never my conclusion or yours.
 
 Always:
 
