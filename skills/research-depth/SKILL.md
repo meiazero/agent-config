@@ -15,11 +15,11 @@ Read the study's plan file (`PLAN.md`, or the one its README names), its latest 
 
 | Situation | Go to |
 | --- | --- |
+| Question answered, refuted, or out of budget | 5. Close |
 | No question chosen, or several competing | 1. Pick |
-| One idea or question, but no complete card | 2. Card |
+| One idea or question, but no complete card, or a failed kill test | 2. Card |
 | A card, but no kill test result | 3. Kill test |
 | Kill test passed | 4. Loop |
-| Question answered, refuted, or out of budget | 5. Close |
 
 Keep the card, log, and parked ideas in that one plan file, in the project's language. Edit it in place; git keeps the old versions, so never create `PLAN-v2.md`.
 
@@ -46,7 +46,7 @@ Fill this in before writing pipeline code. It fits on one page.
 - Budget: <deadline, compute, date to stop>
 ```
 
-An empty field means the card is not finished. Take the smallest effect that matters from published seed variance or from the gap between known baselines; if neither exists, measuring seed variance is the first run. When comparing trained models, the unit is the training run, not the image or pixel.
+An empty field means the card is not finished. Take the smallest effect that matters from published seed variance or from the gap between known baselines; if neither exists, write "unknown" and measure seed variance in step 4 of the kill test. That is the only field allowed to wait. When comparing trained models, the unit is the training run, not the image or pixel.
 
 Claim the least the study needs. When the method is not new but the question is open, frame it as an empirical study; a null result then still answers the question.
 
@@ -60,7 +60,7 @@ Claim the least the study needs. When the method is not new but the question is 
 
 ## 3. Kill test
 
-Run the cheapest check that could end the study before building the pipeline. Write the threshold before looking at the result. Go in order of cost and stop at the first failure:
+Run the cheapest check that could end the study before building the full pipeline. Write the threshold before looking at the result. Go in order of cost and stop at the first failure:
 
 1. **On paper.** Put the extreme and typical input values into each term of the proposed quantity. Does any term vanish, become constant, or duplicate another? Does the whole merely track an obvious covariate? Can the planned test reject at this `n`? An exact two-sided signed-rank test on 5 pairs never goes below p = 0.0625, whatever the effect.
 2. **On data already on disk.** Do the labels, coverage, and prevalence support the question? Does the signal show up in a small CPU sample?
