@@ -11,7 +11,7 @@ then draw it with the rules in [diagram.md](diagram.md).
 
 | The paper contributes | Main figure | Also consider |
 | --- | --- | --- |
-| A model, algorithm, loss, or training strategy | Overview, the template in [diagram.md](diagram.md) | Contrast with prior work |
+| A model, algorithm, loss, or training strategy in phases, with or without feedback | Overview, the template in [diagram.md](diagram.md) | Contrast with prior work |
 | An explanation or a change inside one module | [Zoom-in](#zoom-in) | Contrast before and after |
 | A dataset or benchmark | [Construction pipeline](#construction-pipeline) | [Taxonomy](#taxonomy) of the tasks |
 | A system with several cooperating parts | [Layered framework](#layered-framework) | Overview of one request |

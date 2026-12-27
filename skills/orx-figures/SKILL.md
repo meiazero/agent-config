@@ -22,12 +22,12 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 These rules cover plots, diagrams, and composites alike, so a document reads as one set:
 
 - **Choose the figure by what it must prove.** Write that sentence first, then pick the plot type or [diagram structure](references/structures.md) that shows it. Do not default to a left-to-right pipeline or a bar chart.
-- **Make it soft and flat.** Pale pastel regions on a white page, white cards or light fills with a thin border of the same hue, rounded corners, and dark arrows. The scaffold and the style module already set this look, so use their styles and do not restyle by hand. Never use 3D, drop shadows, gradients, glow, textures, mascots, or emoji.
+- **Make it soft and flat.** Pale pastel regions on a white page, white cards or light fills with a thin border of the same hue, rounded corners, and dark arrows. The scaffold and the style module already set this look, so use their styles and do not restyle by hand. Never use 3D, blurred shadows, gradients, glow, textures, mascots, or emoji.
 - **Never let style change content.** Solid or dashed, arrow direction, labels, and values stay exactly as the paper states them when a figure is polished.
 - **Let color mean something.** A diagram uses two or three pastel hues to group phases, one accent for the contribution, and one color for feedback or gradients. A component or method keeps its color in every figure of the document.
 - **Make one thing dominant.** The contribution gets the accent and the central path; supporting parts stay white or gray. Separate groups with white space and pale zones, not with outlines.
 - **Use two text sizes at most,** plus bold for panel labels. Keep text horizontal, except the y-axis label.
-- **Use icons only for meaning.** Single-color vector glyphs at text size, always with a label, at most one per block.
+- **Use icons only for meaning.** Single-color vector glyphs about as tall as the text, always with a label, at most one per block.
 - **Label with short nouns** in the document's language, using the exact terms and symbols of the text. Explanations go in the caption.
 - **Route lines around content.** No arrow, leader, or curve passes through text or a block.
 - **Draw it, do not generate it.** Use an image-generation model only when the user asks for one: its output is raster and can invent labels, equations, and connections.
@@ -70,7 +70,7 @@ Plain `use_style()` is the default. Add an option only when the venue or the doc
 | --- | --- |
 | IEEE paper: 8pt serif, one line style per color | `use_style(venue="ieee")`, width `IEEE_COLUMN` or `IEEE_WIDE` |
 | Nature paper: 7pt sans | `use_style(venue="nature")`, width `NATURE_COLUMN` or `NATURE_WIDE`, bold `a`, `b` via `panel_labels(axes, labels=["a", "b"])` |
-| Grayscale print | `linestyles=True`; for up to 3 series, also `palette="high-contrast"`, the only palette whose colors stay apart in gray |
+| Grayscale print | `linestyles=True`; for up to 3 series, also `palette="high-contrast"`, the only palette whose colors all stay apart in gray |
 | 7 to 9 series that cannot be split into panels | `palette="muted", linestyles=True` |
 | Bars or areas for up to four roles | `**soft("blue")`, `"orange"`, `"green"`, `"neutral"` in the bar call: light fill, dark outline, hatch |
 | Fills behind black text | `palette="light"` |

@@ -81,9 +81,11 @@ An icon helps when it is faster to read than its label: a document, a query, a
 database, a frozen or trained state.
 
 - Use `fontawesome5` glyphs through `\orxicon` and `badge`. They are vector,
-  one color, and match the text size.
+  one color, and about as tall as the text.
 - Keep the label under the icon. Explain a `badge` in a one-line `note` below
   the figure or in the caption.
+- A `badge` covers about 2 mm of its block's corner. When the label reaches that
+  far, widen the block with `minimum width=20mm`.
 - Use one icon per idea and at most one per block. Leave out mascots, emoji,
   3D objects, and decoration.
 - Check that the field reads the icon the same way: a snowflake means frozen
@@ -108,6 +110,11 @@ Tensor shapes, losses, and dimensionalities on the arrows (`edgelbl`) are the
 cheapest readability win available: a reader who can follow the shapes can
 reconstruct the method without the prose. `$B\times T\times d$` on an edge
 replaces a sentence in Section 3.
+
+Put the label beside the line, never on it: `above` or `below` on a horizontal
+segment, `left` or `right` on a vertical one. On an elbow (`-|`, `|-`), `pos`
+below 0.5 is the first segment and above 0.5 the second, so check which one the
+label landed on.
 
 ## Traps
 
@@ -173,7 +180,7 @@ replaces a sentence in Section 3.
 ```
 
 `standalone` crops the PDF to the drawing, so the drawing sets the width: the
-template above compiles to about 390pt (5.4in), which fits a single-column
+template above compiles to about 383pt (5.3in), which fits a single-column
 paper, or `figure*` in a two-column one. Check that `pdfinfo figs/method.pdf`
 reports at most the target: 234pt for `COLUMN`, 396pt for `TEXT`, 486pt for
 `WIDE`, 252pt or 516pt for IEEE, 252pt or 519pt for Nature.
