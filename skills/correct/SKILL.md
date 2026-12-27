@@ -11,7 +11,7 @@ Never use agent hooks (Claude Code `PreToolUse`, `Stop`, and similar). These pro
 
 ## 1. Fix the instance, then confirm it repeats
 
-1. Fix what the user pointed at.
+1. Fix what the user pointed at. If it is already fixed on the default branch, say which commit did it and go on.
 2. Look for an earlier case in project memory, `git log` (reverts and `fix` commits), review comments, and the instruction files.
 3. Name the class and cite both cases. With only one case, stop here: one mistake does not justify a new check.
 
@@ -30,13 +30,15 @@ If the user only corrected you, offer the prevention in one `Separado:` line and
 
 Lint and types reach every agent through `.githooks/pre-push`, which runs only lint, format, and typecheck. Tests go to CI.
 
+Before choosing a level, confirm that its check runs in this repo: `git config core.hooksPath` for the hook, and `gh workflow list --all` plus the date of the last run for CI. A test in a repo whose CI is disabled prevents nothing, so choose a level that runs without it, or report that gap.
+
 Put the fix where the class lives: the project's repo when it belongs to one project, `agent-config` when it follows the user across projects. In a repo or organization the user does not administer, propose the change and leave its settings alone.
 
 ## 3. Prove it
 
 1. Run the new check against the real past mistake, from git or rebuilt by hand, and confirm it fails.
 2. Run it against the current code and confirm it passes.
-3. Delete the prose rule the check replaces. Never keep both.
+3. Delete the prose rule the check replaces, in the repo and in project memory. Never keep both. If you cannot write to memory, name the page that is out of date.
 
 A rule that stays in prose needs its reason and one example of the mistake.
 
