@@ -23,7 +23,7 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
    Blocked by: <#n, #m | none>
    ```
 
-   Create the blockers first, so the numbers are real. When the repo has `size:` labels, give each issue one. The first issue is the foundation, one PR with only what the repo lacks: `agilespec` `setup`, then `strict-lint`, then `repo-setup` with the repo's profile. Projects made by `new-project` already have lint, the hook, and CI, so `repo-setup` adds the rest. For a public repo, ask for the license and the security contact in the opening message. The first story comes next: the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
+   Create the blockers first, so the numbers are real. When the repo has `size:` labels, give each issue one. The first issue is the foundation, one PR with only what the repo lacks: `agilespec` `setup`, then `repo-setup` with the repo's profile. Projects made by `new-project` already have lint, the hook, and CI, so `repo-setup` adds the rest. For a public repo, ask for the license and the security contact in the opening message. The first story comes next: the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
 6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
 
 ## 2. Launch
