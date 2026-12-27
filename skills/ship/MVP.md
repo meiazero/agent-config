@@ -4,7 +4,7 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
 
 ## 1. Frame
 
-1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
+1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation. If the repo lacks CI, ask in the same message for approval to merge the foundation PR: it adds a workflow, and such a PR waits for the user otherwise.
 2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
 3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com a suíte completa passando e todas as histórias mergeadas, menos as que esperam o usuário ou dependem de uma que espera."
 4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
@@ -23,12 +23,12 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
    Blocked by: <#n, #m | none>
    ```
 
-   Create the blockers first, so the numbers are real. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
+   Create the blockers first, so the numbers are real. When the repo has `size:` labels, give each issue one. The first issue is the foundation, one PR with only what the repo lacks: `agilespec` `setup`, then `strict-lint`, then `repo-setup` with the repo's profile. Projects made by `new-project` already have lint, the hook, and CI, so `repo-setup` adds the rest. For a public repo, ask for the license and the security contact in the opening message. The first story comes next: the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
 6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
 
 ## 2. Launch
 
-Run the first story alone. After it merges, keep up to three workers running; read `t3_environment_read` first and launch fewer when the machine is loaded.
+Run the foundation alone, then the first story alone. After they merge, keep up to three workers running; read `t3_environment_read` first and launch fewer when the machine is loaded.
 
 Use `t3_thread_launch` with the title `#<issue> <short name>`, `notifyOnCompletion: true`, and a worktree from `origin/<default>` with `startFromOrigin: true`. Never stack a PR on another one. Link each issue to its worker with `link_issue`.
 
@@ -36,7 +36,8 @@ Brief each worker with:
 
 ```text
 Implement issue #<n> of <owner/repo> up to a PR ready to merge. Use the `ship` skill in feature mode,
-steps 1 to 6, including the review that `babysit-pr` runs. The orchestrator (thread <id>) merges.
+steps 1 to 6, including the review that `babysit-pr` runs and the skills that its table names for this change.
+Run `agilespec` `specify` and `implement`, but not `consolidate`. The orchestrator (thread <id>) merges.
 
 Read first: gh issue view <n>, <the repo files that matter>.
 Already decided: <decisions that affect this story>.
@@ -72,7 +73,7 @@ A wave ends when the running stories have merged. Then, once:
 
 1. Run the full suite on the updated default branch and fix what broke.
 2. Have one subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: in the `MVP` milestone when it breaks the journey, outside it otherwise.
-3. Update the README and docs. Do not do this per story.
+3. Run `agilespec` `consolidate` for the merged stories, and update the README and docs, in one PR. Do not do this per story: parallel stories would edit the same files.
 4. Show the user a capture of what works now and the command to open it.
 5. Sort the open issues into "can be done now" and "needs the user". Launch the first group without asking.
 
