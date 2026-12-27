@@ -88,7 +88,7 @@ done
 for dir in .claude/skills .codex/skills .config/opencode/skills .gemini/skills; do
   for path in "$HOME/$dir"/*; do
     name=$(basename -- "$path")
-    case $name in ai-memory-* | synced) continue ;; esac
+    case $name in ai-memory-* | synced | hf-cli) continue ;; esac
     [[ -d $REPO/skills/$name ]] && continue
     inside_repo "$path" && continue
     backup "$path"
