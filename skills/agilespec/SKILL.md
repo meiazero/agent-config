@@ -8,7 +8,7 @@ argument-hint: "setup | specify <story> | implement <story> | consolidate <story
 
 Short, living specs for projects where external engineering decisions shape the code. You draft and the user approves each step; every story's decisions fold back into the project specs for the next story.
 
-Run when requested, or for story/feature work in a repo with `docs/specs/`. Quick fixes and chores outside a story skip modes and only obey `decisions.md` via the line `setup` adds to the repo's agent instructions. Never start unasked in a repo without `docs/specs/`.
+Run when requested, or for story/feature work in a repo with `docs/specs/`. Quick fixes and chores outside a story skip modes and only obey `decisions.md` via the line `setup` adds to the repo's agent instructions. Never start unasked in a repo without `docs/specs/`, except for an MVP under `ship`.
 
 ## Modes
 
@@ -20,7 +20,7 @@ Run when requested, or for story/feature work in a repo with `docs/specs/`. Quic
 | `consolidate <story>` | project specs, ADR drafts, archived story folders | [CONSOLIDATE.md](CONSOLIDATE.md) |
 | `publish <draft-id>` | `decisions.md`, ADR tags in code | [PUBLISH.md](PUBLISH.md) |
 
-Every mode stops for user approval, except that a `ship` request already approves `specify`, `implement`, and `consolidate` for its stories. A request authorizes only the modes it names ("specify 42" stops after specs; "specify and implement 42" runs both once specs are approved). With no mode given, read `backlog.md` and story folders, then report each open story's current mode and next step, plus every `proposed` entry in `decisions.md` with its publish ID.
+Every mode stops for user approval, except that a `ship` request already approves `specify`, `implement`, and `consolidate` for its stories, and an MVP under `ship` also approves `setup`. A request authorizes only the modes it names ("specify 42" stops after specs; "specify and implement 42" runs both once specs are approved). With no mode given, read `backlog.md` and story folders, then report each open story's current mode and next step, plus every `proposed` entry in `decisions.md` with its publish ID.
 
 File templates: [FORMATS.md](FORMATS.md).
 
