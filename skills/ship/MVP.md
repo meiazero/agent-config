@@ -1,0 +1,73 @@
+# MVP
+
+This thread is the orchestrator. It frames, launches, merges, and reports. Workers write the code and get it reviewed, one T3 thread and one worktree per issue. Asking for an MVP is the user's request for the issues, the threads, and the scheduled task below.
+
+## 1. Frame
+
+1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
+2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
+3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com todas as histórias mergeadas e a suíte completa passando."
+4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
+5. **Write the backlog as GitHub issues,** one user-visible story each, with a "Done when" list. The issue is the spec. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
+6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
+
+## 2. Launch
+
+Run the first story alone. After it merges, keep up to three workers running; read `t3_environment_read` first and launch fewer when the machine is loaded.
+
+Use `t3_thread_launch` with the title `#<issue> <short name>`, `notifyOnCompletion: true`, and a worktree from `origin/<default>` with `startFromOrigin: true`. Never stack a PR on another one. Link each issue to its worker with `link_issue`.
+
+Brief each worker with:
+
+```text
+Implement issue #<n> of <owner/repo> up to a PR ready to merge. Use the `ship` skill in feature mode,
+steps 1 to 5, including the review that `babysit-pr` runs. The orchestrator (thread <id>) merges.
+
+Read first: gh issue view <n>, <the repo files that matter>.
+Already decided: <decisions that affect this story>.
+Out of scope: <what the other running stories own, by file or feature>.
+Checks: affected tests while editing; lint, types, build, and affected tests once on the final head.
+CI: <runs | off, do not wait for it>.
+Subagent model: <Haiku | the model the user named>.
+Do not merge, deploy, or open threads. Do not stop for approval.
+When the PR is ready, or something blocks you for good, send one message to the orchestrator with
+t3_thread_send: PR URL, head SHA, the review verdict and risk rating, what you did not verify, and what other stories must know.
+```
+
+The worker has to send that message because `notifyOnCompletion` fires only for its first run.
+
+## 3. Keep it moving
+
+**Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. A run that hits the limit does nothing, and the next one resumes the work. Delete the task when the MVP ends.
+
+On each wake, whatever its cause:
+
+1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
+3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
+4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
+5. **Launch the next unblocked story.**
+
+Then end the turn. Never sit in a polling loop.
+
+## 4. Check each wave
+
+A wave ends when the running stories have merged. Then, once:
+
+1. Run the full suite on the updated default branch and fix what broke.
+2. Have one subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: into the MVP when it breaks the journey, after it otherwise.
+3. Update the README and docs. Do not do this per story.
+4. Show the user a capture of what works now and the command to open it.
+5. Sort the open issues into "can be done now" and "needs the user". Launch the first group without asking.
+
+## 5. Finish
+
+The MVP ends when the finish condition holds and every open issue needs the user. Then:
+
+1. Delete the heartbeat, unwatch PRs, settle the remaining workers, and remove their worktrees.
+2. Save the project status to ai-memory: what works, what was decided and why, and what waits for whom.
+3. Report the finish condition as met or not, how to open the app, what no one tested on a real device or with real data, and the steps that wait for the user, deploy first.
+
+Leave this thread open. Settle it when the user accepts the result.
+
+When the user asks how it is going, answer with stories: "6 de 9 histórias mergeadas, faltam ~2 h; #14 (convite por link) é a mais lenta."

@@ -55,7 +55,7 @@ Write in English.
 
 For visible changes (UI, layout, animation, user flow), attach visual proof; skip when there is nothing to show.
 
-1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Never start the dev server. If it is not running, ask the user to start it.
+1. **Capture.** In T3 Code, use `preview_snapshot` (`save=true`) for PNGs or `preview_recording_start` / `preview_recording_stop` for video; elsewhere use the harness's browser or screenshot tool. Under `ship`, use the captures it saved. Otherwise never start the dev server: if it is not running, ask the user to start it.
 2. **Optimize images to WebP** via ImageMagick: `convert in.png -strip -resize '1600x>' -quality 80 -define webp:method=6 out.webp` (strips metadata, downscales only if wider than 1600 px). Check that the smallest text remains legible; rerun with `-quality 90` if not. Leave GIFs untouched.
 3. **Compress videos to VP9 WebM** via ffmpeg: `ffmpeg -i in.webm -vf "scale='min(1280,iw)':-2" -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -an out.webm` (caps width at 1280 px, strips audio). Extract one frame (`ffmpeg -ss <sec> -i out.webm -frames:v 1 frame.png`) to confirm legibility. If over 10 MB, try `-crf 42`, then `-r 15`, then trim to the relevant clip.
 4. **Embed in the body** using local paths: `![Login error state](./shots/login-error.webp)`. Put videos in their own paragraph (`![](./shots/flow.webm)`) so GitHub renders a player.
