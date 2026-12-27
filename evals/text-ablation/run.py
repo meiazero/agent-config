@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 BASELINE = "57e07db"
+TREE = "0e48da2"  # code and pruned skills as they were when the runs started
 DOMAIN = ("agilespec", "babysit-pr", "commit", "file-pr", "leaving-pr-comments", "new-project", "review-pr", "ship", "strict-lint")
 MODEL = "claude-haiku-5-5"
 TIMEOUT = 1500
@@ -32,7 +33,7 @@ def archive(rev: str, dest: Path, *paths: str) -> None:
 
 
 def build(tree: Path, condition: str) -> None:
-    archive("HEAD", tree)
+    archive(TREE, tree)
     shutil.rmtree(tree / "evals", ignore_errors=True)
     for path in (tree / "skills").rglob("*.md"):
         path.unlink()
@@ -44,8 +45,14 @@ def build(tree: Path, condition: str) -> None:
         old = tree.parent / "old"
         archive(BASELINE, old, "skills", "instructions.md")
         keep, source, instructions = None, old / "skills", old / "instructions.md"
+    elif condition == "D":  # post hoc: the text that was kept
+        keep, source, instructions = None, ROOT / "skills", tree.parent / "final.md"
+        text = (ROOT / "instructions.md").read_text()
+        instructions.write_text(text.replace("~/Projects/tools/agent-config/scripts/check-msg", "skills/commit/scripts/check-msg"))
     else:
-        keep, source, instructions = DOMAIN, ROOT / "skills", HERE / "conditions" / condition / "instructions.md"
+        old = tree.parent / "old"
+        archive(TREE, old, "skills")
+        keep, source, instructions = DOMAIN, old / "skills", HERE / "conditions" / condition / "instructions.md"
     shutil.copy(instructions, tree / "instructions.md")
     (tree / "CLAUDE.md").symlink_to("instructions.md")
     if condition != "C":
@@ -100,12 +107,13 @@ def main() -> None:
     parser.add_argument("workdir", type=Path)
     parser.add_argument("--only", default="", help="rerun these run ids")
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--conditions", default="ABC", help="D is the text that was kept")
     parser.add_argument("--build-only", action="store_true")
     args = parser.parse_args()
     work = args.workdir.resolve()
     key_file = work / "key.json"
     if not key_file.exists():
-        cells = [(c, t, r) for c in "ABC" for t in ("range", "agent") for r in (1, 2, 3)]
+        cells = [(c, t, r) for c in args.conditions for t in ("range", "agent") for r in (1, 2, 3)]
         random.SystemRandom().shuffle(cells)
         work.mkdir(parents=True, exist_ok=True)
         key_file.write_text(json.dumps({f"r{i:02}": cell for i, cell in enumerate(cells)}, indent=1))

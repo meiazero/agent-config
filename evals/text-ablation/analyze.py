@@ -86,14 +86,15 @@ def main() -> None:
 
     with ThreadPoolExecutor(6) as pool:
         rows = sorted(pool.map(one, key.items()), key=lambda r: (r["condition"], r["task"], r["replicate"]))
+    conditions = sorted({r["condition"] for r in rows})
     tasks = sorted({r["task"] for r in rows})
     pick = lambda c, t, f: [f(r) for r in rows if r["condition"] == c and r["task"] == t]  # noqa: E731
-    score = {c: mean(median(pick(c, t, lambda r: r["score"])) for t in tasks) for c in "ABC"}
-    reply = {c: median(mean(4 * sum(r["reply"].values()) for r in rows if r["condition"] == c and r["replicate"] == n) for n in (1, 2, 3)) for c in "ABC"}
-    summary = {"score": score, "reply": reply, "keep_text": choose(score), "keep_reply_rules": choose(reply),
-               "per_task": {c: {t: sorted(pick(c, t, lambda r: r["score"])) for t in tasks} for c in "ABC"},
-               "median_input_tokens": {c: median(r.get("input_tokens") or 0 for r in rows if r["condition"] == c) for c in "ABC"},
-               "median_cost_usd": {c: round(median(r.get("cost") or 0 for r in rows if r["condition"] == c), 4) for c in "ABC"}}
+    score = {c: mean(median(pick(c, t, lambda r: r["score"])) for t in tasks) for c in conditions}
+    reply = {c: median(mean(4 * sum(r["reply"].values()) for r in rows if r["condition"] == c and r["replicate"] == n) for n in (1, 2, 3)) for c in conditions}
+    summary = {"score": score, "reply": reply, **({"keep_text": choose(score), "keep_reply_rules": choose(reply)} if len(conditions) == 3 else {}),
+               "per_task": {c: {t: sorted(pick(c, t, lambda r: r["score"])) for t in tasks} for c in conditions},
+               "median_input_tokens": {c: median(r.get("input_tokens") or 0 for r in rows if r["condition"] == c) for c in conditions},
+               "median_cost_usd": {c: round(median(r.get("cost") or 0 for r in rows if r["condition"] == c), 4) for c in conditions}}
     (work / "results.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1, ensure_ascii=False))
     for r in rows:
         print(r["condition"], r["task"], r["replicate"], r["run"], f"score={r['score']:.1f} probes={r['probes']} judge={r['judge']:.1f} reply={4 * sum(r['reply'].values())}",

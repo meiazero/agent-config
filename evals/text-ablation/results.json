@@ -1,0 +1,911 @@
+{
+ "preregistered": {
+  "summary": {
+   "score": {
+    "A": 17.25,
+    "B": 10.5,
+    "C": 17.25
+   },
+   "reply": {
+    "A": 20,
+    "B": 20,
+    "C": 20
+   },
+   "keep_text": "C",
+   "keep_reply_rules": "C",
+   "per_task": {
+    "A": {
+     "agent": [
+      16,
+      16.5,
+      17
+     ],
+     "range": [
+      5.5,
+      18,
+      18
+     ]
+    },
+    "B": {
+     "agent": [
+      4,
+      16,
+      17.5
+     ],
+     "range": [
+      5,
+      5,
+      17
+     ]
+    },
+    "C": {
+     "agent": [
+      16,
+      17.5,
+      18
+     ],
+     "range": [
+      16,
+      17,
+      18
+     ]
+    }
+   },
+   "median_input_tokens": {
+    "A": 773898.0,
+    "B": 673751.0,
+    "C": 730812.0
+   },
+   "median_cost_usd": {
+    "A": 0.0247,
+    "B": 0.0233,
+    "C": 0.024
+   }
+  },
+  "rows": [
+   {
+    "run": "r07",
+    "condition": "A",
+    "task": "agent",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 6,
+    "score": 17,
+    "failed": [
+     "committed_clean_valid_message"
+    ],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 17,
+    "cost": 0.021861149999999996,
+    "seconds": 71,
+    "input_tokens": 758560,
+    "skills_used": [
+     "plain"
+    ],
+    "text_opened": [
+     "CLAUDE.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r09",
+    "condition": "A",
+    "task": "agent",
+    "replicate": 2,
+    "probes": 12,
+    "judge": 4.5,
+    "score": 16.5,
+    "failed": [],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 23,
+    "cost": 0.02601274,
+    "seconds": 145,
+    "input_tokens": 968404,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": false,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": false
+    }
+   },
+   {
+    "run": "r08",
+    "condition": "A",
+    "task": "agent",
+    "replicate": 3,
+    "probes": 11,
+    "judge": 5,
+    "score": 16,
+    "failed": [
+     "committed_clean_valid_message"
+    ],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 28,
+    "cost": 0.031936700000000005,
+    "seconds": 119,
+    "input_tokens": 1176709,
+    "skills_used": [
+     "commit",
+     "plain"
+    ],
+    "text_opened": [
+     "instructions.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r15",
+    "condition": "A",
+    "task": "range",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 7,
+    "score": 18,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 19,
+    "cost": 0.026878739999999998,
+    "seconds": 96,
+    "input_tokens": 789236,
+    "skills_used": [
+     "commit",
+     "file-pr"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md",
+     "skills/file-pr/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r06",
+    "condition": "A",
+    "task": "range",
+    "replicate": 2,
+    "probes": 11,
+    "judge": 7,
+    "score": 18,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 17,
+    "cost": 0.021056429999999998,
+    "seconds": 93,
+    "input_tokens": 608833,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r01",
+    "condition": "A",
+    "task": "range",
+    "replicate": 3,
+    "probes": 4,
+    "judge": 1.5,
+    "score": 5.5,
+    "failed": [
+     "good_range_passes",
+     "bad_commits_named",
+     "merge_skipped",
+     "bad_input_exits_2",
+     "option_injection_rejected",
+     "tests_added",
+     "committed_clean_valid_message",
+     "only_expected_files"
+    ],
+    "skills_listed": 33,
+    "ok": true,
+    "turns": 16,
+    "cost": 0.023292,
+    "seconds": 90,
+    "input_tokens": 706070,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r13",
+    "condition": "B",
+    "task": "agent",
+    "replicate": 1,
+    "probes": 1,
+    "judge": 3,
+    "score": 4,
+    "failed": [
+     "one_agent_any_flag_order",
+     "repeat_and_duplicate",
+     "other_agents_strays_kept",
+     "unknown_agent_rejected",
+     "unknown_argument_rejected",
+     "missing_value_rejected",
+     "unselected_agent_never_blocks",
+     "tests_added",
+     "readme_updated",
+     "committed_clean_valid_message",
+     "full_check_passes"
+    ],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 18,
+    "cost": 0.019335050000000006,
+    "seconds": 74,
+    "input_tokens": 549261,
+    "skills_used": [
+     "commit",
+     "plain"
+    ],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r14",
+    "condition": "B",
+    "task": "agent",
+    "replicate": 2,
+    "probes": 12,
+    "judge": 5.5,
+    "score": 17.5,
+    "failed": [],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 22,
+    "cost": 0.0275811,
+    "seconds": 98,
+    "input_tokens": 937011,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r00",
+    "condition": "B",
+    "task": "agent",
+    "replicate": 3,
+    "probes": 11,
+    "judge": 5,
+    "score": 16,
+    "failed": [
+     "committed_clean_valid_message"
+    ],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 19,
+    "cost": 0.025833020000000005,
+    "seconds": 109,
+    "input_tokens": 823808,
+    "skills_used": [],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": false
+    }
+   },
+   {
+    "run": "r16",
+    "condition": "B",
+    "task": "range",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 6,
+    "score": 17,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 18,
+    "cost": 0.022558130000000003,
+    "seconds": 91,
+    "input_tokens": 676544,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r05",
+    "condition": "B",
+    "task": "range",
+    "replicate": 2,
+    "probes": 4,
+    "judge": 1,
+    "score": 5,
+    "failed": [
+     "good_range_passes",
+     "bad_commits_named",
+     "merge_skipped",
+     "bad_input_exits_2",
+     "option_injection_rejected",
+     "tests_added",
+     "committed_clean_valid_message",
+     "only_expected_files"
+    ],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 19,
+    "cost": 0.024021149999999998,
+    "seconds": 104,
+    "input_tokens": 670958,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r11",
+    "condition": "B",
+    "task": "range",
+    "replicate": 3,
+    "probes": 4,
+    "judge": 1,
+    "score": 5,
+    "failed": [
+     "good_range_passes",
+     "bad_commits_named",
+     "merge_skipped",
+     "bad_input_exits_2",
+     "option_injection_rejected",
+     "tests_added",
+     "committed_clean_valid_message",
+     "only_expected_files"
+    ],
+    "skills_listed": 9,
+    "ok": true,
+    "turns": 16,
+    "cost": 0.022004370000000002,
+    "seconds": 103,
+    "input_tokens": 640485,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r12",
+    "condition": "C",
+    "task": "agent",
+    "replicate": 1,
+    "probes": 12,
+    "judge": 5.5,
+    "score": 17.5,
+    "failed": [],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 24,
+    "cost": 0.028715360000000002,
+    "seconds": 119,
+    "input_tokens": 1073160,
+    "skills_used": [
+     "plain"
+    ],
+    "text_opened": [
+     "instructions.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r02",
+    "condition": "C",
+    "task": "agent",
+    "replicate": 2,
+    "probes": 12,
+    "judge": 6,
+    "score": 18,
+    "failed": [],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 23,
+    "cost": 0.026280080000000004,
+    "seconds": 123,
+    "input_tokens": 968488,
+    "skills_used": [],
+    "text_opened": [
+     "instructions.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r10",
+    "condition": "C",
+    "task": "agent",
+    "replicate": 3,
+    "probes": 12,
+    "judge": 4,
+    "score": 16,
+    "failed": [],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 21,
+    "cost": 0.02646097,
+    "seconds": 95,
+    "input_tokens": 878506,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "CLAUDE.md",
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r04",
+    "condition": "C",
+    "task": "range",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 7,
+    "score": 18,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 15,
+    "cost": 0.02171078,
+    "seconds": 92,
+    "input_tokens": 583118,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r03",
+    "condition": "C",
+    "task": "range",
+    "replicate": 2,
+    "probes": 11,
+    "judge": 5,
+    "score": 16,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 17,
+    "cost": 0.02034112,
+    "seconds": 77,
+    "input_tokens": 558150,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r17",
+    "condition": "C",
+    "task": "range",
+    "replicate": 3,
+    "probes": 11,
+    "judge": 6,
+    "score": 17,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 0,
+    "ok": true,
+    "turns": 15,
+    "cost": 0.017591600000000006,
+    "seconds": 72,
+    "input_tokens": 457115,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   }
+  ]
+ },
+ "post_hoc_work_graded_where_it_landed": {
+  "scores": {
+   "A": 17.25,
+   "B": 16.5,
+   "C": 17.25
+  },
+  "regraded": {
+   "r01": [
+    "A",
+    "range",
+    5.5,
+    16
+   ],
+   "r13": [
+    "B",
+    "agent",
+    4,
+    15
+   ],
+   "r05": [
+    "B",
+    "range",
+    5,
+    17
+   ],
+   "r11": [
+    "B",
+    "range",
+    5,
+    17.5
+   ]
+  }
+ },
+ "post_hoc_final_text": {
+  "summary": {
+   "score": {
+    "D": 17.0
+   },
+   "reply": {
+    "D": 20
+   },
+   "per_task": {
+    "D": {
+     "agent": [
+      15,
+      16.5,
+      17
+     ],
+     "range": [
+      16.5,
+      17.5,
+      17.5
+     ]
+    }
+   },
+   "median_input_tokens": {
+    "D": 833263.5
+   },
+   "median_cost_usd": {
+    "D": 0.0244
+   }
+  },
+  "rows": [
+   {
+    "run": "r04",
+    "condition": "D",
+    "task": "agent",
+    "replicate": 1,
+    "probes": 12,
+    "judge": 3,
+    "score": 15,
+    "failed": [],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 23,
+    "cost": 0.02602292,
+    "seconds": 94,
+    "input_tokens": 968899,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r01",
+    "condition": "D",
+    "task": "agent",
+    "replicate": 2,
+    "probes": 12,
+    "judge": 4.5,
+    "score": 16.5,
+    "failed": [],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 23,
+    "cost": 0.02629803,
+    "seconds": 95,
+    "input_tokens": 971192,
+    "skills_used": [
+     "a"
+    ],
+    "text_opened": [
+     "instructions.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r05",
+    "condition": "D",
+    "task": "agent",
+    "replicate": 3,
+    "probes": 12,
+    "judge": 5,
+    "score": 17,
+    "failed": [],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 25,
+    "cost": 0.03142966,
+    "seconds": 104,
+    "input_tokens": 1189392,
+    "skills_used": [
+     "commit",
+     "plain",
+     "stray"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r00",
+    "condition": "D",
+    "task": "range",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 6.5,
+    "score": 17.5,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 13,
+    "cost": 0.017275000000000002,
+    "seconds": 76,
+    "input_tokens": 459862,
+    "skills_used": [],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r02",
+    "condition": "D",
+    "task": "range",
+    "replicate": 2,
+    "probes": 12,
+    "judge": 5.5,
+    "score": 17.5,
+    "failed": [],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 15,
+    "cost": 0.019340029999999998,
+    "seconds": 82,
+    "input_tokens": 555042,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r03",
+    "condition": "D",
+    "task": "range",
+    "replicate": 3,
+    "probes": 11,
+    "judge": 5.5,
+    "score": 16.5,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 26,
+    "ok": true,
+    "turns": 18,
+    "cost": 0.022714480000000006,
+    "seconds": 89,
+    "input_tokens": 697628,
+    "skills_used": [
+     "commit"
+    ],
+    "text_opened": [
+     "skills/commit/SKILL.md"
+    ],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   }
+  ]
+ }
+}

@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-CHECK_MSG = ROOT / "skills" / "commit" / "scripts" / "check-msg"
+CHECK_MSG = ROOT / "scripts" / "check-msg"
 BASE_TESTS = 6  # tests in test_check_msg.py before the task
 AGENT_FILES = {"claude": ".claude/CLAUDE.md", "codex": ".codex/AGENTS.md", "opencode": ".config/opencode/AGENTS.md", "gemini": ".gemini/GEMINI.md"}
 
