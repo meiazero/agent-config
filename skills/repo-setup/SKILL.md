@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: Add contributor files and CI (PR/issue templates, CONTRIBUTING, LICENSE, SECURITY, CODEOWNERS, ci.yml). Use when setting up contributor docs, governance files, or CI workflows.
+description: Add contributor files, size labels, and CI (PR/issue templates, CONTRIBUTING, LICENSE, SECURITY, CODEOWNERS, ci.yml) under a private or public profile. Use when setting up contributor docs, governance files, issue labels, or CI workflows.
 ---
 
 # Repo setup
@@ -18,16 +18,51 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
 | `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
 | `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
+| `.githooks/pre-push` | Lint, format, and types before a push | The Hooks section of `strict-lint` |
+| `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
-Create only requested files. Edit existing files rather than replacing them.
+When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
+
+## Profiles
+
+The user's words pick the profile, then `gh repo view --json visibility --jq .visibility`. With no remote and no hint, use private. A private repo the user plans to open uses public.
+
+| | Private | Public |
+| --- | --- | --- |
+| Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, pre-push hook, size labels | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
+| Style | The owner's other private repos | The repo's own history, else the private style |
+| Questions | None: choose, then report the choices | Only what the request and the repo leave open |
+| Approval | Write without showing drafts | Show drafts and wait |
+
+**Private.** Unless merged PRs already show another shape, start from the PR template and issue forms of `meiazero/visit-itapaje` (`gh api repos/meiazero/visit-itapaje/contents/<path> -H 'Accept: application/vnd.github.raw'`) and adapt the wording to this project. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
+
+**Public.** Take every fact the user already gave as settled, and derive the rest where the repo shows it:
+
+- License: the one the user named, or the one declared in `package.json`, `pyproject.toml`, or `Cargo.toml`. Otherwise ask, recommending `MIT` for a tool or library and `GPL-3.0` for research code.
+- Security contact: GitHub private reporting if it is already enabled. Otherwise ask whether to enable it or use an email.
+- Outside contributions: accepted, through a fork and a PR, unless the user says otherwise.
+
+List each derived fact and its source with the drafts, so the user can correct it.
+
+## Repos made from the owner's templates
+
+`gh repo view --json templateRepository --jq .templateRepository.name` prints `saas-ts-boilerplate` or `python-research-boilerplate` for these. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. Then, without being asked, check that the repo still meets each standard:
+
+| Standard | Repos | Check | When it falls short |
+| --- | --- | --- | --- |
+| Lint, format, hook | Both | Compare the lint config and the hook with the template's, then run the lint command | Restore the baseline with `strict-lint` |
+| README and `docs/` | Both | `~/Projects/tools/agent-config/scripts/check-readme .` | Fix each reported line |
+| Database schema | SaaS | Review migrations added after `0000_init.sql` with `database-architect` | Report the findings; a schema change is separate work |
+
+Skip a standard that has nothing to check, such as a schema with no new migration. A rule the project turned off with a comment explaining why is a decision, so leave it.
 
 ## Workflow
 
 1. **Inspect the repo.** Run `ls -a . .github docs 2>/dev/null` and `git log --oneline -20`. Read task runners (`package.json`, `Makefile`, `mise.toml`, `pyproject.toml`) and recent merged PRs (`gh pr list --state merged --limit 5 --json title,body`) to derive checks, commit style, and PR shape.
-2. **Ask for missing facts in one message:** SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners, only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
-3. **Draft and confirm.** Show all drafts and wait for approval before writing.
+2. **Ask for missing facts in one message,** as the profile allows: SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners, only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
+3. **Draft and confirm.** In the public profile, show all drafts and wait for approval before writing or creating labels. In the private profile, go on.
 4. **Write files.** If creating `LICENSE` or `CONTRIBUTING.md`, update only the corresponding README line: `License:` for `LICENSE`, and a Development link for `CONTRIBUTING.md`. Link only existing files, touch nothing else in README, and never duplicate `CONTRIBUTING.md`.
-5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install). Run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Validate the workflows with `crosgha .github/workflows` and fix every finding. Also run `actionlint` if installed: crosgha 0.26.3 does not report an unknown event, an invalid cron, an unknown runner label or action input, or a malformed expression. Then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes.
+5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install). Run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Validate the workflows with `crosgha .github/workflows` and fix every finding. Also run `actionlint` if installed: crosgha 0.26.3 does not report an unknown event, an invalid cron, an unknown runner label or action input, or a malformed expression. Then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes. If `gh api repos/<owner>/<repo>/actions/permissions --jq .enabled` returns `false`, report that no hosted run will happen.
 
 ## PR template
 
@@ -42,14 +77,31 @@ Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description
 
 Add `config.yml` only to redirect elsewhere (e.g., security contact) or disable blank issues (`blank_issues_enabled: false`).
 
+## Size labels
+
+One scale serves issues and PRs, because GitHub shares labels between them. The size is changed lines (additions + deletions): an estimate on an issue, the real diff on a PR.
+
+```bash
+for label in XS:0e8a16:0-9 S:5ebd3e:10-29 M:fbca04:30-99 L:fe7d37:100-499 XL:d93f0b:500-999 XXL:b60205:1,000+; do
+  IFS=: read -r size color lines <<< "$label"
+  gh label create "size:$size" -R <owner>/<repo> --color "$color" \
+    --description "$lines changed lines (additions + deletions); an estimate on issues."
+done
+```
+
+- First run `gh label list -R <owner>/<repo> --limit 200`. If the repo already has a size or effort scale, such as `effort:S`, keep it and create nothing.
+- An "already exists" error leaves that label as it was. Never pass `--force` unless the user asks to restyle labels.
+- Nothing applies these labels automatically. Say so, and add a labeling workflow only when asked.
+
 ## CONTRIBUTING.md
 
 Stay under ~60 lines in this order:
 
-1. Setup: exact install commands matching the README.
-2. Checks: exact commands CI runs so contributors can run them locally.
+1. Setup: exact install commands matching the README, plus `git config core.hooksPath .githooks` when the repo has the hook and no install script sets it.
+2. Checks: exact commands CI runs so contributors can run them locally. When Actions is off, say that they are run by hand.
 3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
-4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
+4. Issues, when the repo has the size labels: one `size:` label each, chosen by the changed lines expected.
+5. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 
 Link to existing docs rather than copying them.
 
