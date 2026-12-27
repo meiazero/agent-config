@@ -58,6 +58,8 @@ Post all comments via `leaving-pr-comments`. Reply with rationale before resolvi
 
 Resist scope creep. Fix genuine bugs in the intended path; decline unneeded tests, irrelevant edge-case guards, extra compatibility shims, and micro-optimizations with a brief reason. Prefer fixes that delete or narrow code.
 
+The merge risk level that `review-pr` reports for the final diff is the risk that the global standing merge authorization asks about. When a later push changes the PR's diff, have the rating subagent of `review-pr` rate again the categories it touches before merging. When it is high, stop at ready and ask the user, even with green CI.
+
 ## Base branch and merging
 
 `pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. When the PR is BEHIND or DIRTY, merge the base branch into it (babysit/merge authorization covers this). Rebase and force-push only when the user agrees.

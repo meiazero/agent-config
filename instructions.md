@@ -77,7 +77,7 @@ The first time you use a concept or metric, define it in one sentence and give o
 
 ## Subagents
 
-Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request.
+Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request. Exception: the subagent that checks findings and rates the merge risk in `review-pr` uses GPT Sol (latest) when available.
 
 - **Claude Code, with or without T3:** use the native `Agent` tool and always pass `model: "haiku"`; omitting it inherits the main model. Never use `subagent_type: "fork"`, which ignores `model`.
 - **Another agent inside T3 Code:** use `delegate_task` with the Claude provider and Haiku.
@@ -101,7 +101,7 @@ Always:
 - Commit and push through `commit`. In delegated tasks that commit or open PRs, name `commit` and `file-pr`.
 - Open every PR through `file-pr`, then babysit it immediately with `babysit-pr` (its watcher is an exception to "Leave long-lived processes to me"). Post PR comments through `leaving-pr-comments`.
 - Merge only with green CI, using a merge commit (`gh pr merge --merge`). Never squash or rebase unless I agree. After merging, delete the branch's worktree without asking.
-  When CI is off, out of minutes, or absent, this replaces green CI: lint, types, build, and the full suite pass locally on the final head, and a `review-pr` review of that head confirms no finding and rates what can still break as low. Inside an MVP, run the affected tests per PR and the full suite once per wave of PRs. A high-risk PR still waits for me, as `ship` defines it.
+  When CI is off, out of minutes, or absent, this replaces green CI: lint, types, build, and the full suite pass locally on the final head, and a `review-pr` review of that head confirms no finding and rates the merge risk low. Inside an MVP, run the affected tests per PR and the full suite once per wave of PRs. A high-risk PR still waits for me, as `ship` defines it.
 - On a PR you opened or I asked you to babysit, green CI and a clean `review-pr` review (no unresolved confirmed finding) authorize merging when the PR is low or medium risk: merge it, then report it in one line. A request to review alone never authorizes a merge. Ask first only for a high-risk PR (inside an MVP, as `ship` defines it), a failing check, or an unresolved finding.
 - Leave unfixed findings as PR review comments. Open issues only when I ask or when `ship` builds an MVP.
 
