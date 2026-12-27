@@ -77,11 +77,11 @@ install --apply
 check 'empty skills links nothing' '((RC == 0)) && [[ ! -e $H/.codex/skills && ! -L "$H/.claude/skills/*" ]]'
 
 fixture
-mkdir -p "$H/.codex/skills/stray" "$H/.codex/skills/firecrawl-x" "$H/.claude/skills/ai-memory-x"
+mkdir -p "$H/.codex/skills/stray" "$H/.claude/skills/ai-memory-x"
 echo 'STRAY' > "$H/.codex/skills/stray/SKILL.md"
 install --apply
 check 'skill missing from the repo is backed up' '((RC == 0)) && [[ ! -e $H/.codex/skills/stray ]] && grep -rqx "STRAY" "$B"'
-check 'tool-installed skills stay' '[[ -d $H/.codex/skills/firecrawl-x && -d $H/.claude/skills/ai-memory-x ]]'
+check 'tool-installed skills stay' '[[ -d $H/.claude/skills/ai-memory-x ]]'
 
 fixture
 mv "$R" "$T/re po" && R="$T/re po"

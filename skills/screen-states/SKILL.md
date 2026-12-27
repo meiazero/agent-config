@@ -34,7 +34,7 @@ Design every state a screen can reach, not only the happy path. **List all state
    - **doesn't apply** (with reason);
    - **open question** for the user.
 
-   **Stop and wait for approval** before drawing.
+   **Stop and wait for approval** before drawing, unless `ship` is running: then record the list in the issue or PR and continue.
 2. **Draw the main state** with realistic, messy data (long names, many items, mixed statuses), building and inspecting one section at a time.
 3. **Draw all other applicable states:**
    - Full-screen changes (empty, offline, failed load) → full board.

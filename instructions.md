@@ -35,7 +35,7 @@ Never write preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."
 
 ## While working
 
-- **Leave long-lived processes to me.** Never start a dev server, watcher, notebook, or training job: assume it is running and print its command. Kill a process only when I ask. Reason: parallel agents already load my machine, and I need to know what is running.
+- **Leave long-lived processes to me.** Never start a dev server, watcher, notebook, or training job: assume it is running and print its command. Kill a process only when I ask. Exception: `ship` may start a disposable server to use what it built, and stops that server right after. Reason: parallel agents already load my machine, and I need to know what is running.
   Run one-shot commands yourself: tests, scripts, evals, builds.
   "você roda" / "pode rodar" / "monitora" lifts this rule for that task.
   Print commands one per line or cell, unnested, so I can re-run any single step.
@@ -77,7 +77,7 @@ The first time you use a concept or metric, define it in one sentence and give o
 
 ## Subagents
 
-Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request.
+Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request. Exception: the subagent that checks findings and rates the merge risk in `review-pr` uses GPT Sol (latest) when available.
 
 - **Claude Code, with or without T3:** use the native `Agent` tool and always pass `model: "haiku"`; omitting it inherits the main model. Never use `subagent_type: "fork"`, which ignores `model`.
 - **Another agent inside T3 Code:** use `delegate_task` with the Claude provider and Haiku.
@@ -88,7 +88,7 @@ Send critiques blind: pass the artifact only, never my conclusion or yours.
 Always:
 
 - Keep decisions and integration in the main session. Delegate implementation only in independent worktrees.
-- After a push that changes code or rules other agents follow (instructions, skills), have a subagent review the diff for implementation bugs. Skip the review for deletions, renames, and one-line edits. Never wait for the review before pushing. Fix confirmed issues in a follow-up commit and push it.
+- After a push that changes code or rules other agents follow (instructions, skills), have a subagent review the diff for implementation bugs. Skip the review for deletions, renames, one-line edits, and pushes to a PR, which `babysit-pr` reviews through `review-pr`. Never wait for the review before pushing. Fix confirmed issues in a follow-up commit and push it.
 
 ## Git and PRs
 
@@ -97,11 +97,13 @@ Always:
 - Create every new repo on `master`: run plain `git init`, which follows my `init.defaultBranch`, and never pass `-b main` or rename the branch to `main`. If GitHub creates the first commit (README, license, template), check the default branch and rename it to `master` before cloning. Never rename the default branch of an existing repo unless I ask.
 - In my repos, use one native git hook: `.githooks/pre-push`, enabled with `git config core.hooksPath .githooks`. Never add a `pre-commit` hook or a hook framework (pre-commit, lefthook, husky). The hook runs only lint and format in check mode, plus typecheck when the project has one; tests, build, and every other check run in CI. Migrate the hooks of an existing repo only when I ask.
 - Validate every GitHub Actions workflow you create or edit with the external tool `crosgha <file>` before committing, and fix every finding (`crosgha --fix <file>` applies the safe fixes). Run it by hand; it does not belong in the git hook.
+- Take a feature to merged, or build an MVP, through `ship`. In an MVP it opens one issue and one T3 thread per story: asking for the MVP is my request for both, and for the hourly task that restarts stopped threads, launches the next stories, and merges what passes the merge gate.
 - Commit and push through `commit`. In delegated tasks that commit or open PRs, name `commit` and `file-pr`.
-- Open every PR through `file-pr`, then babysit it immediately with `babysit-pr` (its watcher is the one exception to "Leave long-lived processes to me"). Post PR comments through `leaving-pr-comments`.
+- Open every PR through `file-pr`, then babysit it immediately with `babysit-pr` (its watcher is an exception to "Leave long-lived processes to me"). Post PR comments through `leaving-pr-comments`.
 - Merge only with green CI, using a merge commit (`gh pr merge --merge`). Never squash or rebase unless I agree. After merging, delete the branch's worktree without asking.
-- On a PR you opened or I asked you to babysit, green CI and a clean `review-pr` review (no unresolved confirmed finding) authorize merging when the PR is low or medium risk: merge it, then report it in one line. A request to review alone never authorizes a merge. Ask first only for a high-risk PR, a failing check, or an unresolved finding.
-- Leave unfixed findings as PR review comments. Open issues only when I ask.
+  When CI is off, out of minutes, or absent, this replaces green CI: lint, types, build, and the full suite pass locally on the final head, and a `review-pr` review of that head confirms no finding and rates the merge risk low. Inside an MVP, run the affected tests per PR and the full suite once per wave of PRs. A high-risk PR still waits for me, as `ship` defines it.
+- On a PR you opened or I asked you to babysit, green CI and a clean `review-pr` review (no unresolved confirmed finding) authorize merging when the PR is low or medium risk: merge it, then report it in one line. A request to review alone never authorizes a merge. Ask first only for a high-risk PR (inside an MVP, as `ship` defines it), a failing check, or an unresolved finding.
+- Leave unfixed findings as PR review comments. Open issues only when I ask or when `ship` builds an MVP.
 
 ## Code: stop at the first rung that solves it
 

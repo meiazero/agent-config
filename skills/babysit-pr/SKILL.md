@@ -47,7 +47,7 @@ Prints one line per real event. Exit 0: `--until` satisfied or PR merged. Exit 1
 - `green`: required checks only.
 - `any-change`: exits on the first event.
 
-A PR with zero checks never turns green, so `green` and `ready` never exit 0. Run `gh pr checks <pr>` first: if it reports "no checks reported" and `.github/workflows/` is absent, tell the user the repo has no CI instead of waiting; if workflows exist, checks are still registering, so watch normally.
+A PR with zero checks never turns green, so `green` and `ready` never exit 0. Run `gh pr checks <pr>` first: if it reports "no checks reported" and `.github/workflows/` is absent or `gh workflow list --all` shows no active workflow, the repo has no CI: use the global replacement gate instead of waiting. If a workflow is active, checks are still registering, so watch normally.
 
 In Claude Code, run via Monitor (`timeout_ms: 3600000`) so each line wakes you; otherwise run as one long command.
 
@@ -71,15 +71,17 @@ Classify each finding against the source code before editing:
 
 Fix repo CI failures the diff caused, and report the ones the base branch already has; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
 
-After every push the global rule covers, run the post-push review (never block the push): have a subagent review the diff for implementation bugs (including step 4's beyond-the-diff checks from `file-pr`), and push confirmed fixes in a follow-up commit.
+Run `review-pr` on every PR you drive, as soon as it opens and without waiting for CI. Give the reviewer the beyond-the-diff checks from step 4 of `file-pr`, and push confirmed fixes in a follow-up commit. After later pushes, have a reviewer check only what changed since the last review; a clean merge of the base branch needs no new review. The PR is not ready until a review covers its final diff.
 
 Post all comments via `leaving-pr-comments`. Leave a review comment for real findings you defer; never open an issue unless asked.
 
 Resist scope creep. Fix genuine bugs in the intended path; decline unneeded tests, irrelevant edge-case guards, extra compatibility shims, and micro-optimizations with a brief reason. Prefer fixes that delete or narrow code.
 
+The merge risk level that `review-pr` reports for the final diff is the risk that the global standing merge authorization asks about. When a later push changes the PR's diff, have the rating subagent of `review-pr` rate again the categories it touches before merging. When it is high, stop at ready and ask the user, even with green CI.
+
 ## Base branch and merging
 
-`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. Rebase when the PR is BEHIND or DIRTY (babysit/merge authorization covers updating the PR branch; confirm before force-pushing if another contributor shares the branch).
+`pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. When the PR is BEHIND or DIRTY, merge the base branch into it (babysit/merge authorization covers this). Rebase and force-push only when the user agrees.
 
 **A review covers a patch, not a commit.** When the review ends, write the patch id in the reply that reports it, and compare it after every rebase. With no recorded id, review again:
 
@@ -95,4 +97,4 @@ If the id is the same, the review still stands and only CI has to pass again. If
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
-Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked or when the global standing merge authorization covers the PR; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head. Rebase, push, and wait for CI to pass on the new head if the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.
+Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked or when the global standing merge authorization covers the PR; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head, or after the global replacement gate when CI is off, out of minutes, or absent. Merge the base branch in, push, and pass the gate again on the new head if the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.
