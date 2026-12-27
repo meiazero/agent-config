@@ -70,15 +70,3 @@ Critique what users **see**, not source code: render first. Run [rules.md](refer
 
 - **Review:** rendered (or explicitly noted otherwise), all rule groups checked, ranked report delivered, zero edits made.
 - **Refine / self-check:** named fixes applied, re-rendered, re-checked, and changes/open items reported.
-
-## Common mistakes
-
-| Thought | Reality |
-|---|---|
-| "I can read the HTML/CSS, that's enough" | People see pixels. Wrapped titles, overlaps and shifts only show when rendered. Render, or say you couldn't. |
-| "I'll include a fixed version so they see the result" | In review mode that's choosing for the user. Report; fix what the user picks. |
-| "The loading button looks broken" | Name the class of problem: it **changes width**. Layout shift is the finding, and the fix is a fixed width with the label hidden under a spinner. |
-| "The headline is long" | Check *how* it breaks: a one-word last line is a finding on its own. Balance the lines. |
-| "While refining, I'll also add a max width, a phone layout and split the CSS" | Refine fixes the findings. Anything else is a new proposal: list it, don't do it. |
-| "I couldn't render after the fixes" (when the first render worked) | Run the same command again. The re-check is the point of refining. |
-| "Hover equals selected, that's a bug" | Check the project's guide first. If it says so on purpose, it's the user's rule. Note it, don't flag it. |

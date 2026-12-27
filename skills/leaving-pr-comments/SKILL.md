@@ -18,11 +18,11 @@ Use the verified public name of the authoring model (or the harness name if unav
 
 Before posting, inspect the comment, quotes, and attachments for secrets or private details.
 
-Keep attribution inside the callout and the reply outside it. Start the attribution line with `🤖`. Never add horizontal rules, Setext underlines, headings, signature footers, or duplicate attributions.
+Run `scripts/check-comment <file>` from this skill's directory before posting; it rejects a malformed callout, headings, rules, and extra attribution.
 
 Apply this format to top-level PR comments, inline review comments, replies to reviewers or bots, and resolution notes. Skip it on PR descriptions, commit messages, or text the user asked to post verbatim without attribution.
 
-Write directly in English:
+Write directly:
 
 - Lead with the conclusion.
 - Cite the code, behavior, check, or reproduction that supports the conclusion.
@@ -31,4 +31,4 @@ Write directly in English:
 
 To attach screenshots or recordings, convert images to WebP and videos to VP9 WebM (per `file-pr`), then run `gh pr comment <n> --body-file comment.md --attach './shot.webp#Alt text'`. `gh` uploads the file and rewrites matching `![alt](./shot.webp)` references. (`--attach` is unavailable on inline comments and `gh pr review`.)
 
-Preview the Markdown before posting to check quoting and spacing, verify GitHub returns a comment or review URL, and resolve review threads only after the reply succeeds.
+Verify GitHub returns a comment or review URL, and resolve review threads only after the reply succeeds.

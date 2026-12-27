@@ -61,7 +61,7 @@ On your own PR, get the missing proof first (run the test, capture the screen), 
 ## Act
 
 - **Only a review was asked** ("revisa", "analisa"): report to the user and change nothing.
-- **Fixing was asked, or the review is part of your own work on the PR:** fix confirmed findings in a follow-up commit through `commit`. Leave the rest as review comments through `leaving-pr-comments`, each with the reason it was not fixed.
+- **Fixing was asked, or the review is part of your own work on the PR:** fix confirmed findings in a follow-up commit. Leave the rest as review comments through `leaving-pr-comments`, each with the reason it was not fixed.
 - **Someone else's PR:** report to the user. Post comments through `leaving-pr-comments` only when the user asks.
 
 Report to the user: the verdict (merge, merge only with the user's approval, fix first, or block), the merge risk, confirmed findings ranked most severe first, and what nobody checked (untested paths, no browser check, CI off or skipped).

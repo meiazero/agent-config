@@ -48,7 +48,7 @@ For each hypothesis:
 2. Measure both sides, alternating A, B, A, B.
 3. Run the tests.
 4. Keep it only when the gain is larger than the run-to-run range and the tests pass. Otherwise revert all of it. Never keep a change because it "might help".
-5. Commit each kept change or pair by itself, through `commit`.
+5. Commit each kept change or pair by itself.
 6. Log the attempt, kept or reverted, in `~/.local/state/agent-logs/<project>/perf-log.tsv`, never in the repo: hypothesis, before, after, range, verdict. Read the log before the next attempt.
 
 After three rejects in the same category of the list above, change category.

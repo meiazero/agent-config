@@ -5,7 +5,7 @@ description: Find what should animate, without implementing it. Use when the use
 
 # Finding Animation Opportunities
 
-Sweep an interface for moments that genuinely benefit from motion and propose an exact recipe for each. Scope: discovery only, not auditing existing animations (`review-animations`), implementing motion (`animate`), or building pickers (`prototype`). If invoked without a target, ask one short question naming the view or app to sweep.
+Sweep an interface for moments that genuinely benefit from motion and propose an exact recipe for each. Scope: discovery only, not auditing existing animations (`review-animations`), implementing motion, or building pickers (`prototype`). If invoked without a target, ask one short question naming the view or app to sweep.
 
 ## Operating Posture
 
@@ -114,7 +114,7 @@ This section is what separates this skill from an animation wishlist.
 
 ### Part 3: Verdict
 
-One short paragraph: how much motion this interface actually needs, whether it's already close to right, and which single suggestion has the highest leverage. Close by pointing at the handoff: `animate <suggestion>` to build any row now, or `review-animations plan <suggestion>` to turn it into a self-contained plan for another agent.
+One short paragraph: how much motion this interface actually needs, whether it's already close to right, and which single suggestion has the highest leverage. Close by offering to build any row now, or `review-animations plan <suggestion>` to turn it into a self-contained plan for another agent.
 
 ## Tone
 

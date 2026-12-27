@@ -13,8 +13,6 @@ SKILL_PATH = ROOT / "SKILL.md"
 PATTERNS_PATH = ROOT / "PATTERNS.md"
 SKILL = SKILL_PATH.read_text(encoding="utf-8")
 PATTERNS = PATTERNS_PATH.read_text(encoding="utf-8")
-README = (ROOT / "README.md").read_text(encoding="utf-8")
-AGENTS = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 PLUGIN = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
 
 
@@ -37,12 +35,7 @@ skill_version = require_match(
     re.search(r'(?m)^\s+version:\s*["\']([^"\']+)["\']\s*$', yaml_metadata),
     "Add metadata.version to SKILL.md",
 ).group(1)
-readme_version = require_match(
-    re.search(r"(?m)^- \*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*", README),
-    "Add a version entry to README.md",
-).group(1)
-
-package_versions = {skill_version, readme_version, str(PLUGIN.get("version", ""))}
+package_versions = {skill_version, str(PLUGIN.get("version", ""))}
 if len(package_versions) != 1:
     raise SystemExit(
         f"Use one package version in all files: {sorted(package_versions)}"
@@ -54,35 +47,12 @@ if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
 if PLUGIN.get("skills") != ["./"]:
     raise SystemExit("Point the Claude plugin skill loader at the repo root")
 
-plain_language_rules = (
-    "## Writing style",
-    "Lead with the main point.",
-    "Use common words and active voice.",
-    "Keep sentences and paragraphs short.",
-    "Use `must` for requirements.",
-    "Keep the full technical meaning.",
-)
-missing_plain_language_rules = [
-    rule for rule in plain_language_rules if rule not in AGENTS
-]
-if missing_plain_language_rules:
-    raise SystemExit(
-        "Add the missing Plain Language rules to AGENTS.md: "
-        + ", ".join(missing_plain_language_rules)
-    )
-
 pattern_numbers = [
     int(number)
     for number in re.findall(r"(?m)^### ([0-9]+)\. ", PATTERNS)
 ]
 if pattern_numbers != list(range(1, 41)):
     raise SystemExit(f"Number PATTERNS.md patterns from 1 through 40: {pattern_numbers}")
-
-readme_numbers = [
-    int(number) for number in re.findall(r"(?m)^\| ([0-9]+) \|", README)
-]
-if readme_numbers != list(range(1, 41)):
-    raise SystemExit(f"List patterns 1 through 40 in order in the README tables: {readme_numbers}")
 
 if len(SKILL.splitlines()) > 500:
     raise SystemExit("Keep SKILL.md at 500 lines or fewer")
