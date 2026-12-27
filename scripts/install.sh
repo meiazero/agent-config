@@ -60,9 +60,11 @@ PAIRS=(
   "$INSTRUCTIONS" "$HOME/.config/opencode/AGENTS.md"
   "$INSTRUCTIONS" "$HOME/.gemini/GEMINI.md"
 )
+# Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
+SKILL_DIRS=(.claude/skills .codex/skills .config/opencode/skills .gemini/skills .gemini/antigravity-cli/skills)
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}
-  for dir in .claude/skills .codex/skills .config/opencode/skills .gemini/skills; do
+  for dir in "${SKILL_DIRS[@]}"; do
     PAIRS+=("$skill" "$HOME/$dir/$(basename -- "$skill")")
   done
 done
@@ -85,7 +87,7 @@ done
 
 # The repo is the only source of skills: anything else in an agent's skills dir
 # is backed up, so every agent sees the same set. Tool-installed skills stay.
-for dir in .claude/skills .codex/skills .config/opencode/skills .gemini/skills; do
+for dir in "${SKILL_DIRS[@]}"; do
   for path in "$HOME/$dir"/*; do
     name=$(basename -- "$path")
     case $name in ai-memory-* | synced | hf-cli) continue ;; esac
