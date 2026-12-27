@@ -51,7 +51,7 @@ Treat a lint or type suppression (`eslint-disable`, `@ts-ignore`, `# type: ignor
 7. Apply only the approved rows.
 8. Run the project's lint and typecheck, plus the tests that cover any code you changed; fix anything the changes broke.
 
-Delegate the read-only search to a subagent when available, requesting exact path, line, comment text, and 1–3 surrounding lines. Otherwise search directly. Check every `Keep` and `Fix code` yourself.
+Search directly. When the scan covers more files than you can read in a handful of searches, delegate it to one read-only subagent, requesting exact path, line, comment text, and 1–3 surrounding lines. Check every `Keep` and `Fix code` yourself.
 
 ## Required Output
 
@@ -75,10 +75,6 @@ List a `Keep` row only when the comment looked removable and turned out not to b
 
 ## Feedback
 
-After presenting the table, ask:
-
-> **Remove all recommended?**
-> - Yes, remove all recommended
-> - No, review each comment
+After presenting the table, ask one plain question: whether to remove all the recommended comments.
 
 When the table has `Fix code` or `Enforce` rows, ask in the same message whether to apply those too, and say what they change.
