@@ -57,4 +57,16 @@ gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user -
 
 If `gh pr create` already printed a URL before failing, skip the first command and only assign. Pass `-F draft=true` only when asked for a draft. For media, run `gh pr edit <n> --body-file body.md --attach ...` with all files once `gh api rate_limit --jq .resources.graphql.remaining` is above 0.
 
+**Size label.** If `gh label list --search size:` shows the `size:XS` to `size:XXL` scale from `repo-setup`, label the PR by its real diff, whatever its issue estimated, and run this again after each later push. Otherwise skip this.
+
+```bash
+size=$(gh api repos/<owner>/<repo>/pulls/<n> --jq '.additions + .deletions
+  | if . < 10 then "XS" elif . < 30 then "S" elif . < 100 then "M"
+    elif . < 500 then "L" elif . < 1000 then "XL" else "XXL" end')
+labels=repos/<owner>/<repo>/issues/<n>/labels
+gh api "$labels" --jq '.[].name | select(startswith("size:"))' | grep -vx "size:$size" |
+  while read -r old; do gh api -X DELETE "$labels/$old" --silent; done
+gh api "$labels" -f "labels[]=size:$size" --silent
+```
+
 Report the PR URL, run `scripts/check-pr <n> --assignee "$(gh api user --jq .login)"` (pass `--allow-draft` if draft was requested; under GraphQL rate limits pipe REST JSON via `gh api repos/<owner>/<repo>/pulls/<n> | scripts/check-pr --json-file - --assignee "$(gh api user --jq .login)"`) to confirm assignee, draft state, and the `— Written by <model>` footer. Then proceed immediately to `babysit-pr` without waiting to be asked.
