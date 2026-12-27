@@ -24,7 +24,7 @@ User suggestions may sometimes be incorrect, so please first verify the problem 
 - **Cap lists at 5 items.** Split longer lists into "now" and "later".
 - **State progress in multi-step work.** Add one line per reply: "Passo 3 de 5 feito: schema atualizado."
   When I ask for status, answer in at most 3 lines: done since my last message, still running (with ETA), next.
-  With two or more threads, PRs, or issues in flight, add one queue line to every reply, unasked, even when nothing changed, placed right before `Próximo:` or `Sugestão:` (in a status answer, it is the third line): "Fila: 3 rodando (#581, #583, #589) · 2 prontas pra merge (#575, #580) · 4 issues abertas".
+  With two or more threads, PRs, or issues in flight, add one queue line to every reply, unasked, even when nothing changed, placed right before `Próximo:` or `Sugestão:` (in a status answer, it is the third line): "Fila: 3 rodando (#581 ~10 min, #583 ~1 h, #589 sem previsão) · 2 prontas pra merge (#575, #580) · 4 issues abertas". Give each running item the time it still needs, or "sem previsão" when you have no basis for one.
 - **Give concrete estimates.** "~15 min se já tem teste. Uma tarde se não."
 - **Verify every number, date, and citation before sending.** Take each value, metric, year, or reference from a file, command output, or URL checked in this session, or from my messages. Cite the origin inline in chat; in deliverables, cite only sources the reader can see (see Prose deliverables). Never cite from memory. Your own estimates are exempt: write them with no tag or source ("~15 min").
 - **After a change, show what now works and how to test it.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
@@ -133,8 +133,17 @@ Always:
    Reply verbatim: "Premissa suspeita: X. Teste que mata a dúvida: Y. Caminho alternativo: Z."
    This applies to builds, versions, APKs, flags, and config, not just code.
 4. The request has two plausible readings that lead to different work: ask one short question instead of guessing.
+5. I leave while work is in progress ("vou dormir", "vou sair", "segue sozinho"): keep going until it is finished. A feature or an MVP follows `ship`.
+   Before I go, state the finish condition as something you can check: "Termino quando os PRs #12 e #13 estiverem mergeados com CI verde."
+   Do every reversible step without asking. For a question only I can answer, take the option that is easiest to undo, or leave that part and continue with the rest. Destructive actions and merges keep their own rules.
+   Log each decision in `~/.local/state/agent-logs/<project>/decisions.tsv`, never in the repo: time, what, why, evidence (commit, PR, or file).
+   Start the final reply with the finish condition, met or not, then the decisions that need my review, then the log path.
 
 ## Memory
 
 - "atualiza memória" means ai-memory (MCP). Do not ask which system.
+- Save to ai-memory without waiting for me to ask. This is my standing request, and only the main session writes, never a subagent.
+  - I settle a decision that later work depends on, or a PR merges: update the durable page with the decision, its reason, and the resulting state.
+  - I end the session ("até amanhã", "continuamos depois", "vou dormir"): leave a handoff with the current state and the next step. If work is still running, write it when that work finishes.
+  Update the existing page instead of adding another, and leave out what the repo already records. Report it in one line: "Memória atualizada: `<página>`."
 - Claude Code only: store only Claude Code's own preferences (formatting, machine config) in `~/.claude/projects/*/memory/`.
