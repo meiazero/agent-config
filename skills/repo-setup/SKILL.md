@@ -18,7 +18,7 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
 | `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
 | `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
-| `.githooks/pre-push` | Lint, format, and types before a push | The Hooks section of `strict-lint` |
+| `.githooks/pre-push` | Lint, format, and types before a push | The Hooks section of `strict-lint`, with commands the repo already has |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
@@ -31,7 +31,7 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 | --- | --- | --- |
 | Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, pre-push hook, size labels | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
 | Style | The owner's other private repos | The repo's own history, else the private style |
-| Questions | None: choose, then report the choices | Only what the request and the repo leave open |
+| Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
 
 **Private.** Unless merged PRs already show another shape, start from the PR template and issue forms of `meiazero/visit-itapaje` (`gh api repos/meiazero/visit-itapaje/contents/<path> -H 'Accept: application/vnd.github.raw'`) and adapt the wording to this project. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
@@ -44,9 +44,11 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 
 List each derived fact and its source with the drafts, so the user can correct it.
 
+**Hook, both profiles.** A hook that calls a missing command blocks every push. Run it once before committing it, and if the repo has no lint command, skip the hook and suggest `strict-lint`.
+
 ## Repos made from the owner's templates
 
-`gh repo view --json templateRepository --jq .templateRepository.name` prints `saas-ts-boilerplate` or `python-research-boilerplate` for these. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. Then, without being asked, check that the repo still meets each standard:
+`gh repo view --json templateRepository --jq .templateRepository.name` prints `saas-ts-boilerplate` or `python-research-boilerplate` for these. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
 
 | Standard | Repos | Check | When it falls short |
 | --- | --- | --- | --- |
