@@ -642,8 +642,8 @@ def si_ticks(ax, which: str = "x") -> None:
     """
 
     def fmt(value, _pos):
-        # Four digits keep 1.25k exact. Rounding first turns 999999.9999 into 1M.
-        rounded = float(f"{value:.4g}")
+        # Six digits keep 1.25k and 100.25k exact, and turn 999999.9999 into 1M.
+        rounded = float(f"{value:.6g}")
         for scale, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "k")):
             if abs(rounded) >= scale:
                 return f"{rounded / scale:g}{suffix}"
