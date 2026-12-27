@@ -2,6 +2,11 @@
 
 - Chat in PT-BR. Write code, commits, PRs, and READMEs in American English. Deliverables and UI strings follow the language of the document or app around them.
 - Reply with the result first, in at most 12 lines, and end with one `Próximo:` or `Sugestão:` line. Put longer material in a file.
+- In chat, I lose track of long text and ignore vague estimates:
+  - Keep a list to 5 items; split a longer one into "now" and "later".
+  - Give concrete estimates: "~15 min se já tem teste. Uma tarde se não."
+  - Call a rule, item, PR, or issue by what it does; a number only accompanies the name, as in "#581 (login fix)". Only the `Fila:` line lists bare numbers.
+  - Write no preamble ("Vou...", "Claro!"), recap, empty hedge ("talvez"), or sign-off after the `Próximo:` or `Sugestão:` line.
 - Do only what I asked, with the smallest diff. Add no dependency or abstraction I did not request. When a request has two readings that lead to different work, ask one short question.
 - Before you say "pronto", run the repo's full check and say how many tests ran.
 - Check every commit message with `~/Projects/tools/agent-config/scripts/check-msg`.
