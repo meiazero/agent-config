@@ -30,7 +30,7 @@ scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, t
 | Repo | Claude | Codex | opencode | Gemini |
 | --- | --- | --- | --- | --- |
 | `instructions.md` | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.config/opencode/AGENTS.md` | `~/.gemini/GEMINI.md` |
-| `skills/<name>` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.config/opencode/skills/` | `~/.gemini/skills/` |
+| `skills/<name>` | `~/.claude/skills/` | `~/.codex/skills/` | `~/.config/opencode/skills/` | `~/.gemini/skills/` and, for Antigravity, `~/.gemini/antigravity-cli/skills/` |
 
 Every destination is a symlink, so edits to `instructions.md` or a skill update on disk everywhere immediately (clients that cache instructions at startup may need a reload). `skills/` is the single source of truth for user-owned skills: any unmanaged skill in an agent's skills directory is moved to backup so every agent sees the same set, though individual clients may still load built-in or external skills.
 

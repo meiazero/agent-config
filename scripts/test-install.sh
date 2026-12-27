@@ -37,7 +37,7 @@ check 'dry run leaves files alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER OR
 install --apply
 check 'apply exits 0 and reports backup' '((RC == 0)) && grep -q "^Backup: " "$T/out"'
 check 'every agent links instructions' 'ok=1; for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md; do [[ $(readlink "$H/$f") == "$R/instructions.md" ]] || ok=0; done; ((ok))'
-check 'skill linked in every agent' '[[ -f $H/.claude/skills/plain/SKILL.md && -f $H/.codex/skills/plain/SKILL.md && -f $H/.config/opencode/skills/plain/SKILL.md && -f $H/.gemini/skills/plain/SKILL.md ]]'
+check 'skill linked in every agent' '[[ -f $H/.claude/skills/plain/SKILL.md && -f $H/.codex/skills/plain/SKILL.md && -f $H/.config/opencode/skills/plain/SKILL.md && -f $H/.gemini/skills/plain/SKILL.md && -f $H/.gemini/antigravity-cli/skills/plain/SKILL.md ]]'
 check 'originals backed up' 'grep -rqx "USER ORIGINAL" "$B" && grep -rqx "CODEX FORK" "$B"'
 install --apply
 check 'second apply is a no-op' '((RC == 0)) && grep -qx "Nothing to change." "$T/out"'
