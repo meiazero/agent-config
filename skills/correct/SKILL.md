@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Turn a mistake the user corrected twice into something the project itself prevents. Use when the user repeats a correction ("de novo", "já falei", "lembre-se", "ainda errado"), asks why agents keep making a mistake, or types /correct. Not for auditing a whole instruction file (`agents-md-audit`).
+description: Turn a mistake the user corrected twice into something the project itself prevents. Use when the user repeats a correction ("já falei isso", "você fez isso de novo", "sempre erra isso"), asks why agents keep making a mistake, or types /correct. Not for auditing a whole instruction file (`agents-md-audit`).
 ---
 
 # Correct

@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Watch, review, or merge a pull request through CI and review, fixing real findings. Use right after opening a PR, or when the user asks to monitor, watch, babysit, or merge one.
+description: Check the status of, watch, or merge a pull request through CI and review, fixing real findings. Use right after opening a PR, or when the user asks how a PR is going ("como está o PR?"), or to monitor, watch, babysit, or merge one.
 ---
 
 # Babysit PR
@@ -67,9 +67,9 @@ Classify each finding against the source code before editing:
 
 - **Fix:** the code confirms it. Push the fix before replying, so the reply cites the commit.
 - **Decline:** the code disproves it. Reply with the line, test run, or contract that shows why, then resolve the thread. "False positive" alone is not a reason.
-- **Ask:** it touches auth, permissions, billing, personal data, or migrations, and the code does not settle it. Never decline one of these on a guess.
+- **Ask:** stop and ask the user when it touches auth, permissions, billing, personal data, or migrations, and the code does not settle the question. Never decline one of these on a guess.
 
-Fix repo CI failures the diff caused; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
+Fix repo CI failures the diff caused, and report the ones the base branch already has; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
 
 After every push the global rule covers, run the post-push review (never block the push): have a subagent review the diff for implementation bugs (including step 4's beyond-the-diff checks from `file-pr`), and push confirmed fixes in a follow-up commit.
 
@@ -81,7 +81,7 @@ Resist scope creep. Fix genuine bugs in the intended path; decline unneeded test
 
 `pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. Rebase when the PR is BEHIND or DIRTY (babysit/merge authorization covers updating the PR branch; confirm before force-pushing if another contributor shares the branch).
 
-**A review covers a patch, not a commit.** Record the patch id when the review ends, and compare it after every rebase:
+**A review covers a patch, not a commit.** When the review ends, write the patch id in the reply that reports it, and compare it after every rebase. With no recorded id, review again:
 
 ```bash
 git diff-tree -p "$(git merge-base origin/<base> HEAD)" HEAD | git patch-id --stable | cut -d' ' -f1

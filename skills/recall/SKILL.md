@@ -27,7 +27,7 @@ If a source is unavailable, say which one.
 
 ## 3. Compare
 
-Check every PR, branch, issue, and "next step" that memory mentions against the live state. A step memory calls pending may already be merged. When they disagree, report the live state and correct the memory page.
+Check every PR, branch, issue, and "next step" that memory mentions against the live state. A step memory calls pending may already be merged. When they disagree, report the live state and name the page that is out of date.
 
 Uncommitted work and branches with no PR are the easiest to lose, so always list them.
 

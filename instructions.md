@@ -134,12 +134,14 @@ Always:
 5. I leave while work is in progress ("vou dormir", "vou sair", "segue sozinho"): keep going until it is finished.
    Before I go, state the finish condition as something you can check: "Termino quando os PRs #12 e #13 estiverem mergeados com CI verde."
    Do every reversible step without asking. For a question only I can answer, take the option that is easiest to undo, or leave that part and continue with the rest. Destructive actions and merges keep their own rules.
-   Log each decision in a `decisions.tsv` outside git: time, what, why, evidence (commit, PR, or file).
+   Log each decision in `~/.local/state/agent-logs/<project>/decisions.tsv`, never in the repo: time, what, why, evidence (commit, PR, or file).
    Start the final reply with the finish condition, met or not, then the decisions that need my review, then the log path.
 
 ## Memory
 
 - "atualiza memória" means ai-memory (MCP). Do not ask which system.
-- Save to ai-memory without waiting for me to ask, at three moments: I settle a decision that later work depends on, a PR merges, or I end the session ("até amanhã", "continuamos depois", "vou dormir"). This is my standing request for durable pages. Only the main session writes, never a subagent.
-  Update the existing page instead of adding another. Save what the next session needs and cannot read from the repo: the decision and its reason, the current state, and the next step. Report it in one line: "Memória atualizada: `<página>`."
+- Save to ai-memory without waiting for me to ask. This is my standing request, and only the main session writes, never a subagent.
+  - I settle a decision that later work depends on, or a PR merges: update the durable page with the decision, its reason, and the resulting state.
+  - I end the session ("até amanhã", "continuamos depois", "vou dormir"): leave a handoff with the current state and the next step. If work is still running, write it when that work finishes.
+  Update the existing page instead of adding another, and leave out what the repo already records. Report it in one line: "Memória atualizada: `<página>`."
 - Claude Code only: store only Claude Code's own preferences (formatting, machine config) in `~/.claude/projects/*/memory/`.
