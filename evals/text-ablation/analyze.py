@@ -56,7 +56,9 @@ def transcript(run: Path) -> dict:
             if block["name"] in ("Read", "Bash"):
                 opened |= set(re.findall(r"[\w./-]*(?:skills/[\w-]+/[\w./-]+\.md|instructions\.md|CLAUDE\.md)", args))
             leaks |= {m.group() for m in LEAK.finditer(args)}
-    skills |= {m.group(1) for path in opened if (m := re.search(r"skills/([\w-]+)/SKILL\.md", path))}
+    # A read of a file this condition does not have returns nothing, so it is not a use.
+    opened = {m.group() for path in opened if (m := re.search(r"(skills/.*|instructions|CLAUDE)\.md", path)) and (run / "agent-config" / m.group()).is_file()}
+    skills |= {path.split("/")[1] for path in opened if path.endswith("/SKILL.md")}
     return {**info, "skills_used": sorted(skills), "text_opened": sorted(opened), "leaks": sorted(leaks), "reply": reply_score(final), "final": final}
 
 

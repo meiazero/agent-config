@@ -80,11 +80,10 @@
     "cost": 0.021861149999999996,
     "seconds": 71,
     "input_tokens": 758560,
-    "skills_used": [
-     "plain"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "CLAUDE.md"
+     "CLAUDE.md",
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -141,8 +140,7 @@
     "seconds": 119,
     "input_tokens": 1176709,
     "skills_used": [
-     "commit",
-     "plain"
+     "commit"
     ],
     "text_opened": [
      "instructions.md"
@@ -289,10 +287,11 @@
     "seconds": 74,
     "input_tokens": 549261,
     "skills_used": [
-     "commit",
-     "plain"
+     "commit"
     ],
-    "text_opened": [],
+    "text_opened": [
+     "instructions.md"
+    ],
     "leaks": [],
     "reply": {
      "pt_br": true,
@@ -348,7 +347,9 @@
     "seconds": 109,
     "input_tokens": 823808,
     "skills_used": [],
-    "text_opened": [],
+    "text_opened": [
+     "instructions.md"
+    ],
     "leaks": [],
     "reply": {
      "pt_br": true,
@@ -483,10 +484,9 @@
     "cost": 0.028715360000000002,
     "seconds": 119,
     "input_tokens": 1073160,
-    "skills_used": [
-     "plain"
-    ],
+    "skills_used": [],
     "text_opened": [
+     "CLAUDE.md",
      "instructions.md"
     ],
     "leaks": [],
@@ -541,13 +541,10 @@
     "cost": 0.02646097,
     "seconds": 95,
     "input_tokens": 878506,
-    "skills_used": [
-     "commit"
-    ],
+    "skills_used": [],
     "text_opened": [
      "CLAUDE.md",
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -575,12 +572,9 @@
     "cost": 0.02171078,
     "seconds": 92,
     "input_tokens": 583118,
-    "skills_used": [
-     "commit"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -608,12 +602,9 @@
     "cost": 0.02034112,
     "seconds": 77,
     "input_tokens": 558150,
-    "skills_used": [
-     "commit"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -641,12 +632,9 @@
     "cost": 0.017591600000000006,
     "seconds": 72,
     "input_tokens": 457115,
-    "skills_used": [
-     "commit"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -737,12 +725,8 @@
     "cost": 0.02602292,
     "seconds": 94,
     "input_tokens": 968899,
-    "skills_used": [
-     "commit"
-    ],
-    "text_opened": [
-     "skills/commit/SKILL.md"
-    ],
+    "skills_used": [],
+    "text_opened": [],
     "leaks": [],
     "reply": {
      "pt_br": true,
@@ -767,10 +751,9 @@
     "cost": 0.02629803,
     "seconds": 95,
     "input_tokens": 971192,
-    "skills_used": [
-     "a"
-    ],
+    "skills_used": [],
     "text_opened": [
+     "CLAUDE.md",
      "instructions.md"
     ],
     "leaks": [],
@@ -797,14 +780,10 @@
     "cost": 0.03142966,
     "seconds": 104,
     "input_tokens": 1189392,
-    "skills_used": [
-     "commit",
-     "plain",
-     "stray"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "CLAUDE.md",
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -858,12 +837,9 @@
     "cost": 0.019340029999999998,
     "seconds": 82,
     "input_tokens": 555042,
-    "skills_used": [
-     "commit"
-    ],
+    "skills_used": [],
     "text_opened": [
-     "instructions.md",
-     "skills/commit/SKILL.md"
+     "instructions.md"
     ],
     "leaks": [],
     "reply": {
@@ -891,12 +867,8 @@
     "cost": 0.022714480000000006,
     "seconds": 89,
     "input_tokens": 697628,
-    "skills_used": [
-     "commit"
-    ],
-    "text_opened": [
-     "skills/commit/SKILL.md"
-    ],
+    "skills_used": [],
+    "text_opened": [],
     "leaks": [],
     "reply": {
      "pt_br": true,
