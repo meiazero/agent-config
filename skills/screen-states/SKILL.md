@@ -49,32 +49,15 @@ Design every state a screen can reach, not only the happy path. **List all state
 
 | Rule | Why |
 |---|---|
-| List and approve before drawing | Cheapest point to catch missing or unnecessary states |
-| Use long, numerous, messy sample data | Tidy mocks hide truncation, overflow, and wrapping bugs |
 | Assume multi-user concurrency | "Already done by someone else" and "changed while viewing" happen daily |
-| Every state needs a way out (next step + actor) | Dead ends drive support tickets |
-| Phrase failures as failures, never intentional pauses | "Stopped" sounds voluntary; "Couldn't save" tells the truth |
 | Share one empty-state pattern product-wide | Bespoke empty states drift and multiply maintenance |
 | App-wide issues → top banner; item issues → inline | Don't shout globally about a single row |
-| Keep element size stable during loading and label swaps | Layout shift causes misclicks |
-| Pull interaction states from the design system matrix | Redrawing hover/focus/disabled per screen guarantees drift |
 
 ## Done when
 
 Every catalog item is drawn, marked "doesn't apply" with a reason, or listed as an open question. Boards are named and ordered. Every board is visually checked or explicitly marked unchecked.
 
-## Common mistakes
-
-| Thought | Reality |
-|---|---|
-| "I'll just design all the states in one go, it's faster" | Without an approved list you draw states nobody needs and miss the ones they do. List, stop, then draw. |
-| "Three sample orders show the idea" | Show forty, and show a customer called "Maria Fernanda de Albuquerque Santos". The overflow state is a real state. |
-| "Loading, empty, error, offline: covered" | Those are four of the catalog's easiest items. Also check many/overflow, long text, someone-else-did-it, changed-while-viewing, permissions and slow. |
-| "I'll put all the states on one page" | An unnamed pile can't be reviewed or handed off. Name and order the boards. |
-| "I couldn't render it, but it's fine" | Say what you couldn't check. Unverified layout is a guess. |
-
 ## Red flags: stop and go back to step 1
 
-- You are drawing and no state list was approved.
 - Every name in the mock fits on one line.
 - The design never mentions a second person.

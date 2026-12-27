@@ -26,7 +26,7 @@ Create only requested files. Edit existing files rather than replacing them.
 1. **Inspect the repo.** Run `ls -a . .github docs 2>/dev/null` and `git log --oneline -20`. Read task runners (`package.json`, `Makefile`, `mise.toml`, `pyproject.toml`) and recent merged PRs (`gh pr list --state merged --limit 5 --json title,body`) to derive checks, commit style, and PR shape.
 2. **Ask for missing facts in one message:** SPDX license ID (`MIT`, `Apache-2.0`) and copyright holder, security contact, and code owners, only for files being created. Never guess. Drafts may use `XPTO` (names) and `[XXX]` (values) with gaps listed in chat, but never write placeholders into `LICENSE` or `CODEOWNERS`.
 3. **Draft and confirm.** Show all drafts and wait for approval before writing.
-4. **Write files.** If creating `LICENSE` or `CONTRIBUTING.md`, update only the corresponding README line per `readme-docs`: `License:` for `LICENSE`, and a Development link for `CONTRIBUTING.md`. Link only existing files, touch nothing else in README, and never duplicate `CONTRIBUTING.md`.
+4. **Write files.** If creating `LICENSE` or `CONTRIBUTING.md`, update only the corresponding README line: `License:` for `LICENSE`, and a Development link for `CONTRIBUTING.md`. Link only existing files, touch nothing else in README, and never duplicate `CONTRIBUTING.md`.
 5. **Verify CI locally.** After committing, create a clean worktree (`git worktree add --detach <tmp-dir> HEAD`), install the toolchain exactly as the workflow's `uses:` steps do (matching versions, frozen install). Run each `run:` step in order with its `working-directory` and `env`. Every step must pass. Validate the workflows with `crosgha .github/workflows` and fix every finding. Also run `actionlint` if installed: crosgha 0.26.3 does not report an unknown event, an invalid cron, an unknown runner label or action input, or a malformed expression. Then remove the worktree. Mark the hosted run unverified until `gh run list --commit <sha>` passes.
 
 ## PR template
@@ -48,7 +48,7 @@ Stay under ~60 lines in this order:
 
 1. Setup: exact install commands matching the README.
 2. Checks: exact commands CI runs so contributors can run them locally.
-3. Commits: match git history, falling back to the `commit` skill format.
+3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
 4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 
 Link to existing docs rather than copying them.

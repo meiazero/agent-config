@@ -126,11 +126,3 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-
-## Checklist
-
-- [ ] Fair x-axis for the comparison, labeled with units.
-- [ ] Mean over ≥3 seeds with 95% band; `n` stated in the caption.
-- [ ] Any smoothing stated in the caption with raw series visible underneath.
-- [ ] Gray baseline; at most 4 colored curves.
-- [ ] Honest y-range, or zoom explicitly disclosed.

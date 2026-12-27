@@ -68,9 +68,6 @@ flatters the authors' method without anyone lying.
 | Points connected in sweep order | Connect the frontier, not the run index |
 | Only the frontier plotted | Show dominated runs faded; the spread is a result |
 | Unequal sweep budgets, uncompared | State n per method; match budgets |
-| Neither axis says which way is better | Arrow in the good corner, or put it in the label |
-| Linear axis on a cost that spans decades | Log the cost axis |
-| One legend entry per hyperparameter value | Direct-label the few that matter |
 | Seeds collapsed to a mean before the frontier | Take the frontier over settings, and show seed spread within a setting |
 
 ## Template
@@ -135,12 +132,3 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-
-## Checklist
-
-- [ ] Dominated runs shown, faded; frontier drawn through non-dominated points only.
-- [ ] Number of settings per method stated, and budgets comparable.
-- [ ] Both axis labels say which direction is better.
-- [ ] Cost axes on a log scale where they span decades.
-- [ ] Shape and hue both encode the method; no third encoding.
-- [ ] The caption says the frontier line is a guide, not measured interpolation.

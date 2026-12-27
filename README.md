@@ -11,9 +11,12 @@ Versioned global instructions and skills installed across every coding agent on 
 | `scripts/install.sh` | Links both into each agent |
 | `scripts/test-install.sh` | Runs `install.sh` against a throwaway `HOME` |
 | `scripts/check.sh` | Runs local tests and validators; requires Python, Node.js, and uv |
-| `scripts/check-docs.py` | Checks local Markdown links, heading anchors, and skill metadata in a directory |
+| `scripts/check-docs.py` | Checks Markdown links, heading anchors, skill metadata, and cited script paths in a directory |
+| `scripts/check-msg` | Checks one commit message, or every commit in `--range <base>..<head>` |
+| `scripts/check-readme` | Checks a repo's README and `docs/` layout |
+| `evals/text-ablation/` | The experiment that decided which instruction text stays |
 
-Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with another directory to check a different documentation tree. uv installs the script's declared parser dependencies in an isolated environment. No instruction text, file-size limits, or repository layout is required.
+Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with another directory to check a different documentation tree. uv installs the script's declared parser dependencies in an isolated environment.
 
 ## Install
 

@@ -44,13 +44,9 @@ Switch to a `booktabs` table when exact numbers matter, variants exceed ~8, or d
 
 | Trap | Fix |
 | --- | --- |
-| Bar chart with a truncated y-axis | Start at zero, or switch to a delta dot plot |
-| Every method a different hue | Gray base, one hue per family, shade within |
-| Method order varies per group | Fix order and match the legend |
 | Error bars of unstated meaning | Specify ("95% CI over 5 seeds"); SD, SEM, and CI differ sharply |
 | Rotated 45° tick labels | Horizontal dot plot with left-aligned names, or wider figure |
 | "Ours" first regardless of score | Sort honestly; losing on a subset is a real result |
-| Bar labels colliding | Fewer methods or split figure — never smaller type |
 
 ## Up to four roles: soft bars
 
@@ -226,13 +222,3 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-
-## Checklist
-
-- [ ] Bars start at zero; nothing is truncated.
-- [ ] Hue = method family, shade = variant; gray for base model.
-- [ ] Method order identical across groups and legend.
-- [ ] Every bar labeled with zero collisions.
-- [ ] Deltas: intervals are *of the difference*, with n and their meaning in the caption.
-- [ ] Legend framed only where it sits over data, placed clear of the tallest bars.
-- [ ] More than ~8 variants, or numbers needed exactly? Table instead.

@@ -123,7 +123,6 @@ label landed on.
 | `scale=0.7` to make it fit | Rebuild at the target width; shorten labels |
 | Absolute `\node at (3.4, -1.2)` | `positioning`: `right=of prev` |
 | A title node inside the picture | The caption is the title; delete it |
-| Every box a different color | One accent for the contribution, neutral for the rest |
 | `\tikzexternalize`, `pgfplots` externalization, `minted` | Unavailable — the document is compiled with `-no-shell-escape` |
 | Arrows that cross with no reason | Reorder nodes; a crossing should mean something |
 | Diagram fonts smaller than the caption | `\footnotesize` for nodes, `\scriptsize` for edge labels, nothing below |
@@ -209,10 +208,5 @@ and touches nothing outside the picture.
 
 ## Checklist
 
-- [ ] Every node placed with `positioning`, no absolute coordinates.
-- [ ] Exactly one accented element, and it is the contribution.
-- [ ] One flow direction; non-forward edges styled as such.
-- [ ] Edges labeled with shapes or quantities where helpful.
 - [ ] No `scale=`; the compiled PDF is already the target width.
-- [ ] No title node; the caption carries the explanation.
 - [ ] It compiles, and you have looked at the PDF.
