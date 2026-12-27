@@ -7,7 +7,7 @@ description: Take one research question to a defensible answer by trying to kill
 
 One study answers one question. Spend effort on the next result that could change the answer, not on a wider plan.
 
-Other skills own the rest: `new-project` creates the repo, `orx-figures` draws the figures, `scientific-writing` writes and audits the text. The study repo's `AGENTS.md` and frozen protocol override this file.
+Other skills own the rest: `new-project` creates the repo, `scientific-figures` draws the figures, `scientific-writing` writes and audits the text. The study repo's `AGENTS.md` and frozen protocol override this file.
 
 ## Find the stage
 

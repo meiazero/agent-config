@@ -48,6 +48,14 @@ Switch to a `booktabs` table when exact numbers matter, variants exceed ~8, or d
 | Rotated 45° tick labels | Horizontal dot plot with left-aligned names, or wider figure |
 | "Ours" first regardless of score | Sort honestly; losing on a subset is a real result |
 
+## Up to four roles: soft bars
+
+With one bar per role (baseline, ablation, ours), use the soft fills instead of
+the shades in the template below:
+`ax.bar(x + offset, scores, width, label=name, **soft("blue"))`. Blue is the
+contribution and `"neutral"` the baseline; `"orange"` and `"green"` carry a
+hatch, so the bars stay apart in grayscale.
+
 ## Template — grouped benchmark bars
 
 `figs/benchmarks.py`, reading `figs/benchmarks.csv` (`benchmark,method,score`):
@@ -60,12 +68,12 @@ import math
 from collections import defaultdict
 
 import numpy as np
-from orx_figstyle import MUTED, WIDE, family, figure, save, use_style
+from orx_figstyle import INK, MUTED, WIDE, family, figure, save, use_style
 
 DATA = "figs/benchmarks.csv"
 
 # Fixed order everywhere, and the family each method belongs to. Grey for the
-# untuned model, blue for prior work, red for ours.
+# untuned model, orange for prior work, blue for ours as in the diagrams.
 METHODS = [
     ("Qwen2.5-Math-7B", "base"),
     ("SimpleRL-Zero-7B (GRPO)", "prior"),
@@ -84,8 +92,8 @@ def method_colors():
         members[group].append(name)
     shades = {
         "base": [MUTED] * len(members["base"]),
-        "prior": family("blue", len(members["prior"])),
-        "ours": family("red", len(members["ours"])),
+        "prior": family("orange", len(members["prior"])),
+        "ours": family("blue", len(members["ours"])),
     }
     return {
         name: shades[group][members[group].index(name)] for name, group in METHODS
@@ -118,7 +126,7 @@ def main():
             width,
             label=name,
             color=colors[name],
-            edgecolor="black",
+            edgecolor=INK,
             linewidth=0.4,
         )
         # Redundant with the bar height, so it may sit at the 5pt floor.
@@ -136,7 +144,7 @@ def main():
     # Upper left assumes the first groups are the shortest; move it if the audit reports an overlap.
     ax.legend(
         ncol=2, loc="upper left", fontsize=6.5,
-        frameon=True, framealpha=1.0, edgecolor="black", borderpad=0.5,
+        frameon=True, framealpha=1.0, edgecolor=INK, borderpad=0.5,
     )
 
     save(fig, "figs/benchmarks")

@@ -24,13 +24,15 @@ import numpy as np
 
 # Final printed widths in inches. Build every figure at the size it will be
 # printed at: rescaling in LaTeX rescales the text with it.
-COLUMN = 3.25  # one column of a two-column paper (ICML, CVPR, IEEE)
+COLUMN = 3.25  # one column of a two-column paper (ICML, CVPR)
 TEXT = 5.5  # \textwidth of a single-column paper (NeurIPS, article)
 WIDE = 6.75  # both columns of a two-column paper (figure*)
+IEEE_COLUMN, IEEE_WIDE = 3.5, 7.16
+NATURE_COLUMN, NATURE_WIDE = 89 / 25.4, 183 / 25.4
 
-# Okabe-Ito: distinguishable under every common form of color blindness and in
-# greyscale print. Use in this order so the first two series stay the furthest
-# apart.
+# Okabe-Ito: distinguishable under every common form of color blindness, but
+# several hues share a lightness, so greyscale print also needs line styles.
+# Use in this order so the first two series stay the furthest apart.
 PALETTE = {
     "blue": "#0072B2",
     "orange": "#E69F00",
@@ -43,12 +45,59 @@ PALETTE = {
 }
 CYCLE = [PALETTE[k] for k in ("blue", "orange", "green", "red", "purple", "cyan")]
 
+# Paul Tol's color-blind-safe schemes, as distributed by SciencePlots (MIT,
+# Copyright (c) 2018 John Garrett). Their trailing greys are dropped: grey
+# belongs to baselines and missing data here.
+PALETTES = {
+    "okabe-ito": CYCLE,
+    "high-contrast": ["#004488", "#DDAA33", "#BB5566"],
+    "bright": ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377"],
+    "vibrant": ["#EE7733", "#0077BB", "#33BBEE", "#EE3377", "#CC3311", "#009988"],
+    "muted": [
+        "#CC6677", "#332288", "#DDCC77", "#117733", "#88CCEE",
+        "#882255", "#44AA99", "#999933", "#AA4499",
+    ],
+    "light": [
+        "#77AADD", "#EE8866", "#EEDD88", "#FFAABB",
+        "#99DDFF", "#44BB99", "#BBCC33", "#AAAA00",
+    ],
+}
+LINESTYLES = [
+    "-", "--", ":", "-.", (0, (6, 1)), (0, (3, 1, 1, 1, 1, 1)),
+    (0, (1, 4)), (0, (8, 4)), (0, (8, 2, 1, 2, 1, 2)),
+]
+
+# IEEE asks for figures that survive a greyscale printout, hence line styles.
+VENUES = {
+    "ieee": {
+        "family": "serif", "text": 8, "ticks": 8, "linestyles": True,
+        "widths": (IEEE_COLUMN, IEEE_WIDE),
+    },
+    "nature": {
+        "family": "sans", "text": 7, "ticks": 7, "linestyles": False,
+        "widths": (NATURE_COLUMN, NATURE_WIDE),
+    },
+}
+
 # Reference elements (baselines, chance level, targets) are grey, never a
 # palette color: the colors belong to the things being compared. BASELINE is
 # the line weight of grey; MUTED is the fill weight, light enough that a dark
 # edge still reads as the outline.
 BASELINE = "#7F7F7F"
 MUTED = "#CFCFCF"
+
+# Axis lines and outlines: softer than black and still 9:1 against white.
+INK = "#3D4650"
+
+# Fill, outline, and hatch for bars and other areas: a light fill reads calmly
+# and the dark outline of the same hue keeps the edge measurable. The outlines
+# are the line colors of the TikZ scaffold. Too pale for lines or markers.
+SOFT = {
+    "blue": ("#80B9D9", "#2F6DA8", ""),
+    "orange": ("#F3CF80", "#A85A00", "////"),
+    "green": ("#80CFB9", "#17735A", "...."),
+    "neutral": ("#D0D7DE", "#56606B", ""),
+}
 
 SEQUENTIAL = "viridis"
 DIVERGING = "RdBu_r"
@@ -79,6 +128,7 @@ SANS = [
 SERIF = ["STIXGeneral", "TeX Gyre Termes", "Nimbus Roman", "Times New Roman", "DejaVu Serif"]
 
 _resolved_font: str | None = None
+_widths: tuple[float, ...] = (COLUMN, TEXT, WIDE)
 
 
 def _available_font(stack) -> str | None:
@@ -89,19 +139,42 @@ def _available_font(stack) -> str | None:
     return next((name for name in stack if name in installed), None)
 
 
-def use_style(family: str = "sans") -> None:
+def use_style(
+    family: str | None = None,
+    venue: str | None = None,
+    palette: str = "okabe-ito",
+    linestyles: bool | None = None,
+    boxed: bool = False,
+    usetex: bool = False,
+) -> None:
     """Apply the house rcParams. Call once, before creating any figure.
 
     Sans is the default. Pass `family="serif"` to match a serif-set document
     when the figure carries heavy math and you want it to read as part of the
     body text; for a plain `article` in Computer Modern, set
     `mathtext.fontset` to `"cm"` afterwards.
+
+    `venue` is a key of VENUES and sets the family, text sizes, and the widths
+    the audit accepts. `palette` is a key of PALETTES. `linestyles` pairs each
+    color with its own dash pattern for greyscale print. `boxed` is the framed
+    look with inward and minor ticks common in physics and engineering.
+    `usetex` sets text with the local LaTeX, in Computer Modern for serif.
     """
+    spec = VENUES[venue] if venue else {}
+    family = family or spec.get("family", "sans")
+    text, ticks = spec.get("text", 8), spec.get("ticks", 7)
+    if linestyles is None:
+        linestyles = spec.get("linestyles", False)
+    colors = PALETTES[palette]
+    cycle = mpl.cycler(color=colors)
+    if linestyles:
+        cycle += mpl.cycler(linestyle=LINESTYLES[: len(colors)])
     # Figure scripts only ever write files, and often run where no display
     # exists; picking Agg up front avoids a backend failure at import.
     mpl.use("Agg")
-    global _resolved_font
-    _resolved_font = _available_font(SERIF if family == "serif" else SANS)
+    global _resolved_font, _widths
+    _resolved_font = "LaTeX" if usetex else _available_font(SERIF if family == "serif" else SANS)
+    _widths = spec.get("widths", (COLUMN, TEXT, WIDE))
     mpl.rcParams.update({
         "font.family": "serif" if family == "serif" else "sans-serif",
         "font.serif": SERIF,
@@ -113,37 +186,60 @@ def use_style(family: str = "sans") -> None:
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
-        "font.size": 8,
-        "axes.labelsize": 8,
-        "axes.titlesize": 8,
-        "legend.fontsize": 7,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7,
+        "font.size": text,
+        "axes.labelsize": text,
+        "axes.titlesize": text,
+        "legend.fontsize": ticks,
+        "xtick.labelsize": ticks,
+        "ytick.labelsize": ticks,
         "figure.dpi": 200,
         "savefig.dpi": 600,
         "savefig.transparent": False,
-        "axes.prop_cycle": mpl.cycler(color=CYCLE),
-        "axes.spines.top": False,
-        "axes.spines.right": False,
+        "axes.prop_cycle": cycle,
+        "axes.spines.top": boxed,
+        "axes.spines.right": boxed,
         "axes.linewidth": 0.6,
-        "axes.grid": True,
+        "axes.edgecolor": INK,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "xtick.labelcolor": "black",
+        "ytick.labelcolor": "black",
+        "hatch.linewidth": 0.5,
+        "axes.grid": not boxed,
         "axes.grid.axis": "y",
         "axes.axisbelow": True,
-        "grid.color": "#D9D9D9",
-        "grid.linewidth": 0.4,
+        "grid.color": "#D5DAE0",
+        "grid.linestyle": (0, (4, 3)),
+        "grid.linewidth": 0.5,
         "lines.linewidth": 1.2,
         "lines.markersize": 3.5,
-        "xtick.direction": "out",
-        "ytick.direction": "out",
+        "xtick.direction": "in" if boxed else "out",
+        "ytick.direction": "in" if boxed else "out",
+        "xtick.top": boxed,
+        "ytick.right": boxed,
+        "xtick.minor.visible": boxed,
+        "ytick.minor.visible": boxed,
         "xtick.major.width": 0.6,
         "ytick.major.width": 0.6,
         "xtick.major.size": 2.5,
         "ytick.major.size": 2.5,
         "legend.frameon": False,
-        "legend.handlelength": 1.4,
+        # Long enough to show one full repeat of the longest dash pattern.
+        "legend.handlelength": 2.8 if linestyles else 1.4,
         "legend.columnspacing": 1.0,
         "legend.borderaxespad": 0.3,
+        "text.usetex": usetex,
     })
+    if usetex:
+        # LaTeX knows none of the system fonts above; these names select its
+        # own packages. T1 keeps accented letters as single, searchable glyphs.
+        # Times loads its own math package, which clashes with sfmath.
+        mpl.rcParams.update({
+            "font.serif": ["Times" if venue == "ieee" and family == "serif" else "Computer Modern Roman"],
+            "font.sans-serif": ["Helvetica"],
+            "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}"
+            + ("" if family == "serif" else r"\usepackage{sfmath}"),
+        })
 
 
 def figure(width: float = COLUMN, ratio: float = 0.68, **kwargs):
@@ -180,6 +276,8 @@ def panel_labels(axes, labels=None, weight: str = "bold", pad: float = 2.0):
 
 
 def _looks_numeric(label: str) -> bool:
+    # usetex wraps tick numbers as $\mathdefault{0.2}$.
+    label = label.removeprefix("$\\mathdefault{").removesuffix("}$")
     try:
         float(label.replace("\u2212", "-").replace("%", "").rstrip("kMBT"))
         return True
@@ -199,10 +297,10 @@ def _audit(fig) -> list[str]:
         )
 
     width = fig.get_size_inches()[0]
-    if not any(abs(width - known) < 0.02 for known in (COLUMN, TEXT, WIDE)):
+    if not any(abs(width - known) < 0.02 for known in _widths):
         problems.append(
             f"width {width:.2f}in is not a known column width "
-            f"({COLUMN}/{TEXT}/{WIDE}); it will be rescaled on import and the text with it"
+            f"({'/'.join(f'{known:.4g}' for known in _widths)}); it will be rescaled on import and the text with it"
         )
 
     for ax in fig.axes:
@@ -385,6 +483,16 @@ def mean_ci(runs, confidence: float = 0.95):
     sem = runs.std(axis=0, ddof=1) / math.sqrt(n)
     crit = _t95(n - 1)
     return mean, mean - crit * sem, mean + crit * sem
+
+
+def soft(name: str) -> dict:
+    """Bar or area style for one role: `ax.bar(x, y, width, **soft("blue"))`.
+
+    Blue is the contribution, neutral the baseline, orange and green the rest.
+    The hatches keep the roles apart in greyscale.
+    """
+    fill, edge, hatch = SOFT[name]
+    return {"facecolor": fill, "edgecolor": edge, "hatch": hatch, "linewidth": 0.6}
 
 
 def family(name: str, n: int, lightest: float = 0.55) -> list[str]:
