@@ -1,11 +1,8 @@
-% Shared TikZ scaffold for OpenResearch figures.
+% Shared TikZ scaffold for scientific diagrams.
 %
 % Compile on its own (`\documentclass{standalone}` writes a tightly cropped PDF
-% next to the source), or copy the \definecolor and \tikzset blocks into a
+% next to the source), or copy everything from \usetikzlibrary to the end into a
 % paper's preamble and \input the tikzpicture directly.
-%
-% The colors are the same Okabe-Ito values as orx_figstyle.PALETTE, so a
-% diagram and a plot in the same paper agree on what "ours" is colored.
 
 \documentclass[border=2pt]{standalone}
 % TeX Gyre Heros is the Helvetica-metric sans use_style() picks; without it
@@ -14,9 +11,10 @@
 \usepackage{tgheros}
 \usepackage{tikz}
 \usepackage{amsmath}
+\usepackage{fontawesome5} % single-color vector icons, used by \orxicon and badge
 \usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric, shapes.misc, shadows}
 
-% Diagram text is sans, matching the matplotlib figures next to it — figure
+% Diagram text is sans, matching the matplotlib figures next to it: figure
 % text is its own typographic register and should be consistent across the
 % paper's figures, not with the body text. The face is set per style below,
 % never with \familydefault, which would follow this preamble into a paper and
@@ -25,71 +23,118 @@
 % newtxmath instead of tgheros and set \orxfont to \rmfamily.
 \newcommand{\orxfont}{\sffamily}
 
-\definecolor{orxblue}{HTML}{0072B2}
-\definecolor{orxorange}{HTML}{E69F00}
-\definecolor{orxgreen}{HTML}{009E73}
-\definecolor{orxred}{HTML}{D55E00}
-\definecolor{orxpurple}{HTML}{CC79A7}
+% Four hues, each with a pale zone fill, a block fill, a line, and a dark text
+% tone. Text on its own block fill has a WCAG contrast of at least 7.5, and
+% lines on white at least 5. Keep orange next to blue or neutral: those pairs
+% stay apart under color blindness, and orange beside green does not.
+\definecolor{orxneutralzone}{HTML}{E4E8EC}\definecolor{orxneutralfill}{HTML}{D0D7DE}
+\definecolor{orxneutralline}{HTML}{56606B}\definecolor{orxneutraltext}{HTML}{1F2933}
+\definecolor{orxbluezone}{HTML}{E3EFFA}\definecolor{orxbluefill}{HTML}{C5DDF3}
+\definecolor{orxblueline}{HTML}{2F6DA8}\definecolor{orxbluetext}{HTML}{0F3557}
+\definecolor{orxorangezone}{HTML}{FCEEDD}\definecolor{orxorangefill}{HTML}{F8D6AC}
+\definecolor{orxorangeline}{HTML}{A85A00}\definecolor{orxorangetext}{HTML}{5A3000}
+\definecolor{orxgreenzone}{HTML}{D8EEE5}\definecolor{orxgreenfill}{HTML}{B0DCC9}
+\definecolor{orxgreenline}{HTML}{17735A}\definecolor{orxgreentext}{HTML}{0B4232}
 
+\definecolor{orxaccent}{HTML}{0072B2}   % PALETTE["blue"] in orx_figstyle.py
+\definecolor{orxink}{HTML}{1A1A1A}
+\definecolor{orxflow}{HTML}{3D4650}
+\definecolor{orxaux}{HTML}{6B7580}
+\definecolor{orxfeedback}{HTML}{C04A00}
+
+% Styles that take a hue are written `block=blue`; plain `block` is neutral.
 \tikzset{
   % Every picture starts from this: one arrow tip, one line weight, one font.
   orx/.style={
-    font=\orxfont\footnotesize,
-    >={Stealth[round, length=4pt, width=3pt]},
-    line width=0.5pt,
-    node distance=6mm and 14mm,  % wide enough for a shape label on the edge
+    font=\orxfont\footnotesize, text=orxink,
+    >={Triangle[round, length=4.2pt, width=4.2pt]},
+    line width=0.6pt, node distance=6mm and 5.5mm,
+  },
+  card/.style={
+    draw=orx#1line, fill=white, line width=0.6pt, align=center,
+    minimum height=8.5mm, minimum width=15mm, inner xsep=2.5pt, inner ysep=2pt,
   },
   % A computation: something with parameters or a transform.
-  block/.style={
-    draw=black!55, fill=white, rounded corners=1pt,
-    minimum height=6.5mm, minimum width=15mm, inner sep=3pt, align=center,
-  },
+  block/.style={card=#1, rounded corners=2.5pt},
+  block/.default=neutral,
   % The contribution. Exactly one kind of thing in a figure should be accented.
-  ours/.style={block, draw=orxblue, fill=orxblue!7, line width=0.7pt},
+  ours/.style={
+    block=blue, fill=orxbluefill, draw=orxaccent, line width=1.1pt,
+    font=\orxfont\footnotesize\bfseries,
+  },
   % Context that must be present but is not the point.
-  muted/.style={block, draw=black!30, fill=black!3, text=black!65},
-  % A tensor, dataset, or artifact rather than an operation.
+  muted/.style={block, draw=orxneutralline!50, text=orxaux},
+  % A tensor, a file, or a single artifact rather than an operation.
   data/.style={
-    draw=black!45, fill=black!4, trapezium, trapezium left angle=72,
-    trapezium right angle=108, trapezium stretches body,
-    minimum height=6mm, inner sep=3pt, align=center,
+    card=#1, fill=orx#1zone, trapezium, trapezium left angle=75,
+    trapezium right angle=105, trapezium stretches body,
   },
-  % A set of samples: the same card, stacked.
+  data/.default=neutral,
+  % A set of examples: the same card, stacked.
   examples/.style={
-    block, sharp corners, draw=black!45, fill=white,
-    copy shadow={draw=black!45, fill=black!4, shadow xshift=1.5pt, shadow yshift=1.5pt},
+    card=#1,
+    copy shadow={draw=orx#1line, fill=orx#1zone, shadow xshift=1.5pt, shadow yshift=1.5pt},
   },
+  examples/.default=neutral,
   % Storage: an index, a database, a memory.
   store/.style={
-    draw=black!55, fill=white, cylinder, shape border rotate=90, aspect=0.18,
-    minimum width=15mm, minimum height=8mm, inner sep=3pt, align=center,
+    card=#1, cylinder, shape border rotate=90, aspect=0.16, minimum height=9.5mm,
   },
+  store/.default=neutral,
   % A test that routes or filters. Label every outgoing edge.
-  decision/.style={
-    draw=black!55, fill=white, diamond, aspect=2, inner sep=1pt, align=center,
-  },
+  decision/.style={card=#1, diamond, aspect=2, inner sep=0.5pt},
+  decision/.default=neutral,
   % A step a person performs.
-  human/.style={
-    draw=black!55, fill=white, rounded rectangle,
-    minimum height=6.5mm, minimum width=15mm, inner sep=3pt, align=center,
-  },
+  human/.style={card=#1, rounded rectangle},
+  human/.default=neutral,
   % Something outside the system: the environment, a user, a third-party API.
-  external/.style={block, sharp corners, draw=none, fill=black!12},
-  flow/.style={->, draw=black!65},
-  % A gradient, stop-gradient, or otherwise non-forward path.
-  backflow/.style={->, draw=orxorange, dashed},
+  external/.style={
+    card=#1, draw=none, fill=orx#1fill, rounded corners=5pt, text=orx#1text,
+  },
+  external/.default=neutral,
+  % The root or a branch of a tree, or a table-like heading.
+  head/.style={external=#1, rounded corners=2.5pt, font=\orxfont\footnotesize\bfseries},
+  head/.default=neutral,
+  % An input or output drawn as an icon over its label, with no box.
+  artifact/.style={align=center, inner sep=1.5pt, text=orx#1text},
+  artifact/.default=neutral,
+  % An operator that sits on a line: $+$, $\times$, $\oplus$.
+  op/.style={circle, draw=orxflow, fill=white, inner sep=0.5pt, minimum size=4mm},
+  % A pale region behind the blocks of one phase, titled with ztitle and znum.
+  zone/.style={fill=orx#1zone, rounded corners=5pt, inner sep=3.5pt},
+  zone/.default=neutral,
+  % Hairline for venues printed in grayscale: `zone=blue, zoneline=blue`.
+  zoneline/.style={draw=orx#1line!45, line width=0.3pt},
+  zoneline/.default=neutral,
+  ztitle/.style={font=\orxfont\footnotesize\bfseries, text=orx#1text, inner sep=0pt},
+  ztitle/.default=neutral,
+  znum/.style={
+    circle, fill=orx#1line, text=white, font=\orxfont\scriptsize\bfseries,
+    inner sep=0.8pt, minimum size=3.6mm,
+  },
+  znum/.default=neutral,
+  % A state marker on a block's corner, such as frozen or trained.
+  badge/.style={
+    circle, draw=orx#1line, fill=white, line width=0.4pt, text=orx#1line,
+    font=\scriptsize, inner sep=0.6pt, minimum size=3.9mm,
+  },
+  badge/.default=neutral,
+  % An optional path or a logical scope that crosses zones.
+  stage/.style={draw=orxaux, dashed, line width=0.5pt, rounded corners=5pt, inner sep=4pt},
+  % The lines tying a zoomed-in zone to the block it enlarges.
+  zoom/.style={draw=orxblueline!60, line width=0.4pt},
+  % The three kinds of edge. Never swap them for looks.
+  flow/.style={->, draw=orxflow, line width=0.8pt, rounded corners=3pt},
+  aux/.style={->, draw=orxaux, line width=0.6pt, dashed, rounded corners=3pt},
+  backflow/.style={
+    ->, draw=orxfeedback, line width=0.8pt, dash pattern=on 3pt off 1.6pt, rounded corners=3pt,
+  },
   % Shapes, losses, and other annotations beside an edge. No fill: a white box
   % would cut the arrow it sits next to.
-  edgelbl/.style={font=\orxfont\scriptsize, text=black!60, inner sep=1.5pt},
-  % A named stage grouping several blocks.
-  stage/.style={draw=black!25, dashed, rounded corners=2pt, inner sep=4pt},
-  % A functional region: a pale fill with no outline, drawn behind its blocks.
-  zone/.style={fill=black!5, rounded corners=2pt, inner sep=5pt},
-  % The detail panel of a zoom-in, and the lines tying it to its module.
-  detail/.style={draw=orxblue!60, fill=orxblue!3, rounded corners=2pt, inner sep=5pt},
-  zoom/.style={draw=orxblue!60, line width=0.4pt},
-  stagelbl/.style={font=\orxfont\scriptsize\itshape, text=black!55},
-  % A panel heading, and the item count under a pipeline stage.
-  panellbl/.style={font=\orxfont\footnotesize\bfseries},
-  countlbl/.style={font=\orxfont\scriptsize, text=black!60},
+  edgelbl/.style={font=\orxfont\scriptsize, text=orxflow, inner sep=1.5pt},
+  % An item count under a pipeline stage, or the one-line icon key.
+  note/.style={font=\orxfont\scriptsize, text=orxflow, inner sep=1.5pt},
 }
+% Second line of a block, and an icon in a hue: \orxicon{blue}{\faRobot}.
+\newcommand{\orxsub}[1]{{\scriptsize\color{orxflow}#1}}
+\newcommand{\orxicon}[2]{{\normalsize\color{orx#1line}#2}}

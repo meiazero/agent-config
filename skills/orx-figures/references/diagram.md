@@ -21,8 +21,8 @@ when it is boxes, arrows, and symbols, which is most method figures.
 
 ## Build it from the shared scaffold
 
-`assets/orx-tikz-preamble.tex` defines the block, data, arrow, and stage styles
-and the same palette the plots use. The path is relative to the
+`assets/orx-tikz-preamble.tex` defines the zone, card, arrow, and icon styles,
+with the same hues as the soft fills in the plots. The path is relative to the
 `orx-figures` skill directory. Copy it as the head of the figure's `.tex`:
 
 ```sh
@@ -46,16 +46,48 @@ different widths in two rows end up with offset centers and a slanted arrow
 between them. Place the second row under the first one's centers instead:
 `\node[block] (train) at (model |- set) {Retrain};`.
 
-## One accent, one direction
+## Zones, cards, and one accent
 
-- **The contribution is the only accented element.** Everything else is the
-  neutral `block` or `muted` style. A diagram where five things are colored
-  tells the reader nothing about which one is new.
-- **One flow direction**, left-to-right or top-to-bottom. Arrows that double
-  back should look different on purpose (`backflow` — gradients, stop-gradient,
-  teacher signals), not because the layout ran out of room.
+This is what makes a diagram inviting and still precise. Every part is a named
+style in the scaffold, so do not restyle nodes by hand.
+
+- **Group phases in pale zones.** One `zone` per phase, with no outline, at
+  least 5 mm of white between zones, and a numbered bold title (`znum`,
+  `ztitle`) at its top left. Use two or three hues, never more. Inputs shared by
+  the whole method stay outside the zones.
+- **Put white cards on the zones.** `block=blue` inside `zone=blue` gives a white
+  card with a border of the same hue. White against the pale fill is what makes
+  the modules stand out, so do not fill ordinary blocks.
+- **Accent only the contribution.** `ours` is filled, bold, and has the heavier
+  border. Its zone is blue. A figure where five blocks are filled does not show
+  which one is new.
+- **Choose hues that survive color blindness.** Blue beside orange and neutral
+  beside orange are the safe pairs. For three phases use green, blue, orange in
+  that order, never orange beside green. The title and number carry the identity
+  when the color does not.
+- **Keep the main path on one row** or one column. Inputs, checks, and memory
+  sit on a second row.
+- **Give each edge type one meaning.** `flow` is the forward path, `aux` is a
+  side input or skip connection, `backflow` is feedback or a gradient. Solid and
+  dashed are content: never change them, or drop an arrow, for looks.
 - **Shape carries type.** Each scaffold style has one meaning, listed in
   [structures.md](structures.md#what-each-shape-means).
+- **For theory papers and grayscale print,** use `zone` in neutral only, or add
+  `zoneline`, since all the pale fills print as nearly the same gray.
+
+## Icons
+
+An icon helps when it is faster to read than its label: a document, a query, a
+database, a frozen or trained state.
+
+- Use `fontawesome5` glyphs through `\orxicon` and `badge`. They are vector,
+  one color, and match the text size.
+- Keep the label under the icon. Explain a `badge` in a one-line `note` below
+  the figure or in the caption.
+- Use one icon per idea and at most one per block. Leave out mascots, emoji,
+  3D objects, and decoration.
+- Check that the field reads the icon the same way: a snowflake means frozen
+  weights to an ML reader, and may mean cold to others.
 
 ## Sizing, and the `scale` trap
 
@@ -98,27 +130,44 @@ replaces a sentence in Section 3.
 
 \begin{document}
 \begin{tikzpicture}[orx]
+  % main path
+  \node[block=green] (enc) {Encoder};
+  \node[store=green, right=of enc] (idx) {Index};
+  \node[block=blue, right=12.5mm of idx] (ret) {Retriever\\\orxsub{top-$k$}};
+  \node[ours, right=of ret] (rer) {Reranker};
+  \node[block=orange, right=12.5mm of rer] (gen) {Generator};
+  \node[artifact=orange, right=of gen] (ans) {\orxicon{orange}{\faCheckCircle[regular]}\\Answer $\hat{y}$};
+  % inputs and checks
+  \node[artifact=green, below=of enc] (docs) {\orxicon{green}{\faCopy[regular]}\\Corpus};
+  \node[artifact=blue, below=of ret] (q) {\orxicon{blue}{\faCommentDots[regular]}\\Query $q$};
+  \node[block=orange, below=of gen] (ver) {Verifier};
 
-  \node[data]  (x)        {Batch\\$B\times T$};
-  \node[block, right=of x]        (enc)  {Encoder\\$L$ layers};
-  \node[ours,  right=of enc]      (mod)  {Adaptive\\router};
-  \node[block, right=of mod]      (dec)  {Decoder};
-  \node[data,  right=of dec]      (yhat) {Logits\\$B\times T\times V$};
+  \foreach \n/\hue/\first/\name in {1/green/enc/Index, 2/blue/ret/Retrieve, 3/orange/gen/Generate} {
+    \node[znum=\hue, above=2mm of \first.north west, anchor=south west] (n\n) {\n};
+    \node[ztitle=\hue, anchor=base west] (t\n) at ([xshift=1.2mm]n\n.base east) {\name};
+  }
 
-  \draw[flow] (x)   -- node[edgelbl, above] {$B\times T$} (enc);
-  \draw[flow] (enc) -- node[edgelbl, above] {$B\times T\times d$} (mod);
-  \draw[flow] (mod) -- (dec);
-  \draw[flow] (dec) -- (yhat);
+  \draw[flow] (docs) -- (enc);
+  \draw[flow] (enc) -- (idx);
+  \draw[flow] (idx) -- (ret);
+  \draw[flow] (q) -- (ret);
+  \draw[flow] (ret) -- (rer);
+  \draw[flow] (rer) -- (gen);
+  \draw[flow] (gen) -- (ans);
+  \draw[flow] (gen) -- (ver);
+  \draw[backflow] (ver.west) -| node[edgelbl, pos=0.39, above, text=orxfeedback] {reject} (rer.south);
 
-  \node[muted, below=6mm of dec] (loss) {Cross-entropy};
-  \draw[flow]     (yhat.south) |- (loss.east);
-  \draw[backflow] (loss.west)  -| node[edgelbl, pos=0.25, below] {$\nabla$} (mod.south);
+  \node[badge=green] at (enc.north east) {\faSnowflake[regular]};
+  \node[badge=blue] at (rer.north east) {\faFire};
+  \node[badge=orange] at (gen.north east) {\faSnowflake[regular]};
 
   \begin{scope}[on background layer]
-    \node[stage, fit=(enc)(mod)(dec)] (trunk) {};
+    \node[zone=green, fit=(n1)(enc)(idx)(docs)(enc.west |- ver.south)] (z1) {};
+    \node[zone=blue, fit=(n2)(ret)(rer)(q)(ret.west |- ver.south)] (z2) {};
+    \node[zone=orange, fit=(n3)(gen)(ans)(ver)] (z3) {};
   \end{scope}
-  \node[stagelbl, above=1mm of trunk] {trained end-to-end};
-
+  \node[note, below=1.5mm of z1.south west, anchor=north west]
+    {\faSnowflake[regular]\, frozen\qquad \faFire\, trained};
 \end{tikzpicture}
 \end{document}
 ```
@@ -136,19 +185,20 @@ width, and `width=\linewidth` would enlarge its text past the other figures:
 \begin{figure}[t]          % figure* for a WIDE figure in a two-column paper
   \centering
   \includegraphics{figs/method.pdf}
-  \caption{The router replaces the fixed gate in the decoder trunk; gradients
-  reach it through the standard cross-entropy path.}
+  \caption{\textbf{Only the reranker is trained.} It reorders the $k$ retrieved
+  passages; the verifier sends rejected answers back to it.}
   \label{fig:method}
 \end{figure}
 ```
 
-To put the picture inline instead, move `\usepackage{tikz}`, the
+To put the picture inline instead, move the `tikz` and `fontawesome5` packages, the
 `\usetikzlibrary{...}` line, and the `\definecolor` and `\tikzset` blocks into
-the paper's preamble, then `\input` the `tikzpicture` body. Miss the libraries
+the paper's preamble with the `\newcommand` lines, then `\input` the
+`tikzpicture` body. Miss the libraries
 and the paper stops compiling: `trapezium`, `Stealth`, `fit=`, and
 `on background layer` each come from one of them. Do **not** carry
-`\familydefault` across: the sans face rides in the styles through `\orxfont`,
-so copy that `\newcommand` too, and it touches nothing outside the picture.
+`\familydefault` across: the sans face rides in the styles through `\orxfont`
+and touches nothing outside the picture.
 
 ## Checklist
 

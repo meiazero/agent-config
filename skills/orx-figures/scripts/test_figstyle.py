@@ -69,6 +69,15 @@ class StyleTest(unittest.TestCase):
                 self.assertNotIn("width", self.audit(width))
                 self.assertIn("width", self.audit(fs.COLUMN))
 
+    def test_soft_fills_draw_bars_with_their_outline_and_hatch(self):
+        fs.use_style()
+        _, ax = fs.figure()
+        for i, (name, (fill, edge, hatch)) in enumerate(fs.SOFT.items()):
+            bar = ax.bar([i], [1], **fs.soft(name))[0]
+            self.assertEqual(mpl.colors.to_hex(bar.get_facecolor()).upper(), fill)
+            self.assertEqual(mpl.colors.to_hex(bar.get_edgecolor()).upper(), edge)
+            self.assertEqual(bar.get_hatch() or "", hatch)
+
     def test_boxed_draws_the_full_frame(self):
         fs.use_style(boxed=True)
         _, ax = fs.figure()

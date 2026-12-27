@@ -44,17 +44,24 @@ diagram of the document:
 | Style | Meaning |
 | --- | --- |
 | `block` | A computation or module |
-| `ours` | The contribution, the only accented block |
+| `ours` | The contribution, the only block with both a fill and an accent border |
 | `muted` | Context that is needed but is not the point |
 | `data` | A tensor, a file, or a single artifact |
 | `examples` | A set of examples or documents, drawn as a flat stack of cards |
+| `artifact` | An input or output drawn as an icon over its label |
 | `store` | Storage: an index, a database, a memory |
 | `decision` | A test that routes or filters; label every outgoing edge |
 | `human` | A step a person performs |
-| `external` | Outside the system: the environment, a user, a third-party service |
-| `flow` / `backflow` | Forward path / gradient, feedback, or teacher signal |
-| `zone` / `stage` | Functional region / phase boundary; use one of the two per figure |
-| `detail` with `zoom` | The enlarged inside of one block |
+| `external` | Outside the system: the environment, a third-party service |
+| `head` | The root or a branch of a tree |
+| `op` | An operator on a line, such as a sum or a product |
+| `zone` with `znum`, `ztitle` | A phase or a functional region |
+| `stage` | A dashed scope that crosses zones, such as "trained end to end" |
+| `badge` | The state of a block, such as frozen or trained |
+| `flow`, `aux`, `backflow` | Forward path; side input or skip; feedback or gradient |
+
+Most styles take a hue: `block=blue`, `zone=orange`. Without one they are
+neutral.
 
 ## Templates
 
@@ -71,26 +78,27 @@ the same inputs and outputs as the block it enlarges.
 ```latex
 % figs/mechanism.tex: COLUMN
 \begin{document}
-\begin{tikzpicture}[orx, node distance=5mm and 6mm]
+\begin{tikzpicture}[orx]
   \node[muted] (emb) {Embed};
   \node[ours,  right=of emb] (mod) {Router};
   \node[muted, right=of mod] (ffn) {Experts};
   \draw[flow] (emb) -- (mod);
   \draw[flow] (mod) -- (ffn);
 
-  \node[block, below=13mm of mod] (top) {Top-$k$};
-  \node[block, left=of top]  (score) {Score\\$W h$};
-  \node[block, right=of top] (norm)  {Softmax};
+  \node[block=blue, below=15mm of mod] (top) {Top-$k$};
+  \node[block=blue, left=of top]  (score) {Score\\\orxsub{$W h$}};
+  \node[block=blue, right=of top] (norm)  {Softmax};
+  \node[ztitle=blue, above=2mm of score.north west, anchor=south west] (t) {Inside the router};
   \draw[flow] (score) -- (top);
   \draw[flow] (top) -- (norm);
 
   \begin{scope}[on background layer]
-    \node[detail, fit=(score)(top)(norm)] (panel) {};
-    \draw[zoom] (mod.south west) -- (panel.north west);
-    \draw[zoom] (mod.south east) -- (panel.north east);
+    \node[zone=blue, fit=(t)(score)(top)(norm)] (panel) {};
+    \draw[zoom] (mod.south west) -- ([xshift=4pt]panel.north west);
+    \draw[zoom] (mod.south east) -- ([xshift=-4pt]panel.north east);
   \end{scope}
-  \draw[flow] ([xshift=-6mm]panel.west |- score) -- node[edgelbl, above] {$h$} (score);
-  \draw[flow] (norm) -- node[edgelbl, above, pos=0.75] {$g$} ([xshift=6mm]panel.east |- norm);
+  \draw[flow] ([xshift=-7mm]score.west) -- node[edgelbl, above, pos=0.3] {$h$} (score);
+  \draw[flow] (norm) -- node[edgelbl, above, pos=0.6] {$g$} ([xshift=7mm]norm.east);
 \end{tikzpicture}
 \end{document}
 ```
@@ -104,23 +112,24 @@ with what is observed and what is done.
 ```latex
 % figs/loop.tex: COLUMN
 \begin{document}
-\begin{tikzpicture}[orx, node distance=9mm and 9mm]
-  \node[block] (see)  {Perceive};
-  \node[ours,  right=of see]  (plan) {Plan};
-  \node[block, right=of plan] (act)  {Act};
-  \node[store, above=8mm of plan] (mem) {Memory};
-  \node[external, below=13mm of plan, minimum width=67mm] (env) {Environment};
-
-  \draw[flow] (see)  -- node[edgelbl, above] {$s_t$} (plan);
-  \draw[flow] (plan) -- node[edgelbl, above] {$\pi_t$} (act);
-  \draw[flow, <->] (plan) -- (mem);
-  \draw[flow] (act) -- node[edgelbl, right] {action $a_t$} (act |- env.north);
-  \draw[backflow] (see |- env.north) -- node[edgelbl, left] {observation $o_{t+1}$} (see);
+\begin{tikzpicture}[orx, node distance=7mm and 8mm]
+  \node[block=blue] (see) {Perceive};
+  \node[ours, right=of see] (plan) {Plan};
+  \node[block=blue, right=of plan] (act) {Act};
+  \node[store=blue, above=of plan] (mem) {Memory};
+  \node[ztitle=blue, anchor=north west] (t) at (see.west |- mem.north) {\orxicon{blue}{\faRobot}\; Agent};
 
   \begin{scope}[on background layer]
-    \node[zone, fit=(see)(plan)(act)(mem)] (agent) {};
+    \node[zone=blue, fit=(t)(see)(plan)(act)(mem)] (agent) {};
   \end{scope}
-  \node[stagelbl, anchor=north west] at (agent.north west) {Agent};
+  \node[external=orange, below=17mm of plan, minimum width=64.3mm] (env)
+    {\orxicon{orange}{\faGlobeAmericas}\; \textbf{Environment}};
+
+  \draw[flow] (see) -- node[edgelbl, above] {$s_t$} (plan);
+  \draw[flow] (plan) -- node[edgelbl, above] {$\pi_t$} (act);
+  \draw[flow, <->] (plan) -- (mem);
+  \draw[flow] (act) -- node[edgelbl, left, pos=0.55] {action $a_t$} (act |- env.north);
+  \draw[backflow] (see |- env.north) -- node[edgelbl, right, pos=0.45, text=orxfeedback] {observation $o_{t+1}$} (see);
 \end{tikzpicture}
 \end{document}
 ```
@@ -134,25 +143,29 @@ warning signs, or red. Name it by its citation in the caption.
 ```latex
 % figs/contrast.tex: COLUMN
 \begin{document}
-\begin{tikzpicture}[orx, node distance=5mm and 7mm]
-  \node[data]  (xa) {Input};
+\begin{tikzpicture}[orx]
+  \node[artifact] (xa) {Input};
   \node[block, right=of xa] (ea) {Encoder};
   \node[block, right=of ea] (ga) {Fixed\\gate};
-  \node[data,  right=of ga] (ya) {Output};
+  \node[artifact, right=of ga] (ya) {Output};
   \draw[flow] (xa) -- (ea);
   \draw[flow] (ea) -- (ga);
   \draw[flow] (ga) -- (ya);
+  \node[ztitle, above=6mm of xa.north west, anchor=south west] (ta) {(a) Prior: one gate for every token};
 
-  \node[data,  below=13mm of xa] (xb) {Input};
-  \node[block] (eb) at (ea |- xb) {Encoder};
-  \node[ours]  (gb) at (ga |- xb) {Learned\\router};
-  \node[data]  (yb) at (ya |- xb) {Output};
+  \node[artifact=blue, below=19mm of xa] (xb) {Input};
+  \node[block=blue] (eb) at (ea |- xb) {Encoder};
+  \node[ours] (gb) at (ga |- xb) {Learned\\router};
+  \node[artifact=blue] (yb) at (ya |- xb) {Output};
   \draw[flow] (xb) -- (eb);
   \draw[flow] (eb) -- (gb);
   \draw[flow] (gb) -- (yb);
+  \node[ztitle=blue, above=6mm of xb.north west, anchor=south west] (tb) {(b) Ours: one gate per token};
 
-  \node[panellbl, above=3mm of xa.north west, anchor=south west] {(a) Prior: one gate for every token};
-  \node[panellbl, above=3mm of xb.north west, anchor=south west] {(b) Ours: one gate per token};
+  \begin{scope}[on background layer]
+    \node[zone, fit=(ta)(xa)(ga)(ya)] {};
+    \node[zone=blue, fit=(tb)(xb)(gb)(yb)] {};
+  \end{scope}
 \end{tikzpicture}
 \end{document}
 ```
@@ -167,13 +180,13 @@ pipeline, keep the same layout and end in the metric and its aggregation.
 ```latex
 % figs/dataset.tex: TEXT
 \begin{document}
-\begin{tikzpicture}[orx, node distance=9mm and 9mm]
-  \node[examples]  (raw)  {Repositories};
-  \node[block,    right=of raw]  (ext)  {Extract\\workflows};
-  \node[decision, right=of ext]  (dup)  {Duplicate?};
-  \node[human,    right=of dup]  (ann)  {Annotate\\(2 people)};
-  \node[store,    right=of ann]  (set)  {Dataset};
-  \node[muted,    below=of dup]  (out)  {Discarded};
+\begin{tikzpicture}[orx]
+  \node[examples=green] (raw) {Repositories};
+  \node[block=green, right=of raw] (ext) {Extract\\workflows};
+  \node[decision=blue, right=13mm of ext] (dup) {Duplicate?};
+  \node[human=orange, right=13mm of dup] (ann) {Annotate\\\orxsub{2 people}};
+  \node[store=orange, right=of ann] (set) {Dataset};
+  \node[muted, below=6mm of dup] (out) {Discarded};
 
   \draw[flow] (raw) -- (ext);
   \draw[flow] (ext) -- (dup);
@@ -181,11 +194,19 @@ pipeline, keep the same layout and end in the metric and its aggregation.
   \draw[flow] (ann) -- (set);
   \draw[flow] (dup) -- node[edgelbl, right] {yes} (out);
 
-  \coordinate[below=3mm of ann] (counts);
-  \node[countlbl] at (raw |- counts) {$n$ = [XXX]};
-  \node[countlbl] at (ext |- counts) {$n$ = [XXX]};
-  \node[countlbl] at (ann |- counts) {$n$ = [XXX]};
-  \node[countlbl] at (set |- counts) {$n$ = [XXX]};
+  \coordinate (counts) at ([yshift=-4mm]ext.south);
+  \foreach \stage in {raw, ext, ann, set} \node[note] at (\stage |- counts) {$n$ = [XXX]};
+
+  \coordinate (top) at ([yshift=4.5mm]dup.north);
+  \foreach \n/\hue/\first/\name in {1/green/raw/Collect, 2/blue/dup/Filter, 3/orange/ann/Label} {
+    \node[znum=\hue, anchor=south west] (n\n) at (\first.west |- top) {\n};
+    \node[ztitle=\hue, anchor=base west] (t\n) at ([xshift=1.2mm]n\n.base east) {\name};
+  }
+  \begin{scope}[on background layer]
+    \node[zone=green, fit=(n1)(raw)(ext)(ext |- out.south)] {};
+    \node[zone=blue, fit=(n2)(dup)(out)] {};
+    \node[zone=orange, fit=(n3)(ann)(set)(set |- out.south)] {};
+  \end{scope}
 \end{tikzpicture}
 \end{document}
 ```
@@ -193,33 +214,35 @@ pipeline, keep the same layout and end in the metric and its aggregation.
 ### Layered framework
 
 One zone per responsibility, ordered so requests move in one direction. Put
-stores at the bottom and anything the authors did not build in `external`.
+stores at the bottom and anything the authors did not build in `external`,
+outside every zone.
 
 ```latex
 % figs/system.tex: COLUMN
 \begin{document}
-\begin{tikzpicture}[orx, node distance=11mm and 7mm]
-  \node[external] (user) {User};
-  \node[block, right=of user] (api) {Planner};
-  \node[external, right=of api] (llm) {LLM API};
-  \node[ours,  below=of api]  (rank) {Reranker};
-  \node[block, left=of rank]  (ret)  {Retriever};
-  \node[block, right=of rank] (gen)  {Composer};
-  \node[store, below=9mm of ret]  (idx) {Index};
-  \node[store] (log) at (gen |- idx) {Traces};
+\begin{tikzpicture}[orx]
+  \node[block=blue] (ret) {Retriever};
+  \node[ours, right=of ret] (rank) {Reranker};
+  \node[block=blue, right=of rank] (gen) {Composer};
+  \node[ztitle=blue, above=2.5mm of rank] (t) {Service};
 
-  \draw[flow] (user) -- (api);
-  \draw[flow, <->] (api) -- (llm);
-  \draw[flow] (api.south) -- ++(0,-3.2mm) -| (ret.north);
+  \node[artifact, above=14mm of ret] (user) {\orxicon{neutral}{\faUser}\\User};
+  \node[external] (llm) at (gen |- user) {LLM API};
+  \node[store=orange, below=10mm of ret] (idx) {Index};
+  \node[store=orange] (log) at (gen |- idx) {Traces};
+  \node[ztitle=orange] (s) at (rank |- idx) {Storage};
+
+  \draw[flow] (user) -- node[edgelbl, right, pos=0.25] {query} (ret);
   \draw[flow] (ret) -- (rank);
   \draw[flow] (rank) -- (gen);
-  \draw[flow, <->] (ret) -- (idx);
-  \draw[flow] (gen) -- (log);
+  \draw[flow, <->] (gen) -- (llm);
+  \draw[flow] (idx) -- (ret);
+  \draw[aux] (gen) -- (log);
 
   \begin{scope}[on background layer]
-    \node[zone, fit=(ret)(rank)(gen)] (z) {};
+    \node[zone=blue, fit=(t)(ret)(gen)] {};
+    \node[zone=orange, fit=(idx)(log)] {};
   \end{scope}
-  \node[stagelbl, below=0.5mm of z] {Retrieval};
 \end{tikzpicture}
 \end{document}
 ```
@@ -227,24 +250,25 @@ stores at the bottom and anything the authors did not build in `external`.
 ### Taxonomy
 
 Siblings must answer the same question and must not overlap. Say in the caption
-how works that fit two leaves were assigned. Accent a branch only when the
-paper covers that branch. A tree deeper than three levels is a table.
+how works that fit two leaves were assigned. Give each branch one hue, and use
+`ours` only for the leaf the paper covers. A tree deeper than three levels is a table.
 
 ```latex
 % figs/taxonomy.tex: COLUMN
 \begin{document}
 \begin{tikzpicture}[orx,
-    grow=right, level distance=29mm, edge from parent/.style={draw=black!45},
-    edge from parent path={(\tikzparentnode.east) -- ++(3mm,0) |- (\tikzchildnode.west)},
-    level 1/.style={sibling distance=18mm}, level 2/.style={sibling distance=9mm},
-    every child node/.style={block, minimum width=20mm}]
-  \node[block, minimum width=20mm] {Uncertainty}
-    child {node {Epistemic}
-      child {node {Ensembles}}
-      child {node[ours, minimum width=20mm] {Evidential}}}
-    child {node {Aleatoric}
-      child {node {Quantile}}
-      child {node {Mixture}}};
+    grow=right, level distance=28mm,
+    edge from parent/.style={draw=orxaux, line width=0.6pt, rounded corners=2pt},
+    edge from parent path={(\tikzparentnode.east) -- ++(4mm,0) |- (\tikzchildnode.west)},
+    level 1/.style={sibling distance=22mm}, level 2/.style={sibling distance=11mm},
+    every node/.append style={minimum width=20mm}]
+  \node[head] {Uncertainty}
+    child {node[head=blue] {Epistemic}
+      child {node[block=blue] {Ensembles}}
+      child {node[ours] {Evidential}}}
+    child {node[head=orange] {Aleatoric}
+      child {node[block=orange] {Quantile}}
+      child {node[block=orange] {Mixture}}};
 \end{tikzpicture}
 \end{document}
 ```

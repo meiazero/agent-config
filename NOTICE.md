@@ -29,6 +29,8 @@ The three checks beyond the diff in `file-pr` are original text based on ideas f
 
 `research-depth` is original text based on the one-idea focus and parked tangents of `research-depth` in [vtrivedy/skills](https://github.com/vtrivedy/skills). That repository states no license either, so no text is copied here.
 
+The pastel zones, white cards, icon badges, edge semantics, and soft bar fills in `orx-figures` are original text and code based on ideas from the style guides and figures of [dwzhu-pku/PaperBanana](https://github.com/dwzhu-pku/PaperBanana) (Apache-2.0). No text, code, or image is copied here.
+
 ## MIT License
 
 The following text applies to each MIT-licensed entry above with its corresponding copyright line.

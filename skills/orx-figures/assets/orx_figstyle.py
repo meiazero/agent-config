@@ -86,6 +86,19 @@ VENUES = {
 BASELINE = "#7F7F7F"
 MUTED = "#CFCFCF"
 
+# Axis lines and outlines: softer than black and still 9:1 against white.
+INK = "#3D4650"
+
+# Fill, outline, and hatch for bars and other areas: a light fill reads calmly
+# and the dark outline of the same hue keeps the edge measurable. The outlines
+# are the line colors of the TikZ scaffold. Too pale for lines or markers.
+SOFT = {
+    "blue": ("#80B9D9", "#2F6DA8", ""),
+    "orange": ("#F3CF80", "#A85A00", "////"),
+    "green": ("#80CFB9", "#17735A", "...."),
+    "neutral": ("#D0D7DE", "#56606B", ""),
+}
+
 SEQUENTIAL = "viridis"
 DIVERGING = "RdBu_r"
 
@@ -186,11 +199,18 @@ def use_style(
         "axes.spines.top": boxed,
         "axes.spines.right": boxed,
         "axes.linewidth": 0.6,
+        "axes.edgecolor": INK,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "xtick.labelcolor": "black",
+        "ytick.labelcolor": "black",
+        "hatch.linewidth": 0.5,
         "axes.grid": not boxed,
         "axes.grid.axis": "y",
         "axes.axisbelow": True,
-        "grid.color": "#D9D9D9",
-        "grid.linewidth": 0.4,
+        "grid.color": "#D5DAE0",
+        "grid.linestyle": (0, (4, 3)),
+        "grid.linewidth": 0.5,
         "lines.linewidth": 1.2,
         "lines.markersize": 3.5,
         "xtick.direction": "in" if boxed else "out",
@@ -462,6 +482,16 @@ def mean_ci(runs, confidence: float = 0.95):
     sem = runs.std(axis=0, ddof=1) / math.sqrt(n)
     crit = _t95(n - 1)
     return mean, mean - crit * sem, mean + crit * sem
+
+
+def soft(name: str) -> dict:
+    """Bar or area style for one role: `ax.bar(x, y, width, **soft("blue"))`.
+
+    Blue is the contribution, neutral the baseline, orange and green the rest.
+    The hatches keep the roles apart in greyscale.
+    """
+    fill, edge, hatch = SOFT[name]
+    return {"facecolor": fill, "edgecolor": edge, "hatch": hatch, "linewidth": 0.6}
 
 
 def family(name: str, n: int, lightest: float = 0.55) -> list[str]:
