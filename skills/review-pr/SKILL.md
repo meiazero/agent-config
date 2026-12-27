@@ -32,7 +32,9 @@ Skip generated files, lockfiles, vendored code, and whatever CI already checks (
 
 ## Verify
 
-Have a second subagent check every finding against the code, and drop the ones that do not hold. One round is enough: run another review only when a fix introduced a blocking bug.
+Have a second subagent check every finding against the code, and drop the ones that do not hold. One round is enough for the whole diff.
+
+A fix is code that no reviewer saw, even when a reviewer suggested it. After committing fixes, have this subagent review just those commits, callers included, in the same pass that rates the risk again, and report which findings are gone and any new failure the fixes cause, with its trigger. Have it start from the cases that no finding was about: what do the fixes do there now that the code did not do before? If it confirms a failure, fix it and check that fix once more. Then stop: if the second check confirms another, the verdict is "fix first" and the user decides, with no third round. A problem that already happened without the fix starts no round.
 
 This subagent also rates the merge risk below. Run it on the latest GPT Sol when it is available (in T3 Code, `delegate_task` with the Codex provider; in Codex, its own subagents), otherwise on the latest Haiku. A model the user names replaces both.
 
