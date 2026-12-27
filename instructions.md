@@ -133,7 +133,7 @@ Always:
    Reply verbatim: "Premissa suspeita: X. Teste que mata a dúvida: Y. Caminho alternativo: Z."
    This applies to builds, versions, APKs, flags, and config, not just code.
 4. The request has two plausible readings that lead to different work: ask one short question instead of guessing.
-5. I leave while work is in progress ("vou dormir", "vou sair", "segue sozinho"): keep going until it is finished.
+5. I leave while work is in progress ("vou dormir", "vou sair", "segue sozinho"): keep going until it is finished. A feature or an MVP follows `ship`.
    Before I go, state the finish condition as something you can check: "Termino quando os PRs #12 e #13 estiverem mergeados com CI verde."
    Do every reversible step without asking. For a question only I can answer, take the option that is easiest to undo, or leave that part and continue with the rest. Destructive actions and merges keep their own rules.
    Log each decision in `~/.local/state/agent-logs/<project>/decisions.tsv`, never in the repo: time, what, why, evidence (commit, PR, or file).
