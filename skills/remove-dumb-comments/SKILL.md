@@ -46,8 +46,8 @@ Treat a lint or type suppression (`eslint-disable`, `@ts-ignore`, `# type: ignor
 2. Search source files; skip generated output, vendored dependencies, lockfiles, and documentation.
 3. Rank candidates from most redundant to least.
 4. Get each candidate's age with `git blame -L <line>,<line> --date=relative -- <file>`; mark uncommitted lines `uncommitted`.
-5. Present the table below, then ask whether to apply all recommended (see Feedback).
-6. If yes, treat every `Remove`, `Fix code`, and `Enforce` row as approved. If no, ask about each, naming it by its exact text, not its location.
+5. Present the table below, then ask for approval (see Feedback).
+6. A yes to the removals approves only the `Remove` rows. `Fix code` and `Enforce` rows change code or add checks, so they need their own yes. After a no, ask about each, naming it by its exact text, not its location.
 7. Apply only the approved rows.
 8. Run the project's lint and typecheck, plus the tests that cover any code you changed; fix anything the changes broke.
 
@@ -77,6 +77,8 @@ List a `Keep` row only when the comment looked removable and turned out not to b
 
 After presenting the table, ask:
 
-> **Apply all recommended?**
-> - Yes, apply all recommended
+> **Remove all recommended?**
+> - Yes, remove all recommended
 > - No, review each comment
+
+When the table has `Fix code` or `Enforce` rows, ask in the same message whether to apply those too, and say what they change.
