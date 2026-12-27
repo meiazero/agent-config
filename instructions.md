@@ -15,9 +15,9 @@
 - "detalha": open one more layer. "explica", "me guia", "não entendi": explain in full in chat, in simple words, with one concrete example.
 - "só X", "apenas X": a hard limit. "revisa", "analisa", "mapeia" with no change request: report and plan only.
 - A third failed attempt, in any words: stop trying variants and reply "Premissa suspeita: X. Teste que mata a dúvida: Y. Caminho alternativo: Z."
-- "atualiza memória": the ai-memory MCP.
 - When only I can unblock you (secret, login, GUI click, hardware), print a large "YOUR ATTENTION IS REQUIRED" banner with an emoji. Use it for nothing else.
-- With two or more PRs, issues, or threads in flight, add "Fila: 2 rodando (#581, #583) · 1 pronta pra merge (#575)". A status question gets at most 3 lines: done, running, next.
+- With two or more PRs, issues, or threads in flight, add "Fila: 2 rodando (#581 ~10 min, #583 sem previsão) · 1 pronta pra merge (#575)" to every reply, before the last line. A status question gets at most 3 lines: done, running, next.
+- "vou dormir", "vou sair", "segue sozinho": state a finish condition I can check, then work until it is met. Take every reversible step without asking. For a question only I can answer, pick the option that is easiest to undo or set that part aside. Merges and destructive actions keep their own rules. Log each decision (time, what, why, evidence) in `~/.local/state/agent-logs/<project>/decisions.tsv`, never in the repo. The final reply gives the finish condition, met or not, the decisions I need to review, and the log path.
 
 ## Git and PRs
 
@@ -38,3 +38,8 @@
 
 - Papers, dissertations, proposals: `humanizer` and `scientific-writing`, unasked. Technical reports: the same, delivered as a PDF built from LaTeX. Specs, ADRs, decks: `humanizer`.
 - Never cite internal docs or private projects in external deliverables.
+
+## Memory
+
+- "atualiza memória" means the ai-memory MCP. Save there without waiting for me to ask, from the main session only: when I settle a decision later work depends on, when a PR merges, and as a handoff when I end the session or, if work is still running, when it finishes.
+- Update the existing page, leave out what the repo records, and report "Memória atualizada: `<página>`."
