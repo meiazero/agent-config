@@ -14,14 +14,16 @@
 \usepackage{tgheros}
 \usepackage{tikz}
 \usepackage{amsmath}
-\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric, shapes.misc, shadows}
 
 % Diagram text is sans, matching the matplotlib figures next to it — figure
 % text is its own typographic register and should be consistent across the
 % paper's figures, not with the body text. The face is set per style below,
 % never with \familydefault, which would follow this preamble into a paper and
 % turn its body text sans too. For a serif diagram to match plots built with
-% use_style(family="serif"), drop the \sffamily from the three font= styles.
+% use_style(family="serif") or use_style(venue="ieee"), load tgtermes and
+% newtxmath instead of tgheros and set \orxfont to \rmfamily.
+\newcommand{\orxfont}{\sffamily}
 
 \definecolor{orxblue}{HTML}{0072B2}
 \definecolor{orxorange}{HTML}{E69F00}
@@ -32,7 +34,7 @@
 \tikzset{
   % Every picture starts from this: one arrow tip, one line weight, one font.
   orx/.style={
-    font=\sffamily\footnotesize,
+    font=\orxfont\footnotesize,
     >={Stealth[round, length=4pt, width=3pt]},
     line width=0.5pt,
     node distance=6mm and 14mm,  % wide enough for a shape label on the edge
@@ -52,12 +54,42 @@
     trapezium right angle=108, trapezium stretches body,
     minimum height=6mm, inner sep=3pt, align=center,
   },
+  % A set of samples: the same card, stacked.
+  examples/.style={
+    block, sharp corners, draw=black!45, fill=white,
+    copy shadow={draw=black!45, fill=black!4, shadow xshift=1.5pt, shadow yshift=1.5pt},
+  },
+  % Storage: an index, a database, a memory.
+  store/.style={
+    draw=black!55, fill=white, cylinder, shape border rotate=90, aspect=0.18,
+    minimum width=15mm, minimum height=8mm, inner sep=3pt, align=center,
+  },
+  % A test that routes or filters. Label every outgoing edge.
+  decision/.style={
+    draw=black!55, fill=white, diamond, aspect=2, inner sep=1pt, align=center,
+  },
+  % A step a person performs.
+  human/.style={
+    draw=black!55, fill=white, rounded rectangle,
+    minimum height=6.5mm, minimum width=15mm, inner sep=3pt, align=center,
+  },
+  % Something outside the system: the environment, a user, a third-party API.
+  external/.style={block, sharp corners, draw=none, fill=black!12},
   flow/.style={->, draw=black!65},
   % A gradient, stop-gradient, or otherwise non-forward path.
   backflow/.style={->, draw=orxorange, dashed},
-  % Shapes, losses, and other annotations that ride on an edge.
-  edgelbl/.style={font=\sffamily\scriptsize, text=black!60, inner sep=1.5pt, fill=white},
+  % Shapes, losses, and other annotations beside an edge. No fill: a white box
+  % would cut the arrow it sits next to.
+  edgelbl/.style={font=\orxfont\scriptsize, text=black!60, inner sep=1.5pt},
   % A named stage grouping several blocks.
   stage/.style={draw=black!25, dashed, rounded corners=2pt, inner sep=4pt},
-  stagelbl/.style={font=\sffamily\scriptsize\itshape, text=black!55},
+  % A functional region: a pale fill with no outline, drawn behind its blocks.
+  zone/.style={fill=black!5, rounded corners=2pt, inner sep=5pt},
+  % The detail panel of a zoom-in, and the lines tying it to its module.
+  detail/.style={draw=orxblue!60, fill=orxblue!3, rounded corners=2pt, inner sep=5pt},
+  zoom/.style={draw=orxblue!60, line width=0.4pt},
+  stagelbl/.style={font=\orxfont\scriptsize\itshape, text=black!55},
+  % A panel heading, and the item count under a pipeline stage.
+  panellbl/.style={font=\orxfont\footnotesize\bfseries},
+  countlbl/.style={font=\orxfont\scriptsize, text=black!60},
 }

@@ -1,6 +1,6 @@
 ---
 name: orx-figures
-description: Make publication figures and diagrams in matplotlib or TikZ. Use when the user asks to plot results, draw a method diagram, or add a figure to a paper, dissertation, or report.
+description: Make scientific figures in matplotlib or TikZ, from plots to method, system, pipeline, and taxonomy diagrams. Use when the user asks to plot results, draw a diagram or schematic, or add a figure to a paper, dissertation, or report.
 ---
 
 A paper figure is an argument, not a data dump. It makes one claim that survives even if the reader skips the prose. Default matplotlib output misses that bar: sized for a screen, titled where a caption belongs, colored with cycles that collapse in grayscale, and rasterized where the paper expects vector.
@@ -16,6 +16,19 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 7. **Stay colorblind- and grayscale-safe.** Use the style module's palettes; never `jet`, `rainbow`, or `hsv` (they invent visual artifacts). The default palette is colorblind-safe but several of its colors print as the same gray, so add `linestyles=True` for grayscale print.
 8. **Use consistent sans-serif typography.** `use_style()` uses a Helvetica-metric sans that stays legible at 5–8pt tick sizes and matches Nature/Science conventions. Keep the same font across every figure and diagram; pass `use_style(family="serif")` only for math-heavy figures matching serif body text, or when the venue asks for serif.
 9. **Never alter data for visual appeal.** Drop no points silently, draw no lines across missing observations, and never upsample images to imply extra detail. Keep raw data loading and every transform (filtering, aggregation, normalization, binning, smoothing, seed) inside the script for full reproducibility.
+
+## One look for every figure
+
+These rules cover plots, diagrams, and composites alike, so a document reads as one set:
+
+- **Choose the figure by what it must prove.** Write that sentence first, then pick the plot type or [diagram structure](references/structures.md) that shows it. Do not default to a left-to-right pipeline or a bar chart.
+- **Keep it flat.** White background, 2D shapes, thin lines. Never use 3D, drop shadows, gradients, glow, textures, or clip art. When asked for a "modern" or "high-end" look, improve alignment, spacing, and hierarchy instead of adding effects.
+- **Let color mean something.** A diagram uses at most three color groups: gray for context, one accent for the contribution, and one for feedback or gradients. A component or method keeps its color in every figure of the document.
+- **Make one thing dominant.** The contribution gets the accent and the central path; support is gray. Separate groups with white space first, then a pale zone, and an outline last.
+- **Use two text sizes at most,** plus bold for panel labels. Keep text horizontal, except the y-axis label.
+- **Label with short nouns** in the document's language, using the exact terms and symbols of the text. Explanations go in the caption.
+- **Route lines around content.** No arrow, leader, or curve passes through text or a block.
+- **Draw it, do not generate it.** Use an image-generation model only when the user asks for one: its output is raster and can invent labels, equations, and connections.
 
 ## Honest encoding
 
@@ -59,6 +72,7 @@ Plain `use_style()` is the default. Add an option only when the venue or the doc
 | 7 to 9 series that cannot be split into panels | `palette="muted", linestyles=True` |
 | Fills behind black text | `palette="light"` |
 | Framed axes with inward and minor ticks (physics, engineering) | `boxed=True` |
+| Serif diagram next to serif plots | Set `\orxfont` as the TikZ scaffold's comment says |
 | Text and math identical to a LaTeX body in Computer Modern | `family="serif", usetex=True` |
 
 - With a venue set, the audit accepts only that venue's widths. Pass the width explicitly to `figure()` and `figure_grid()`, because their defaults stay `COLUMN` and `TEXT`.
@@ -125,9 +139,9 @@ Choose by the question answered, not the chart type you pictured:
 | Which method wins across benchmarks or which ablated component matters | [references/comparison.md](references/comparison.md) |
 | Trade-offs (reward vs. KL, quality vs. cost or latency) | [references/pareto.md](references/pareto.md) |
 | 2D grids, confusion matrices, or hyperparameter sweeps | [references/matrix.md](references/matrix.md) |
-| Method, architecture, or pipeline schematics | [references/diagram.md](references/diagram.md) |
+| What a method, system, dataset, loop, or field looks like | [references/structures.md](references/structures.md) to choose the structure, then [references/diagram.md](references/diagram.md) to draw it |
 
-Read only the matching reference(s) (located at `references/<name>.md` beside this file; mixed multi-panel figures may need more than one). Figures outside these six (photos, sample grids, maps) still obey the non-negotiables and style module.
+Read only the matching reference(s) (located at `references/<name>.md` beside this file; mixed multi-panel figures may need more than one). Figures outside these types (photos, sample grids, maps) still obey the non-negotiables, the shared look, and the style module.
 
 ## Before you hand it over
 

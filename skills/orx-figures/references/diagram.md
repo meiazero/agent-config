@@ -1,7 +1,10 @@
-# Method and architecture diagrams (TikZ)
+# Drawing diagrams (TikZ)
 
 **Answers:** what the method *is* — the pipeline, the architecture, where the
 contribution sits in it.
+
+Choose the structure first in [structures.md](structures.md): an overview like
+the template below is one option among several. The rules here apply to all.
 
 Draw schematics in TikZ. It is vector, its text is set by the same engine as
 the paper, it diffs in git, and a reviewer's "move the loss term" is a one-line
@@ -46,8 +49,8 @@ and one you will not.
 - **One flow direction**, left-to-right or top-to-bottom. Arrows that double
   back should look different on purpose (`backflow` — gradients, stop-gradient,
   teacher signals), not because the layout ran out of room.
-- **Shape carries type**: rectangles are computations, trapezoids (`data`) are
-  tensors and datasets, dashed boxes (`stage`) group phases.
+- **Shape carries type.** Each scaffold style has one meaning, listed in
+  [structures.md](structures.md#what-each-shape-means).
 
 ## Sizing, and the `scale` trap
 
@@ -136,8 +139,8 @@ To put the picture inline instead, move `\usepackage{tikz}`, the
 the paper's preamble, then `\input` the `tikzpicture` body. Miss the libraries
 and the paper stops compiling: `trapezium`, `Stealth`, `fit=`, and
 `on background layer` each come from one of them. Do **not** carry
-`\familydefault` across — the sans face rides in the `orx`, `edgelbl`, and
-`stagelbl` styles, so it travels with the picture and touches nothing else.
+`\familydefault` across: the sans face rides in the styles through `\orxfont`,
+so copy that `\newcommand` too, and it touches nothing outside the picture.
 
 ## Checklist
 
