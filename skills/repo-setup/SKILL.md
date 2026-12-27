@@ -18,7 +18,7 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
 | `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
 | `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
-| Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both |
+| Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both and keeps its own approval steps |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
@@ -91,7 +91,7 @@ done
 
 - First run `gh label list -R <owner>/<repo> --limit 200`. If the repo already has a size or effort scale, such as `effort:S`, keep it and create nothing.
 - An "already exists" error leaves that label as it was. Never pass `--force` unless the user asks to restyle labels.
-- `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.
+- In a repo with this scale, `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.
 
 ## CONTRIBUTING.md
 
