@@ -18,7 +18,7 @@ Keep three jobs apart: a fresh reviewer finds the problems, the author fixes the
 
 ## Review
 
-Run each reviewer as a subagent that did not write the code, picking the model by the global Subagents rules. Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
+Run each reviewer as a subagent that did not write the code, picking the model by the global Subagents rules (Opus when the review replaces CI). Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
 
 Report:
 

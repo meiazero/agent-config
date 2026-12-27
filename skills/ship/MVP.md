@@ -4,12 +4,12 @@ This thread is the orchestrator. It frames, launches, reviews, merges, and repor
 
 ## 1. Frame
 
-1. **Work inside the project.** In a scratch thread, or when the repo does not exist yet, create it (`new-project` when a template fits), register it with `t3_project_create`, launch the orchestrator thread there with everything agreed so far, give the user its link, and stop. Pull request tools fail in a thread whose project is not the repo.
-2. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
+1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
+2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
 3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com todas as histórias mergeadas e a suíte completa passando."
 4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate Opus subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
 5. **Write the backlog as GitHub issues,** one user-visible story each, with a "Done when" list. The issue is the spec. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
-6. **Mark collisions.** Two stories that change the same schema, migration, or shared file never run at the same time.
+6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
 
 ## 2. Launch
 
@@ -37,12 +37,12 @@ The worker has to send that message because `notifyOnCompletion` fires only for 
 
 ## 3. Keep it moving
 
-**Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. Delete the task when the MVP ends.
+**Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. A run that hits the limit does nothing, and the next one resumes the work. Delete the task when the MVP ends.
 
 On each wake, whatever its cause:
 
-1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, take the story over or split it.
-2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Before the first deploy there are no users or data to harm, so auth, schema, and migration PRs use the same gate with two reviewers. After it, they wait for the user.
+1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
 5. **Launch the next unblocked story.**
