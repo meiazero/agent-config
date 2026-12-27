@@ -86,10 +86,10 @@ The merge risk level that `review-pr` reports for the final diff is the risk tha
 **A review covers a patch, not a commit.** When the review ends, write the patch id in the reply that reports it. Compare it after merging the base branch in, to confirm that the merge was clean. With no recorded id, review again:
 
 ```bash
-git diff-tree -p "$(git merge-base origin/<base> HEAD)" HEAD | git patch-id --stable | cut -d' ' -f1
+git diff-tree -p "$(git merge-base origin/<base> HEAD)" HEAD | git patch-id --verbatim | cut -d' ' -f1
 ```
 
-Use `diff-tree`, not `git diff`: forced colors or a wrapper such as `rtk` change its output and leave the id empty. An empty id means the check failed, not that the patches match.
+Use `diff-tree`, not `git diff`: forced colors or a wrapper such as `rtk` change its output and leave the id empty. Use `--verbatim`, not `--stable`, which ignores whitespace and so misses a changed indentation in Python or YAML. An empty id means the check failed, not that the patches match.
 
 If the id is the same, the review still stands and only CI has to pass again. If it changed, have a reviewer check what changed before you merge.
 
