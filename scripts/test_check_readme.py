@@ -17,7 +17,7 @@ class CheckReadmeTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "tool"
         (self.root / "docs").mkdir(parents=True)
-        self.write("README.md", "# tool\n\n[install](docs/install.md)\n\n```md\nsee below 🚀\n```\n")
+        self.write("README.md", "# tool\n\n[install](docs/install.md)\n\n```md\n```python\nsee below 🚀\n```\n")
         self.write("docs/install.md", "# Install\n\nRun it.\n")
 
     def write(self, name: str, text: str) -> None:

@@ -29,6 +29,7 @@ class CheckCommentTests(unittest.TestCase):
             HEAD: "empty",
             HEAD + "## Result\nFixed.": "headings",
             HEAD + "Fixed.\n\n---\nMore.": "horizontal rule",
+            HEAD + "```text\n```python\n```\n# Sneaks\n": "headings",
             HEAD + "Title\n===\n": "Setext",
             HEAD + "Fixed.\n\n— Written by Haiku 5.5": "attribution",
         }

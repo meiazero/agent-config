@@ -6,6 +6,9 @@ cd "$ROOT"
 
 scripts/test-install.sh
 scripts/check-readme .
+if git rev-parse --quiet --verify origin/master > /dev/null; then
+  scripts/check-msg --range origin/master..HEAD
+fi
 uv run --script scripts/check-docs.py
 python3 -B skills/humanizer/scripts/validate-package.py
 

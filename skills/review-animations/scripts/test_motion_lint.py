@@ -38,6 +38,16 @@ class MotionLintTests(unittest.TestCase):
         )
         self.assertEqual(self.lint("a.css", css), (0, []))
 
+    def test_named_paths_are_linted_but_nested_build_output_is_not(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            build = Path(tmp) / "build"
+            (build / "node_modules").mkdir(parents=True)
+            for path in (build / "a.css", build / "node_modules" / "b.css"):
+                path.write_text("a { transition: all 1s; }\n", encoding="utf-8")
+            for target in (build, build / "a.css"):
+                proc = subprocess.run([sys.executable, str(SCRIPT), str(target)], capture_output=True, text=True, check=False)
+                self.assertEqual((proc.returncode, len(proc.stdout.splitlines())), (1, 1))
+
     def test_no_files_is_not_a_pass(self) -> None:
         self.assertEqual(self.lint("a.txt", "transition: all")[0], 2)
 

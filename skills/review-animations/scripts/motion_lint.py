@@ -78,7 +78,7 @@ def main(argv: list[str]) -> int:
         f
         for p in paths
         for f in ([p] if p.is_file() else sorted(p.rglob("*")))
-        if f.is_file() and f.suffix in CODE and not SKIP & set(f.parts)
+        if f.is_file() and f.suffix in CODE and not (p.is_dir() and SKIP & set(f.relative_to(p).parts))
     ]
     findings = [finding for f in files for finding in lint(f)]
     print("\n".join(findings) if findings else f"ok: {len(files)} files")

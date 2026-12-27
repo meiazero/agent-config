@@ -15,7 +15,7 @@ Run steps in order. Performance always comes first: janky motion invalidates cra
 
 Follow [PERFORMANCE.md](PERFORMANCE.md): inventory animations in scope (Phase 1), diagnose causes (Phase 2), and report findings (Phase 3). Scope is whatever the user named (default: current `git diff`; if empty, ask one short question naming the target).
 
-Run `scripts/motion_lint.py <scope>` and enter each hit as a finding. Apply the gate:
+Run `scripts/motion_lint.py <scope>` from this skill's directory and enter each hit as a finding. Apply the gate:
 
 - **FAIL** on any frame-breaking finding: animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`, or `transition: all` hitting one), per-frame React re-renders, main-thread motion while the page is busy, inherited CSS variables driving child transforms, animated `blur()` over 20px, or too many simultaneous animating nodes.
 - **PASS** otherwise. List paint-only costs (`box-shadow`, `border-radius`) and "needs a device recording" items without failing the gate.

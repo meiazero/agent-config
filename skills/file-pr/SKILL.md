@@ -15,6 +15,8 @@ description: Open a concise pull request, with screenshots or a recording when t
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
 
+State the problem, the fix, and how you verified it. Add `Closes #N` for each resolved issue and `Depends on #N` when another PR must merge first.
+
 End with `— Written by <model>` using the exact public model name and version reported by the harness. Also name the models of subagents that wrote any part of the change. Fall back to the harness name if unavailable, and never guess.
 
 ## Screenshots and recordings

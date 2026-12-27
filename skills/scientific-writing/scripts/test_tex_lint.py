@@ -25,6 +25,7 @@ class TexLintTests(unittest.TestCase):
             ("\\scalebox{0.8}{%\n\\begin{tabular}{l}a\\end{tabular}}", "distort"),
             (r"\begin{tabular}{l|r} a & b \end{tabular}", "vertical"),
             (r"\begin{tabularx}{\linewidth}{|X|r|} a \end{tabularx}", "vertical"),
+            (r"\resizebox{\textwidth}{!}{\footnotesize\begin{tabular}{l}a\end{tabular}}", "distort"),
             ("\\hline", "toprule"),
             (r"\bibitem{a} A", ".bib"),
         ):
@@ -34,7 +35,7 @@ class TexLintTests(unittest.TestCase):
                 self.assertIn(expected, out)
 
     def test_accepts_booktabs_comments_and_separators(self) -> None:
-        source = "% \\hline\n" + r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}" + "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
+        source = "% \\hline\nx \\\\% \\hline\n" + r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}" + "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
         self.assertEqual(self.lint(source)[0], 0)
 
     def test_abnt_rules_follow_the_class(self) -> None:

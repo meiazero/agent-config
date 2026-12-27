@@ -39,8 +39,8 @@ def strip_comments(raw: str) -> str:
     return "\n".join(lines)
 
 
-def validate_message(raw: str) -> list[str]:
-    text = strip_comments(raw)
+def validate_message(raw: str, *, committed: bool = False) -> list[str]:
+    text = raw.strip("\n") if committed else strip_comments(raw)
     if not text.strip():
         return ["commit message is empty"]
 
@@ -102,7 +102,7 @@ def check_range(revisions: str) -> int:
         commits = git("rev-list", "--reverse", "--no-merges", f"{shas[0]}..{shas[1]}").split()
         rejected = 0
         for sha in commits:
-            errors = validate_message(git("show", "-s", "--format=%B", sha))
+            errors = validate_message(git("show", "-s", "--format=%B", sha), committed=True)
             rejected += bool(errors)
             for error in errors:
                 print(f"error: {sha[:12]}: {error}", file=sys.stderr)
@@ -126,10 +126,14 @@ def main(argv: list[str]) -> int:
         print("usage: check-msg [file|-] | --range <base>..<head>", file=sys.stderr)
         return 2
 
-    if len(argv) == 2 and argv[1] != "-":
-        raw = Path(argv[1]).read_text(encoding="utf-8")
-    else:
-        raw = sys.stdin.read()
+    try:
+        if len(argv) == 2 and argv[1] != "-":
+            raw = Path(argv[1]).read_text(encoding="utf-8")
+        else:
+            raw = sys.stdin.read()
+    except (OSError, UnicodeError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
 
     errors = validate_message(raw)
     if errors:

@@ -18,7 +18,7 @@ Use the verified public name of the authoring model (or the harness name if unav
 
 Before posting, inspect the comment, quotes, and attachments for secrets or private details.
 
-Run `scripts/check-comment <file>` before posting; it rejects a malformed callout, headings, rules, and extra attribution.
+Run `scripts/check-comment <file>` from this skill's directory before posting; it rejects a malformed callout, headings, rules, and extra attribution.
 
 Apply this format to top-level PR comments, inline review comments, replies to reviewers or bots, and resolution notes. Skip it on PR descriptions, commit messages, or text the user asked to post verbatim without attribution.
 

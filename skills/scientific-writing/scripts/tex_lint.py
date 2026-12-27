@@ -19,7 +19,7 @@ RULES = (
     (r"\\hline\b", r"use \toprule, \midrule, \bottomrule"),
     (r"\\bibitem\b|\\begin\{thebibliography\}", "generate the reference list from a .bib file"),
 )
-SCALED_TABLE_RE = re.compile(r"\\(?:resizebox|scalebox)\b[^\\]*(?:\\(?:linewidth|textwidth|columnwidth)[^\\]*)?\\begin\{(?:tabular|longtable)")
+SCALED_TABLE_RE = re.compile(r"\\(?:resizebox|scalebox)\b(?:(?!\\end\{|\\input\b|\\includegraphics\b|\n\s*\n).){0,300}?\\begin\{(?:tabular|longtable)", re.DOTALL)
 TABULAR_RE = re.compile(r"\\begin\{(tabular[xy]?\*?|longtable)\}")
 FLOAT_RE = re.compile(r"\\begin\{(ufc(?:figure|table|grafico))\}(.*?)\\end\{\1\}", re.DOTALL)
 
@@ -53,7 +53,7 @@ def column_spec(text: str, start: int, env: str) -> str:
 
 def lint(path: Path, abnt: bool) -> list[str]:
     raw = path.read_text(encoding="utf-8", errors="replace")
-    text = re.sub(r"(?<!\\)%.*", "", raw)
+    text = re.sub(r"(?<!\\)((?:\\\\)*)%.*", r"\1", raw)
     found = [(m.start(), message) for pattern, message in RULES for m in re.finditer(pattern, text)]
     found += [
         (m.start(), r"\resizebox and \scalebox distort type; trim columns or span table*")

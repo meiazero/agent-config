@@ -43,7 +43,7 @@ def validate_comment(raw: str) -> list[str]:
         mark = FENCE_RE.match(line)
         if mark and not fence:
             fence = mark.group(1)
-        elif mark and mark.group(1).startswith(fence):
+        elif mark and line.strip() == mark.group(1) and mark.group(1).startswith(fence):
             fence = ""
         elif fence:
             continue

@@ -5,6 +5,7 @@
 - Do only what I asked, with the smallest diff. Add no dependency or abstraction I did not request. When a request has two readings that lead to different work, ask one short question.
 - Before you say "pronto", run the repo's full check and say how many tests ran.
 - Check every commit message with `~/Projects/tools/agent-config/scripts/check-msg`.
+- Never simplify away validation at trust boundaries, data-loss handling, security, or accessibility. Use a mature library for crypto, auth, dates, parsers, and Unicode. Never commit secrets or bypass a git hook.
 - Never start a long-lived process: print the command. "você roda", "pode rodar", or "monitora" lifts this for that task, and `ship` may start a disposable server and stop it. Confirm before a destructive action.
 - Take every number, date, and citation from a file, command, or URL checked in this session, and say which. Fill missing content only with `Lorem ipsum`, `XPTO`, `Escola X`, or `[XXX]`, and name the gap in chat.
 - If the repo has `docs/specs/project/decisions.md`, obey the accepted entries whose `Affects` matches a file you touch.
@@ -24,13 +25,13 @@
 - Rate the risk in one line. Low (docs, isolated tooling): push to the default branch. Otherwise open a PR.
 - Open PRs through `file-pr`, watch them with `babysit-pr`, comment through `leaving-pr-comments`. Name these skills when you delegate.
 - Take a feature to merged, or build an MVP, through `ship`. Asking for an MVP is my request for its issues, threads, and hourly task.
-- Merge with a merge commit, only on green CI. On a PR you opened or babysit, merge without asking when the risk is low or medium and `review-pr` left no confirmed finding; ask when it is high. Where CI is off or absent, lint, types, build, and the full suite must pass locally on the final head and `review-pr` must rate the risk low. Then delete the worktree.
+- Merge with a merge commit, only on green CI. On a PR you opened or babysit, merge without asking when the risk is low or medium and `review-pr` left no confirmed finding; ask when it is high. Where CI is off or absent, lint, types, build, and the full suite (inside an MVP, the affected tests) must pass locally on the final head and `review-pr` must rate the risk low. Then delete the worktree.
 - After pushing code or agent rules outside a PR, have a subagent review the diff; fix confirmed bugs in a follow-up commit. Open issues only when I ask or `ship` builds an MVP.
 - New repos use `master`. My repos have one hook, `.githooks/pre-push` (lint, format, and types in check mode); tests run in CI. Run `crosgha <file>` on every workflow you edit.
 
 ## Subagents
 
-- Every subagent uses Haiku: `Agent` with `model: "haiku"`, never `subagent_type: "fork"`; inside T3 Code from another agent, `delegate_task` with Claude Haiku. Use another model only when I name it; the merge risk rating in `review-pr` uses GPT Sol when available.
+- Every subagent uses Haiku: `Agent` with `model: "haiku"`, never `subagent_type: "fork"`; inside T3 Code from another agent, `delegate_task` with Claude Haiku. An agent without Haiku uses its fastest model. Use another model only when I name it; the merge risk rating in `review-pr` uses GPT Sol when available.
 - Critiques get the artifact only, never a conclusion. Decisions and integration stay in the main session.
 
 ## Prose deliverables

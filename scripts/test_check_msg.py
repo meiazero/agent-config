@@ -109,6 +109,16 @@ class CheckRangeTests(unittest.TestCase):
         self.assertIn(bad[:12], proc.stderr)
         self.assertNotIn(good[:12], proc.stderr)
 
+    def test_hash_line_in_a_commit_is_not_a_comment(self) -> None:
+        self.commit("#wip\nfeat: hidden subject")
+        self.assertEqual(self.check("--range", f"{self.start}..HEAD").returncode, 1)
+
+    def test_unreadable_file_exits_2(self) -> None:
+        path = Path(self.repo) / "latin.txt"
+        path.write_bytes(b"fix: a\xe7\xe3o\n")
+        self.assertEqual(self.check(str(path)).returncode, 2)
+        self.assertEqual(self.check("missing.txt").returncode, 2)
+
     def test_skips_merge_commits(self) -> None:
         self.git("checkout", "-q", "-b", "side")
         self.commit("fix: one thing")

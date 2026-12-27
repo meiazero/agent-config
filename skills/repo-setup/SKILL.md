@@ -48,7 +48,7 @@ Stay under ~60 lines in this order:
 
 1. Setup: exact install commands matching the README.
 2. Checks: exact commands CI runs so contributors can run them locally.
-3. Commits: match git history, falling back to the format in `check-msg --help`.
+3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
 4. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 
 Link to existing docs rather than copying them.
