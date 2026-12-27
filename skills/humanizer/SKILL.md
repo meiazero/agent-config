@@ -3,7 +3,7 @@ name: humanizer
 description: Rewrite AI-sounding prose. Use before showing or editing a prose deliverable (paper, dissertation, proposal, spec, ADR, deck, .tex), asked or not, and when the user asks to humanize, de-slop, or naturalize text.
 license: MIT
 metadata:
-  version: "2.12.1"
+  version: "2.13.0"
 ---
 
 # Humanizer: remove AI writing patterns
@@ -12,14 +12,35 @@ Rewrite AI-sounding text so it reads like the writer, not a chatbot, without cha
 
 Patterns come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (WikiProject AI Cleanup, synced with the 13 November 2026 revision). Its core insight: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases." As of October 2026, the top tells are mismatched Markdown (§21), canned change summaries (§27), source-availability disclaimers (§23), vague connection (§7), and record-based notability (§2).
 
-## What to do
+## Pick the path
 
-1. **Spot AI patterns.** Run `scripts/tells.py <file>` (or pipe text via stdin) first to catch mechanical tells (§8, §15, §16, §18, §19, §20, §25, §26), then check the text against [PATTERNS.md](PATTERNS.md). Add `--skip-frontmatter` only when the input has known YAML metadata; Markdown rules alone do not identify metadata. Surface tells signal deeper issues (generic, unsupported, or fabricated content), so fix the underlying problem, not just synonyms.
+- **You are writing the text** (a section, spec, PR body, or report you draft yourself): follow [Write it clean](#write-it-clean) while drafting, run `scripts/tells.py`, and fix what it reports. Open [PATTERNS.md](PATTERNS.md) only for a pattern you are unsure about. Preserving claims and inventing nothing still apply.
+- **You are rewriting text that already exists** (the user's, a coauthor's, or an earlier draft): follow [Rewrite existing text](#rewrite-existing-text) and read both [PATTERNS.md](PATTERNS.md) and [FALSE-POSITIVES.md](FALSE-POSITIVES.md) first.
+
+## Write it clean
+
+These rules prevent most of the catalog, in any language:
+
+1. **Give each sentence one idea.** Split a sentence the reader has to read twice, but vary the length: a run of equally short sentences also sounds generated.
+2. **Name who acts.** "The parser rejects the file", not "the file is rejected", unless the actor is unknown or does not matter.
+3. **Say what it does, with the mechanism or the number.** Cut a sentence that could sit unchanged in another project's document.
+4. **Use the literal word.** No abstract metaphor (*surface, substrate, landscape, north star, flywheel, pilar, ecossistema*) and no code that "knows", "wants", or "speaks", where a concrete word exists. Keep established technical terms such as *test harness* and *attack surface*.
+5. **Give one thing one name,** and repeat it.
+6. **Use plain verbs:** *is*, *has*, *uses*. Not *serves as*, *boasts*, *leverages*, *atua como*, *conta com*.
+7. **State the point directly.** No "not just X, but Y", no announcement of what comes next, no objection nobody raised.
+8. **List as many items as there are.** Do not round to three.
+9. **End on the last fact.** No closing summary or optimistic outlook.
+10. **Hedge once, only where the evidence is uncertain.** Name the source of an attributed claim or cut the claim.
+11. **Write whole sentences,** with articles and verbs. No arrows, clipped fragments, or dashes as punctuation.
+
+## Rewrite existing text
+
+1. **Spot AI patterns.** Run `scripts/tells.py <file>` (or pipe text via stdin) first to catch mechanical tells (§8, §15, §16, §18, §19, §20, §25, §26), then check the text against [PATTERNS.md](PATTERNS.md), and drop any match that [FALSE-POSITIVES.md](FALSE-POSITIVES.md) excuses. Add `--skip-frontmatter` only when the input has known YAML metadata; Markdown rules alone do not identify metadata. Surface tells signal deeper issues (generic, unsupported, or fabricated content), so fix the underlying problem, not just synonyms.
 2. **Preserve every claim.** Trim dull padding, expand useful points, and restructure paragraphs freely without dropping factual content.
 3. **Invent nothing.** Add no fact, name, number, date, quote, or citation unless provided by the source or user. If a sentence needs a missing detail, ask or simplify. Opinions and reactions are fine when the writer's voice calls for them; factual inventions are not (fiction excepted).
 4. **Match the voice.** Keep the source's register (formal, casual, technical) and add personality only where it fits.
 
-Output format depends on input mode; see [How to return the result](#how-to-return-the-result). Run the same rewrite process in every mode.
+Output format depends on input mode; see [How to return the result](#how-to-return-the-result). Run the same [rewrite process](#rewrite-process) in every mode.
 
 ## Match the writer's voice
 
@@ -48,49 +69,6 @@ Read [PATTERNS.md](PATTERNS.md) for watchlists and before/after examples across 
 - **Style (§15–§21):** em/en/double dashes as clause punctuation (forbidden in final output unless the writer's sample uses them; keep en dashes in number/date ranges), excessive bold, lists with bold mini-headings, title-case headings, decorative emojis, curly quotes, mismatched markup.
 - **Chatbot (§22–§27):** leftover chatbot text / HTML drafting comments, knowledge-limit disclaimers and guesses, sycophantic/clerk tone, placeholder text, tracking/citation artifacts (`utm_source=chatgpt.com`, `oaicite`), canned change summaries.
 - **Filler & hedging (§28–§40):** filler phrases, stacked qualifiers, generic positive endings, over-hyphenated predicate pairs, fake deeper truth, announcing the next point, heading repeated in first sentence, writing about the previous version, forced dramatic fragments, formulaic sayings, fake-candid openings, answering unraised objections, rejecting fake alternatives.
-
-## Check for false positives
-
-### What not to flag
-
-A person may use some of these patterns. When judging whether a text is AI-written, do not treat any item below as proof by itself. The rewrite rules, such as the dash rule in §15, still apply to your output:
-
-- **Perfect grammar and consistent style.** Many writers are professionals or have been edited. Polish does not equal AI.
-- **Mixed casual and formal styles.** This can reflect the writer's field, age, or personal habits.
-- **"Bland" or "robotic" prose.** AI prose has *specific* tells. Generic dryness without those tells is just dry writing.
-- **Formal or academic words.** §8 lists specific words that AI writing overuses. Do not simplify every formal word.
-- **Letter-style opening or closing on a comment.** Salutations and sign-offs predate ChatGPT by centuries.
-- **Common transition words in isolation.** *Additionally*, *moreover*, *consequently* are AI-coded only when piled up. One *however* is not a tell.
-- **Curly quotes alone.** macOS, Word, Google Docs, and most CMSes auto-curl by default. Curly quotes only count when stacked with other tells.
-- **Em dashes alone.** Many editors and journalists use them often. Em dashes are evidence only when paired with formulaic sales-y rhythm.
-- **One short sentence for emphasis.** Flag dramatic fragments only when several appear in a row.
-- **Deliberate repeated openings.** Writers may repeat an opening to build rhythm or pressure, as in "She came. She saw. She conquered." Change it only when the repetition adds nothing.
-- **"Honestly" or "look" mid-sentence.** These are ordinary in casual writing. The tell is the standalone theatrical opener, not the word itself.
-- **Useful limits and disclaimers.** Keep scope statements, legal and safety notices, real corrections, named objections, replies, and FAQ answers.
-- **Real alternatives.** Keep options that a reader may consider in a design document, tutorial, or argument. Remove only an unlikely option that the text dismisses and never uses again.
-- **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
-- **AI detector scores.** Tools such as GPTZero have real error rates and miss paraphrased text. A score is not proof.
-- **Human signs.** *Very*, *perhaps*, *tends to*, and definite claims such as "the only" or "was the first" are more common in human writing.
-- **Varied word choice from non-native writers.** Some schools teach writers to avoid repeating words. Synonym cycling alone does not prove AI.
-- **Copy and template accidents.** A bad paste can cut text off. Templates use example.com and brackets. Editors leave stray tags. Old access dates can come from copied citations.
-- **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
-- **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
-
-When unsure, look for several patterns together. One em dash proves nothing. Several stock patterns in the same passage are stronger evidence.
-
-### Human details to keep
-
-These details often carry the writer's voice. Keep them unless they hurt the meaning:
-
-- **Specific, unusual details.** Keep a real address, an odd quote, or a phrase such as "the lawyer who used to work upstairs from my dentist."
-- **Mixed feelings and unresolved tension.** Keep lines such as "I think this is mostly good, but it bothers me, and I can't fully explain why."
-- **Dated, era-bound references.** Slang, memes, or in-jokes that map to a specific year and subculture. Models lag by a year or more.
-- **Deliberate first-person choices.** Keep a cut or word choice when the writer can explain why it belongs.
-- **Variety in sentence length.** Real writing alternates short and long. AI writing tends toward an even, mid-length cadence.
-- **Genuine asides, parentheticals, or self-corrections.** "(I keep wanting to say 'almost' here, but it really was certain.)" Models rarely interrupt themselves like this.
-- **Edits made before November 30, 2022.** ChatGPT's public launch. Anything older than that is, with very rare exceptions, not AI-written.
-
----
 
 ## How to return the result
 
