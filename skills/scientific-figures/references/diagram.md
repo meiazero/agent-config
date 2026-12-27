@@ -123,9 +123,9 @@ label landed on.
 | `scale=0.7` to make it fit | Rebuild at the target width; shorten labels |
 | Absolute `\node at (3.4, -1.2)` | `positioning`: `right=of prev` |
 | A title node inside the picture | The caption is the title; delete it |
-| `\tikzexternalize`, `pgfplots` externalization, `minted` | Unavailable — the document is compiled with `-no-shell-escape` |
+| `\tikzexternalize`, `pgfplots` externalization, `minted` | They need `-shell-escape`, which the compile command does not pass; draw without them |
 | Arrows that cross with no reason | Reorder nodes; a crossing should mean something |
-| Diagram fonts smaller than the caption | `\footnotesize` for nodes, `\scriptsize` for edge labels, nothing below |
+| Diagram text below 7pt in print | `\footnotesize` (8pt) for nodes, `\scriptsize` (7pt) for edge labels, nothing below |
 
 ## Template
 

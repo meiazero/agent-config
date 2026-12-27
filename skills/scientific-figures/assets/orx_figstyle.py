@@ -233,8 +233,9 @@ def use_style(
     if usetex:
         # LaTeX knows none of the system fonts above; these names select its
         # own packages. T1 keeps accented letters as single, searchable glyphs.
+        # Times loads its own math package, which clashes with sfmath.
         mpl.rcParams.update({
-            "font.serif": ["Times" if venue == "ieee" else "Computer Modern Roman"],
+            "font.serif": ["Times" if venue == "ieee" and family == "serif" else "Computer Modern Roman"],
             "font.sans-serif": ["Helvetica"],
             "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}"
             + ("" if family == "serif" else r"\usepackage{sfmath}"),

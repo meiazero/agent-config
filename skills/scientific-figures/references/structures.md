@@ -56,7 +56,7 @@ diagram of the document:
 | `head` | The root or a branch of a tree |
 | `op` | An operator on a line, such as a sum or a product |
 | `zone` with `znum`, `ztitle` | A phase or a functional region |
-| `stage` | A dashed scope that crosses zones, such as "trained end to end" |
+| `stage` | A dashed scope that crosses zones, such as "trained end to end"; label it with a `note` |
 | `badge` | The state of a block, such as frozen or trained |
 | `flow`, `aux`, `backflow` | Forward path; side input or skip; feedback or gradient |
 
@@ -257,7 +257,7 @@ how works that fit two leaves were assigned. Give each branch one hue, and use
 % figs/taxonomy.tex: COLUMN
 \begin{document}
 \begin{tikzpicture}[orx,
-    grow=right, level distance=28mm,
+    grow'=right, level distance=28mm,
     edge from parent/.style={draw=orxaux, line width=0.6pt, rounded corners=2pt},
     edge from parent path={(\tikzparentnode.east) -- ++(4mm,0) |- (\tikzchildnode.west)},
     level 1/.style={sibling distance=22mm}, level 2/.style={sibling distance=11mm},

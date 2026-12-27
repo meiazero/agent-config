@@ -85,11 +85,13 @@ class StyleTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("latex") and shutil.which("dvipng"), "LaTeX not installed")
     def test_usetex_renders_accents_and_still_flags_missing_labels(self):
-        for family in ("serif", "sans"):
-            with self.subTest(family):
-                fs.use_style(family=family, usetex=True)
-                self.assertIn("clean", self.audit(fs.COLUMN))
-                self.assertIn("no x label", self.audit(fs.COLUMN, xlabel=""))
+        for venue, width in ((None, fs.COLUMN), ("ieee", fs.IEEE_COLUMN)):
+            for family in ("serif", "sans"):
+                with self.subTest(venue=venue, family=family):
+                    fs.use_style(venue=venue, family=family, usetex=True)
+                    self.assertTrue(mpl.rcParams["text.usetex"])
+                    self.assertIn("clean", self.audit(width))
+                    self.assertIn("no x label", self.audit(width, xlabel=""))
 
 
 if __name__ == "__main__":

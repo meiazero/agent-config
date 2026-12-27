@@ -70,9 +70,9 @@ Plain `use_style()` is the default. Add an option only when the venue or the doc
 | --- | --- |
 | IEEE paper: 8pt serif, one line style per color | `use_style(venue="ieee")`, width `IEEE_COLUMN` or `IEEE_WIDE` |
 | Nature paper: 7pt sans | `use_style(venue="nature")`, width `NATURE_COLUMN` or `NATURE_WIDE`, bold `a`, `b` via `panel_labels(axes, labels=["a", "b"])` |
-| Grayscale print | `linestyles=True`; for up to 3 series, also `palette="high-contrast"`, the only palette whose colors all stay apart in gray |
+| Grayscale print | `linestyles=True`; for up to 3 series, also `palette="high-contrast"`, whose three colors differ in lightness |
 | 7 to 9 series that cannot be split into panels | `palette="muted", linestyles=True` |
-| Bars or areas for up to four roles | `**soft("blue")`, `"orange"`, `"green"`, `"neutral"` in the bar call: light fill, dark outline, hatch |
+| Bars or areas for up to four roles | `**soft("blue")`, `"orange"`, `"green"`, `"neutral"` in the bar call: light fill, dark outline, and a hatch on orange and green |
 | Fills behind black text | `palette="light"` |
 | Framed axes with inward and minor ticks (physics, engineering) | `boxed=True` |
 | TikZ diagram next to serif plots, IEEE included | In the scaffold, load `tgtermes` and `newtxmath` instead of `tgheros` and set `\orxfont` to `\rmfamily`; for grayscale print, add `zoneline` to each zone |
