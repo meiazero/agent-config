@@ -204,7 +204,8 @@ def use_style(
         "xtick.major.size": 2.5,
         "ytick.major.size": 2.5,
         "legend.frameon": False,
-        "legend.handlelength": 1.4,
+        # Long enough to show one full repeat of the longest dash pattern.
+        "legend.handlelength": 2.8 if linestyles else 1.4,
         "legend.columnspacing": 1.0,
         "legend.borderaxespad": 0.3,
         "text.usetex": usetex,
