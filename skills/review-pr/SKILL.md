@@ -48,7 +48,7 @@ A PR can have no bugs and still be risky to merge. After Verify, have the subage
 | **Rollback cost** | A revert undoes it | A revert needs extra manual steps | One-way: deletes or rewrites data, or publishes something others will depend on |
 | **Error detection** | A failure shows up through a test, log, or alert; or there is no critical flow | A failure is logged where nobody looks | Nobody would notice the failure, or a swallowed error or fallback hides it |
 
-- **High:** ⚠️ in Impact, Verification, or Rollback cost, or a PR that started high.
+- **High:** ⚠️ in Impact, Verification, or Rollback cost, or a PR that started high. In an MVP before its first deploy, new tables, data writes, and size count for none of these (see the merge gate in `ship`).
 - **Low:** ✅ in all five.
 - **Medium:** everything else.
 
