@@ -71,7 +71,7 @@ Classify each finding against the source code before editing:
 
 Fix repo CI failures the diff caused, and report the ones the base branch already has; for infrastructure flakes, rerun once via `gh run rerun <id> --failed`.
 
-Run `review-pr` on every PR you drive, as soon as it opens and without waiting for CI. Give the reviewer the beyond-the-diff checks from step 4 of `file-pr`, and push confirmed fixes in a follow-up commit. After later pushes, have a reviewer check only what changed since the last review; a clean merge of the base branch needs no new review. The PR is not ready until a review covers its final diff.
+Run `review-pr` on every PR you drive, as soon as it opens and without waiting for CI. Give the reviewer the beyond-the-diff checks from step 4 of `file-pr`, and push confirmed fixes in a follow-up commit. After later pushes, have a reviewer check only what changed since the last review; a merge of the base branch that leaves the patch id unchanged needs no new review (see [Base branch and merging](#base-branch-and-merging)). The PR is not ready until a review covers its final diff.
 
 Post all comments via `leaving-pr-comments`. Leave a review comment for real findings you defer; never open an issue unless asked.
 
