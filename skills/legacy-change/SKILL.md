@@ -42,7 +42,7 @@ When two copies of the same logic exist, have one delegate to the other and veri
 ## 4. Never rewrite in one go
 
 - Replace piece by piece with old and new running side by side until nothing calls the old code.
-- Before extracting a module or service, list every legacy file it depends on and every legacy file depending on it. If either list is long, untangle first with `untangle-codebase`.
+- Before extracting a module or service, list every legacy file it depends on and every legacy file depending on it. If either list is long, untangle first.
 - List every table the extracted part reads or writes and choose a strategy for each: move it, split columns, access via legacy API, or replicate read-only.
 - To avoid callbacks into legacy code, pass required data upfront in the request and copy small pure utilities instead of calling across the boundary.
 

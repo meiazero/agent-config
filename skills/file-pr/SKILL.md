@@ -15,38 +15,6 @@ description: Open a concise pull request, with screenshots or a recording when t
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
 
-## Title
-
-PR titles typically become merge commit subjects, so match the repo's history and recently merged PRs. Write concise, human-readable titles that state why the change matters:
-
-BAD
-
-> ❌ perf(server): negotiate permessage-deflate on the websocket
-
-GOOD
-
-> ✅ perf(server): cut websocket frame size by 70%+ with gzipping
-
-## Description
-
-Open with the problem in plain words, based on the user's original prompt,
-then explain the solution in a sentence or two. Never lead with an implementation
-inventory:
-
-BAD
-
-> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
-
-GOOD
-
-> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
-
-Then add, each on its own line when applicable:
-
-- `Closes #N` (one per resolved issue).
-- `Depends on #N` (when another PR must merge first).
-- One short line on how you verified the change.
-
 End with `— Written by <model>` using the exact public model name and version reported by the harness. Also name the models of subagents that wrote any part of the change. Fall back to the harness name if unavailable, and never guess.
 
 ## Screenshots and recordings

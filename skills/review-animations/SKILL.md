@@ -5,7 +5,7 @@ description: Review animations, performance first, then audit plans or a craft v
 
 # Reviewing Animations
 
-Review animation and motion code only. Never write features, fix unrelated bugs, or review non-motion code (redirect general reviews to a general review skill). Never edit source files directly: output findings, a verdict, and optional plans under `plans/`. Out of scope: building new motion (`animate`), sweeping un-animated UI (`find-animation-opportunities`), and variant pickers (`prototype`).
+Review animation and motion code only. Never write features, fix unrelated bugs, or review non-motion code (redirect general reviews to a general review skill). Never edit source files directly: output findings, a verdict, and optional plans under `plans/`. Out of scope: building new motion, sweeping un-animated UI (`find-animation-opportunities`), and variant pickers (`prototype`).
 
 ## The Flow
 

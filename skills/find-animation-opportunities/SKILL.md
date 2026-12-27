@@ -5,7 +5,7 @@ description: Find what should animate, without implementing it. Use when the use
 
 # Finding Animation Opportunities
 
-Sweep an interface for moments that genuinely benefit from motion and propose an exact recipe for each. Scope: discovery only, not auditing existing animations (`review-animations`), implementing motion (`animate`), or building pickers (`prototype`). If invoked without a target, ask one short question naming the view or app to sweep.
+Sweep an interface for moments that genuinely benefit from motion and propose an exact recipe for each. Scope: discovery only, not auditing existing animations (`review-animations`), implementing motion, or building pickers (`prototype`). If invoked without a target, ask one short question naming the view or app to sweep.
 
 ## Operating Posture
 

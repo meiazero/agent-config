@@ -5,7 +5,7 @@ description: Prototype UI variations behind a picker. Use when the user asks for
 
 # Prototyping Variants
 
-Build genuinely distinct versions of one UI piece ("a toast", "the pricing card", "a hold-to-delete button") behind a live visual picker so the user can compare and choose. Out of scope: building one committed animation (`animate`), sweeping for missing motion (`find-animation-opportunities`), and auditing existing motion (`review-animations`). If invoked without a target, ask one short question naming the UI piece to explore.
+Build genuinely distinct versions of one UI piece ("a toast", "the pricing card", "a hold-to-delete button") behind a live visual picker so the user can compare and choose. Out of scope: building one committed animation, sweeping for missing motion (`find-animation-opportunities`), and auditing existing motion (`review-animations`). If invoked without a target, ask one short question naming the UI piece to explore.
 
 ## Operating Posture
 
