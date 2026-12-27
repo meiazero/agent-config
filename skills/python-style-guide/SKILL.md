@@ -5,7 +5,7 @@ description: Write idiomatic Python. Use when the user asks to write, review, or
 
 # Python Style Guide
 
-**Check Ruff first.** If the repo has a `pyproject.toml` without Ruff configured, ask the user whether to set up Ruff (via `strict-lint`) before applying manual style fixes. When Ruff is present, let `ruff check --fix` and `ruff format` enforce these mechanical rules (`N` naming, `UP` typing syntax, `I` import order, `SIM115`/`PLW1514` `with` + UTF-8 encoding, `PTH` `pathlib`, `D401` imperative docstrings, `S101` no `assert` outside tests).
+**Check Ruff first.** If the repo has a `pyproject.toml` without Ruff configured, follow the repo's existing style, finish the task, and then suggest setting up Ruff through `strict-lint` in one line. When Ruff is present, let `ruff check --fix` and `ruff format` enforce these mechanical rules (`N` naming, `UP` typing syntax, `I` import order, `SIM115`/`PLW1514` `with` + UTF-8 encoding, `PTH` `pathlib`, `D401` imperative docstrings, `S101` no `assert` outside tests).
 
 These rules cover only judgment calls a linter cannot make ([PEP 20](https://peps.python.org/pep-0020/): *explicit beats implicit, readability counts*):
 

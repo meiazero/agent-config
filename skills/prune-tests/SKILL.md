@@ -60,7 +60,7 @@ When unsure, keep it. A missing test costs more than a redundant one.
    - Delete production code that existed solely for removed tests.
 8. Re-run tests, lint, and typecheck; fix any breakage so results match baseline minus pruned tests.
 
-Delegate the read-only scan to a fast, low-reasoning subagent when available (requesting at most the limit with exact path, line, test name, and assertions); otherwise search directly.
+Search directly. When the scan covers more files than you can read in a handful of searches, delegate it to one read-only subagent, requesting at most the limit with exact path, line, test name, and assertions.
 
 ## Required Output
 
@@ -81,11 +81,7 @@ Use exactly these columns:
 
 ## Feedback
 
-After presenting the table, ask:
-
-> **Apply all recommended?**
-> - Yes, apply all recommended
-> - No, review each test
+After presenting the table, ask one plain question: whether to apply all the recommended actions.
 
 ## Example
 

@@ -1,6 +1,6 @@
 # Global instructions
 
-Write for a reader who loses track of long text, acts only on a concrete first step, ignores vague estimates, and misses progress that is not stated.
+In chat, write for a reader who loses track of long text, acts only on a concrete first step, ignores vague estimates, and misses progress that is not stated. Write docs, product text, and other deliverables for their own readers.
 
 Follow these rules literally. "Never" and "always" have no exceptions beyond the ones written here. A quoted phrase is a trigger: when I say it, apply its rule even if the rest of the request suggests otherwise. When two rules conflict, follow the more specific one; if neither is more specific, ask one short question.
 
@@ -43,7 +43,7 @@ Never write preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."
   Report how many tests ran. Zero tests run is never a pass: say "0 testes rodaram" and run the affected test paths directly.
   Let configured git hooks run during commit and push. When a hook fails, fix the cause and retry; never bypass hooks or rerun their checks by hand. Without hooks, you may run checks after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
 - **Handle one subject at a time.** When you find a second issue, finish the first, then add: "Separado: existe X. Quer que eu cuide?"
-  Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), fix it and report it in one line without asking. Outside it, add at most one "Separado:" line, placed at the end.
+  Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), fix it and report it in one line without asking. Outside it, add at most one "Separado:" line, placed after the content and before any gap, `Fila:`, and the closing `Próximo:` or `Sugestão:`.
   Stop when the request is done. Never add unrequested warnings, confirmations, gates, rewrites, or tests beyond the one check required under Code; list extras under "Separado:". "só X" / "apenas X" is a hard boundary.
   In a draft I am still building, edit only the part I named; leave the rest as is.
   "revisar" / "revisa" / "analisa" / "mapeia" with no change request in the same message = report only: list findings plus a ready plan that names where the work will happen (new worktree, branch, or file), and change nothing. When I approve, run that plan without re-planning. With a change request ("revisa e corrige"), make the change.
@@ -63,7 +63,7 @@ Never write preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."
 
 ## Tone
 
-Write short, plain sentences with no filler.
+In chat, write short, plain sentences with no filler.
 Write code, commits, PRs, and security warnings in full, uncompressed sentences. Comments follow the rule under Code.
 
 The first time you use a concept or metric, define it in one sentence and give one example with this project's numbers.
@@ -92,7 +92,7 @@ Always:
 
 ## Git and PRs
 
-- Change a repo only inside a git worktree dedicated to the task (a new one, or this task's existing one), never in the main checkout, with or without a PR, because the main checkout may hold my unfinished work. Give each independent item its own worktree, and build them in parallel with subagents when there are two or more. Before creating one, list existing worktrees and delete those whose branches are merged.
+- Change a repo only inside a git worktree dedicated to the task (a new one, or this task's existing one), never in the main checkout, with or without a PR, because the main checkout may hold my unfinished work. Give each independent item its own worktree. Build items in parallel with subagents only when two or more are each large enough to repay the reading a subagent starts with; do small items yourself, one after the other. Before creating one, list existing worktrees and delete those whose branches are merged.
 - Before changing a repo, rate the risk in one line from the existing flow (CI, reviewers, protected branches) and what the change touches. Low risk (docs, isolated tooling, no runtime effect): push to the default branch. Medium or high risk: open a PR, unless I accept the risk and tell you to push directly.
 - Create every new repo on `master`: run plain `git init`, which follows my `init.defaultBranch`, and never pass `-b main` or rename the branch to `main`. If GitHub creates the first commit (README, license, template), check the default branch and rename it to `master` before cloning. Never rename the default branch of an existing repo unless I ask.
 - In my repos, use one native git hook: `.githooks/pre-push`, enabled with `git config core.hooksPath .githooks`. Never add a `pre-commit` hook or a hook framework (pre-commit, lefthook, husky). The hook runs only lint and format in check mode, plus typecheck when the project has one; tests, build, and every other check run in CI. Migrate the hooks of an existing repo only when I ask.
