@@ -1,6 +1,6 @@
 ---
 name: strict-lint
-description: Set up strict lint and format. Use when the user asks for stricter lint, lint setup, or regras mais rígidas.
+description: Set up strict lint, format, and the pre-push hook. Use when the user asks for stricter lint, lint setup, a pre-push hook, or regras mais rígidas, and when `repo-setup` reaches lint.
 ---
 
 # Strict lint
@@ -29,7 +29,10 @@ The baselines in [REFERENCE.md](REFERENCE.md) come from production configs: Ruff
 
 Use one native hook, `.githooks/pre-push`, and no hook framework. It runs only lint and format in check mode, plus typecheck when the project has one. Tests, build, and every other check belong in CI, which also repeats lint and format.
 
+When the repo already has lint and lacks only the hook, do this section alone, with the commands the repo has. When it has no lint, run the whole workflow first.
+
 - **Check, never fix.** A pre-push hook runs after the commit exists, so a rewrite would not reach the push. Fix with `pnpm fix`, or `ruff check --fix` and `ruff format`, then commit.
+- **Run it once before committing it.** A hook that calls a missing command blocks every push.
 - **Commit the executable bit** with `git add --chmod=+x .githooks/pre-push`. Git skips a hook that is not executable, and `core.fileMode=false` hides a plain `chmod`.
 - **Enable it per clone** with `git config core.hooksPath .githooks`: Node runs it from the `prepare` script, Python lists it in the README setup.
 - **Replacing a framework:** delete its config and dependency (`.pre-commit-config.yaml`, `lefthook.yml`, `husky`, `lint-staged`), and move any check the hook no longer runs to CI.
