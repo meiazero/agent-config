@@ -6,13 +6,15 @@ cd "$ROOT"
 
 scripts/test-install.sh
 uv run --script scripts/check-docs.py
-python3 -B skills/babysit-pr/scripts/test_pr_wait.py
-python3 -B skills/commit/scripts/test_check_msg.py
-python3 -B skills/file-pr/scripts/test_check_pr.py
-python3 -B skills/humanizer/scripts/test_tells.py
 python3 -B skills/humanizer/scripts/validate-package.py
-python3 -B skills/scientific-writing/scripts/test_bib_lint.py
-python3 -B skills/scientific-writing/scripts/test_verify_citations.py
+
+shopt -s nullglob
+suites=(scripts/test_*.py skills/*/scripts/test_*.py)
+((${#suites[@]})) || { echo "0 Python test files found" >&2; exit 1; }
+for suite in "${suites[@]}"; do
+  python3 -B "$suite"
+done
+
 node --test \
   skills/security-audit/validate-findings.test.cjs \
   skills/security-audit/validate-coverage-ledger.test.cjs

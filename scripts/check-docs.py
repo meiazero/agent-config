@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -16,6 +17,10 @@ import yaml
 from markdown_it import MarkdownIt
 from mdit_py_plugins.anchors import anchors_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
+
+
+SCRIPT_REF = re.compile(r"`((?:\.\./[\w-]+/)?scripts/[\w./-]+)")
+MAX_DESCRIPTION = 1024  # Agent Skills specification limit
 
 
 def read_document(path: Path) -> tuple[set[str], list[tuple[int, str]], list[str]]:
@@ -50,6 +55,10 @@ def read_document(path: Path) -> tuple[set[str], list[tuple[int, str]], list[str
                     for key in ("name", "description"):
                         if not isinstance(fields.get(key), str) or not fields[key].strip():
                             errors.append(f"skill metadata requires a nonempty string: {key}")
+                    if fields.get("name") != path.parent.name:
+                        errors.append(f"skill name {fields.get('name')!r} must match its directory")
+                    if len(str(fields.get("description"))) > MAX_DESCRIPTION:
+                        errors.append(f"description is longer than {MAX_DESCRIPTION} characters")
     return anchors, links, errors
 
 
@@ -69,6 +78,11 @@ def run_all(root: Path) -> list[str]:
     for source, (_, links, metadata_errors) in documents.items():
         label = source.relative_to(root)
         errors.extend(f"{label}: {error}" for error in metadata_errors)
+        skill = next((parent for parent in source.parents if (parent / "SKILL.md").is_file()), None)
+        if skill:
+            for ref in SCRIPT_REF.findall(source.read_text(encoding="utf-8")):
+                if not (skill / ref).is_file():
+                    errors.append(f"{label}: missing script: {ref}")
         for line, target in links:
             url = urlsplit(target)
             if url.scheme or url.netloc:

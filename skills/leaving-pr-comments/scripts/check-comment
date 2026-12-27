@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Validate a PR comment written on the user's behalf. Usage: check-comment [file|-]
+
+A comment starts with this callout, then a blank line, then the reply:
+
+  > [!NOTE]
+  > 🤖 **<model> responding on behalf of <user>**
+
+The reply has no heading, horizontal rule, Setext underline, or second
+attribution. Fenced code is not checked. Exit 0: valid. 1: rejected. 2: usage.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ATTRIBUTION_RE = re.compile(r"^> 🤖 \*\*(\S.*?) responding on behalf of (\S.*?)\*\*$")
+PLACEHOLDER_RE = re.compile(r"[<>\[\]]|\b(?:TBD|TODO|unknown)\b", re.IGNORECASE)
+FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+HEADING_RE = re.compile(r"^\s{0,3}#{1,6}(\s|$)")
+RULE_RE = re.compile(r"^\s{0,3}(=+|-{2,}|([-*_])(\s*\2){2,})\s*$")
+SECOND_RE = re.compile(r"responding on behalf of|^\s*(—|--) (Written|Posted) by|🤖 Generated", re.IGNORECASE)
+
+
+def validate_comment(raw: str) -> list[str]:
+    lines = raw.strip("\n").splitlines()
+    if not lines or lines[0].rstrip() != "> [!NOTE]":
+        return ["line 1 must be '> [!NOTE]'"]
+    errors: list[str] = []
+    match = ATTRIBUTION_RE.match(lines[1].rstrip()) if len(lines) > 1 else None
+    if not match:
+        errors.append("line 2 must be '> 🤖 **<model> responding on behalf of <user>**'")
+    elif any(PLACEHOLDER_RE.search(name) for name in match.groups()):
+        errors.append("the attribution still holds a placeholder")
+    if len(lines) > 2 and lines[2].strip():
+        errors.append("line 3 must be blank, so the reply stays outside the callout")
+    if not any(line.strip() for line in lines[3:]):
+        errors.append("the reply is empty")
+    fence = ""
+    for number, line in enumerate(lines[2:], start=3):
+        mark = FENCE_RE.match(line)
+        if mark and not fence:
+            fence = mark.group(1)
+        elif mark and mark.group(1).startswith(fence):
+            fence = ""
+        elif fence:
+            continue
+        elif HEADING_RE.match(line):
+            errors.append(f"line {number}: no headings")
+        elif RULE_RE.match(line):
+            errors.append(f"line {number}: no horizontal rule or Setext underline")
+        elif SECOND_RE.search(line):
+            errors.append(f"line {number}: only the callout carries attribution")
+    return errors
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) > 2 or argv[1:] in (["-h"], ["--help"]):
+        print(__doc__, file=sys.stderr)
+        return 0 if len(argv) == 2 else 2
+    source = argv[1] if len(argv) == 2 else "-"
+    raw = sys.stdin.read() if source == "-" else Path(source).read_text(encoding="utf-8")
+    errors = validate_comment(raw)
+    for error in errors:
+        print(f"error: {error}", file=sys.stderr)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
