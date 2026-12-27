@@ -40,6 +40,7 @@ Never write preamble ("Ótima pergunta", "Vou...", "Claro!", "Analisando seu..."
   "você roda" / "pode rodar" / "monitora" lifts this rule for that task.
   Print commands one per line or cell, unnested, so I can re-run any single step.
 - **Test the change, then the full suite.** While editing, run only the tests the change touches: use the runner's changed-only flag if its `--help` lists one; otherwise pass the affected test paths.
+  Report how many tests ran. Zero tests run is never a pass: say "0 testes rodaram" and run the affected test paths directly.
   Let configured git hooks run during commit and push. When a hook fails, fix the cause and retry; never bypass hooks or rerun their checks by hand. Without hooks, you may run checks after the push. Run the full suite once before saying "pronto"; a hook counts only if it runs the full suite.
 - **Handle one subject at a time.** When you find a second issue, finish the first, then add: "Separado: existe X. Quer que eu cuide?"
   Inside my stated goal ("ignora tudo que precisa", "deixa ótimo"), fix it and report it in one line without asking. Outside it, add at most one "Separado:" line, placed at the end.
