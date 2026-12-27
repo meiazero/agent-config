@@ -512,7 +512,8 @@ def pareto_front(x, y, minimize_x: bool = True, maximize_y: bool = True):
     """Indices of the non-dominated points, ordered along the frontier.
 
     A point is on the frontier when no other point is at least as good on both
-    axes and strictly better on one.
+    axes and strictly better on one. Points with identical values are returned
+    once, since they draw as one marker.
     """
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -641,10 +642,11 @@ def si_ticks(ax, which: str = "x") -> None:
     """
 
     def fmt(value, _pos):
+        # Four digits keep 1.25k exact. Rounding first turns 999999.9999 into 1M.
+        rounded = float(f"{value:.4g}")
         for scale, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "k")):
-            if abs(value) >= scale:
-                trimmed = f"{value / scale:.1f}".rstrip("0").rstrip(".")
-                return f"{trimmed}{suffix}"
+            if abs(rounded) >= scale:
+                return f"{rounded / scale:g}{suffix}"
         return f"{value:g}"
 
     axis = ax.xaxis if which == "x" else ax.yaxis

@@ -78,6 +78,17 @@ class StyleTest(unittest.TestCase):
             self.assertEqual(mpl.colors.to_hex(bar.get_edgecolor()).upper(), edge)
             self.assertEqual(bar.get_hatch() or "", hatch)
 
+    def test_si_ticks_label_the_value_they_mark(self):
+        fs.use_style()
+        _, ax = fs.figure()
+        fs.si_ticks(ax)
+        label = ax.xaxis.get_major_formatter()
+        for value, text in (
+            (0, "0"), (0.25, "0.25"), (1250, "1.25k"), (-1750, "-1.75k"), (2500, "2.5k"),
+            (131072, "131.1k"), (999999.9999999999, "1M"), (340e6, "340M"), (7e9, "7B"),
+        ):
+            self.assertEqual(label(value, 0), text)
+
     def test_boxed_draws_the_full_frame(self):
         fs.use_style(boxed=True)
         _, ax = fs.figure()
