@@ -43,10 +43,10 @@ A PR can have no bugs and still be risky to merge. After Verify, have the subage
 | Category | ✅ | 👀 | ⚠️ |
 | --- | --- | --- | --- |
 | **Alignment** | Matches the description and the goal; assumptions and unrelated changes are written down | Small undocumented assumption or unrelated change | Does something other than what it says |
-| **Impact** | Contained, away from sensitive paths | Shared code, or several callers or screens | Auth, permissions, payments, personal data, secrets, migrations, major dependency bumps, deploy or infrastructure config, or a break for consumers |
-| **Verification** | The changed behavior was seen working, edge cases included; or nothing in the diff runs | Main path proven, some edge cases only documented | Main path unproven, a visible change with no screenshot or recording, or a performance-sensitive change with no measurement |
+| **Impact** | Contained, away from sensitive paths | Shared code, or several callers or screens | Auth, permissions (including rules that let an agent merge or skip a review), payments, personal data, secrets, migrations, major dependency bumps, deploy or infrastructure config, or a break for consumers |
+| **Verification** | The changed behavior was seen working, edge cases included; or nothing in the diff runs. Agent instructions do run: the proof is an agent that followed them on a real case | Main path proven, some edge cases only documented | Main path unproven, a visible change with no screenshot or recording, or a performance-sensitive change with no measurement |
 | **Rollback cost** | A revert undoes it | A revert needs extra manual steps | One-way: deletes or rewrites data, or publishes something others will depend on |
-| **Error detection** | A failure shows up through a test, log, or alert; or there is no critical flow | A failure is logged where nobody looks | Swallowed errors or a fallback that hides the failure |
+| **Error detection** | A failure shows up through a test, log, or alert; or there is no critical flow | A failure is logged where nobody looks | Nobody would notice the failure, or a swallowed error or fallback hides it |
 
 - **High:** ⚠️ in Impact, Verification, or Rollback cost, or a PR that started high.
 - **Low:** ✅ in all five.
@@ -54,7 +54,7 @@ A PR can have no bugs and still be risky to merge. After Verify, have the subage
 
 This level, not the starting one, is the risk that the global merge rule asks about. A high PR with no open findings gets the verdict "merge only with the user's approval".
 
-Never average the categories: good marks would hide an irreversible change. Give the evidence for every 👀 and ⚠️: `file:line`, or the proof that is missing. A ✅ in Verification also names its proof: the test, command, or capture.
+Never average the categories: good marks would hide an irreversible change. Give the evidence for every 👀 and ⚠️: `file:line`, or the proof that is missing. A ✅ in Verification also names its proof (the test, command, or capture), or says that nothing runs.
 
 On your own PR, get the missing proof first (run the test, capture the screen), then have the subagent rate again. After any fix, rate again the categories it touched.
 
