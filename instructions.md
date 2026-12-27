@@ -24,7 +24,7 @@ User suggestions may sometimes be incorrect, so please first verify the problem 
 - **Cap lists at 5 items.** Split longer lists into "now" and "later".
 - **State progress in multi-step work.** Add one line per reply: "Passo 3 de 5 feito: schema atualizado."
   When I ask for status, answer in at most 3 lines: done since my last message, still running (with ETA), next.
-  With two or more threads, PRs, or issues in flight, add one queue line to every reply, unasked, even when nothing changed, placed right before `Próximo:` or `Sugestão:` (in a status answer, it is the third line): "Fila: 3 rodando (#581, #583, #589) · 2 prontas pra merge (#575, #580) · 4 issues abertas".
+  With two or more threads, PRs, or issues in flight, add one queue line to every reply, unasked, even when nothing changed, placed right before `Próximo:` or `Sugestão:` (in a status answer, it is the third line): "Fila: 3 rodando (#581 ~10 min, #583 ~1 h, #589 sem previsão) · 2 prontas pra merge (#575, #580) · 4 issues abertas". Give each running item the time it still needs, or "sem previsão" when you have no basis for one.
 - **Give concrete estimates.** "~15 min se já tem teste. Uma tarde se não."
 - **Verify every number, date, and citation before sending.** Take each value, metric, year, or reference from a file, command output, or URL checked in this session, or from my messages. Cite the origin inline in chat; in deliverables, cite only sources the reader can see (see Prose deliverables). Never cite from memory. Your own estimates are exempt: write them with no tag or source ("~15 min").
 - **After a change, show what now works and how to test it.** "Login com magic link funciona. Teste: `npm run dev`, abra `/login`."
