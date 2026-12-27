@@ -18,7 +18,7 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
 | `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
 | `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
-| `.githooks/pre-push` | Lint, format, and types before a push | The Hooks section of `strict-lint`, with commands the repo already has |
+| Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
@@ -29,7 +29,7 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 
 | | Private | Public |
 | --- | --- | --- |
-| Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, pre-push hook, size labels | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
+| Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, lint and pre-push hook, size labels | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
 | Style | The owner's other private repos | The repo's own history, else the private style |
 | Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
@@ -44,15 +44,13 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 
 List each derived fact and its source with the drafts, so the user can correct it.
 
-**Hook, both profiles.** A hook that calls a missing command blocks every push. Run it once before committing it, and if the repo has no lint command, skip the hook and suggest `strict-lint`.
-
 ## Repos made from the owner's templates
 
 `gh repo view --json templateRepository --jq .templateRepository.name` prints `saas-ts-boilerplate` or `python-research-boilerplate` for these. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
 
 | Standard | Repos | Check | When it falls short |
 | --- | --- | --- | --- |
-| Lint, format, hook | Both | Compare the lint config and the hook with the template's, then run the lint command | Restore the baseline with `strict-lint` |
+| Lint, format, hook | Both | Compare the lint config and the hook with the template's | Run `strict-lint` |
 | README and `docs/` | Both | `~/Projects/tools/agent-config/scripts/check-readme .` | Fix each reported line |
 | Database schema | SaaS | Review migrations added after `0000_init.sql` with `database-architect` | Report the findings; a schema change is separate work |
 
@@ -99,7 +97,7 @@ done
 
 Stay under ~60 lines in this order:
 
-1. Setup: exact install commands matching the README, plus `git config core.hooksPath .githooks` when the repo has the hook and no install script sets it.
+1. Setup: exact install commands matching the README, including the one that enables the hook.
 2. Checks: exact commands CI runs so contributors can run them locally. When Actions is off, say that they are run by hand.
 3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
 4. Issues, when the repo has the size labels: one `size:` label each, chosen by the changed lines expected.
