@@ -29,7 +29,7 @@ Take at least 5 runs per side. When one run takes more than about 30 seconds, lo
 
 Do not change the command after the baseline. If it turns out to be wrong, fix it and measure the baseline again.
 
-If the command needs a running server, follow the global rule on long-lived processes.
+If the command needs a running server, check that it answers before anything else. If it does not, give the user the command to start it right away, since they may be about to leave, and measure what runs without it meanwhile.
 
 ## 3. Loop
 
