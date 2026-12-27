@@ -6,9 +6,24 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
 
 1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
 2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
-3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com todas as histórias mergeadas e a suíte completa passando."
+3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com a suíte completa passando e todas as histórias mergeadas, menos as que esperam o usuário."
 4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
-5. **Write the backlog as GitHub issues,** one user-visible story each, with a "Done when" list. The issue is the spec. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
+5. **Write the backlog as GitHub issues,** one user-visible story each, small enough for one PR in feature mode. The issue is the spec, so write it for a worker that knows nothing else:
+
+   ```markdown
+   ## What it solves
+   <who can do what after this, in two lines>
+   ## Done when
+   <one checkable line per result, with real values, and the edge cases that matter>
+   ## Careful with
+   <data, security, compatibility, how to undo it; or "nothing special">
+   ## Out of scope
+   <what the next stories own>
+
+   Blocked by: <#n, #m | none>
+   ```
+
+   Create the blockers first, so the numbers are real. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
 6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
 
 ## 2. Launch
@@ -21,7 +36,7 @@ Brief each worker with:
 
 ```text
 Implement issue #<n> of <owner/repo> up to a PR ready to merge. Use the `ship` skill in feature mode,
-steps 1 to 5, including the review that `babysit-pr` runs. The orchestrator (thread <id>) merges.
+steps 1 to 6, including the review that `babysit-pr` runs. The orchestrator (thread <id>) merges.
 
 Read first: gh issue view <n>, <the repo files that matter>.
 Already decided: <decisions that affect this story>.
@@ -40,13 +55,13 @@ The worker has to send that message because `notifyOnCompletion` fires only for 
 
 **Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. A run that hits the limit does nothing, and the next one resumes the work. Delete the task when the MVP ends.
 
-On each wake, whatever its cause:
+On each wake, whatever its cause, rebuild the state from GitHub and not from memory, because this conversation may have been summarized: open issues with their `Blocked by:` lines and labels, and open PRs. Find each worker with `t3_thread_list` by the issue number in its title. Then:
 
-1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
-2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
+1. **Resume stopped workers.** For a failed or idle worker without a ready PR, whose issue does not have the `needs-user` label, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them. Put the label `needs-user` on the issue of anything that waits for the user, a PR stopped by the merge gate included, with the comment that [SKILL.md](SKILL.md#what-needs-the-user) describes. Do not relaunch it until the user answers; then remove the label.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
-5. **Launch the next unblocked story.**
+5. **Launch the next unblocked story:** every issue in its `Blocked by:` line is closed, and it has no `needs-user` label. If a blocker was closed without being done, rewrite the story first.
 
 Then end the turn. Never sit in a polling loop.
 
@@ -62,7 +77,7 @@ A wave ends when the running stories have merged. Then, once:
 
 ## 5. Finish
 
-The MVP ends when the finish condition holds and every open issue needs the user. Then:
+The MVP ends when the finish condition holds and every open issue has the `needs-user` label or is blocked by one that does. Then:
 
 1. Delete the heartbeat, unwatch PRs, settle the remaining workers, and remove their worktrees.
 2. Save the project status to ai-memory: what works, what was decided and why, and what waits for whom.
