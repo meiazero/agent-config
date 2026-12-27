@@ -1,0 +1,85 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["matplotlib", "numpy"]
+# ///
+"""Checks the venue, palette, look, and LaTeX options of assets/orx_figstyle.py."""
+
+import contextlib
+import io
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "assets"))
+import orx_figstyle as fs
+
+
+class StyleTest(unittest.TestCase):
+    def tearDown(self):
+        plt.close("all")
+
+    def audit(self, width, xlabel="Época", ylabel="Perda (nats)"):
+        """Draw one line per cycle color, save it, and return the audit text."""
+        fig, ax = fs.figure(width=width)
+        for i in range(len(mpl.rcParams["axes.prop_cycle"])):
+            ax.plot([0, 1, 2], [i, i + 0.5, i + 0.7])
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            for path in fs.save(fig, f"{tmp}/fig"):
+                self.assertGreater(Path(path).stat().st_size, 0)
+        return err.getvalue()
+
+    def test_defaults_undo_every_option(self):
+        fs.use_style()
+        before = dict(mpl.rcParams)
+        fs.use_style(venue="ieee", palette="muted", linestyles=True, boxed=True, usetex=True)
+        fs.use_style()
+        after = dict(mpl.rcParams)
+        # The preamble is inert while text.usetex is off.
+        before.pop("text.latex.preamble"), after.pop("text.latex.preamble")
+        self.assertEqual(before, after)
+
+    def test_every_palette_draws_with_line_styles(self):
+        for name, colors in fs.PALETTES.items():
+            with self.subTest(name):
+                fs.use_style(palette=name, linestyles=True)
+                self.assertEqual(mpl.rcParams["axes.prop_cycle"].by_key()["color"], colors)
+                self.assertNotIn("width", self.audit(fs.COLUMN))
+
+    def test_explicit_color_keeps_the_line_style(self):
+        fs.use_style(linestyles=True)
+        _, ax = fs.figure()
+        styles = [ax.plot([0, 1], [i, i], color="k")[0].get_linestyle() for i in range(3)]
+        self.assertEqual(styles, ["-", "--", ":"])
+
+    def test_venue_sets_text_size_and_accepted_widths(self):
+        for venue, size, width in (("ieee", 8, fs.IEEE_COLUMN), ("nature", 7, fs.NATURE_WIDE)):
+            with self.subTest(venue):
+                fs.use_style(venue=venue)
+                self.assertEqual(mpl.rcParams["xtick.labelsize"], size)
+                self.assertNotIn("width", self.audit(width))
+                self.assertIn("width", self.audit(fs.COLUMN))
+
+    def test_boxed_draws_the_full_frame(self):
+        fs.use_style(boxed=True)
+        _, ax = fs.figure()
+        self.assertTrue(ax.spines["top"].get_visible() and ax.spines["right"].get_visible())
+
+    @unittest.skipUnless(shutil.which("latex") and shutil.which("dvipng"), "LaTeX not installed")
+    def test_usetex_renders_accents_and_still_flags_missing_labels(self):
+        for family in ("serif", "sans"):
+            with self.subTest(family):
+                fs.use_style(family=family, usetex=True)
+                self.assertIn("clean", self.audit(fs.COLUMN))
+                self.assertIn("no x label", self.audit(fs.COLUMN, xlabel=""))
+
+
+if __name__ == "__main__":
+    unittest.main()

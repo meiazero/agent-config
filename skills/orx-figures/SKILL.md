@@ -7,14 +7,14 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 
 ## Non-negotiables
 
-1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
+1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`, or a [venue width](#match-the-venue)) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
 2. **Export vector.** Save PDF for `\includegraphics` plus SVG for preview. Rasterized plots blur when reviewers zoom; use PNG only for genuine rasters (photos, sample grids, pixel-resolution attention maps).
 3. **Read real run data.** Load metrics from run logs or result files. Never plot memorized, rounded, or synthetic placeholder numbers.
 4. **Let the caption be the title.** Omit `ax.set_title` on paper figures; it repeats the caption and wastes vertical space. Label subpanels with letters (**a**, **b**).
 5. **Show uncertainty or state its absence.** One seed is an anecdote. Plot cross-seed intervals and state `n` in the caption; if only one run exists, write "single seed".
 6. **Label axes with units.** "Loss" is clear; "step" without specifying optimizer steps vs. tokens is not.
-7. **Stay colorblind- and grayscale-safe.** Use the style module's palette; never `jet`, `rainbow`, or `hsv` (they invent visual artifacts).
-8. **Use consistent sans-serif typography.** `use_style()` uses a Helvetica-metric sans that stays legible at 5–8pt tick sizes and matches Nature/Science conventions. Keep the same font across every figure and diagram; pass `use_style(family="serif")` only for math-heavy figures matching serif body text.
+7. **Stay colorblind- and grayscale-safe.** Use the style module's palettes; never `jet`, `rainbow`, or `hsv` (they invent visual artifacts). The default palette is colorblind-safe but several of its colors print as the same gray, so add `linestyles=True` for grayscale print.
+8. **Use consistent sans-serif typography.** `use_style()` uses a Helvetica-metric sans that stays legible at 5–8pt tick sizes and matches Nature/Science conventions. Keep the same font across every figure and diagram; pass `use_style(family="serif")` only for math-heavy figures matching serif body text, or when the venue asks for serif.
 9. **Never alter data for visual appeal.** Drop no points silently, draw no lines across missing observations, and never upsample images to imply extra detail. Keep raw data loading and every transform (filtering, aggregation, normalization, binning, smoothing, seed) inside the script for full reproducibility.
 
 ## Honest encoding
@@ -46,6 +46,26 @@ uv run --no-project --with matplotlib --with numpy python figs/loss_curve.py
 ```
 
 Add `--with` flags for extra packages (`--with pandas`, `--with scipy`, `--with seaborn`), or run `uv run --no-project figs/loss_curve.py` when the script carries inline dependency metadata. Run plots that import project code in the project environment. Never `pip install` into the project or create `.venv-figs`.
+
+## Match the venue
+
+Plain `use_style()` is the default. Add an option only when the venue or the document calls for it, and use the same options in every figure of the document:
+
+| Need | Call |
+| --- | --- |
+| IEEE paper: 8pt serif, one line style per color | `use_style(venue="ieee")`, width `IEEE_COLUMN` or `IEEE_WIDE` |
+| Nature paper: 7pt sans | `use_style(venue="nature")`, width `NATURE_COLUMN` or `NATURE_WIDE`, bold `a`, `b` via `panel_labels(axes, labels=["a", "b"])` |
+| Grayscale print | `linestyles=True`; for up to 3 series, also `palette="high-contrast"`, the only palette whose colors stay apart in gray |
+| 7 to 9 series that cannot be split into panels | `palette="muted", linestyles=True` |
+| Fills behind black text | `palette="light"` |
+| Framed axes with inward and minor ticks (physics, engineering) | `boxed=True` |
+| Text and math identical to a LaTeX body in Computer Modern | `family="serif", usetex=True` |
+
+- With a venue set, the audit accepts only that venue's widths. Pass the width to `figure()` explicitly, because its default stays `COLUMN`.
+- `palette="bright"` and `palette="vibrant"` are colorblind-safe alternatives with 6 colors. Keep the default when the document also has TikZ diagrams, which share its colors.
+- The palette only sets the color cycle. For explicit colors, index `PALETTES["muted"]` instead of `PALETTE`.
+- `usetex=True` needs a local `latex` and `dvipng`, embeds Type 1 fonts, and turns SVG text into outlines. Do not use it for Nature, which asks for TrueType fonts and no outlined text. Escape `%`, `_`, and `&` in labels.
+- On a categorical axis with `boxed=True`, call `ax.tick_params(axis="x", which="minor", bottom=False, top=False)`, since ticks between categories mean nothing.
 
 ## Where the figure goes
 
