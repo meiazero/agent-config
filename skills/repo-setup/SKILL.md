@@ -18,7 +18,7 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | `SECURITY.md` | Private vulnerability reporting | User input and repo releases |
 | `.github/CODEOWNERS` | Path review owners | User input (never guessed) |
 | `.github/workflows/ci.yml` | Lint, types, tests, and build on PRs | Repo's existing check commands |
-| Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both |
+| Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both and keeps its own approval steps |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
@@ -29,7 +29,7 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 
 | | Private | Public |
 | --- | --- | --- |
-| Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, lint and pre-push hook, size labels | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
+| Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, lint and pre-push hook, size labels if the repo is new | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
 | Style | The owner's other private repos | The repo's own history, else the private style |
 | Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
@@ -89,9 +89,10 @@ for label in XS:0e8a16:0-9 S:5ebd3e:10-29 M:fbca04:30-99 L:fe7d37:100-499 XL:d93
 done
 ```
 
+- Create them only in a new repo: one just created, or with no issue or PR yet. In an older repo, create them only when the user asks for labels there.
 - First run `gh label list -R <owner>/<repo> --limit 200`. If the repo already has a size or effort scale, such as `effort:S`, keep it and create nothing.
 - An "already exists" error leaves that label as it was. Never pass `--force` unless the user asks to restyle labels.
-- `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.
+- In a repo with this scale, `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.
 
 ## CONTRIBUTING.md
 
