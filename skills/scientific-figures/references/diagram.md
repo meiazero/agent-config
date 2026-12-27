@@ -23,10 +23,10 @@ when it is boxes, arrows, and symbols, which is most method figures.
 
 `assets/orx-tikz-preamble.tex` defines the zone, card, arrow, and icon styles,
 with the same hues as the soft fills in the plots. The path is relative to the
-`orx-figures` skill directory. Copy it as the head of the figure's `.tex`:
+`scientific-figures` skill directory. Copy it as the head of the figure's `.tex`:
 
 ```sh
-mkdir -p figs && cp <orx-figures>/assets/orx-tikz-preamble.tex figs/method.tex
+mkdir -p figs && cp <scientific-figures>/assets/orx-tikz-preamble.tex figs/method.tex
 ```
 
 A `.tex` in the working tree compiles where it sits, so `figs/method.tex`

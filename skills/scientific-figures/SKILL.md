@@ -1,5 +1,5 @@
 ---
-name: orx-figures
+name: scientific-figures
 description: Make scientific figures in matplotlib or TikZ, from plots to method, system, pipeline, and taxonomy diagrams. Use when the user asks to plot results, draw a diagram or schematic, or add a figure to a paper, dissertation, or report.
 ---
 
@@ -46,10 +46,10 @@ Check before coding (figure references repeat type-specific rules):
 
 ## Set up once per project
 
-Vendor the style module alongside figure scripts so figures stay reproducible after this session (`<orx-figures>` is this skill's directory):
+Vendor the style module alongside figure scripts so figures stay reproducible after this session (`<scientific-figures>` is this skill's directory):
 
 ```sh
-mkdir -p figs && cp <orx-figures>/assets/orx_figstyle.py figs/orx_figstyle.py
+mkdir -p figs && cp <scientific-figures>/assets/orx_figstyle.py figs/orx_figstyle.py
 ```
 
 Copy it next to any script in another directory so imports resolve cleanly, and verify the copy is non-empty.
