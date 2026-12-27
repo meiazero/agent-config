@@ -43,7 +43,7 @@ The worker has to send that message because `notifyOnCompletion` fires only for 
 On each wake, whatever its cause:
 
 1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
-2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
 5. **Launch the next unblocked story.**

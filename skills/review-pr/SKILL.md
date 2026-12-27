@@ -12,7 +12,7 @@ Keep three jobs apart: a fresh reviewer finds the problems, the author fixes the
 1. If the repo has a `REVIEW.md` on its default branch, read it first. Where it conflicts with this skill, the repo's file wins.
 2. Find the goal: the linked issue and its "done when", or, for a long feature run, the user's original request. Review the diff against that goal, not only for bugs. Unit tests can all pass while the feature is broken.
 3. Rate the risk from what the diff touches:
-   - **Low:** docs, copy, comments, or tests only. Passing automated checks are enough; skip the reviewer. Instructions and skills that agents follow are never low risk.
+   - **Low:** docs, copy, comments, or tests only. Passing automated checks are enough; skip the reviewer and report no findings and a low rating. Instructions and skills that agents follow are never low risk.
    - **Medium:** ordinary code. One reviewer.
    - **High:** auth, permissions, secrets, data writes or migrations, deploy, CI, payments, or more than 1,000 changed lines. Two reviewers, blind to each other.
 
