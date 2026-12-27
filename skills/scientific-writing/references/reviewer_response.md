@@ -34,7 +34,6 @@ The new results (Table 3, p. 7, lines 210-224) show ...
 Change in manuscript: "<quoted revised text>" (Section 4.2, p. 7)
 ```
 
-- Open with the answer ("We agree and have...", "We respectfully disagree because...").
 - Thank each reviewer once, not before every comment.
 - Quote revised text so the reviewer need not hunt for it.
 - Number comments (R1.1, R1.2) and cross-reference instead of repeating ("see R2.1").

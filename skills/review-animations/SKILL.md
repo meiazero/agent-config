@@ -15,7 +15,7 @@ Run steps in order. Performance always comes first: janky motion invalidates cra
 
 Follow [PERFORMANCE.md](PERFORMANCE.md): inventory animations in scope (Phase 1), diagnose causes (Phase 2), and report findings (Phase 3). Scope is whatever the user named (default: current `git diff`; if empty, ask one short question naming the target).
 
-Apply the gate:
+Run `scripts/motion_lint.py <scope>` and enter each hit as a finding. Apply the gate:
 
 - **FAIL** on any frame-breaking finding: animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`, or `transition: all` hitting one), per-frame React re-renders, main-thread motion while the page is busy, inherited CSS variables driving child transforms, animated `blur()` over 20px, or too many simultaneous animating nodes.
 - **PASS** otherwise. List paint-only costs (`box-shadow`, `border-radius`) and "needs a device recording" items without failing the gate.
@@ -65,25 +65,6 @@ Every animation in the diff is measured against these. A violation is a finding.
 9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
 
 10. **Cohesion.** Motion matches the component's personality and the rest of the product: playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, prefer deleting it.
-
-### Aggressive Escalation Triggers
-
-Flag these immediately:
-
-- `transition: all` (unbounded property animation)
-- `scale(0)` or pure-fade entrances with no initial transform (outside the reduced-motion variant)
-- `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
-- Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
-- UI duration > 300ms with no stated reason
-- `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
-- Keyframes on toasts, toggles, or anything added/triggered rapidly
-- Animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`), except a measured-height accordion
-- Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
-- Updating a CSS variable on a parent to drive a child transform (style recalc storm)
-- Missing `prefers-reduced-motion` handling on movement
-- Ungated `:hover` motion
-- Symmetric enter/exit timing on a press-and-release or hold interaction
-- Everything-at-once entrance where a 30-80ms stagger belongs (non-uniform, one entrance per container)
 
 ### Remedial Preference Hierarchy
 

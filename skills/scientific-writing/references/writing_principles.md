@@ -4,27 +4,13 @@
 
 Never trade scientific accuracy for smoother prose.
 
-- Separate observation, estimate, interpretation, and speculation.
-- Match verbs to study design ("is associated with", not "causes", for observational data).
-- Never treat non-significance as equivalence or proof of zero effect.
 - Pair estimates with uncertainty and keep interpretations proportionate.
 - Retain conflicting evidence and plausible alternative explanations.
 - State unknowns explicitly instead of papering over them.
 
-## Confirmatory and exploratory work
-
-- **Confirmatory:** specified before inspecting relevant data, with deviations logged.
-- **Exploratory:** selected or modified after viewing the data.
-- **Descriptive:** summarizes observed data without inferential claims.
-
-Never present post hoc analyses as planned; exploratory findings remain valuable when labeled honestly.
-
 ## Complete reporting
 
-Keep findings regardless of direction:
-- negative, null, and unexpected results;
-- failed or inconclusive experiments that bear on the interpretation;
-- hypotheses the data weakened or disproved;
+Besides null and failed results, always report:
 - missing data and exclusions;
 - sensitivity analyses;
 - deviations from the plan.
@@ -42,16 +28,7 @@ Definitions and transitions can legitimately pass with no evidence; judge each f
 
 ## Numbers
 
-Every reported number needs:
-- a stable concept name;
-- unit and scale;
-- denominator when it is a share;
-- n and the analysis subset;
-- the time point or snapshot;
-- uncertainty where one exists;
-- a row in the provenance table.
-
-Keep precision justified by the measurement. Distinguish zero from missing, not measured, and not applicable.
+State the time point or snapshot of each number. Keep precision justified by the measurement. Distinguish zero from missing, not measured, and not applicable.
 
 ## Methods and results
 
@@ -80,10 +57,6 @@ Examples, in Portuguese as the owner gave them. Their numbers only illustrate th
 - **Conclusão:** "Os resultados deste estudo contribuem para a compreensão dos mecanismos fisiopatológicos da doença e podem auxiliar na tomada de decisões clínicas e políticas."
 
 In audit mode, flag a sentence whose tense breaks this pattern without a reason, such as a Results sentence in the future tense.
-
-## Limitations
-
-Identify specific sources of bias, error, or transportability limits and their likely direction when supported by evidence. Never pad with a generic limitations paragraph.
 
 ## Language
 

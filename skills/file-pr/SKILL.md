@@ -9,8 +9,8 @@ description: Open a concise pull request, with screenshots or a recording when t
 
 1. If on the default branch, create a typed branch first (`feat/`, `fix/`, `docs/`...). Give independent items one worktree and one PR each.
 2. Check for an existing PR on this branch via `gh pr view --json number,url,isDraft`. If one exists, update it with `gh pr edit` instead of opening another.
-3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push with configured hooks enabled. Fix hook failures and retry; without hooks, checks may run after the push.
-4. When the global rule calls for it, run the post-push review (never block the push waiting for it): have a subagent check the pushed diff for implementation bugs, and push confirmed findings as follow-up commits. Instruct it to also check beyond the diff:
+3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push with configured hooks enabled.
+4. In the post-push review, have the subagent also check beyond the diff:
    - **Bug fix:** search for other sites with the same mistake. Fix those inside the PR's scope; leave the rest as a review comment after opening.
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
@@ -48,8 +48,6 @@ Then add, each on its own line when applicable:
 - One short line on how you verified the change.
 
 End with `— Written by <model>` using the exact public model name and version reported by the harness. Also name the models of subagents that wrote any part of the change. Fall back to the harness name if unavailable, and never guess.
-
-Write in English.
 
 ## Screenshots and recordings
 
@@ -90,5 +88,3 @@ gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user -
 If `gh pr create` already printed a URL before failing, skip the first command and only assign. Pass `-F draft=true` only when asked for a draft. For media, run `gh pr edit <n> --body-file body.md --attach ...` with all files once `gh api rate_limit --jq .resources.graphql.remaining` is above 0.
 
 Report the PR URL, run `scripts/check-pr <n> --assignee "$(gh api user --jq .login)"` (pass `--allow-draft` if draft was requested; under GraphQL rate limits pipe REST JSON via `gh api repos/<owner>/<repo>/pulls/<n> | scripts/check-pr --json-file - --assignee "$(gh api user --jq .login)"`) to confirm assignee, draft state, and the `— Written by <model>` footer. Then proceed immediately to `babysit-pr` without waiting to be asked.
-
-Post follow-up PR comments only when needed for the request, via `leaving-pr-comments`.

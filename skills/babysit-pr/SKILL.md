@@ -30,17 +30,11 @@ Invoke `scripts/pr-wait` from this skill's directory by absolute path:
 pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
 ```
 
-Prints one line per real event. Exit 0: `--until` satisfied or PR merged. Exit 1: action needed (failed required check, conflicts, unresolved threads, BEHIND, or PR closed). Exit 2: invalid input or another watcher already owns the PR.
-
-- `ready` (default): required checks green, no unresolved threads, not BEHIND; if Greptile or Macroscope has appeared via a check, comment, or review, also waits for its completion on the current head.
-- `green`: required checks only.
-- `any-change`: exits on the first event.
-
-A PR with zero checks never turns green, so `green` and `ready` never exit 0. Run `gh pr checks <pr>` first: if it reports "no checks reported" and `.github/workflows/` is absent, tell the user the repo has no CI instead of waiting; if workflows exist, checks are still registering, so watch normally.
+`pr-wait --help` documents the modes, exit codes, and events. A PR with zero checks never turns green, so `green` and `ready` never exit 0. Run `gh pr checks <pr>` first: if it reports "no checks reported" and `.github/workflows/` is absent, tell the user the repo has no CI instead of waiting; if workflows exist, checks are still registering, so watch normally.
 
 In Claude Code, run via Monitor (`timeout_ms: 3600000`) so each line wakes you; otherwise run as one long command.
 
-Restart `pr-wait` after pushing, handling exit 1, or resuming. State persists in `~/.local/state/pr-wait/` so intermediate events are never lost. If another PID already watches this PR, do not start a duplicate; only stop that stale `pr-wait` instance if its events stop arriving.
+Restart `pr-wait` after pushing, handling exit 1, or resuming. It replays what happened in between. If another PID already watches this PR, do not start a duplicate; only stop that stale `pr-wait` instance if its events stop arriving.
 
 With either watcher, end your turn silently when an event needs no action. Never post "still waiting".
 

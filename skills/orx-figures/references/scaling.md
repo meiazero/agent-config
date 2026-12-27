@@ -184,12 +184,3 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-
-## Checklist
-
-- [ ] The fitted form has an irreducible term, and `E` is reported.
-- [ ] `α` carries an interval, and the number of fitted runs is stated.
-- [ ] Excluded points are visually distinct and the exclusion is justified.
-- [ ] Extrapolation is dashed and shaded; nothing solid leaves the data range.
-- [ ] A residual panel shows the fit is not systematically curved.
-- [ ] Axis ticks read as `100M` / `1B`, not `10^8`.

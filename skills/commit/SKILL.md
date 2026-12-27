@@ -22,7 +22,7 @@ Arguments combine in any order, in English or Portuguese:
 1. **Sync check.** Run `git fetch --quiet` and `git rev-list --left-right --count HEAD...@{u}`. If behind origin, stop, report how many commits behind, and ask whether to run `git pull --rebase`. Skip if there is no upstream.
 2. **Inspect changes.** Run `git status --short`, `git diff`, and `git diff --staged`. Exclude secrets, local env files, and build artifacts, and list what was excluded.
 3. **Group and stage.** One logical change per commit: `all` across three concerns produces three commits. Stage explicitly with `git add <files>`; never use `git add -A` or `git add .`.
-4. **Commit.** Let configured git hooks run checks; do not duplicate their checks manually. Without hooks, checks may run after the push. Run the full suite before reporting ready (a hook counts if it runs the full suite). Validate the commit message with `scripts/check-msg` before committing.
+4. **Commit.** Let configured git hooks run checks; do not duplicate their checks manually. Without hooks, checks may run after the push. Run the full suite before reporting ready (a hook counts if it runs the full suite).
 5. **Push** (only when asked). Run `git push`, or `git push -u origin <branch>` if no upstream is set. After pushing, run the post-push diff review when the global rule calls for it, never blocking the push on it, and push confirmed fixes in a follow-up commit.
 
 Report each commit as `<hash> <subject>` with its undo command: `git reset --soft HEAD~<n>` before pushing, or `git revert --no-edit <hash>` after (`<first>^..<last>` for multiple commits).
@@ -33,46 +33,9 @@ Report each commit as `<hash> <subject>` with its undo command: `git reset --sof
 - **Hook rewrote files** (formatter or `--fix`) and aborted the commit: re-stage the same files with `git add` and retry once.
 - **Hook reports errors:** fix the cause, re-stage affected files explicitly, and retry the failed commit or push. If an external blocker prevents the fix, report it. Never use `--no-verify` unless asked.
 
-## Branch
+## Message
 
-Commit in the task's worktree. Whether the branch goes straight to the default branch or through a PR follows the risk rule in the global instructions.
+`scripts/check-msg` enforces the format, the 72-column limits, and the banned content; run it on every message and fix what it reports. It cannot judge these:
 
-## Commit format
-
-```
-<type>(<scope>)<!>: <short description>
-```
-
-**Types:** `feat`, `fix`, `refactor`, `test`, `chore`, `docs`
-**Scope:** optional, the module or area (`feat(auth): add token refresh`). `!` marks a breaking change.
-
-Subject only by default. Add a body only when the subject cannot carry the *why* (breaking change, non-obvious fix, architectural shift). Explain why, not what, wrapped at 72 columns.
-
-```bash
-git commit -m "refactor(preflight)!: split the checklist into a package
-
-python -m runner.preflight is gone. --preflight-only runs all three
-waves from the main entry point, so there is one way to start a run."
-```
-
-## Message rules
-
-1. **Imperative, lowercase** after the prefix, subject under 72 characters
-2. **No AI mentions:** never reference Claude, AI, agents, copilot, or assistants
-3. **No Co-Authored-By** trailers
-4. **No emojis**
-5. **No em dashes, en dashes, or double dashes as punctuation:** use colons, commas, or periods (CLI flags like `--fix` are fine)
-6. **Human voice:** write like a developer wrote it by hand
-
-Rules 2 and 5 apply to commit messages only. PRs follow the `file-pr` skill.
-
-## Commit examples
-
-```
-test(auth): add token expiration edge cases
-feat(api): add webhook endpoint for events
-fix(worker): handle nil payload on retry
-refactor(store): extract state operations into module
-docs(readme): add setup instructions for local dev
-chore(ci): add type checking to CI pipeline
-```
+- Subject only by default. Add a body only when the subject cannot carry the *why* (breaking change, non-obvious fix, architectural shift). Explain why, not what.
+- Imperative mood, in words a developer would write by hand.

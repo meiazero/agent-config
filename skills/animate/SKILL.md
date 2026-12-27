@@ -131,27 +131,13 @@ For ready-to-build implementations of the common cases (button press, dropdown, 
 
 ## Never Ship
 
-Self-check before you finish. Each of these is an automatic block in `review-animations`:
+Run `../review-animations/scripts/motion_lint.py <changed files>` before you finish, then check what it cannot see:
 
 | Never | Instead |
 | --- | --- |
-| `transition: all` | Name the exact properties |
-| `transform: scale(0)` entrance | `scale(0.95)` + `opacity: 0` |
-| `ease-in` on a UI element | `ease-out` or a strong custom curve |
 | Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
-| Animation on a keyboard shortcut or 100+/day action | No animation |
-| UI duration over 300ms with no reason | 150-250ms |
-| `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
-| Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
-| Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
-| Motion `x`/`y`/`scale` props under load on versions before 14.2 | Upgrade to 14.2+, or a full `transform` string |
-| Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
-| Missing `prefers-reduced-motion` | Gentler variant, not zero |
 | Everything entering at once | 30-80ms stagger |
 | React `setState` per frame (rAF, scroll, pointer handlers) | Write to the DOM or a Motion value; no re-render per frame |
-| JS-driven animation that plays while the page is busy (navigation, fetch, hydration) | CSS animation or WAAPI, off the main thread |
-| Animated `blur()` above 20px | Smaller radius, or fade a pre-blurred layer's opacity |
-| Full `transform` string on a Motion element with `layout`/`layoutId` | `x`/`y`/`scale`, enter/exit on a nested child |
 
 ## Output
 

@@ -22,4 +22,5 @@ Build web motion with `animate` and review it with `review-animations`.
 2. **Feedback on press-in, commit on release.** Respond the instant the finger lands (`scale` ~0.97, 100-150ms ease-out).
 3. **Platform primitives first.** Use native stack transitions, form sheets, `RefreshControl`, CSS scroll snap, and capability media queries before building custom ones.
 4. **Keep users in control.** Never disable zoom, omit reduced-motion handling, or rely on haptics or color alone.
-5. **Hardware is the bar.** Emulators, Expo Go, and desktop device mode hide these bugs. Judge feel on a release build or real phone, and flag anything still unverified on hardware.
+5. **Lint first.** Run `../review-animations/scripts/motion_lint.py <changed files>` before handoff.
+6. **Hardware is the bar.** Emulators, Expo Go, and desktop device mode hide these bugs. Judge feel on a release build or real phone, and flag anything still unverified on hardware.
