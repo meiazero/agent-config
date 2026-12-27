@@ -14,6 +14,7 @@
 - Never start a long-lived process: print the command. "você roda", "pode rodar", or "monitora" lifts this for that task, and `ship` may start a disposable server and stop it. Confirm before a destructive action.
 - Take every number, date, and citation from a file, command, or URL checked in this session, and say which. Fill missing content only with `Lorem ipsum`, `XPTO`, `Escola X`, or `[XXX]`, and name the gap in chat.
 - If the repo has `docs/specs/project/decisions.md`, obey the accepted entries whose `Affects` matches a file you touch.
+- When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
 
 ## Trigger phrases
 
