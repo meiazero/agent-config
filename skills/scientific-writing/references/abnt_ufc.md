@@ -17,7 +17,7 @@ The class supports only `abnt-numeric` (never author-date). Do not load another 
 - `~\cite{key}` → `[n]`; `\cites{a}{b}` for multiple; `\cite[p.~6]{key}` for page numbers.
 - Short direct quote (≤ 3 lines): inline in quotes with page number.
 - Long direct quote (> 3 lines): `\begin{citacao} ... \cite[p.~6]{key}.\end{citacao}` without quotes.
-- Load `.bib` files via `\addbibresource{addons/<file>.bib}` in `preamble.tex` and print with `\printbibliography` (built via `biber`). Never write reference lists by hand.
+- Load `.bib` files via `\addbibresource{addons/<file>.bib}` in `preamble.tex` and print with `\printbibliography` (built via `biber`).
 - Every sourced number, year, or claim must map to a `.bib` entry; verify or cut — never cite from memory.
 
 ## Siglas and symbols
@@ -46,7 +46,7 @@ Use the class float, not `figure`. Width argument confines caption and `\fonte` 
 \end{ufcfigure}
 ```
 
-- Caption goes **above**, `\fonte` **below** (ABNT). Every float has a `\fonte`.
+- `scripts/tex_lint.py <dir>` checks the float type, `\caption` above, and `\fonte` below.
 - Subfigures (`subcaption` is loaded by the class): `subfigure` blocks of `0.48\linewidth` joined
   by `\hfill`, each with its own `\caption` + `\label`, one shared `\fonte` at the end.
 - Charts go in `ufcgrafico` (own list, "Gráfico N –"), not `ufcfigure`.

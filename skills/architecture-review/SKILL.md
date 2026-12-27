@@ -6,7 +6,7 @@ argument-hint: "[optional area, module, or proposal to judge]"
 
 # Architecture Review
 
-Find where the code violates its intended architecture and weigh proposed structure against its cost. Report only: change no code, list findings, and wait for approval. Approved structural fixes go to `untangle-codebase`; decisions worth recording go to `agilespec` when the repo uses it.
+Find where the code violates its intended architecture and weigh proposed structure against its cost. Report only: change no code, list findings, and wait for approval. Decisions worth recording go to `agilespec` when the repo uses it.
 
 ## 1. Define the intended architecture
 

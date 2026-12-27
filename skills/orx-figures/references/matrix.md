@@ -152,13 +152,3 @@ save(fig, "figs/confusion")
 
 The caption says row-normalized, and gives the support per class — a 1.00 over
 three examples is not the same result as a 1.00 over three thousand.
-
-## Checklist
-
-- [ ] The grid is big enough that a heatmap beats a line plot.
-- [ ] Sequential map for magnitudes, diverging *centered on zero* for signed data.
-- [ ] Colorbar labeled with quantity and units; shared across same-scale panels.
-- [ ] Axis ticks show real values, not indices.
-- [ ] `interpolation="nearest"`; no smoothing between cells.
-- [ ] Confusion matrix: normalization named in the caption, support reported.
-- [ ] Failed or missing runs are visually distinct from bad-but-real values.

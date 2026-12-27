@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate PR metadata against skills/file-pr/SKILL.md rules."""
+"""Validate a PR: ready for review, assigned, and ending in '— Written by <model>'."""
 
 from __future__ import annotations
 

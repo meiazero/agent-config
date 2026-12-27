@@ -9,47 +9,15 @@ description: Open a concise pull request, with screenshots or a recording when t
 
 1. If on the default branch, create a typed branch first (`feat/`, `fix/`, `docs/`...). Give independent items one worktree and one PR each.
 2. Check for an existing PR on this branch via `gh pr view --json number,url,isDraft`. If one exists, update it with `gh pr edit` instead of opening another.
-3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push with configured hooks enabled. Fix hook failures and retry; without hooks, checks may run after the push.
+3. Review the diff against the base branch (usually `origin/main`) to confirm it matches the goal, then push with configured hooks enabled.
 4. Do not review the pushed diff here: `babysit-pr` runs `review-pr` once the PR is open. These are the checks beyond the diff that its reviewer also gets:
    - **Bug fix:** search for other sites with the same mistake. Fix those inside the PR's scope; leave the rest as a review comment after opening.
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
    - **Regression test:** verify it fails on its assertion without the fix (import errors or missing symbols do not count).
 
-## Title
-
-PR titles typically become merge commit subjects, so match the repo's history and recently merged PRs. Write concise, human-readable titles that state why the change matters:
-
-BAD
-
-> ❌ perf(server): negotiate permessage-deflate on the websocket
-
-GOOD
-
-> ✅ perf(server): cut websocket frame size by 70%+ with gzipping
-
-## Description
-
-Open with the problem in plain words, based on the user's original prompt,
-then explain the solution in a sentence or two. Never lead with an implementation
-inventory:
-
-BAD
-
-> ❌ Removed implicit workspace carry-over from every "new thread" entry point (cmd+n / cmd+shift+o, sidebar v1/v2 buttons, command palette). New threads inherit only the project from context; branch, worktree, and env mode always come from the configured defaults. Deleted buildContextualThreadOptions, startNewThreadInProjectFromContext, and the v1 sidebar's seed-context machinery.
-
-GOOD
-
-> ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
-
-Then add, each on its own line when applicable:
-
-- `Closes #N` (one per resolved issue).
-- `Depends on #N` (when another PR must merge first).
-- One short line on how you verified the change.
+State the problem, the fix, and how you verified it. Add `Closes #N` for each resolved issue and `Depends on #N` when another PR must merge first.
 
 End with `— Written by <model>` using the exact public model name and version reported by the harness. Also name the models of subagents that wrote any part of the change. Fall back to the harness name if unavailable, and never guess.
-
-Write in English.
 
 ## Screenshots and recordings
 
@@ -90,5 +58,3 @@ gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=$(gh api user -
 If `gh pr create` already printed a URL before failing, skip the first command and only assign. Pass `-F draft=true` only when asked for a draft. For media, run `gh pr edit <n> --body-file body.md --attach ...` with all files once `gh api rate_limit --jq .resources.graphql.remaining` is above 0.
 
 Report the PR URL, run `scripts/check-pr <n> --assignee "$(gh api user --jq .login)"` (pass `--allow-draft` if draft was requested; under GraphQL rate limits pipe REST JSON via `gh api repos/<owner>/<repo>/pulls/<n> | scripts/check-pr --json-file - --assignee "$(gh api user --jq .login)"`) to confirm assignee, draft state, and the `— Written by <model>` footer. Then proceed immediately to `babysit-pr` without waiting to be asked.
-
-Post follow-up PR comments only when needed for the request, via `leaving-pr-comments`.
