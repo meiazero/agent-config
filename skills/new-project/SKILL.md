@@ -14,7 +14,7 @@ Start every new project from a template repository, never from a blank folder or
 | TypeScript SaaS (Hono API + TanStack Start web on Cloudflare Workers, D1, Better Auth) | `meiazero/saas-ts-boilerplate` | `~/Projects/apps/` | `README.md`, `docs/use-this-template.md`, `docs/configuration.md` |
 | Python research code (uv, staged `make reproduce`, cluster bootstrap, manifests, `make export` to a paper repo) | `meiazero/python-research-boilerplate` | `~/Projects/research/` | `README.md`, `docs/use-this-template.md`, `AGENTS.md` |
 
-No other templates exist. For anything else (LaTeX paper, Go), say so and stop; do not improvise. If the kind is unclear, ask which of the two.
+No other templates exist. For anything else (LaTeX paper, Go), say so and stop; do not improvise. Under `ship`, follow its MVP steps instead: `t3_project_create` makes the repo. If the kind is unclear, ask which of the two.
 
 ## Workflow
 
