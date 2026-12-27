@@ -58,14 +58,14 @@ The orchestrator is this thread: `t3_thread_list` gives its id. The worker has t
 
 On each wake, whatever its cause, rebuild the state from GitHub and not from memory, because this conversation may have been summarized: the open issues of the milestone, with their `Blocked by:` lines and labels, and the open PRs. Find each worker with `t3_thread_list` by the issue number in its title. Then:
 
-1. **Resume stopped workers.** For a failed or idle worker without a ready PR, whose issue does not have the `needs-user` label, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
+1. **Resume stopped workers.** For a failed or idle worker without a ready PR, whose issue does not have the `needs-user` label, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned, on the same branch; stop and settle the old thread first, so two never work on one story. If the new thread fails the same way, label the issue `needs-user`.
 2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them. Put the label `needs-user` on the issue of anything that waits for the user, a PR stopped by the merge gate included, with the comment that [SKILL.md](SKILL.md#what-needs-the-user) describes. Leave its worker alone until the user answers.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
 5. **Launch the next unblocked story:** every issue in its `Blocked by:` line is closed, and it has no `needs-user` label, no open PR, and no worker thread. If a blocker was closed without being done, rewrite the story first.
-6. **Check the end.** When no worker is running and the MVP has ended by the rule in [Finish](#5-finish), finish it in this same wake, even if nothing else changed. Do not keep the heartbeat only to wait for the user.
+6. **Check the end.** When no worker is running and every open issue of the milestone waits for the user or for one that does, the heartbeat has nothing left to do. If the finish condition holds, go to [Finish](#5-finish) in this same wake, even if nothing else changed. If it does not, because the journey itself waits for the user, delete the heartbeat and report the MVP as paused, with what the user has to answer.
 
-Then end the turn. Never sit in a polling loop. If no worker is running, nothing can be launched, and the MVP has not ended, tell the user what is stuck instead of ending silently.
+Then end the turn. Never sit in a polling loop. If no worker is running and nothing can be launched for any other reason, tell the user what is stuck instead of ending silently.
 
 ## 4. Check each wave
 
@@ -91,8 +91,8 @@ Leave this thread open. Settle it when the user accepts the result.
 
 At any time, for each story the answer settles, and only for those:
 
-1. Write the answer in a comment on its issue and remove the `needs-user` label.
-2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
+1. Before anything else, write the answer in a comment on its issue, a merge approval included, and remove the `needs-user` label. A summary can erase the conversation, not the issue.
+2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. If the result of lint, types, build, or tests on that head is missing, run them, or ask its worker and move on: its reply wakes you, and you merge then. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
 3. Go through the loop now, in this same turn: a merge may have freed a story, and that story launches now. Create the heartbeat again if it was deleted and work is left.
 
 When the user asks how it is going, answer with stories: "6 de 9 histórias mergeadas, faltam ~2 h; #14 (convite por link) é a mais lenta."

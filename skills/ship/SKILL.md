@@ -51,7 +51,7 @@ Every row that matches is required, even when the change is small. Skip the othe
 | --- | --- |
 | The project does not exist yet | `new-project` |
 | A new repo lacks lint, the pre-push hook, or CI | `strict-lint`, then `repo-setup` with the repo's profile |
-| The repo has `docs/specs/` | `agilespec`: `specify` and `implement` in step 3, `consolidate` before the PR. Answer its interview from the request and the code, and write what you assumed in the PR |
+| The repo has `docs/specs/` | `agilespec`: `specify` and `implement` in step 3, `consolidate` before the PR, except in an MVP worker, where the orchestrator does it. Answer its interview from the request and the code, and write what you assumed in the PR |
 | A new or redesigned screen | `screen-states` before drawing, `design-critique` in self-check mode after |
 | The diff has motion | `review-animations` before the PR |
 | A table, column, index, or migration | `database-architect` before writing it |
