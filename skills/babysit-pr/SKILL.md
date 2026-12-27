@@ -58,7 +58,7 @@ Post all comments via `leaving-pr-comments`. Reply with rationale before resolvi
 
 Resist scope creep. Fix genuine bugs in the intended path; decline unneeded tests, irrelevant edge-case guards, extra compatibility shims, and micro-optimizations with a brief reason. Prefer fixes that delete or narrow code.
 
-The merge risk level that `review-pr` reports for the final diff is the risk that the global standing merge authorization asks about. When a later push changes the PR's diff, have the categories it touches rated again before merging. When it is high, stop at ready and ask the user, even with green CI.
+The merge risk level that `review-pr` reports for the final diff is the risk that the global standing merge authorization asks about. When a later push changes the PR's diff, have the rating subagent of `review-pr` rate again the categories it touches before merging. When it is high, stop at ready and ask the user, even with green CI.
 
 ## Base branch and merging
 
