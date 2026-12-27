@@ -83,7 +83,7 @@ The merge risk level that `review-pr` reports for the final diff is the risk tha
 
 `pr-wait` flags when new base commits touch this PR's files or the PR turns BEHIND/DIRTY. `watch_pull_request` reports conflicts only, so check for BEHIND yourself before calling the PR ready. When the PR is BEHIND or DIRTY, merge the base branch into it (babysit/merge authorization covers this). Rebase and force-push only when the user agrees.
 
-**A review covers a patch, not a commit.** When the review ends, write the patch id in the reply that reports it, and compare it after every rebase. With no recorded id, review again:
+**A review covers a patch, not a commit.** When the review ends, write the patch id in the reply that reports it. Compare it after merging the base branch in, to confirm that the merge was clean. With no recorded id, review again:
 
 ```bash
 git diff-tree -p "$(git merge-base origin/<base> HEAD)" HEAD | git patch-id --stable | cut -d' ' -f1
@@ -91,9 +91,9 @@ git diff-tree -p "$(git merge-base origin/<base> HEAD)" HEAD | git patch-id --st
 
 Use `diff-tree`, not `git diff`: forced colors or a wrapper such as `rtk` change its output and leave the id empty. An empty id means the check failed, not that the patches match.
 
-If the id is the same, the review still stands and only CI has to pass again. If it changed, have a subagent review what changed before you merge.
+If the id is the same, the review still stands and only CI has to pass again. If it changed, have a reviewer check what changed before you merge.
 
-**Stacked PRs:** merge from the bottom up, one at a time. Before deleting a merged branch, point the next PR at the default branch with `gh pr edit <n> --base <default>`, then rebase it and compare its patch id.
+**Stacked PRs:** merge from the bottom up, one at a time. Before deleting a merged branch, point the next PR at the default branch with `gh pr edit <n> --base <default>`, then merge the default branch into it and compare its patch id.
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
