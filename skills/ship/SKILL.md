@@ -31,8 +31,8 @@ Set aside a step that waits on one of these, finish everything else, and list th
 
 ## Feature steps
 
-1. **Frame.** Write three lines: the problem, "done when" as something you can check, and the surface where the user will see it (web, desktop, phone, CLI). If the surface is unclear, ask: code that works on the wrong surface is wasted. Write "done when" with real values ("R$ 100 between 3 people gives 33.34, 33.33, 33.33"), never "works correctly".
-2. **Isolate.** Look for work already started: `git worktree list`, `git branch -a`, `gh pr list`. If it exists and no other thread is on it, continue it from the first "done when" that fails, and never open a second PR. Otherwise create a worktree from the updated default branch.
+1. **Frame.** Write three lines: the problem, "done when" as something you can check, and the surface where the user will see it (web, desktop, phone, CLI). If the surface is unclear, ask in the opening message: code that works on the wrong surface is wasted. Write "done when" with real values ("R$ 100 between 3 people gives 33.34, 33.33, 33.33"), never "works correctly".
+2. **Isolate.** Look for work already started: `git worktree list`, `git branch -a`, `gh pr list`. If there is none, create a worktree from the updated default branch. If there is, continue it from the first "done when" that fails, and never open a second PR. In T3 Code, check `t3_thread_list` first: when another thread is working on it, stop and say which one.
 3. **Build** the thinnest version that works end to end on that surface, then extend it. Never loosen a check to make it pass: if the check is wrong, say why in the PR. Run only the affected tests. In a repo with `docs/specs/`, follow `agilespec`. For a new screen, use `screen-states` before drawing and `design-critique` after.
 4. **Use it.** Do the user's task yourself, on the real surface:
    - Web: start a disposable server on a free port, do the task in the T3 Code browser at phone and desktop width, save the captures for the PR, then stop the server by its PID.

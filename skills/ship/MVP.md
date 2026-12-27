@@ -6,9 +6,9 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
 
 1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
 2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
-3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com a suíte completa passando e todas as histórias mergeadas, menos as que esperam o usuário."
+3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com a suíte completa passando e todas as histórias mergeadas, menos as que esperam o usuário ou dependem de uma que espera."
 4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
-5. **Write the backlog as GitHub issues,** one user-visible story each, small enough for one PR in feature mode. The issue is the spec, so write it for a worker that knows nothing else:
+5. **Write the backlog as GitHub issues,** one user-visible story each, small enough for one PR in feature mode, all in a GitHub milestone named `MVP`. Issues outside the milestone are not part of this work: never launch them or wait for them. The issue is the spec, so write it for a worker that knows nothing else:
 
    ```markdown
    ## What it solves
@@ -49,40 +49,41 @@ When the PR is ready, or something blocks you for good, send one message to the 
 t3_thread_send: PR URL, head SHA, the review verdict and risk rating, what you did not verify, and what other stories must know.
 ```
 
-The worker has to send that message because `notifyOnCompletion` fires only for its first run.
+The orchestrator is this thread: `t3_thread_list` gives its id. The worker has to send that message because `notifyOnCompletion` fires only for its first run.
 
 ## 3. Keep it moving
 
-**Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. A run that hits the limit does nothing, and the next one resumes the work. Delete the task when the MVP ends.
+**Heartbeat.** Right after launching the first worker, create one scheduled task with `schedule_task`, bound to this thread, every 60 minutes: "ship heartbeat: resume stopped workers, merge what is ready, launch what is unblocked, and finish the MVP when only the user can move it. If nothing changed, end silently." A usage limit stops every thread at once, this one included, and nothing else restarts them. A run that hits the limit does nothing, and the next one resumes the work. Delete the task when the MVP ends.
 
-On each wake, whatever its cause, rebuild the state from GitHub and not from memory, because this conversation may have been summarized: open issues with their `Blocked by:` lines and labels, and open PRs. Find each worker with `t3_thread_list` by the issue number in its title. Then:
+On each wake, whatever its cause, rebuild the state from GitHub and not from memory, because this conversation may have been summarized: the open issues of the milestone, with their `Blocked by:` lines and labels, and the open PRs. Find each worker with `t3_thread_list` by the issue number in its title. Then:
 
 1. **Resume stopped workers.** For a failed or idle worker without a ready PR, whose issue does not have the `needs-user` label, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
 2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them. Put the label `needs-user` on the issue of anything that waits for the user, a PR stopped by the merge gate included, with the comment that [SKILL.md](SKILL.md#what-needs-the-user) describes. Do not relaunch it until the user answers; then remove the label.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
-5. **Launch the next unblocked story:** every issue in its `Blocked by:` line is closed, and it has no `needs-user` label. If a blocker was closed without being done, rewrite the story first.
+5. **Launch the next unblocked story:** every issue in its `Blocked by:` line is closed, and it has no `needs-user` label, no open PR, and no worker thread. If a blocker was closed without being done, rewrite the story first.
+6. **Check the end.** When no worker is running and the MVP has ended by the rule in [Finish](#5-finish), finish it in this same wake, even if nothing else changed. Do not keep the heartbeat only to wait for the user.
 
-Then end the turn. Never sit in a polling loop.
+Then end the turn. Never sit in a polling loop. If no worker is running, nothing can be launched, and the MVP has not ended, tell the user what is stuck instead of ending silently.
 
 ## 4. Check each wave
 
 A wave ends when the running stories have merged. Then, once:
 
 1. Run the full suite on the updated default branch and fix what broke.
-2. Have one subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: into the MVP when it breaks the journey, after it otherwise.
+2. Have one subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: in the `MVP` milestone when it breaks the journey, outside it otherwise.
 3. Update the README and docs. Do not do this per story.
 4. Show the user a capture of what works now and the command to open it.
 5. Sort the open issues into "can be done now" and "needs the user". Launch the first group without asking.
 
 ## 5. Finish
 
-The MVP ends when the finish condition holds and every open issue has the `needs-user` label or is blocked by one that does. Then:
+The MVP ends when the finish condition holds and every open issue of the milestone has the `needs-user` label or is blocked by one that does. Then:
 
 1. Delete the heartbeat, unwatch PRs, settle the remaining workers, and remove their worktrees.
 2. Save the project status to ai-memory: what works, what was decided and why, and what waits for whom.
 3. Report the finish condition as met or not, how to open the app, what no one tested on a real device or with real data, and the steps that wait for the user, deploy first.
 
-Leave this thread open. Settle it when the user accepts the result.
+Leave this thread open. Settle it when the user accepts the result. When the user answers a story that was waiting, remove its label, create the heartbeat again if there is work to launch, and return to the loop.
 
 When the user asks how it is going, answer with stories: "6 de 9 histórias mergeadas, faltam ~2 h; #14 (convite por link) é a mais lenta."
