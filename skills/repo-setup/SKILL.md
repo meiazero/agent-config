@@ -91,7 +91,7 @@ done
 
 - First run `gh label list -R <owner>/<repo> --limit 200`. If the repo already has a size or effort scale, such as `effort:S`, keep it and create nothing.
 - An "already exists" error leaves that label as it was. Never pass `--force` unless the user asks to restyle labels.
-- Nothing applies these labels automatically. Say so, and add a labeling workflow only when asked.
+- `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.
 
 ## CONTRIBUTING.md
 
