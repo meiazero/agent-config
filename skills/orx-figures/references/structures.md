@@ -47,7 +47,7 @@ diagram of the document:
 | `ours` | The contribution, the only accented block |
 | `muted` | Context that is needed but is not the point |
 | `data` | A tensor, a file, or a single artifact |
-| `examples` | A set of examples or documents |
+| `examples` | A set of examples or documents, drawn as a flat stack of cards |
 | `store` | Storage: an index, a database, a memory |
 | `decision` | A test that routes or filters; label every outgoing edge |
 | `human` | A step a person performs |
@@ -59,7 +59,7 @@ diagram of the document:
 ## Templates
 
 Each block below goes after the shared scaffold, as in
-[diagram.md](diagram.md), and compiles at the width named in its first line.
+[diagram.md](diagram.md), and fits the width named in its first line.
 Replace every label with one from the paper.
 
 ### Zoom-in

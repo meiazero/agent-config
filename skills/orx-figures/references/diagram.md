@@ -41,6 +41,11 @@ rebuilt every time a box gets a longer name; one built from relative positions
 reflows. This is the difference between a diagram you will update after review
 and one you will not.
 
+Keep every arrow horizontal or vertical. `left=of` spaces box edges, so boxes of
+different widths in two rows end up with offset centers and a slanted arrow
+between them. Place the second row under the first one's centers instead:
+`\node[block] (train) at (model |- set) {Retrain};`.
+
 ## One accent, one direction
 
 - **The contribution is the only accented element.** Everything else is the
@@ -119,15 +124,18 @@ replaces a sentence in Section 3.
 ```
 
 `standalone` crops the PDF to the drawing, so the drawing sets the width: the
-template above compiles to about 390pt (5.4in), which is `figure*` in a
-two-column paper. Check with `pdfinfo figs/method.pdf` (234pt = 3.25in,
-396pt = 5.5in, 486pt = 6.75in). Build it at the target width and include it
-with `width=\linewidth`, exactly as every other figure here:
+template above compiles to about 390pt (5.4in), which fits a single-column
+paper, or `figure*` in a two-column one. Check that `pdfinfo figs/method.pdf`
+reports at most the target: 234pt for `COLUMN`, 396pt for `TEXT`, 486pt for
+`WIDE`, 252pt or 516pt for IEEE, 252pt or 519pt for Nature.
+
+Include it at its natural size. Unlike a plot, a diagram rarely fills the exact
+width, and `width=\linewidth` would enlarge its text past the other figures:
 
 ```latex
 \begin{figure}[t]          % figure* for a WIDE figure in a two-column paper
   \centering
-  \includegraphics[width=\linewidth]{figs/method.pdf}
+  \includegraphics{figs/method.pdf}
   \caption{The router replaces the fixed gate in the decoder trunk; gradients
   reach it through the standard cross-entropy path.}
   \label{fig:method}

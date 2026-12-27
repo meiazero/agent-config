@@ -7,7 +7,7 @@ A paper figure is an argument, not a data dump. It makes one claim that survives
 
 ## Non-negotiables
 
-1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`, or a [venue width](#match-the-venue)) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
+1. **Build at final print width.** Drawing 8 inches wide and shrinking into a 3.25-inch column shrinks tick labels to 3pt. Pick the document width (`COLUMN`, `TEXT`, `WIDE`, or a [venue width](#match-the-venue)) and include with `width=\linewidth` (a 1.0× no-op once sized right). Never draw oversized and shrink. TikZ diagrams go in at natural size, with no `width=`, once they fit that width. `WIDE` requires `figure*` in two-column layouts. In a single-column `figure`, it silently shrinks in half.
 2. **Export vector.** Save PDF for `\includegraphics` plus SVG for preview. Rasterized plots blur when reviewers zoom; use PNG only for genuine rasters (photos, sample grids, pixel-resolution attention maps).
 3. **Read real run data.** Load metrics from run logs or result files. Never plot memorized, rounded, or synthetic placeholder numbers.
 4. **Let the caption be the title.** Omit `ax.set_title` on paper figures; it repeats the caption and wastes vertical space. Label subpanels with letters (**a**, **b**).
@@ -72,7 +72,7 @@ Plain `use_style()` is the default. Add an option only when the venue or the doc
 | 7 to 9 series that cannot be split into panels | `palette="muted", linestyles=True` |
 | Fills behind black text | `palette="light"` |
 | Framed axes with inward and minor ticks (physics, engineering) | `boxed=True` |
-| Serif diagram next to serif plots | Set `\orxfont` as the TikZ scaffold's comment says |
+| TikZ diagram next to serif plots, IEEE included | In the scaffold, load `tgtermes` and `newtxmath` instead of `tgheros` and set `\orxfont` to `\rmfamily` |
 | Text and math identical to a LaTeX body in Computer Modern | `family="serif", usetex=True` |
 
 - With a venue set, the audit accepts only that venue's widths. Pass the width explicitly to `figure()` and `figure_grid()`, because their defaults stay `COLUMN` and `TEXT`.
@@ -87,7 +87,7 @@ Save scripts and outputs in `figs/` beside the document source (`figs/loss_curve
 
 Never leave finished figures or scripts only in `/tmp`. Scratch logs belong in `/tmp`, reproducible scripts do not.
 
-Build at print width **and** include with `width=\linewidth`:
+For plots, build at print width **and** include with `width=\linewidth`:
 
 ```latex
 \begin{figure}[t]          % figure* for a WIDE figure in a two-column paper
