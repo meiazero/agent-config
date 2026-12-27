@@ -21,10 +21,10 @@ Outside T3 Code there are no worker threads: run an MVP as one feature after ano
 When the user rules GitHub out, or the repo has no GitHub remote and nobody asked for one, run an MVP as one feature after another too, and do not follow MVP.md. Every feature step still runs, however small the project is. Only this changes:
 
 - **Skills:** `new-project`, `repo-setup`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` do not apply. The other rows of the table do.
-- **Isolate:** in a folder that is not a repo, run `git init` and commit the files already there, without secrets, or an empty commit if there are none, so that the review has a base. Then work on a branch in that folder. An existing repo gets a worktree from its local default branch, and uncommitted work of the user stays untouched.
+- **Isolate:** in a folder that is not a repo, run `git init` and commit the files already there, without secrets or generated files, or an empty commit if there are none, so that the review has a base. Then work on a branch in that folder. In an existing repo, a new worktree starts from the local default branch, and uncommitted work of the user stays untouched.
 - **Open the PR:** commit on the branch instead, and run `review-pr` on it. Push nothing, even if the repo has another remote.
 - **Merge gate:** use the row for CI that is absent, with the checks that the project has, and say so when it has none. Then merge the branch into the default branch locally, with a merge commit. If the gate stops it, leave the branch unmerged and ask the user. Never merge over uncommitted work.
-- **Records:** the stories, and what would go in an issue or a PR, go in `~/.local/state/agent-logs/<project>/ship.md`, so that a new session can continue. Repeat in the final reply what waits for the user.
+- **Records:** `~/.local/state/agent-logs/<project>/ship.md` replaces the issues and PRs, so that a new session can continue. Write there the stories, what waits for the user, a merge that the gate stopped, and each answer or approval of the user before acting on it. A skill that reads an issue, such as `agilespec`, reads the story there. Repeat in the final reply what waits for the user.
 
 ## What needs the user
 
