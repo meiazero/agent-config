@@ -58,7 +58,7 @@ The orchestrator is this thread: `t3_thread_list` gives its id. The worker has t
 On each wake, whatever its cause, rebuild the state from GitHub and not from memory, because this conversation may have been summarized: the open issues of the milestone, with their `Blocked by:` lines and labels, and the open PRs. Find each worker with `t3_thread_list` by the issue number in its title. Then:
 
 1. **Resume stopped workers.** For a failed or idle worker without a ready PR, whose issue does not have the `needs-user` label, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
-2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them. Put the label `needs-user` on the issue of anything that waits for the user, a PR stopped by the merge gate included, with the comment that [SKILL.md](SKILL.md#what-needs-the-user) describes. Do not relaunch it until the user answers; then remove the label.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again; if the diff changed since, send the worker back to `babysit-pr`. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them. Put the label `needs-user` on the issue of anything that waits for the user, a PR stopped by the merge gate included, with the comment that [SKILL.md](SKILL.md#what-needs-the-user) describes. Leave its worker alone until the user answers.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
 5. **Launch the next unblocked story:** every issue in its `Blocked by:` line is closed, and it has no `needs-user` label, no open PR, and no worker thread. If a blocker was closed without being done, rewrite the story first.
@@ -80,10 +80,18 @@ A wave ends when the running stories have merged. Then, once:
 
 The MVP ends when the finish condition holds and every open issue of the milestone has the `needs-user` label or is blocked by one that does. Then:
 
-1. Delete the heartbeat, unwatch PRs, settle the remaining workers, and remove their worktrees.
+1. Delete the heartbeat, unwatch PRs, settle the workers whose stories merged, and remove their worktrees. Keep the worker, branch, and worktree of every story that waits.
 2. Save the project status to ai-memory: what works, what was decided and why, and what waits for whom.
 3. Report the finish condition as met or not, how to open the app, what no one tested on a real device or with real data, and the steps that wait for the user, deploy first.
 
-Leave this thread open. Settle it when the user accepts the result. When the user answers a story that was waiting, remove its label, create the heartbeat again if there is work to launch, and return to the loop.
+Leave this thread open. Settle it when the user accepts the result.
+
+## When the user answers
+
+At any time, for each story the answer settles, and only for those:
+
+1. Write the answer in a comment on its issue and remove the `needs-user` label.
+2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
+3. Go through the loop now, in this same turn: a merge may have freed a story, and that story launches now. Create the heartbeat again if it was deleted and work is left.
 
 When the user asks how it is going, answer with stories: "6 de 9 histórias mergeadas, faltam ~2 h; #14 (convite por link) é a mais lenta."
