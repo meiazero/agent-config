@@ -23,7 +23,7 @@ This repository includes third-party skills, some modified. Each keeps its origi
 
 ## Ideas from other skills
 
-The three checks beyond the diff in `file-pr`'s post-push review are original text based on ideas from `pr-audit` in [akitaonrails/my-skills](https://github.com/akitaonrails/my-skills). Because that repository states no license, no text is copied here.
+The three checks beyond the diff in `file-pr` are original text based on ideas from `pr-audit` in [akitaonrails/my-skills](https://github.com/akitaonrails/my-skills). Because that repository states no license, no text is copied here.
 
 `research-depth` is original text based on the one-idea focus and parked tangents of `research-depth` in [vtrivedy/skills](https://github.com/vtrivedy/skills). That repository states no license either, so no text is copied here.
 
