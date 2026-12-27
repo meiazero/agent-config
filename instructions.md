@@ -140,4 +140,6 @@ Always:
 ## Memory
 
 - "atualiza memória" means ai-memory (MCP). Do not ask which system.
+- Save to ai-memory without waiting for me to ask, at three moments: I settle a decision that later work depends on, a PR merges, or I end the session ("até amanhã", "continuamos depois", "vou dormir"). This is my standing request for durable pages. Only the main session writes, never a subagent.
+  Update the existing page instead of adding another. Save what the next session needs and cannot read from the repo: the decision and its reason, the current state, and the next step. Report it in one line: "Memória atualizada: `<página>`."
 - Claude Code only: store only Claude Code's own preferences (formatting, machine config) in `~/.claude/projects/*/memory/`.
