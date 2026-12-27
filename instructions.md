@@ -77,7 +77,7 @@ The first time you use a concept or metric, define it in one sentence and give o
 
 ## Subagents
 
-Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request.
+Use Haiku (latest) for every subagent, whatever the task: sweeps, critiques, reviews, or implementation. Use another model only when I name it, and then use exactly the one I named, only for that request. Exception: the subagent that checks findings and rates the merge risk in `review-pr` uses GPT Sol (latest) when available.
 
 - **Claude Code, with or without T3:** use the native `Agent` tool and always pass `model: "haiku"`; omitting it inherits the main model. Never use `subagent_type: "fork"`, which ignores `model`.
 - **Another agent inside T3 Code:** use `delegate_task` with the Claude provider and Haiku.

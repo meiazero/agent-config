@@ -34,6 +34,8 @@ Skip generated files, lockfiles, vendored code, and whatever CI already checks (
 
 Have a second subagent check every finding against the code, and drop the ones that do not hold. One round is enough: run another review only when a fix introduced a blocking bug.
 
+This subagent also rates the merge risk below. Run it on the latest GPT Sol when it is available (in T3 Code, `delegate_task` with the Codex provider; in Codex, its own subagents), otherwise on the latest Haiku. A model the user names replaces both.
+
 ## Merge risk
 
 A PR can have no bugs and still be risky to merge. After Verify, have the subagent from Verify (start one if there were no findings to check) rate the five categories below on the current head, so the author never rates its own PR. A PR that starts low stays low: report it as low and skip the rating.
