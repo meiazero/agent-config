@@ -8,7 +8,8 @@ Humanizer is a Markdown agent skill with no build step; `SKILL.md` is the prompt
 
 ## Key files
 
-- `SKILL.md`: main skill prompt (YAML metadata, workflow, voice rules, false-positive guardrails, output modes).
+- `SKILL.md`: main skill prompt (YAML metadata, path choice, drafting rules, rewrite workflow, voice rules, output modes).
+- `FALSE-POSITIVES.md`: what not to flag and which human details to keep, read when rewriting existing text.
 - `PATTERNS.md`: full reference catalog for all 40 numbered patterns and before/after examples.
 - `scripts/tells.py`: deterministic pre-pass for mechanical AI tells (§8, §15, §16, §18, §19, §20, §25, §26).
 - `README.md`: installation, usage, pattern tables, and changelog.
