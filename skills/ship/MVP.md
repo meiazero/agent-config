@@ -1,13 +1,13 @@
 # MVP
 
-This thread is the orchestrator. It frames, launches, reviews, merges, and reports. Workers write the code, one T3 thread and one worktree per issue. Asking for an MVP is the user's request for the issues, the threads, and the scheduled task below.
+This thread is the orchestrator. It frames, launches, merges, and reports. Workers write the code and get it reviewed, one T3 thread and one worktree per issue. Asking for an MVP is the user's request for the issues, the threads, and the scheduled task below.
 
 ## 1. Frame
 
 1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation.
 2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
 3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com todas as histórias mergeadas e a suíte completa passando."
-4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate Opus subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
+4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
 5. **Write the backlog as GitHub issues,** one user-visible story each, with a "Done when" list. The issue is the spec. The first story is the thinnest version of the whole journey on the real surface, so the user can open something after the first merge. Deploy is the last story and belongs to the user.
 6. **Order them.** Two stories that change the same schema, migration, or shared file never run at the same time. Put auth and other high-risk stories where few others depend on them, because their PRs wait for the user.
 
@@ -21,16 +21,17 @@ Brief each worker with:
 
 ```text
 Implement issue #<n> of <owner/repo> up to a PR ready to merge. Use the `ship` skill in feature mode,
-steps 1 to 5. The orchestrator (thread <id>) does the merge review and merges.
+steps 1 to 5, including the review that `babysit-pr` runs. The orchestrator (thread <id>) merges.
 
 Read first: gh issue view <n>, <the repo files that matter>.
 Already decided: <decisions that affect this story>.
 Out of scope: <what the other running stories own, by file or feature>.
 Checks: affected tests while editing; lint, types, build, and affected tests once on the final head.
 CI: <runs | off, do not wait for it>.
+Subagent model: <Haiku | the model the user named>.
 Do not merge, deploy, or open threads. Do not stop for approval.
 When the PR is ready, or something blocks you for good, send one message to the orchestrator with
-t3_thread_send: PR URL, head SHA, what you did not verify, and what other stories must know.
+t3_thread_send: PR URL, head SHA, the review verdict and risk rating, what you did not verify, and what other stories must know.
 ```
 
 The worker has to send that message because `notifyOnCompletion` fires only for its first run.
@@ -42,7 +43,7 @@ The worker has to send that message because `notifyOnCompletion` fires only for 
 On each wake, whatever its cause:
 
 1. **Resume stopped workers.** For a failed or idle worker without a ready PR, read its last messages. After a usage limit or a server restart, send it "continue from where you stopped" plus the state of its branch. After the same failure twice, limits and restarts aside, split the story or relaunch it in a new thread with what was learned.
-2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
+2. **Merge what is ready,** one PR at a time, through the merge gate in [SKILL.md](SKILL.md#merge-gate). Confirm that the worker's review covers the final diff instead of reviewing again. List the high-risk ones that wait for the user in every reply, and launch stories that do not depend on them.
 3. **Tell running workers** about a merge that touches their files, so they merge the default branch now.
 4. **Settle the merged worker** with `t3_thread_organize`, and remove its worktree.
 5. **Launch the next unblocked story.**
@@ -54,7 +55,7 @@ Then end the turn. Never sit in a polling loop.
 A wave ends when the running stories have merged. Then, once:
 
 1. Run the full suite on the updated default branch and fix what broke.
-2. Have one Opus subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: into the MVP when it breaks the journey, after it otherwise.
+2. Have one subagent, playing the first user, do the journey on the real surface with no hints. File what blocked or confused it as issues: into the MVP when it breaks the journey, after it otherwise.
 3. Update the README and docs. Do not do this per story.
 4. Show the user a capture of what works now and the command to open it.
 5. Sort the open issues into "can be done now" and "needs the user". Launch the first group without asking.

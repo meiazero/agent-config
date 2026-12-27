@@ -18,7 +18,7 @@ Keep three jobs apart: a fresh reviewer finds the problems, the author fixes the
 
 ## Review
 
-Run each reviewer as a subagent that did not write the code, picking the model by the global Subagents rules (Opus when the review replaces CI). Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
+Run each reviewer as a subagent that did not write the code, picking the model by the global Subagents rules. Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
 
 Report:
 
@@ -26,6 +26,7 @@ Report:
 - **Evidence:** `file:line` for every finding.
 - **Pattern:** when a bug comes from a mistake that can repeat, search the repo for other sites and list them.
 - **Regression areas:** callers or flows the change can break that no test covers.
+- **What can still break** once the findings are fixed: low, medium, or high, with the reason. The merge gate uses this rating when CI is off.
 - **Nits** (naming, style, simplification): at most five, marked as nits. Without the cap, review rounds never end.
 
 Skip generated files, lockfiles, vendored code, and whatever CI already checks (format, lint, types).

@@ -36,7 +36,7 @@ Set aside a step that waits on one of these, finish everything else, and list th
    - Web: start a disposable server on a free port, do the task in the T3 Code browser at phone and desktop width, save the captures for the PR, then stop the server by its PID.
    - CLI, API, or library: run the command or call the user will type.
    - Desktop or phone app you cannot open: say so in the PR and in the final reply.
-5. **Open the PR** with `file-pr`, then follow `babysit-pr`.
+5. **Open the PR** with `file-pr`, then follow `babysit-pr`, which runs `review-pr`.
 6. **Pass the merge gate** below, merge, and confirm the change is on the default branch.
 7. **Close.** Remove the worktree, confirm that the linked issue closed, if there is one, and report what works now, how to test it, and what waits for the user.
 
@@ -47,12 +47,12 @@ Check whether CI can run before waiting for it: `gh workflow list --all` shows d
 | CI | What authorizes the merge |
 | --- | --- |
 | Runs | Green CI on the final head and a clean `review-pr` |
-| Off, out of minutes, or absent | Lint, types, build, and the full suite pass locally on the final head (in an MVP, the affected tests), and a fresh Opus reviewer that did not write the code runs `review-pr`, confirms no finding, and rates what can still break as low |
+| Off, out of minutes, or absent | Lint, types, build, and the full suite pass locally on the final head (in an MVP, the affected tests), and `review-pr` confirms no finding and rates what can still break as low |
 
 What can still break is not the kind of change: ordinary code that was reviewed and tested can rate low. Nits do not block. If the rating is not low, fix the cause the reviewer names once; if it stays, leave the PR open and ask.
 
 A PR that `review-pr` classifies as high risk gets two reviewers and then waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not wait. Auth, permissions, secrets, and payments always wait.
 
-One review per PR is enough: it replaces the post-push review. After fixing findings, have the reviewer check only the fix.
+The review is the one `babysit-pr` runs: do not add another. Subagents follow the global model rule, Haiku unless the user names another model. A model named for this work holds for the whole run, so pass it on in every brief.
 
 To update the branch, merge the default branch into it. It needs no rebase or force push.
