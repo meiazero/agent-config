@@ -103,7 +103,7 @@ One row per surviving suggestion, ordered by leverage:
 
 Every "Suggested motion" cell carries exact values (the curve, the duration, the properties) pulled from the repo's tokens or [STANDARDS.md](../review-animations/STANDARDS.md#easing), never approximated. Prefer `transform` and `opacity`. `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions. Include reduced-motion handling (gentler, not zero), and add `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
 
-### Part 2: Rejected candidates (REQUIRED)
+### Part 2: Rejected candidates
 
 List up to 5 places you considered and deliberately did **not** suggest, each with the gate question that killed it. If you rejected none, say so:
 
