@@ -9,7 +9,7 @@ description: Open a concise pull request, with screenshots or a recording when t
 
 1. If on the default branch, create a typed branch first (`feat/`, `fix/`, `docs/`...). Give independent items one worktree and one PR each.
 2. Check for an existing PR on this branch via `gh pr view --json number,url,isDraft`. If one exists, update it with `gh pr edit` instead of opening another.
-3. Review the diff against the PR's base branch (the repo's default branch unless the user names another) to confirm it matches the goal, then push with configured hooks enabled.
+3. Review the diff against the PR's base branch (the one the user names, otherwise the default branch: `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`) to confirm it matches the goal, then push with configured hooks enabled.
 4. Do not review the pushed diff here: `babysit-pr` runs `review-pr` once the PR is open. These are the checks beyond the diff that its reviewer also gets:
    - **Bug fix:** search for other sites with the same mistake. Fix those inside the PR's scope; leave the rest as a review comment after opening.
    - **Changed data shape** (API field, payload, schema, file format): list every consumer and confirm each handles the new shape.
@@ -39,7 +39,7 @@ Open ready for review, never as draft, unless the user explicitly said "draft". 
 Attach media with `--attach` (`gh` 2.99.0+, repeatable, up to 50 per command). `gh` uploads files and rewrites matching local references to hosted URLs; unreferenced files append to the end.
 
 ```bash
-gh pr create --assignee @me --title "<title>" --body-file body.md \
+gh pr create --base <base> --assignee @me --title "<title>" --body-file body.md \
   --attach './shots/login-error.webp#Login error state' \
   --attach './shots/flow.webm'
 ```

@@ -51,7 +51,7 @@ Treat a lint or type suppression (`eslint-disable`, `@ts-ignore`, `# type: ignor
 7. Apply only the approved rows.
 8. Run the project's lint and typecheck, plus the tests that cover any code you changed; fix anything the changes broke.
 
-Search directly. When the scan covers more files than you can read in a handful of searches, delegate it to one read-only subagent, requesting exact path, line, comment text, and 1–3 surrounding lines. Check every `Keep` and `Fix code` yourself.
+Search directly. Only when the candidates span more than 20 files and a subagent is available, delegate the search to one read-only subagent, requesting exact path, line, comment text, and 1–3 surrounding lines. Check every `Keep` and `Fix code` yourself.
 
 ## Required Output
 

@@ -123,7 +123,7 @@ Aim for ~25–40 words for a single-panel figure, plus one clause per subpanel i
 
 ## Multi-panel figures
 
-- **Label every panel** `(a)`, `(b)`, … at top-left (`panel_labels()`) so prose cites "Fig. 2b" rather than fragile spatial positions.
+- **Label every panel** `(a)`, `(b)`, …, or in the venue's form, at top-left (`panel_labels()`) so prose cites "Fig. 2b" rather than fragile spatial positions.
 - **Share scales for shared metrics** (`sharey=True`) with a single shared axis label; mismatched ranges across panels mislead like truncated bars.
 - **Use one shared legend** below the panels or outside the last panel.
 - **Order panels with the narrative** (left-to-right, top-to-bottom) so `(a)` is discussed first.
