@@ -16,6 +16,16 @@ Done means merged and used once the way the user will use it. An open PR, a pass
 
 Outside T3 Code there are no worker threads: run an MVP as one feature after another.
 
+### Without GitHub
+
+When the user rules GitHub out, or the repo has no GitHub remote and nobody asked for one, run an MVP as one feature after another too, and do not follow MVP.md. Every feature step still runs, however small the project is. Only this changes:
+
+- **Skills:** `new-project`, `repo-setup`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` do not apply. The other rows of the table do.
+- **Isolate:** in a folder that is not a repo, run `git init` and commit the files already there, without secrets or generated files, or an empty commit if there are none, so that the review has a base. Then work on a branch in that folder. In an existing repo, a new worktree starts from the local default branch, and uncommitted work of the user stays untouched.
+- **Open the PR:** commit on the branch instead, and run `review-pr` on it. Push nothing, even if the repo has another remote.
+- **Merge gate:** use the row for CI that is absent, with the checks that the project has, and say so when it has none. Then merge the branch into the default branch locally, with a merge commit. If the gate stops it, leave the branch unmerged and ask the user. Never merge over uncommitted work.
+- **Records:** `~/.local/state/agent-logs/<project>/ship.md` replaces the issues and PRs, so that a new session can continue. Write there the stories, what waits for the user, a merge that the gate stopped, and each answer or approval of the user before acting on it. Never write credentials or personal data there: note only the decision. A skill that reads an issue, such as `agilespec`, reads the story there. Repeat in the final reply what waits for the user.
+
 ## What needs the user
 
 Ask at the start, in one message, only what the request and the repo leave open. Then keep going. After that, stop only for:
@@ -41,7 +51,7 @@ Set aside a step that waits on one of these, finish everything else, and list th
 5. **Try to break it.** Pick the 3 to 5 attacks that a real user or dependency could cause in this diff: a limit (zero, negative, empty, very large), missing data, money rounding, dates and time zones, the same action twice or at once, hostile text, a service that fails or times out. Write each as a test that asserts the correct behavior, and fix what breaks. Keep the tests that cover a gap and delete the others. Attack only local code, with mocks and invented data.
 6. **Open the PR** with `file-pr`, then follow `babysit-pr`, which runs `review-pr`.
 7. **Pass the merge gate** below, merge, and confirm the change is on the default branch.
-8. **Close.** Remove the worktree, confirm that the linked issue closed, if there is one, and report what works now, how to test it, and what waits for the user.
+8. **Close.** Remove the worktree, confirm that the linked issue closed, if there is one, and report what works now, how to test it, what waits for the user, and every step or matching skill that did not run, with the reason.
 
 ## Skills to use
 
