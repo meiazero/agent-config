@@ -1,0 +1,41 @@
+---
+name: recall
+description: Rebuild where a project stands from memory, git, and GitHub, with every claim checked against the live state. Use when the user returns to a project or asks "onde paramos", "o que falta", "o que temos pendente", or "o que temos para fazer aqui". Not for checking on work running in this session, which gets the short status reply.
+---
+
+# Recall
+
+Memory says what was true when it was written. Git and GitHub say what is true now. Read both, and let the live state win.
+
+This is read-only. Do not start the next task until the user asks.
+
+## 1. Set the scope
+
+Use the current project and the topic the user named. If they named none, cover the open work. Say the scope in one line when it is narrower than the question.
+
+## 2. Read both records
+
+Run these in parallel:
+
+- **Memory:** the pending handoff and the latest status and decision pages, through `ai-memory-handoff` and `ai-memory-retrieval`. Skip raw session transcripts unless a decision is missing from the pages.
+- **Work in progress:** `git worktree list`, `git status --short` in each worktree, and branches ahead of the default branch.
+- **GitHub:** open PRs with their checks and review state, open issues, and PRs merged since the last memory entry.
+- **Plan:** the file the project's README or `AGENTS.md` names (`PLAN.md`, `docs/specs/`).
+- **Failed attempts:** reverts in `git log` on the topic, so the next attempt does not repeat one.
+
+If a source is unavailable, say which one.
+
+## 3. Compare
+
+Check every PR, branch, issue, and "next step" that memory mentions against the live state. A step memory calls pending may already be merged. When they disagree, report the live state and correct the memory page.
+
+Uncommitted work and branches with no PR are the easiest to lose, so always list them.
+
+## 4. Reply
+
+1. One sentence: what this project is trying to finish, and how far it is.
+2. At most 5 threads, the ones waiting on the user first, each with one tag: `[mergeado #N]`, `[PR aberto #N]`, `[em andamento <branch>]`, `[sem commit]`, `[revertido #N]`, or `[não começou]`. Say in one line how many were left out.
+3. What was tried and did not hold, if anything.
+4. The one next step you recommend, and why it comes first.
+
+Describe each PR and issue by what it does, not only by its number.
