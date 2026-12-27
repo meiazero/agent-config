@@ -47,12 +47,12 @@ Check whether CI can run before waiting for it: `gh workflow list --all` shows d
 | CI | What authorizes the merge |
 | --- | --- |
 | Runs | Green CI on the final head and a clean `review-pr` |
-| Off, out of minutes, or absent | Lint, types, build, and the full suite pass locally on the final head (in an MVP, the affected tests), and `review-pr` confirms no finding and rates what can still break as low |
+| Off, out of minutes, or absent | Lint, types, build, and the full suite pass locally on the final head (in an MVP, the affected tests), and `review-pr` confirms no finding and rates the merge risk low |
 
-What can still break is not the kind of change: ordinary code that was reviewed and tested can rate low. Nits do not block. If the rating is not low, fix the cause the reviewer names once; if it stays, leave the PR open and ask the user, or, as an MVP worker, send it to the orchestrator as a blocker.
+The merge risk is not the starting risk: ordinary code that was reviewed and tested can rate low. Nits do not block. If the rating is not low, fix the cause the reviewer names once; if it stays, leave the PR open and ask the user, or, as an MVP worker, send it to the orchestrator as a blocker.
 
-A PR that `review-pr` classifies as high risk gets two reviewers and then waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not wait. Auth, permissions, secrets, and payments always wait.
+A PR whose merge risk is high waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not raise the merge risk. Tell the rating subagent when this applies. Auth, permissions, secrets, and payments always wait.
 
-The review is the one `babysit-pr` runs: do not add another. Subagents follow the global model rule, Haiku unless the user names another model. A model named for this work holds for the whole run, so pass it on in every brief.
+The review is the one `babysit-pr` runs: do not add another. Subagents follow the global model rule. A model named for this work holds for the whole run, so pass it on in every brief.
 
 To update the branch, merge the default branch into it. It needs no rebase or force push.
