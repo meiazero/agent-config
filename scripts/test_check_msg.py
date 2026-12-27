@@ -1,4 +1,4 @@
-"""Tests for skills/commit/scripts/check-msg."""
+"""Tests for scripts/check-msg."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import importlib.machinery
 import importlib.util
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -80,6 +81,46 @@ class CheckMsgTests(unittest.TestCase):
         )
         self.assertEqual(bad.returncode, 1)
         self.assertIn("emoji", bad.stderr)
+
+
+class CheckRangeTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = tmp.name
+        self.git("init", "-q", "-b", "main")
+        self.start = self.commit("chore: start")
+
+    def git(self, *args: str) -> str:
+        command = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args]
+        return subprocess.run(command, cwd=self.repo, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, message: str) -> str:
+        self.git("commit", "-q", "--allow-empty", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def check(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, str(SCRIPT_PATH), *args], cwd=self.repo, capture_output=True, text=True, check=False)
+
+    def test_names_each_rejected_commit(self) -> None:
+        good, bad = self.commit("fix: one thing"), self.commit("Broken subject")
+        proc = self.check("--range", f"{self.start}..HEAD")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn(bad[:12], proc.stderr)
+        self.assertNotIn(good[:12], proc.stderr)
+
+    def test_skips_merge_commits(self) -> None:
+        self.git("checkout", "-q", "-b", "side")
+        self.commit("fix: one thing")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "-m", "Merge branch side", "side")
+        proc = self.check(f"--range={self.start}..HEAD")
+        self.assertEqual((proc.returncode, proc.stdout), (0, "checked 1 commits\n"))
+
+    def test_bad_input_exits_2(self) -> None:
+        for args in (["--range"], ["--range", "HEAD"], ["--range", "nope..HEAD"], ["--range=--all..HEAD"], ["--range", "a..b", "c"]):
+            with self.subTest(args):
+                self.assertEqual(self.check(*args).returncode, 2)
 
 
 if __name__ == "__main__":

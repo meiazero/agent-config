@@ -1,4 +1,4 @@
-"""Tests for skills/readme-docs/scripts/check-readme."""
+"""Tests for scripts/check-readme."""
 
 from __future__ import annotations
 

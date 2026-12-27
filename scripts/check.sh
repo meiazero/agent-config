@@ -5,6 +5,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 
 scripts/test-install.sh
+scripts/check-readme .
 uv run --script scripts/check-docs.py
 python3 -B skills/humanizer/scripts/validate-package.py
 

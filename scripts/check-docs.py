@@ -20,6 +20,7 @@ from mdit_py_plugins.front_matter import front_matter_plugin
 
 
 SCRIPT_REF = re.compile(r"`((?:\.\./[\w-]+/)?scripts/[\w./-]+)")
+REPO_REF = re.compile(r"`~/Projects/tools/agent-config/([\w./-]+)`")
 MAX_DESCRIPTION = 1024  # Agent Skills specification limit
 
 
@@ -78,6 +79,9 @@ def run_all(root: Path) -> list[str]:
     for source, (_, links, metadata_errors) in documents.items():
         label = source.relative_to(root)
         errors.extend(f"{label}: {error}" for error in metadata_errors)
+        for ref in REPO_REF.findall(source.read_text(encoding="utf-8")):
+            if not (root / ref).exists():
+                errors.append(f"{label}: missing repo file: {ref}")
         skill = next((parent for parent in source.parents if (parent / "SKILL.md").is_file()), None)
         if skill:
             for ref in SCRIPT_REF.findall(source.read_text(encoding="utf-8")):
