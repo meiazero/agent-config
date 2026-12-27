@@ -26,6 +26,8 @@ class TexLintTests(unittest.TestCase):
             (r"\begin{tabular}{l|r} a & b \end{tabular}", "vertical"),
             (r"\begin{tabularx}{\linewidth}{|X|r|} a \end{tabularx}", "vertical"),
             (r"\resizebox{\textwidth}{!}{\footnotesize\begin{tabular}{l}a\end{tabular}}", "distort"),
+            ("\\scalebox{1}{" + "x" * 400 + r"\begin{tabular}{l}a\end{tabular}}", "distort"),
+            (r"\begin{tabular}{l!{\vrule}r} a & b \end{tabular}", "vertical"),
             ("\\hline", "toprule"),
             (r"\bibitem{a} A", ".bib"),
         ):

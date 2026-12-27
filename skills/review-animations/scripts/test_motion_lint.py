@@ -38,6 +38,10 @@ class MotionLintTests(unittest.TestCase):
         )
         self.assertEqual(self.lint("a.css", css), (0, []))
 
+    def test_glob_string_does_not_open_a_comment(self) -> None:
+        source = 'const g = "src/*.tsx";\nconst s = { transition: "all 0.2s" };\n/** transition: all */\n'
+        self.assertEqual(self.lint("a.js", source), (1, ["transition-all"]))
+
     def test_named_paths_are_linted_but_nested_build_output_is_not(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             build = Path(tmp) / "build"

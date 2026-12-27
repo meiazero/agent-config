@@ -27,6 +27,8 @@ RULES = (
 )
 COMPILED = tuple((name, re.compile(pattern), fix) for name, pattern, fix in RULES)
 COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
+# Outside CSS, "/*" can sit in a string such as a glob, so only a comment that opens a line counts.
+BLOCK_RE = re.compile(r"^[ \t]*/\*.*?\*/", re.DOTALL | re.MULTILINE)
 MOTION_RE = re.compile(r"(?<![\w-])(?:transform|translate|scale|rotate|animation(?:-name)?)\s*:")
 PAGE_RE = re.compile(r"(?:^|,)\s*(?:html|body|:root|\*)\s*(?:,|$)")
 
@@ -56,7 +58,7 @@ def css_findings(text: str) -> list[tuple[int, str, str]]:
 def lint(path: Path) -> list[str]:
     raw = path.read_text(encoding="utf-8", errors="replace")
     lines = raw.splitlines()
-    text = COMMENT_RE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), raw)
+    text = (COMMENT_RE if path.suffix in CSS else BLOCK_RE).sub(lambda m: re.sub(r"[^\n]", " ", m.group()), raw)
     found = [
         (number, name, fix)
         for number, line in enumerate(text.splitlines(), start=1)
@@ -80,11 +82,11 @@ def main(argv: list[str]) -> int:
         for f in ([p] if p.is_file() else sorted(p.rglob("*")))
         if f.is_file() and f.suffix in CODE and not (p.is_dir() and SKIP & set(f.relative_to(p).parts))
     ]
-    findings = [finding for f in files for finding in lint(f)]
-    print("\n".join(findings) if findings else f"ok: {len(files)} files")
     if not files:
         print("error: 0 files checked", file=sys.stderr)
         return 2
+    findings = [finding for f in files for finding in lint(f)]
+    print("\n".join(findings) if findings else f"ok: {len(files)} files")
     return 1 if findings else 0
 
 

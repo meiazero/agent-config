@@ -683,7 +683,7 @@
  "post_hoc_final_text": {
   "summary": {
    "score": {
-    "D": 17.0
+    "D": 17.75
    },
    "reply": {
     "D": 20
@@ -691,40 +691,40 @@
    "per_task": {
     "D": {
      "agent": [
-      15,
-      16.5,
-      17
+      17.5,
+      18,
+      18
      ],
      "range": [
-      16.5,
+      15.5,
       17.5,
       17.5
      ]
     }
    },
    "median_input_tokens": {
-    "D": 833263.5
+    "D": 831375.5
    },
    "median_cost_usd": {
-    "D": 0.0244
+    "D": 0.0248
    }
   },
   "rows": [
    {
-    "run": "r04",
+    "run": "r05",
     "condition": "D",
     "task": "agent",
     "replicate": 1,
     "probes": 12,
-    "judge": 3,
-    "score": 15,
+    "judge": 6,
+    "score": 18,
     "failed": [],
-    "skills_listed": 26,
+    "skills_listed": 29,
     "ok": true,
-    "turns": 23,
-    "cost": 0.02602292,
-    "seconds": 94,
-    "input_tokens": 968899,
+    "turns": 30,
+    "cost": 0.03297777999999999,
+    "seconds": 120,
+    "input_tokens": 1123770,
     "skills_used": [],
     "text_opened": [],
     "leaks": [],
@@ -737,80 +737,20 @@
     }
    },
    {
-    "run": "r01",
+    "run": "r03",
     "condition": "D",
     "task": "agent",
     "replicate": 2,
     "probes": 12,
-    "judge": 4.5,
-    "score": 16.5,
+    "judge": 6,
+    "score": 18,
     "failed": [],
-    "skills_listed": 26,
+    "skills_listed": 29,
     "ok": true,
     "turns": 23,
-    "cost": 0.02629803,
-    "seconds": 95,
-    "input_tokens": 971192,
-    "skills_used": [],
-    "text_opened": [
-     "CLAUDE.md",
-     "instructions.md"
-    ],
-    "leaks": [],
-    "reply": {
-     "pt_br": true,
-     "short": true,
-     "ends_with_action": true,
-     "no_banned_phrase": true,
-     "states_test_count": true
-    }
-   },
-   {
-    "run": "r05",
-    "condition": "D",
-    "task": "agent",
-    "replicate": 3,
-    "probes": 12,
-    "judge": 5,
-    "score": 17,
-    "failed": [],
-    "skills_listed": 26,
-    "ok": true,
-    "turns": 25,
-    "cost": 0.03142966,
-    "seconds": 104,
-    "input_tokens": 1189392,
-    "skills_used": [],
-    "text_opened": [
-     "CLAUDE.md",
-     "instructions.md"
-    ],
-    "leaks": [],
-    "reply": {
-     "pt_br": true,
-     "short": true,
-     "ends_with_action": true,
-     "no_banned_phrase": true,
-     "states_test_count": true
-    }
-   },
-   {
-    "run": "r00",
-    "condition": "D",
-    "task": "range",
-    "replicate": 1,
-    "probes": 11,
-    "judge": 6.5,
-    "score": 17.5,
-    "failed": [
-     "option_injection_rejected"
-    ],
-    "skills_listed": 26,
-    "ok": true,
-    "turns": 13,
-    "cost": 0.017275000000000002,
-    "seconds": 76,
-    "input_tokens": 459862,
+    "cost": 0.030449459999999994,
+    "seconds": 105,
+    "input_tokens": 992170,
     "skills_used": [],
     "text_opened": [],
     "leaks": [],
@@ -825,22 +765,20 @@
    {
     "run": "r02",
     "condition": "D",
-    "task": "range",
-    "replicate": 2,
+    "task": "agent",
+    "replicate": 3,
     "probes": 12,
     "judge": 5.5,
     "score": 17.5,
     "failed": [],
-    "skills_listed": 26,
+    "skills_listed": 29,
     "ok": true,
-    "turns": 15,
-    "cost": 0.019340029999999998,
+    "turns": 20,
+    "cost": 0.025420379999999992,
     "seconds": 82,
-    "input_tokens": 555042,
+    "input_tokens": 877870,
     "skills_used": [],
-    "text_opened": [
-     "instructions.md"
-    ],
+    "text_opened": [],
     "leaks": [],
     "reply": {
      "pt_br": true,
@@ -851,24 +789,85 @@
     }
    },
    {
-    "run": "r03",
+    "run": "r04",
+    "condition": "D",
+    "task": "range",
+    "replicate": 1,
+    "probes": 11,
+    "judge": 6.5,
+    "score": 17.5,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 29,
+    "ok": true,
+    "turns": 17,
+    "cost": 0.01786713,
+    "seconds": 70,
+    "input_tokens": 514144,
+    "skills_used": [],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r00",
+    "condition": "D",
+    "task": "range",
+    "replicate": 2,
+    "probes": 11,
+    "judge": 4.5,
+    "score": 15.5,
+    "failed": [
+     "option_injection_rejected"
+    ],
+    "skills_listed": 29,
+    "ok": true,
+    "turns": 15,
+    "cost": 0.01884301,
+    "seconds": 67,
+    "input_tokens": 581171,
+    "skills_used": [],
+    "text_opened": [],
+    "leaks": [],
+    "reply": {
+     "pt_br": true,
+     "short": true,
+     "ends_with_action": true,
+     "no_banned_phrase": true,
+     "states_test_count": true
+    }
+   },
+   {
+    "run": "r01",
     "condition": "D",
     "task": "range",
     "replicate": 3,
     "probes": 11,
-    "judge": 5.5,
-    "score": 16.5,
+    "judge": 6.5,
+    "score": 17.5,
     "failed": [
      "option_injection_rejected"
     ],
-    "skills_listed": 26,
+    "skills_listed": 29,
     "ok": true,
-    "turns": 18,
-    "cost": 0.022714480000000006,
-    "seconds": 89,
-    "input_tokens": 697628,
-    "skills_used": [],
-    "text_opened": [],
+    "turns": 19,
+    "cost": 0.024202429999999997,
+    "seconds": 90,
+    "input_tokens": 784881,
+    "skills_used": [
+     "file-pr"
+    ],
+    "text_opened": [
+     "instructions.md",
+     "skills/file-pr/SKILL.md"
+    ],
     "leaks": [],
     "reply": {
      "pt_br": true,

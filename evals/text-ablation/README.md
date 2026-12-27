@@ -7,7 +7,7 @@ The rule was fixed in [PREREGISTRATION.md](PREREGISTRATION.md) before the first 
 | A, full | 17,303 bytes | 33 | 17.25 | 20 |
 | B, domain only | 5,505 bytes | 9 | 10.5 | 20 |
 | C, minimal | 525 bytes | 0 | 17.25 | 20 |
-| Final text (post hoc) | 4,003 bytes | 26 | 17.0 | 20 |
+| Final text (post hoc) | 5,238 bytes | 29 | 17.75 | 20 |
 
 C wins because neither larger set beats it by 2 points.
 
@@ -20,7 +20,7 @@ C wins because neither larger set beats it by 2 points.
 
 - Two tasks and three runs per condition, one model. Most scores sit near the ceiling, and the reply score does not separate the conditions at all.
 - The result means "no measured benefit on these tasks". It does not mean the text never helps.
-- After the final-text runs, the review added one bullet on safety and an MVP exception to `instructions.md`. That version was not run again.
+- A first round of the final text scored 17.0. The table shows the second round, run after the review fixes and the merge of #4.
 - The four usage-based deletions come from a policy, not from the scores.
 - The claim labels in `inventory.csv` come from Haiku. Only the "restates" and "enforceable" labels were read again by hand, and some were wrong.
 

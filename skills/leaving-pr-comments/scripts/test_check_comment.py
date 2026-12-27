@@ -39,6 +39,10 @@ class CheckCommentTests(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(expected, err)
 
+    def test_missing_file_exits_2(self) -> None:
+        proc = subprocess.run([sys.executable, str(SCRIPT), "/nonexistent.md"], capture_output=True, check=False)
+        self.assertEqual(proc.returncode, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

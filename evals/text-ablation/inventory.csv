@@ -1,7 +1,7 @@
 file,bytes_before,bytes_after,restates,enforceable,judgment,no_claim,sessions_opened,outcome
-NOTICE.md,10781,9960,0,0,0,18,,pruned
+NOTICE.md,10781,11055,0,0,0,18,,grew
 README.md,2088,2283,7,0,0,8,,grew
-instructions.md,16295,4299,0,4,69,1,,pruned
+instructions.md,16295,5238,0,4,69,1,,pruned
 skills/agents-md-audit/SKILL.md,2987,2987,0,1,19,2,6,kept
 skills/agilespec/CONSOLIDATE.md,2551,2551,0,0,16,7,3,kept
 skills/agilespec/FORMATS.md,5290,5290,0,2,6,0,14,kept
@@ -13,7 +13,7 @@ skills/agilespec/SPECIFY.md,3483,3483,0,0,26,1,5,kept
 skills/animate/RECIPES.md,8407,0,0,1,35,15,4,deleted
 skills/animate/SKILL.md,11382,0,26,4,46,7,3,deleted
 skills/architecture-review/SKILL.md,4697,4644,0,0,31,1,5,pruned
-skills/babysit-pr/SKILL.md,5444,5589,7,0,18,1,92,grew
+skills/babysit-pr/SKILL.md,5444,7841,7,0,18,1,92,grew
 skills/commit/SKILL.md,4117,0,1,4,20,1,413,deleted
 skills/database-architect/SKILL.md,10258,10258,1,7,46,0,17,kept
 skills/design-critique/SKILL.md,5312,4207,9,0,39,2,16,pruned
@@ -26,7 +26,7 @@ skills/find-animation-opportunities/SKILL.md,9246,9195,0,0,44,14,13,pruned
 skills/humanizer/AGENTS.md,2473,0,8,2,18,2,1,deleted
 skills/humanizer/PATTERNS.md,29122,29122,3,5,46,7,23,kept
 skills/humanizer/README.md,15727,0,4,0,6,87,1,deleted
-skills/humanizer/SKILL.md,10267,10267,7,0,54,2,191,kept
+skills/humanizer/SKILL.md,10267,8167,7,0,54,2,191,pruned
 skills/leaving-pr-comments/SKILL.md,1791,1660,1,2,9,1,77,pruned
 skills/legacy-change/SKILL.md,3804,3779,1,0,24,0,1,pruned
 skills/mobile-feel/EXPO.md,16401,0,10,7,101,14,2,deleted
@@ -47,7 +47,7 @@ skills/prune-tests/SKILL.md,4139,0,1,2,33,3,3,deleted
 skills/public-api-change/SKILL.md,3694,3694,0,0,30,2,6,kept
 skills/python-style-guide/SKILL.md,2278,0,0,0,8,1,26,deleted
 skills/readme-docs/SKILL.md,5390,0,3,8,19,1,22,deleted
-skills/remove-dumb-comments/SKILL.md,2755,2755,1,0,23,7,1,kept
+skills/remove-dumb-comments/SKILL.md,2755,4674,1,0,23,7,1,grew
 skills/repo-setup/SKILL.md,7095,7122,0,7,36,1,16,grew
 skills/research-depth/SKILL.md,7424,7424,1,0,40,2,3,kept
 skills/review-animations/IMPROVE.md,6208,6208,0,0,30,10,0,kept

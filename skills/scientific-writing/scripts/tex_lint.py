@@ -19,7 +19,7 @@ RULES = (
     (r"\\hline\b", r"use \toprule, \midrule, \bottomrule"),
     (r"\\bibitem\b|\\begin\{thebibliography\}", "generate the reference list from a .bib file"),
 )
-SCALED_TABLE_RE = re.compile(r"\\(?:resizebox|scalebox)\b(?:(?!\\end\{|\\input\b|\\includegraphics\b|\n\s*\n).){0,300}?\\begin\{(?:tabular|longtable)", re.DOTALL)
+SCALED_TABLE_RE = re.compile(r"\\(?:resizebox|scalebox)\b(?:(?!\\end\{|\\input\b|\\includegraphics\b|\n\s*\n).)*?\\begin\{(?:tabular|longtable)", re.DOTALL)
 TABULAR_RE = re.compile(r"\\begin\{(tabular[xy]?\*?|longtable)\}")
 FLOAT_RE = re.compile(r"\\begin\{(ufc(?:figure|table|grafico))\}(.*?)\\end\{\1\}", re.DOTALL)
 
@@ -60,7 +60,8 @@ def lint(path: Path, abnt: bool) -> list[str]:
         for m in SCALED_TABLE_RE.finditer(text)
     ]
     for match in TABULAR_RE.finditer(text):
-        if "|" in re.sub(r"[@!><]\{[^}]*\}", "", column_spec(text, match.end(), match.group(1))):
+        spec = column_spec(text, match.end(), match.group(1))
+        if "\\vrule" in spec or "|" in re.sub(r"[@!><]\{[^}]*\}", "", spec):
             found.append((match.start(), "no vertical rules in tables"))
     if abnt:
         found += [(m.start(), "use ufcfigure, not figure") for m in re.finditer(r"\\begin\{figure\*?\}", text)]
