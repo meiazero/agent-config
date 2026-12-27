@@ -1,6 +1,6 @@
 # Tables
 
-Plots and method diagrams belong to `orx-figures`. This guide covers tables and keeping displays consistent with prose.
+Plots and diagrams belong to `scientific-figures`. This guide covers tables and keeping displays consistent with prose.
 
 ## When to use a table
 

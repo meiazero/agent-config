@@ -16,7 +16,12 @@ shopt -s nullglob
 suites=(scripts/test_*.py skills/*/scripts/test_*.py)
 ((${#suites[@]})) || { echo "0 Python test files found" >&2; exit 1; }
 for suite in "${suites[@]}"; do
-  python3 -B "$suite"
+  # A suite with inline dependency metadata needs uv to install them.
+  if grep -q '^# /// script' "$suite"; then
+    uv run --script "$suite"
+  else
+    python3 -B "$suite"
+  fi
 done
 
 node --test \

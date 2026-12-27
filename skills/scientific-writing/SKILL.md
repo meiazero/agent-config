@@ -107,7 +107,7 @@ Match the file's language: American English for international venues, PT-BR for 
 ## Skill boundaries
 
 - `humanizer`: sentence-level AI prose polish (pair with this skill on every prose deliverable).
-- `orx-figures`: plots and method diagrams.
+- `scientific-figures`: plots and every kind of diagram.
 - Project `AGENTS.md`: cluster commands, dataset paths, and project macros.
 
 ## References
