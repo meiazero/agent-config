@@ -62,7 +62,10 @@ PALETTES = {
         "#99DDFF", "#44BB99", "#BBCC33", "#AAAA00",
     ],
 }
-LINESTYLES = ["-", "--", ":", "-.", (0, (6, 1)), (0, (3, 1, 1, 1, 1, 1))]
+LINESTYLES = [
+    "-", "--", ":", "-.", (0, (6, 1)), (0, (3, 1, 1, 1, 1, 1)),
+    (0, (1, 4)), (0, (8, 4)), (0, (8, 2, 1, 2, 1, 2)),
+]
 
 # IEEE asks for figures that survive a greyscale printout, hence line styles.
 VENUES = {
@@ -152,7 +155,7 @@ def use_style(
     colors = PALETTES[palette]
     cycle = mpl.cycler(color=colors)
     if linestyles:
-        cycle += mpl.cycler(linestyle=[LINESTYLES[i % len(LINESTYLES)] for i in range(len(colors))])
+        cycle += mpl.cycler(linestyle=LINESTYLES[: len(colors)])
     # Figure scripts only ever write files, and often run where no display
     # exists; picking Agg up front avoids a backend failure at import.
     mpl.use("Agg")

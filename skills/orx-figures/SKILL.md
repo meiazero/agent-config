@@ -61,7 +61,7 @@ Plain `use_style()` is the default. Add an option only when the venue or the doc
 | Framed axes with inward and minor ticks (physics, engineering) | `boxed=True` |
 | Text and math identical to a LaTeX body in Computer Modern | `family="serif", usetex=True` |
 
-- With a venue set, the audit accepts only that venue's widths. Pass the width to `figure()` explicitly, because its default stays `COLUMN`.
+- With a venue set, the audit accepts only that venue's widths. Pass the width explicitly to `figure()` and `figure_grid()`, because their defaults stay `COLUMN` and `TEXT`.
 - `palette="bright"` and `palette="vibrant"` are colorblind-safe alternatives with 6 colors. Keep the default when the document also has TikZ diagrams, which share its colors.
 - The palette only sets the color cycle. For explicit colors, index `PALETTES["muted"]` instead of `PALETTE`.
 - `usetex=True` needs a local `latex` and `dvipng`, embeds Type 1 fonts, and turns SVG text into outlines. Do not use it for Nature, which asks for TrueType fonts and no outlined text. Escape `%`, `_`, and `&` in labels.

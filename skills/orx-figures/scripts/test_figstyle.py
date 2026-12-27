@@ -51,6 +51,8 @@ class StyleTest(unittest.TestCase):
             with self.subTest(name):
                 fs.use_style(palette=name, linestyles=True)
                 self.assertEqual(mpl.rcParams["axes.prop_cycle"].by_key()["color"], colors)
+                styles = mpl.rcParams["axes.prop_cycle"].by_key()["linestyle"]
+                self.assertEqual(len(set(map(str, styles))), len(colors))
                 self.assertNotIn("width", self.audit(fs.COLUMN))
 
     def test_explicit_color_keeps_the_line_style(self):
