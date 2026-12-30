@@ -42,7 +42,7 @@ Run `agilespec` `specify` and `implement`, but not `consolidate`. The orchestrat
 Read first: gh issue view <n>, <the repo files that matter>.
 Already decided: <decisions that affect this story>.
 Out of scope: <what the other running stories own, by file or feature>.
-Checks: affected tests while editing; lint, types, build, and affected tests once on the final head, with the command, result, time, and git tree written in the PR.
+Checks: affected tests while editing; lint, types, build, and affected tests once on the final head, with the record that `babysit-pr` asks for in the PR.
 CI: <runs | off, do not wait for it>.
 Subagent model: <the one the user or their global instructions name | default>.
 Do not merge, deploy, or open threads. Do not stop for approval.
