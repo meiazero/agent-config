@@ -64,21 +64,23 @@ link() {
   CHANGED=1
 }
 
+INSTRUCTION_FILES=(.claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md)
 PAIRS=()
 if [[ $ONLY != skills ]]; then
   # rtk is external and not managed here, but the instructions assume its condensed output.
   command -v rtk > /dev/null || die "rtk not found on PATH; install it from https://github.com/rtk-ai/rtk"
   [[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
-  PAIRS+=(
-    "$INSTRUCTIONS" "$HOME/.claude/CLAUDE.md"
-    "$INSTRUCTIONS" "$HOME/.codex/AGENTS.md"
-    "$INSTRUCTIONS" "$HOME/.config/opencode/AGENTS.md"
-    "$INSTRUCTIONS" "$HOME/.gemini/GEMINI.md"
-  )
+  for file in "${INSTRUCTION_FILES[@]}"; do
+    PAIRS+=("$INSTRUCTIONS" "$HOME/$file")
+  done
 fi
 # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
 SKILL_DIRS=(.claude/skills .codex/skills .config/opencode/skills .gemini/skills .gemini/antigravity-cli/skills)
-[[ $ONLY == instructions ]] && SKILL_DIRS=()
+if [[ $ONLY == instructions ]]; then
+  SKILL_DIRS=()
+elif [[ ! -d $REPO/skills ]]; then
+  die "missing source: $REPO/skills"
+fi
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}
   for dir in "${SKILL_DIRS[@]}"; do
@@ -97,6 +99,18 @@ for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
   in_place "$src" "$dst" && continue
   inside_repo "$dst" && die "$dst resolves inside the repo; fix that symlink first"
 done
+
+# Moving a skill would break an instruction file that links into it.
+if [[ $ONLY == skills ]]; then
+  for file in "${INSTRUCTION_FILES[@]}"; do
+    [[ -L $HOME/$file ]] || continue
+    target=$(realpath -m -- "$HOME/$file")
+    [[ $target == "$REPO"/* ]] && continue
+    for dir in "${SKILL_DIRS[@]}"; do
+      [[ $target == "$(realpath -m -- "$HOME/$dir")"/* ]] && die "$HOME/$file links into $HOME/$dir; fix that symlink first"
+    done
+  done
+fi
 
 for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
   link "${PAIRS[i]}" "${PAIRS[i + 1]}"
