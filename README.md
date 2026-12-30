@@ -15,6 +15,7 @@ Versioned global instructions and skills installed across every coding agent on 
 | `scripts/check-docs.py` | Checks Markdown links, heading anchors, skill metadata, and cited script paths in a directory |
 | `scripts/check-msg` | Checks one commit message, or every commit in `--range <base>..<head>` |
 | `scripts/check-readme` | Checks a repo's README and `docs/` layout |
+| `scripts/heavy` | Runs one heavy command at a time, across all projects, with low priority; without `flock` (macOS) it only lowers the priority |
 | `evals/text-ablation/` | The experiment that decided which instruction text stays |
 
 Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with another directory to check a different documentation tree. uv installs the script's declared parser dependencies in an isolated environment.

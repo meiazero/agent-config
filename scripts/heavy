@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Run one heavy command at a time on this machine.
+#
+# Usage: heavy <command> [args...]
+#
+# Waits for the lock that every project of this user shares, then runs the
+# command with low CPU and disk priority and returns its exit code. For full
+# suites, end-to-end tests, builds, and mutation tests. Not for servers or
+# watchers: they never end, so everything else would wait for them.
+#
+# The command is a program, not shell syntax: heavy env CI=1 pnpm test,
+# heavy sh -c 'pnpm build && pnpm test'. To time one, put the timer inside:
+# heavy bash -c 'time pnpm test'. Outside, the wait counts too.
+#
+# A heavy command inside another one runs at once. Where flock or ionice is
+# missing, or the lock cannot be written, the command still runs, with a note.
+# Stop it with TERM or Ctrl-C: kill -9 frees the lock but not the command.
+set -uo pipefail
+
+note() { echo "heavy: $*" >&2; }
+
+holder_is_ancestor() {
+  local pid=$$
+  while [[ $pid =~ ^[0-9]+$ ]] && ((pid > 1)); do
+    [[ $pid == "$1" ]] && return 0
+    pid=$(ps -o ppid= -p "$pid" | tr -d ' ')
+  done
+  return 1
+}
+
+case ${1-} in
+  -h | --help) sed -n '2,/^set /{/^#/s/^# \{0,1\}//p;}' "$0"; exit 0 ;;
+  '' | -*) echo "usage: heavy <command> [args...]" >&2; exit 2 ;;
+esac
+
+dir=${HOME-}/.local/state/agent-config
+lock=$dir/heavy.lock
+if ! command -v flock > /dev/null; then
+  note "flock not found, running without the queue"
+elif ! (umask 077 && mkdir -p "$dir" && : >> "$lock") 2> /dev/null || ! { exec 9>> "$lock"; } 2> /dev/null; then
+  note "cannot write $lock, running without the queue"
+else
+  if ! flock -n 9; then
+    { read -r pid && read -r what; } < "$lock"
+    # The variable covers a nested command that was detached from its parents.
+    if [[ -n ${pid-} && ${HEAVY_PID-} == "$pid" ]] || holder_is_ancestor "${pid-}"; then exec "$@" 9>&-; fi
+    note "waiting for ${what:-another heavy command} (PID ${pid:-unknown})"
+    # Without our stdout and stderr, so a killed waiter leaves no pipe open.
+    flock 9 > /dev/null 2>&1
+    rc=$?
+    ((rc > 128)) && exit "$rc"
+    if ((rc)); then note "cannot lock $lock, running without the queue"; else note "waited $SECONDS s, starting"; fi
+  fi
+  # Only the program and the folder: arguments can carry secrets, and others read this.
+  printf '%s\n%q in %q\n' "$$" "$1" "$PWD" > "$lock"
+  export HEAVY_PID=$$
+fi
+
+priority=(nice -n 10)
+if ionice -c 2 -n 7 true 2> /dev/null; then
+  priority+=(ionice -c 2 -n 7)
+else
+  note "ionice not available, disk priority unchanged"
+fi
+
+# This shell keeps the lock and the command does not inherit it (9>&-), so a
+# process that the command leaves behind cannot hold it. The command runs in the
+# background only so that the traps fire while it runs: give it back the stdin
+# and the Ctrl-C that bash takes from background commands.
+{ exec 3<&0; } 2> /dev/null || exec 3< /dev/null
+(trap - INT QUIT && exec "${priority[@]}" "$@") <&3 3<&- 9>&- &
+child=$!
+trap 'kill -TERM "$child" 2> /dev/null' TERM HUP
+trap : INT QUIT # the terminal already sent it to the command
+wait "$child"
+rc=$?
+while kill -0 "$child" 2> /dev/null; do # a trap ended the wait, not the command
+  wait "$child"
+  rc=$?
+done
+exit "$rc"
