@@ -45,7 +45,7 @@ Every skill needs only an agent that loads `SKILL.md` files, except for what thi
 
 | Tool | Used by |
 | --- | --- |
-| `git` and an authenticated [`gh`](https://cli.github.com), 2.99.0 or later to attach captures | `babysit-pr`, `file-pr`, `leaving-pr-comments`, `new-project`, `repo-setup`, `review-pr`, `ship` |
+| `git` and an authenticated [`gh`](https://cli.github.com), 2.99.0 or later to attach captures | `agilespec`, `babysit-pr`, `correct`, `file-pr`, `leaving-pr-comments`, `new-project`, `recall`, `repo-setup`, `review-pr`, `ship`; a few others use only `git` |
 | Python 3 | The scripts in `scripts/` and `skills/*/scripts/` |
 | `uv` | `scientific-figures`, and the tests of this repo |
 | Node.js | The validators of a full `security-audit`, and the tests of this repo |
