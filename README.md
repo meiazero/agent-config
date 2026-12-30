@@ -20,7 +20,7 @@ Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with anothe
 
 ## Install
 
-**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, and the link breaks.
+**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
 
 Installing the instructions requires [rtk](https://github.com/rtk-ai/rtk) on `PATH`. Its own instructions live outside this repo.
 
