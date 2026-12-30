@@ -1,0 +1,14 @@
+name: Feature
+description: Suggest a new skill or a change to an existing one.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you were trying to do, and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
