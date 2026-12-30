@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Install instructions.md and skills/ into every agent on this machine.
-# Dry run by default; pass --apply to change files. Anything replaced is moved
+# Dry run by default; pass --apply to change files. --only instructions or
+# --only skills limits it to that part. Anything replaced is moved
 # under ~/.agent-config-backup/<timestamp>/ first, so --apply never deletes.
 set -euo pipefail
 shopt -s nullglob
@@ -8,12 +9,25 @@ shopt -s nullglob
 REPO=$(cd "$(dirname "$0")/.." && pwd -P)
 INSTRUCTIONS=$REPO/instructions.md
 APPLY=0
-[[ ${1:-} == --apply ]] && APPLY=1
+ONLY=all
 BACKUP=$HOME/.agent-config-backup/$(date +%Y%m%d-%H%M%S-%N)
 MOVED=0
 CHANGED=0
 
 die() { echo "install: $*" >&2; exit 1; }
+
+while (($#)); do
+  case $1 in
+    --apply) APPLY=1 ;;
+    --only)
+      [[ ${2:-} == instructions || ${2:-} == skills ]] || die "--only takes instructions or skills"
+      ONLY=$2
+      shift
+      ;;
+    *) die "unknown argument: $1 (usage: install.sh [--only instructions|skills] [--apply])" ;;
+  esac
+  shift
+done
 
 run() {
   if ((APPLY)); then "$@"; else printf 'would:'; printf ' %q' "$@"; printf '\n'; fi
@@ -50,18 +64,25 @@ link() {
   CHANGED=1
 }
 
-# rtk is external and not managed here, but the instructions assume its condensed output.
-command -v rtk > /dev/null || die "rtk not found on PATH; install it from https://github.com/rtk-ai/rtk"
-[[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
-
-PAIRS=(
-  "$INSTRUCTIONS" "$HOME/.claude/CLAUDE.md"
-  "$INSTRUCTIONS" "$HOME/.codex/AGENTS.md"
-  "$INSTRUCTIONS" "$HOME/.config/opencode/AGENTS.md"
-  "$INSTRUCTIONS" "$HOME/.gemini/GEMINI.md"
-)
+PAIRS=()
+if [[ $ONLY != skills ]]; then
+  # rtk is external and not managed here, but the instructions assume its condensed output.
+  command -v rtk > /dev/null || die "rtk not found on PATH; install it from https://github.com/rtk-ai/rtk"
+  [[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
+  PAIRS+=(
+    "$INSTRUCTIONS" "$HOME/.claude/CLAUDE.md"
+    "$INSTRUCTIONS" "$HOME/.codex/AGENTS.md"
+    "$INSTRUCTIONS" "$HOME/.config/opencode/AGENTS.md"
+    "$INSTRUCTIONS" "$HOME/.gemini/GEMINI.md"
+  )
+fi
 # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
 SKILL_DIRS=(.claude/skills .codex/skills .config/opencode/skills .gemini/skills .gemini/antigravity-cli/skills)
+if [[ $ONLY == instructions ]]; then
+  SKILL_DIRS=()
+elif [[ ! -d $REPO/skills ]]; then
+  die "missing source: $REPO/skills"
+fi
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}
   for dir in "${SKILL_DIRS[@]}"; do
