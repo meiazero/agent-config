@@ -27,7 +27,7 @@ To fit it to the way you already work, send this to Claude Code, Codex, or anoth
 Read https://raw.githubusercontent.com/meiazero/agent-config/master/docs/install-instructions.md and install it to fit my workflow.
 ```
 
-The agent looks at your setup, proposes what to use, and waits for your answer before it changes anything. [The instructions it follows](docs/install-instructions.md) are short.
+The agent looks at your setup, proposes what to use, and waits for your answer before it changes any file of yours. [The instructions it follows](docs/install-instructions.md) are short.
 
 ### Mirror this repo exactly
 
