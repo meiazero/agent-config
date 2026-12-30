@@ -54,7 +54,7 @@ Every skill needs only an agent that loads `SKILL.md` files, except for what thi
 | A browser that the agent controls | `design-critique`, `screen-states`, `ship`, and captures in `file-pr` |
 | T3 Code (optional) | The parallel workers of an MVP in `ship`, and the PR watcher in `babysit-pr` |
 | A memory tool such as ai-memory (optional) | `recall`, `ship` |
-| `crosgha`, `actionlint` (optional) | `repo-setup` |
+| `actionlint` (optional) | `repo-setup` |
 
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
 `ai-memory-*`, `synced`, and `hf-cli` skills (installed by their own tools), and memory.
