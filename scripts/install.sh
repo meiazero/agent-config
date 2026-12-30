@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Install instructions.md and skills/ into every agent on this machine.
 # Dry run by default; pass --apply to change files. --only instructions or
-# --only skills limits it to that part. Anything replaced is moved
+# --only skills limits it to that part, and --agent <name>, which can repeat, to
+# claude, codex, opencode, or gemini. Anything replaced is moved
 # under ~/.agent-config-backup/<timestamp>/ first, so --apply never deletes.
 set -euo pipefail
 shopt -s nullglob
@@ -10,7 +11,8 @@ REPO=$(cd "$(dirname "$0")/.." && pwd -P)
 INSTRUCTIONS=$REPO/instructions.md
 APPLY=0
 ONLY=all
-BACKUP=$HOME/.agent-config-backup/$(date +%Y%m%d-%H%M%S-%N)
+AGENTS=()
+BACKUP=$HOME/.agent-config-backup/$(date +%Y%m%d-%H%M%S)-$$
 MOVED=0
 CHANGED=0
 
@@ -24,7 +26,14 @@ while (($#)); do
       ONLY=$2
       shift
       ;;
-    *) die "unknown argument: $1 (usage: install.sh [--only instructions|skills] [--apply])" ;;
+    --agent)
+      case ${2:-} in
+        claude | codex | opencode | gemini) AGENTS+=("$2") ;;
+        *) die "--agent takes claude, codex, opencode, or gemini" ;;
+      esac
+      shift
+      ;;
+    *) die "unknown argument: $1 (usage: install.sh [--only instructions|skills] [--agent <name>]... [--apply])" ;;
   esac
   shift
 done
@@ -37,13 +46,14 @@ backup() {
   local path=$1 dst=$BACKUP$1
   [[ -e $dst || -L $dst ]] && die "backup path already exists: $dst"
   run mkdir -p -- "$(dirname -- "$dst")"
-  run mv -T -n -- "$path" "$dst"
+  run mv -n -- "$path" "$dst"
   MOVED=1
 }
 
-# Same canonical path covers both a correct final link and a symlinked parent
-# that already points into the repo, where moving the file would move the source.
-in_place() { [[ $(realpath -m -- "$1") == "$(realpath -m -- "$2")" ]]; }
+# The same file covers both a correct final link and a symlinked parent that
+# already points into the repo, where moving the file would move the source. A
+# hard link is neither: it would keep the old text after the repo changes.
+in_place() { [[ $1 -ef $2 ]] && { [[ -L $2 ]] || inside_repo "$2"; }; }
 
 # A file or dangling link where a directory must be gets backed up, not mkdir'ed over.
 prepare_parent() {
@@ -64,28 +74,39 @@ link() {
   CHANGED=1
 }
 
+((${#AGENTS[@]})) || AGENTS=(claude codex opencode gemini)
+INSTRUCTION_FILES=()
+SKILL_DIRS=()
+for agent in "${AGENTS[@]}"; do
+  case $agent in
+    claude) INSTRUCTION_FILES+=(.claude/CLAUDE.md) SKILL_DIRS+=(.claude/skills) ;;
+    codex) INSTRUCTION_FILES+=(.codex/AGENTS.md) SKILL_DIRS+=(.codex/skills) ;;
+    opencode) INSTRUCTION_FILES+=(.config/opencode/AGENTS.md) SKILL_DIRS+=(.config/opencode/skills) ;;
+    # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
+    gemini) INSTRUCTION_FILES+=(.gemini/GEMINI.md) SKILL_DIRS+=(.gemini/skills .gemini/antigravity-cli/skills) ;;
+  esac
+done
+
 PAIRS=()
 if [[ $ONLY != skills ]]; then
-  # rtk is external and not managed here, but the instructions assume its condensed output.
-  command -v rtk > /dev/null || die "rtk not found on PATH; install it from https://github.com/rtk-ai/rtk"
   [[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
-  PAIRS+=(
-    "$INSTRUCTIONS" "$HOME/.claude/CLAUDE.md"
-    "$INSTRUCTIONS" "$HOME/.codex/AGENTS.md"
-    "$INSTRUCTIONS" "$HOME/.config/opencode/AGENTS.md"
-    "$INSTRUCTIONS" "$HOME/.gemini/GEMINI.md"
-  )
+  for file in "${INSTRUCTION_FILES[@]}"; do
+    PAIRS+=("$INSTRUCTIONS" "$HOME/$file")
+  done
 fi
-# Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
-SKILL_DIRS=(.claude/skills .codex/skills .config/opencode/skills .gemini/skills .gemini/antigravity-cli/skills)
 if [[ $ONLY == instructions ]]; then
   SKILL_DIRS=()
 elif [[ ! -d $REPO/skills ]]; then
   die "missing source: $REPO/skills"
 fi
+# Bash before 4.4, as on macOS, calls an empty array unbound: hence ${SKILL_DIRS[@]+...}.
+for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
+  [[ -d $HOME/$dir ]] || continue
+  [[ $REPO == "$(cd -P -- "$HOME/$dir" && pwd -P)"/* ]] && die "this clone is inside $HOME/$dir, which it replaces; move it elsewhere first"
+done
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}
-  for dir in "${SKILL_DIRS[@]}"; do
+  for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
     PAIRS+=("$skill" "$HOME/$dir/$(basename -- "$skill")")
   done
 done
@@ -93,7 +114,9 @@ done
 # Validate every destination before touching anything, so a bad one never leaves a half-done install.
 inside_repo() {
   local parent
-  parent=$(realpath -m -- "$(dirname -- "$1")")
+  parent=$(dirname -- "$1")
+  while [[ ! -d $parent ]]; do parent=$(dirname -- "$parent"); done
+  parent=$(cd -P -- "$parent" && pwd -P)
   [[ $parent == "$REPO" || $parent == "$REPO"/* ]]
 }
 for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
@@ -108,7 +131,7 @@ done
 
 # The repo is the only source of skills: anything else in an agent's skills dir
 # is backed up, so every agent sees the same set. Tool-installed skills stay.
-for dir in "${SKILL_DIRS[@]}"; do
+for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
   for path in "$HOME/$dir"/*; do
     name=$(basename -- "$path")
     case $name in ai-memory-* | synced | hf-cli) continue ;; esac
@@ -120,6 +143,7 @@ for dir in "${SKILL_DIRS[@]}"; do
 done
 
 if ((!APPLY)); then
+  ((!MOVED)) || echo "The mv lines show what of yours would move to the backup."
   echo "Dry run. Re-run with --apply."
 elif ((!CHANGED)); then
   echo "Nothing to change."

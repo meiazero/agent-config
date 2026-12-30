@@ -7,6 +7,13 @@ description: Check the status of, watch, or merge a pull request through CI and 
 
 Guide a PR from open to ready (or merged, when requested) without polling loops or scope creep.
 
+## Merge rules
+
+The user's global instructions decide when you may merge and what replaces CI when it is off (the "standing merge authorization" and the "replacement gate" below). When they say nothing about it, use these:
+
+- **Merge** only when the user asks for it, with a merge commit, or, when the repo allows none, with squash if it allows it, else rebase.
+- **CI off or absent:** lint, types, build, and the full suite pass locally on the final head, and `review-pr` rates the merge risk low.
+
 ## Pick the mode
 
 Pick one before the first call:
@@ -91,4 +98,4 @@ If the id is the same, the review still stands and only CI has to pass again. If
 
 If another PR supersedes this one, stop watching, notify the user, and ask before closing.
 
-Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked or when the global standing merge authorization covers the PR; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head, or after the global replacement gate when CI is off, out of minutes, or absent. Merge the base branch in, push, and pass the gate again on the new head if the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR. Merge with `gh pr merge --merge`, then delete the branch's worktree.
+Stop when `pr-wait --until ready` exits 0 or the T3 Code merge gate passes on the latest head. Merge only when asked or when the global standing merge authorization covers the PR; otherwise report ready. Immediately before merging, run `git fetch` and re-check the PR. Merge only after CI passes on the latest head, or after the global replacement gate when CI is off, out of minutes, or absent. Merge the base branch in, push, and pass the gate again on the new head if the PR is BEHIND or DIRTY, or if base commits since the last green run touch files changed by the PR. Merge with the method from [Merge rules](#merge-rules) (`gh pr merge --merge` for a merge commit), then delete the branch's worktree, if it has one.

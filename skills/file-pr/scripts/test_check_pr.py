@@ -22,17 +22,17 @@ class CheckPrTests(unittest.TestCase):
     def test_valid_graphql_and_rest_shapes(self) -> None:
         gql = {
             "isDraft": False,
-            "assignees": [{"login": "meiazero"}],
+            "assignees": [{"login": "octocat"}],
             "body": "Fix broken link.\n\nVerified with check.sh.\n\n— Written by Gemini 4 Neon\n",
         }
         self.assertEqual(
-            check_pr.validate_pr(gql, expected_assignee="meiazero", expected_model="Gemini 4 Neon"),
+            check_pr.validate_pr(gql, expected_assignee="octocat", expected_model="Gemini 4 Neon"),
             [],
         )
 
         rest = {
             "draft": False,
-            "assignees": [{"login": "meiazero"}],
+            "assignees": [{"login": "octocat"}],
             "body": "Fix link.\n\n— Written by Gemini 4 Neon",
         }
         self.assertEqual(check_pr.validate_pr(rest), [])
@@ -51,7 +51,7 @@ class CheckPrTests(unittest.TestCase):
 
         partial_placeholder = {
             "isDraft": False,
-            "assignees": [{"login": "meiazero"}],
+            "assignees": [{"login": "octocat"}],
             "body": "Summary\n\n— Written by GPT-6, <model>",
         }
         self.assertTrue(any("placeholder" in e for e in check_pr.validate_pr(partial_placeholder)))
@@ -59,7 +59,7 @@ class CheckPrTests(unittest.TestCase):
     def test_rejects_explicit_empty_expected_flags(self) -> None:
         data = {
             "isDraft": False,
-            "assignees": [{"login": "meiazero"}],
+            "assignees": [{"login": "octocat"}],
             "body": "Summary\n\n— Written by Gemini 4 Neon",
         }
         errs = check_pr.validate_pr(data, expected_assignee="", expected_model="")
@@ -73,15 +73,15 @@ class CheckPrTests(unittest.TestCase):
             "body": "Summary\n\n— Written by Other Model",
         }
         errs = check_pr.validate_pr(
-            data, expected_assignee="meiazero", expected_model="Gemini 4 Neon"
+            data, expected_assignee="octocat", expected_model="Gemini 4 Neon"
         )
-        self.assertTrue(any("meiazero" in e for e in errs))
+        self.assertTrue(any("octocat" in e for e in errs))
         self.assertTrue(any("Gemini 4 Neon" in e for e in errs))
 
     def test_draft_rejected_unless_allowed(self) -> None:
         data = {
             "isDraft": True,
-            "assignees": [{"login": "meiazero"}],
+            "assignees": [{"login": "octocat"}],
             "body": "Summary\n\n— Written by Gemini 4 Neon",
         }
         self.assertTrue(any("draft" in e for e in check_pr.validate_pr(data)))
@@ -91,12 +91,12 @@ class CheckPrTests(unittest.TestCase):
         ok_payload = json.dumps(
             {
                 "draft": False,
-                "assignees": [{"login": "meiazero"}],
+                "assignees": [{"login": "octocat"}],
                 "body": "Body\n\n— Written by Gemini 4 Neon",
             }
         )
         proc = subprocess.run(
-            [sys.executable, str(SCRIPT_PATH), "--json-file", "-", "--assignee", "meiazero"],
+            [sys.executable, str(SCRIPT_PATH), "--json-file", "-", "--assignee", "octocat"],
             input=ok_payload,
             capture_output=True,
             text=True,

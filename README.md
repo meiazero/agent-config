@@ -20,15 +20,16 @@ Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with anothe
 
 ## Install
 
-**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
+**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If two agents share one skills folder, `--agent` with either of them changes it for both. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
 
-Installing the instructions requires [rtk](https://github.com/rtk-ai/rtk) on `PATH`. Its own instructions live outside this repo.
+Works from a clone in any folder, except inside an agent's skills folder. It is tested on Linux, and with Bash 3.2 and no GNU tools, as on macOS; nobody has run it on a Mac yet. To try one skill without replacing anything, link it yourself: `mkdir -p ~/.claude/skills && ln -s "$PWD/skills/<name>" ~/.claude/skills/`.
 
 ```sh
 scripts/install.sh          # dry run: prints every move, write, and link
 scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, then installs
 scripts/install.sh --only instructions --apply  # leaves the skills alone
 scripts/install.sh --only skills --apply        # leaves the instruction files alone
+scripts/install.sh --agent claude --apply       # one agent; repeat --agent for more
 ```
 
 | Repo | Claude | Codex | opencode | Gemini |
@@ -38,7 +39,22 @@ scripts/install.sh --only skills --apply        # leaves the instruction files a
 
 Every destination is a symlink, so edits to `instructions.md` or a skill update on disk everywhere immediately (clients that cache instructions at startup may need a reload). `skills/` is the single source of truth for user-owned skills: any unmanaged skill in an agent's skills directory is moved to backup so every agent sees the same set, though individual clients may still load built-in or external skills.
 
-`instructions.md` calls `check-msg` by the path `~/Projects/tools/agent-config`. Clone the repo there, or change that path.
+## What the skills use
+
+Every skill needs only an agent that loads `SKILL.md` files, except for what this table lists. When an optional tool is missing, the skill says what to do instead.
+
+| Tool | Used by |
+| --- | --- |
+| `git` and an authenticated [`gh`](https://cli.github.com), 2.99.0 or later to attach captures | `babysit-pr`, `file-pr`, `leaving-pr-comments`, `new-project`, `repo-setup`, `review-pr`, `ship` |
+| Python 3 | The scripts in `scripts/` and `skills/*/scripts/` |
+| `uv` | `scientific-figures`, and the tests of this repo |
+| Node.js | The validators of a full `security-audit`, and the tests of this repo |
+| ImageMagick, ffmpeg (optional) | Captures in `file-pr` and `leaving-pr-comments` |
+| A TeX distribution with `latexmk` | `engineering-docs`, `scientific-writing`, and the TikZ figures of `scientific-figures` |
+| A browser that the agent controls | `design-critique`, `screen-states`, `ship`, and captures in `file-pr` |
+| T3 Code (optional) | The parallel workers of an MVP in `ship`, and the PR watcher in `babysit-pr` |
+| A memory tool such as ai-memory (optional) | `recall`, `ship` |
+| `crosgha`, `actionlint` (optional) | `repo-setup` |
 
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
 `ai-memory-*`, `synced`, and `hf-cli` skills (installed by their own tools), and memory.

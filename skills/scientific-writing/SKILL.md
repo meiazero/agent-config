@@ -37,7 +37,7 @@ Write and audit scientific text without fabricating evidence or hiding uncertain
 
 0. Pick the mode from the user's role before opening any file: their own paper goes to Draft, Audit, or Respond; someone else's submission they were assigned to review (alone or as an authorized co-reviewer) goes to Referee and its gate. If the role is unclear ("revisa este PDF"), ask first.
 1. Read `README.md`, `AGENTS.md`, the provenance table (`EVIDENCE.md` or README section), `main.tex`, and the target section.
-2. Open the reply with: `Base: <paths>. Plano: <one line>.`
+2. Open the reply with one line, in the language of the chat: the files you worked from and the plan.
 3. Draft first, then ask with the draft. Make wording, ordering, framing, and result-selection choices yourself and list each under the reply in one line ("Framed the contribution as X; correct if wrong"). Stop to ask before drafting only when the target venue is unknown (it sets limits and framing), two contradictory framings are equally supported, or results look incomplete or disagree with the provenance table. Never invent a missing fact to keep drafting; leave a marker.
 
 ## Modes

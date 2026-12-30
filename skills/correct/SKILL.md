@@ -15,7 +15,7 @@ Never use agent hooks (Claude Code `PreToolUse`, `Stop`, and similar). These pro
 2. Look for an earlier case in project memory, `git log` (reverts and `fix` commits), review comments, and the instruction files.
 3. Name the class and cite both cases. With only one case, stop here: one mistake does not justify a new check.
 
-If the user only corrected you, offer the prevention in one `Separado:` line and wait. Go on when the user asked for it or typed `/correct`.
+If the user only corrected you, offer the prevention in one separate line at the end and wait. Go on when the user asked for it or typed `/correct`.
 
 ## 2. Pick the highest level that works
 

@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Start a project from the owner's GitHub templates. Use when the user asks for a new project, scaffold, boilerplate, or novo projeto.
+description: Start a project from the user's GitHub templates. Use when the user asks for a new project, scaffold, boilerplate, or novo projeto.
 ---
 
 # New project
@@ -16,7 +16,7 @@ gh repo list --limit 1000 --json nameWithOwner,description,primaryLanguage,isTem
   --jq '.[] | select(.isTemplate) | [.nameWithOwner, .primaryLanguage.name // "", .description // ""] | @tsv'
 ```
 
-Add any template from another account that the user named. Read the README and the guide, `docs/use-this-template.md`, of each candidate (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`), and pick by what they say, not by the name alone. When more than one fits, ask which. When none fits, or there is no candidate, say so and ask for the `<owner>/<repo>` of a template; without one, stop. Do not improvise. Under `ship`, follow its MVP steps instead: `t3_project_create` makes the repo.
+Add any template from another account that the user named. Read the README and the guide, `docs/use-this-template.md`, of each candidate (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`), and pick by what they say, not by the name alone. When more than one fits, ask which. When none fits, or there is no candidate, say so and ask for the `<owner>/<repo>` of a template; without one, stop. Do not improvise. In an MVP that `ship` runs in T3 Code, `t3_project_create` makes the repo when no template fits.
 
 ## Workflow
 

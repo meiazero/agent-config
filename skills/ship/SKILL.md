@@ -45,7 +45,7 @@ Set aside a step that waits on one of these, finish everything else, and list th
 2. **Isolate.** Look for work already started: `git worktree list`, `git branch -a`, `gh pr list`. If there is none, create a worktree from the updated default branch. If there is, continue it from the first "done when" that fails, and never open a second PR. In T3 Code, check `t3_thread_list` first: when another thread is working on it, stop and say which one.
 3. **Build** the thinnest version that works end to end on that surface, then extend it. Never loosen a check to make it pass: if the check is wrong, say why in the PR. Run only the affected tests. Load each skill named in the frame with the Skill tool or by reading its file; knowing its subject does not replace it.
 4. **Use it.** Do the user's task yourself, on the real surface:
-   - Web: start a disposable server on a free port, do the task in the T3 Code browser at phone and desktop width, save the captures for the PR, then stop the server by its PID.
+   - Web: start a disposable server on a free port, do the task in the browser that your harness gives you (in T3 Code, its own) at phone and desktop width, or say in the PR that nobody did it when you have none, save the captures for the PR, then stop the server by its PID.
    - CLI, API, or library: run the command or call the user will type.
    - Desktop or phone app you cannot open: say so in the PR and in the final reply.
 5. **Try to break it.** Pick the 3 to 5 attacks that a real user or dependency could cause in this diff: a limit (zero, negative, empty, very large), missing data, money rounding, dates and time zones, the same action twice or at once, hostile text, a service that fails or times out. Write each as a test that asserts the correct behavior, and fix what breaks. Keep the tests that cover a gap and delete the others. Attack only local code, with mocks and invented data.
@@ -86,6 +86,6 @@ The merge risk is not the starting risk: ordinary code that was reviewed and tes
 
 A PR whose merge risk is high waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not raise the merge risk. Tell the rating subagent when this applies. Auth, permissions, secrets, and payments always wait.
 
-The review is the one `babysit-pr` runs: do not add another. Subagents follow the global model rule. A model named for this work holds for the whole run, so pass it on in every brief.
+The review is the one `babysit-pr` runs: do not add another. Subagents use the model that the user's global instructions name, or your harness's default. A model named for this work holds for the whole run, so pass it on in every brief.
 
 To update the branch, merge the default branch into it. It needs no rebase or force push.
