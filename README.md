@@ -22,13 +22,14 @@ Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with anothe
 
 **This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
 
-Works from a clone in any folder. It is tested on Linux, and with Bash 3.2 and no GNU tools, as on macOS; nobody has run it on a Mac yet. To try one skill without replacing anything, link it yourself: `ln -s "$PWD/skills/<name>" ~/.claude/skills/`.
+Works from a clone in any folder, except inside an agent's skills folder. It is tested on Linux, and with Bash 3.2 and no GNU tools, as on macOS; nobody has run it on a Mac yet. To try one skill without replacing anything, link it yourself: `mkdir -p ~/.claude/skills && ln -s "$PWD/skills/<name>" ~/.claude/skills/`.
 
 ```sh
 scripts/install.sh          # dry run: prints every move, write, and link
 scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, then installs
 scripts/install.sh --only instructions --apply  # leaves the skills alone
 scripts/install.sh --only skills --apply        # leaves the instruction files alone
+scripts/install.sh --agent claude --apply       # one agent; repeat --agent for more
 ```
 
 | Repo | Claude | Codex | opencode | Gemini |
@@ -48,6 +49,9 @@ Every skill needs only an agent that loads `SKILL.md` files, except for what thi
 | Python 3 | The scripts in `scripts/` and `skills/*/scripts/` |
 | `uv` | `scientific-figures`, and the tests of this repo |
 | Node.js | The validators of a full `security-audit`, and the tests of this repo |
+| ImageMagick, ffmpeg (optional) | Captures in `file-pr` |
+| A TeX distribution with `latexmk` | `engineering-docs`, `scientific-writing`, and the TikZ figures of `scientific-figures` |
+| A browser that the agent controls | `design-critique`, `screen-states`, `ship`, and captures in `file-pr` |
 | T3 Code (optional) | Worker threads and the PR watcher in `ship` and `babysit-pr` |
 | A memory tool such as ai-memory (optional) | `recall`, `ship` |
 | `crosgha`, `actionlint` (optional) | `repo-setup` |

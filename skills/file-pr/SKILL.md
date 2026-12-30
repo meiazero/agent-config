@@ -28,6 +28,8 @@ For visible changes (UI, layout, animation, user flow), attach visual proof; ski
 3. **Compress videos to VP9 WebM** via ffmpeg: `ffmpeg -i in.webm -vf "scale='min(1280,iw)':-2" -c:v libvpx-vp9 -crf 36 -b:v 0 -row-mt 1 -an out.webm` (caps width at 1280 px, strips audio). Extract one frame (`ffmpeg -ss <sec> -i out.webm -frames:v 1 frame.png`) to confirm legibility. If over 10 MB, try `-crf 42`, then `-r 15`, then trim to the relevant clip.
 4. **Embed in the body** using local paths: `![Login error state](./shots/login-error.webp)`. Put videos in their own paragraph (`![](./shots/flow.webm)`) so GitHub renders a player.
 
+Without ImageMagick or ffmpeg, attach the original when it fits the size limits below, and say so.
+
 Keep capture files out of git.
 
 ## Filing

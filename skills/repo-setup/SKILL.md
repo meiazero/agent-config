@@ -91,7 +91,7 @@ for label in XS:0e8a16:0-9 S:5ebd3e:10-29 M:fbca04:30-99 L:fe7d37:100-499 XL:d93
 done
 ```
 
-- Create them only in a new repo: `gh repo view <owner>/<repo> --json createdAt --jq .createdAt` returns 2026-12-27 or later. In an older repo, create them only when the user asks for labels there.
+- Create them only in a new repo: `gh repo view <owner>/<repo> --json createdAt --jq .createdAt` returns a date in the last 30 days. In an older repo, create them only when the user asks for labels there.
 - First run `gh label list -R <owner>/<repo> --limit 200`. If the repo already has a size or effort scale, such as `effort:S`, keep it and create nothing.
 - An "already exists" error leaves that label as it was. Never pass `--force` unless the user asks to restyle labels.
 - In a repo with this scale, `file-pr` labels each PR by its real diff. Whoever opens an issue labels it by estimate. Add a labeling workflow only when asked.

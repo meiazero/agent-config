@@ -65,7 +65,26 @@ install --only instructions --apply
 check 'missing skills folder does not block instructions' '((RC == 0)) && [[ -L $H/.codex/AGENTS.md ]]'
 
 fixture
-for args in '--only' '--only skill' '--aply'; do
+mkdir -p "$H/.codex/skills/stray"
+echo 'USER ORIGINAL' > "$H/.claude/CLAUDE.md"
+install --agent codex --apply --agent gemini --agent codex
+check '--agent installs only the named agents' '((RC == 0)) && [[ -L $H/.codex/AGENTS.md && ! -e $H/.codex/skills/stray && -L $H/.gemini/antigravity-cli/skills/plain ]]'
+check '--agent leaves the others alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.claude/skills && ! -e $H/.config ]]'
+
+fixture
+mkdir -p "$H/.claude/skills" && mv "$R" "$H/.claude/skills/kit" && R=$H/.claude/skills/kit
+install --apply
+check 'a clone inside a skills folder is never moved' '((RC != 0)) && grep -q "move it elsewhere" "$T/out" && [[ -d $R/skills/plain && ! -e $H/.codex ]]'
+R=$T/repo
+
+fixture
+echo 'OTHER' > "$H/other"$'\n'
+ln -s "$H/other"$'\n' "$H/.claude/CLAUDE.md"
+install --only instructions --apply
+check 'a link to a name with a line break is replaced' '((RC == 0)) && [[ $H/.claude/CLAUDE.md -ef $R/instructions.md ]]'
+
+fixture
+for args in '--agent' '--agent cursor' '--agent --apply' '--only' '--only skill' '--aply'; do
   install --apply $args
   check "bad arguments change nothing: $args" '((RC != 0)) && [[ ! -e $H/.claude/CLAUDE.md && ! -e $H/.codex ]]'
 done
