@@ -34,5 +34,7 @@ scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, t
 
 Every destination is a symlink, so edits to `instructions.md` or a skill update on disk everywhere immediately (clients that cache instructions at startup may need a reload). `skills/` is the single source of truth for user-owned skills: any unmanaged skill in an agent's skills directory is moved to backup so every agent sees the same set, though individual clients may still load built-in or external skills.
 
+`instructions.md` calls `check-msg` by the path `~/Projects/tools/agent-config`. Clone the repo there, or change that path.
+
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
 `ai-memory-*`, `synced`, and `hf-cli` skills (installed by their own tools), and memory.

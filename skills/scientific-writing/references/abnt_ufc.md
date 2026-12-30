@@ -75,6 +75,6 @@ Fix overflowing tables in order: `\footnotesize` → `tabular*{\linewidth}` with
 
 ## Build
 
-Copy `latexmkrc` from the template: LuaLaTeX (`$pdf_mode = 4`), `biber` (`$bibtex_use = 2`), and `makeglossaries` custom deps for `acn`/`glo`/`slo`. Build via `latexmk main.tex` (or `mise exec -- latexmk main.tex`); clean via `latexmk -C`.
+Keep the project's `latexmkrc`; if it has none, ask the user for the one that ships with the class. It must set LuaLaTeX (`$pdf_mode = 4`), `biber` (`$bibtex_use = 2`), and `makeglossaries` custom deps for `acn`/`glo`/`slo`. Build via `latexmk main.tex` (or `mise exec -- latexmk main.tex`); clean via `latexmk -C`.
 
 Print the build command for the user — do not run it unless asked.

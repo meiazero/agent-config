@@ -21,6 +21,8 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both and keeps its own approval steps |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
+Links to `../../scripts/` resolve through this skill's real folder, so run them by the path of this file, not from the repo you are setting up.
+
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
 
 ## Profiles
@@ -30,7 +32,7 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 | | Private | Public |
 | --- | --- | --- |
 | Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, lint and pre-push hook, size labels if the repo is new | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
-| Style | The owner's other private repos | The repo's own history, else the private style |
+| Style | The repo's own history, else the sections below | The repo's own history, else the sections below |
 | Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
 
@@ -51,7 +53,7 @@ List each derived fact and its source with the drafts, so the user can correct i
 | Standard | Check | When it falls short |
 | --- | --- | --- |
 | Lint, format, hook | Compare the lint config and the hook with the template's | Run `strict-lint` |
-| README and `docs/` | `~/Projects/tools/agent-config/scripts/check-readme .` | Fix each reported line |
+| README and `docs/` | [check-readme](../../scripts/check-readme) with the repo's path | Fix each reported line |
 | Database schema | Review the migrations that the template did not ship with `database-architect` | Report the findings; a schema change is separate work |
 
 Skip a standard that has nothing to check, such as a schema with no new migration. A rule the project turned off with a comment explaining why is a decision, so leave it.
@@ -100,7 +102,7 @@ Stay under ~60 lines in this order:
 
 1. Setup: exact install commands matching the README, including the one that enables the hook.
 2. Checks: exact commands CI runs so contributors can run them locally. When Actions is off, say that they are run by hand.
-3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
+3. Commits: match git history, falling back to the format in [check-msg](../../scripts/check-msg)` --help`.
 4. Issues, when the repo has the size labels: one `size:` label each, chosen by the changed lines expected.
 5. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 

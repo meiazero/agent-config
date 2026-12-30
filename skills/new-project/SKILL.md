@@ -12,11 +12,11 @@ Start every new project from a template repository, never from a blank folder or
 List the template repositories of the signed-in GitHub account:
 
 ```bash
-gh repo list --limit 200 --json nameWithOwner,description,primaryLanguage,isTemplate \
+gh repo list --limit 1000 --json nameWithOwner,description,primaryLanguage,isTemplate \
   --jq '.[] | select(.isTemplate) | [.nameWithOwner, .primaryLanguage.name // "", .description // ""] | @tsv'
 ```
 
-For a template in another account, the user names it. Read the README and the guide, `docs/use-this-template.md`, of each candidate (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`), and pick by what they say, not by the name alone. When more than one fits, ask which. When none fits, or the list is empty, say so and stop; do not improvise. Under `ship`, follow its MVP steps instead: `t3_project_create` makes the repo.
+Add any template from another account that the user named. Read the README and the guide, `docs/use-this-template.md`, of each candidate (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`), and pick by what they say, not by the name alone. When more than one fits, ask which. When none fits, or there is no candidate, say so and ask for the `<owner>/<repo>` of a template; without one, stop. Do not improvise. Under `ship`, follow its MVP steps instead: `t3_project_create` makes the repo.
 
 ## Workflow
 
@@ -25,7 +25,7 @@ For a template in another account, the user names it. Read the README and the gu
    - each other value that the guide asks for, such as a package name or scope (default: derived from the name);
    - visibility (default `--private`);
    - parent folder (default: the current folder, or the folder that holds the repo when inside one).
-2. **Confirm and create.** Creating a GitHub repo is outward-facing: show the exact command and wait for confirmation.
+2. **Confirm and create.** Creating a GitHub repo is outward-facing: show the exact command, with `--public` instead of `--private` when the user chose it, and wait for confirmation.
 
    ```bash
    cd <PARENT> && gh repo create <NAME> --template <OWNER>/<TEMPLATE> --private --clone
@@ -43,7 +43,7 @@ For a template in another account, the user names it. Read the README and the gu
    It must return empty (`--no-color` matters when `git grep` colorizes output). Any failure in this step is a template bug: report `file:line` and cause, fix locally only if asked, and note it should be fixed upstream in the template.
 5. **Local env.** If the repo ships example env files, copy each to the name its README gives, confirm with `git check-ignore` that git ignores the copy, and generate the local secrets as the README says. Never print a secret.
 6. **Commit.** If the guide did not commit the rename, run the repo's full check, then commit once with the message `chore: rename template to <NAME>`. Push only when asked.
-7. **Hand over.** Never start a dev server or long run. Print the next commands, the manual steps that remain in the guide, and the undo (`gh repo delete <OWNER>/<NAME>` plus deleting the local folder).
+7. **Hand over.** Never start a dev server or long run. Print the next commands, the manual steps that remain in the guide and the README, and the undo (`gh repo delete <OWNER>/<NAME>` plus deleting the local folder).
 
 ## Rules
 

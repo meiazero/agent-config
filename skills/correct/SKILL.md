@@ -25,7 +25,7 @@ If the user only corrected you, offer the prevention in one `Separado:` line and
 | 2. Types | Make the wrong state fail to compile. | A branded `UserId` instead of `string` |
 | 3. Lint | Add a rule whose message names what to use instead. If the bad pattern is already common, fail only on new cases. | "Import `db` from `@/server/db`, not from `drizzle-orm`" |
 | 4. Test | Assert the behavior that broke. It runs in CI. | The export keeps accents in names |
-| 5. Script | For a workflow, put the check in the script the skill already runs. | `~/Projects/tools/agent-config/scripts/check-msg` |
+| 5. Script | For a workflow, put the check in the script the skill already runs. | [check-msg](../../scripts/check-msg) |
 | 6. Instruction | Only for a judgment call that nothing above can check. | "Prefer three clear lines over a helper" |
 
 Lint and types reach every agent through `.githooks/pre-push`, which runs only lint, format, and typecheck. Tests go to CI.
