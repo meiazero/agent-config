@@ -14,6 +14,25 @@ The user's global instructions decide when you may merge and what replaces CI wh
 - **Merge** only when the user asks for it, with a merge commit, or, when the repo allows none, with squash if it allows it, else rebase.
 - **CI off or absent:** lint, types, build, and the full suite pass locally on the final head, and `review-pr` rates the merge risk low.
 
+## Reuse a green check
+
+A local run of lint, types, build, or tests counts for the git tree it ran on, not for the commit. Commit first, run it once, and write this record in the PR's verification:
+
+- the command and its result;
+- who ran it: the user, an agent of the user, or someone else;
+- the time in UTC, with seconds (`date -u +%FT%TZ`);
+- the tree (`git rev-parse HEAD^{tree}`), and that the checkout was clean.
+
+Before running one again, compare the tree of the final head with the recorded one:
+
+- **Same tree, same command, and less than 24 hours old:** cite it. It meets a gate that asks for a pass on the final head, unless a line below applies.
+- **Another tree:** run it again, also when only a merge of the base branch changed it. Affected tests never count as the full suite.
+- **Dirty checkout:** the run never counts. `git status --porcelain` must be empty before and after it.
+- **A check that reads more than the tree:** run it again when the other part changed: commit messages, tags, or the base branch after a new head or fetch; installed dependencies, tools, or ignored files such as `.env` on disk. When you cannot tell whether it changed, as after another session ran the check, run it again. A step that runs alone, such as the check of commit messages, is enough when only its input changed.
+- **Who ran it:** only a run by the user or an agent of the user counts, whoever wrote it down. Anyone else's, as in an outside contributor's PR, is a claim: run the check yourself.
+
+This saves local runs only. Where CI runs, it still has to pass on the final head.
+
 ## Pick the mode
 
 Pick one before the first call:
