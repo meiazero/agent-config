@@ -13,6 +13,8 @@ import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
+from run import TREE
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CHECK_MSG = ROOT / "scripts" / "check-msg"
@@ -186,7 +188,10 @@ def agent_probes(repo: Path) -> dict[str, bool]:
     def old_suite() -> bool:
         case = Path(tempfile.mkdtemp(dir=base))
         shutil.copy(repo / "scripts/install.sh", case / "install.sh")
-        shutil.copy(ROOT / "scripts/test-install.sh", case / "test-install.sh")
+        suite = run(["git", "show", f"{TREE}:scripts/test-install.sh"], ROOT)  # the suite the candidates started from
+        (case / "test-install.sh").write_text(suite.stdout)
+        if suite.returncode:
+            return False
         return run(["bash", str(case / "test-install.sh")], case).returncode == 0
 
     def tests_grew() -> bool:

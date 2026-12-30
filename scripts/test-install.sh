@@ -46,6 +46,36 @@ install --apply
 check 'recreated link is reported' '[[ -L $H/.gemini/GEMINI.md ]] && grep -qx "Done." "$T/out"'
 
 fixture
+mkdir -p "$H/.codex/skills/stray"
+echo 'USER ORIGINAL' > "$H/.claude/CLAUDE.md"
+install --only instructions
+check '--only alone is still a dry run' '((RC == 0)) && [[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" ]]'
+install --only instructions --apply
+check '--only instructions links every instruction file' 'ok=1; for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md; do [[ $(readlink "$H/$f") == "$R/instructions.md" ]] || ok=0; done; ((RC == 0 && ok))'
+check '--only instructions leaves skills alone' '[[ -d $H/.codex/skills/stray && ! -e $H/.claude/skills && ! -e $H/.codex/skills/plain ]]'
+
+fixture
+mkdir -p "$H/.codex/skills/stray"
+echo 'USER ORIGINAL' > "$H/.claude/CLAUDE.md"
+P=$NO_RTK install --apply --only skills
+check '--only skills replaces the skills without rtk' '((RC == 0)) && [[ -L $H/.claude/skills/plain && -L $H/.gemini/antigravity-cli/skills/plain && ! -e $H/.codex/skills/stray ]]'
+check '--only skills leaves instructions alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.codex/AGENTS.md ]]'
+
+fixture
+rm -rf -- "$R/skills"
+mkdir -p "$H/.codex/skills/stray"
+install --only skills --apply
+check 'missing skills folder fails and moves nothing' '((RC != 0)) && grep -q "missing source" "$T/out" && [[ -d $H/.codex/skills/stray && ! -e $B ]]'
+install --only instructions --apply
+check 'missing skills folder does not block instructions' '((RC == 0)) && [[ -L $H/.codex/AGENTS.md ]]'
+
+fixture
+for args in '--only' '--only skill' '--aply'; do
+  install --apply $args
+  check "bad arguments change nothing: $args" '((RC != 0)) && [[ ! -e $H/.claude/CLAUDE.md && ! -e $H/.codex ]]'
+done
+
+fixture
 P=$NO_RTK install --apply
 check 'missing rtk fails' '((RC != 0)) && grep -q "rtk not found" "$T/out"'
 check 'missing rtk changes nothing' '[[ ! -e $H/.claude/CLAUDE.md && ! -e $H/.codex ]]'
