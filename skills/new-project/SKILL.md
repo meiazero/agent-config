@@ -9,10 +9,12 @@ Start every new project from a template repository, never from a blank folder or
 
 ## Templates
 
-| Kind | Template | Default parent | Docs inside template |
+Read `~/.config/agent-config/private-refs.md` for the repo of each template. It stays out of this repo because the templates are private. If the file or the entry is missing, ask for the template repo; never guess its name.
+
+| Kind | Entry | Default parent | Docs inside template |
 | --- | --- | --- | --- |
-| TypeScript SaaS (Hono API + TanStack Start web on Cloudflare Workers, D1, Better Auth) | `meiazero/saas-ts-boilerplate` | `~/Projects/apps/` | `README.md`, `docs/use-this-template.md`, `docs/configuration.md` |
-| Python research code (uv, staged `make reproduce`, cluster bootstrap, manifests, `make export` to a paper repo) | `meiazero/python-research-boilerplate` | `~/Projects/research/` | `README.md`, `docs/use-this-template.md`, `AGENTS.md` |
+| TypeScript SaaS (Hono API + TanStack Start web on Cloudflare Workers, D1, Better Auth) | `SaaS template` | `~/Projects/apps/` | `README.md`, `docs/use-this-template.md`, `docs/configuration.md` |
+| Python research code (uv, staged `make reproduce`, cluster bootstrap, manifests, `make export` to a paper repo) | `Python template` | `~/Projects/research/` | `README.md`, `docs/use-this-template.md`, `AGENTS.md` |
 
 No other templates exist. For anything else (LaTeX paper, Go), say so and stop; do not improvise. Under `ship`, follow its MVP steps instead: `t3_project_create` makes the repo. If the kind is unclear, ask which of the two.
 
@@ -36,8 +38,8 @@ No other templates exist. For anything else (LaTeX paper, Go), say so and stop; 
 4. **Rename and verify.** From the new repo root, run step 2 of `docs/use-this-template.md` verbatim with each command prefixed by `mise exec --` (`--no-color` matters when `git grep` colorizes output). The SaaS block installs and tests; the Python block also installs hooks, commits the rename, regenerates outputs from the clean tree, and commits them. Then verify no template strings remain:
 
    ```bash
-   git grep --no-color -n -e saas-ts-boilerplate -e '@app/'                          # SaaS
-   git grep --no-color -n -e python-research-boilerplate -e research_boilerplate   # Python
+   git grep --no-color -n -e <TEMPLATE_NAME> -e '@app/'                 # SaaS
+   git grep --no-color -n -e <TEMPLATE_NAME> -e research_boilerplate   # Python
    ```
 
    Both must return empty. Any failure in this block is a template bug: report `file:line` and cause, fix locally only if asked, and note it should be fixed upstream in the template.
