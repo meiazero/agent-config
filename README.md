@@ -20,7 +20,7 @@ Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with anothe
 
 ## Install
 
-**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
+**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or use `--only` to replace just one of the two. If two agents share one skills folder, `--agent` with either of them changes it for both. If an instruction file is a link into a skills folder, replace it with a real file before you use `--only skills`: the skill it points to moves to the backup, so the link breaks, or shows this repo's file when a skill here has the same name.
 
 Works from a clone in any folder, except inside an agent's skills folder. It is tested on Linux, and with Bash 3.2 and no GNU tools, as on macOS; nobody has run it on a Mac yet. To try one skill without replacing anything, link it yourself: `mkdir -p ~/.claude/skills && ln -s "$PWD/skills/<name>" ~/.claude/skills/`.
 

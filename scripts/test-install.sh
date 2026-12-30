@@ -74,10 +74,10 @@ check '--agent leaves the others alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "US
 fixture
 mkdir -p "$H/shared/mine" "$H/.codex"
 ln -s ../shared "$H/.claude/skills" && ln -s ../shared "$H/.codex/skills"
-install --agent claude --only skills --apply
-check 'a folder shared with an agent not named is left alone' '((RC != 0)) && grep -q "add --agent codex" "$T/out" && [[ -d $H/shared/mine && ! -e $H/shared/plain ]]'
 install --agent claude --agent codex --only skills --apply
-check 'a shared folder changes when both agents are named' '((RC == 0)) && [[ ! -e $H/shared/mine && -L $H/shared/plain ]]'
+check 'a skills folder shared by two agents is updated' '((RC == 0)) && [[ ! -e $H/shared/mine && -L $H/shared/plain ]]'
+install --agent claude --apply
+check 'an updated shared folder does not stop one agent' '((RC == 0)) && [[ -L $H/.claude/CLAUDE.md && ! -e $H/.codex/AGENTS.md ]]'
 
 fixture
 ln "$R/instructions.md" "$H/.claude/CLAUDE.md"
