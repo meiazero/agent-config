@@ -14,6 +14,7 @@
 #
 # A heavy command inside another one runs at once. Where flock or ionice is
 # missing, or the lock cannot be written, the command still runs, with a note.
+# Stop it with TERM or Ctrl-C: kill -9 frees the lock but not the command.
 set -uo pipefail
 
 note() { echo "heavy: $*" >&2; }
@@ -41,7 +42,8 @@ elif ! (umask 077 && mkdir -p "$dir" && : >> "$lock") 2> /dev/null || ! { exec 9
 else
   if ! flock -n 9; then
     { read -r pid && read -r what; } < "$lock"
-    holder_is_ancestor "${pid-}" && exec "$@" 9>&-
+    # The variable covers a nested command that was detached from its parents.
+    if [[ -n ${pid-} && ${HEAVY_PID-} == "$pid" ]] || holder_is_ancestor "${pid-}"; then exec "$@" 9>&-; fi
     note "waiting for ${what:-another heavy command} (PID ${pid:-unknown})"
     # Without our stdout and stderr, so a killed waiter leaves no pipe open.
     flock 9 > /dev/null 2>&1
@@ -49,8 +51,9 @@ else
     ((rc > 128)) && exit "$rc"
     if ((rc)); then note "cannot lock $lock, running without the queue"; else note "waited $SECONDS s, starting"; fi
   fi
-  what=$(printf '%q ' "$@")
-  printf '%s\n%s\n' "$$" "${what:0:200}in $(printf %q "$PWD")" > "$lock"
+  # Only the program and the folder: arguments can carry secrets, and others read this.
+  printf '%s\n%q in %q\n' "$$" "$1" "$PWD" > "$lock"
+  export HEAVY_PID=$$
 fi
 
 priority=(nice -n 10)

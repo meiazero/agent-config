@@ -63,8 +63,7 @@ class HeavyTests(unittest.TestCase):
         self.assertEqual(first.stdout.readline(), "up\n")
         second = self.start("sh", "-c", 'echo second >> "$1"', "sh", str(log))
         waiting = second.stderr.readline()
-        self.assertIn("waiting for sh -c", waiting)
-        self.assertIn(f"(PID {first.pid})", waiting)
+        self.assertIn(f"waiting for sh in {Path.cwd()} (PID {first.pid})", waiting)
         self.assertFalse(log.exists())
         first.communicate("go\n", timeout=TIMEOUT)
         second.communicate(timeout=TIMEOUT)
@@ -76,6 +75,13 @@ class HeavyTests(unittest.TestCase):
         done = self.run_heavy("sh", "-c", nested, HEAVY)
         self.assertEqual(done.stdout, "inner\nrc 5\n")
         self.assertNotIn("waiting", done.stderr)
+
+    def test_nested_command_detached_from_its_parents_does_not_deadlock(self) -> None:
+        # The subshell ends at once, so the nested heavy has no ancestor that holds the lock.
+        detached = '(sh -c "sleep 0.2; $1 echo inner > $2.tmp; mv $2.tmp $2" &); until [ -e "$2" ]; do sleep 0.05; done'
+        done = self.run_heavy("sh", "-c", detached, "sh", HEAVY, str(self.home / "done"))
+        self.assertEqual(done.returncode, 0)
+        self.assertEqual((self.home / "done").read_text(), "inner\n")
 
     def test_exit_code_arguments_and_stdin_survive(self) -> None:
         done = self.run_heavy("sh", "-c", 'printf "[%s]" "$@"; cat; exit 7', "sh", "a  b", "", "*", "c\nd", input="in")
