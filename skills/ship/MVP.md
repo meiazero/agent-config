@@ -6,7 +6,7 @@ This thread is the orchestrator. It frames, launches, merges, and reports. Worke
 
 1. **Settle four things** before any code: who uses it first, on which surface (web, desktop, phone, CLI), the one journey that proves the MVP, and what stays out. Ask only about the open ones, in one message, each with your recommendation. If the repo lacks CI, ask in the same message for approval to merge the foundation PR: it adds a workflow, and such a PR waits for the user otherwise.
 2. **Work inside the project.** Pull request tools fail in a thread whose project is not the repo. In a scratch thread, or when the repo does not exist yet: create the repo with `new-project`, or let `t3_project_create` make it when no template fits, then create the size labels as in `repo-setup`; register it as a T3 project; launch the orchestrator thread there with the four answers; give the user its link; and stop.
-3. **Write the finish condition:** "MVP pronto quando <persona> consegue <journey> em <surface>, com a suíte completa passando e todas as histórias mergeadas, menos as que esperam o usuário ou dependem de uma que espera."
+3. **Write the finish condition,** in the language of the chat: "The MVP is ready when <persona> can <journey> on <surface>, the full suite passes, and every story is merged, except the ones that wait for the user or depend on one that does."
 4. **Create three simulated stakeholders** in `docs/stakeholders.md`: people who would really use, pay for, or be affected by the product, each with a goal and a worry. When a product question comes up, ask all three as separate subagents and decide. They cannot change what the user decided or approve anything under "What needs the user".
 5. **Write the backlog as GitHub issues,** one user-visible story each, small enough for one PR in feature mode, all in a GitHub milestone named `MVP`. Issues outside the milestone are not part of this work: never launch them or wait for them. The issue is the spec, so write it for a worker that knows nothing else:
 
@@ -44,7 +44,7 @@ Already decided: <decisions that affect this story>.
 Out of scope: <what the other running stories own, by file or feature>.
 Checks: affected tests while editing; lint, types, build, and affected tests once on the final head.
 CI: <runs | off, do not wait for it>.
-Subagent model: <Haiku | the model the user named>.
+Subagent model: <the one the user or their global instructions name | default>.
 Do not merge, deploy, or open threads. Do not stop for approval.
 When the PR is ready, or something blocks you for good, send one message to the orchestrator with
 t3_thread_send: PR URL, head SHA, the review verdict and risk rating, what you did not verify, and what other stories must know.
@@ -82,7 +82,7 @@ A wave ends when the running stories have merged. Then, once:
 The MVP ends when the finish condition holds and every open issue of the milestone has the `needs-user` label or is blocked by one that does. Then:
 
 1. Delete the heartbeat, unwatch PRs, settle the workers whose stories merged, and remove their worktrees. Keep the worker, branch, and worktree of every story that waits.
-2. Save the project status to ai-memory: what works, what was decided and why, and what waits for whom.
+2. Save the project status to the project memory, if you have a memory tool (such as ai-memory), or else in a comment on the milestone's last issue: what works, what was decided and why, and what waits for whom.
 3. Report the finish condition as met or not, how to open the app, what no one tested on a real device or with real data, and the steps that wait for the user, deploy first.
 
 Leave this thread open. Settle it when the user accepts the result.
@@ -95,4 +95,4 @@ At any time, for each story the answer settles, and only for those:
 2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. If the result of lint, types, build, or tests on that head is missing, run them, or ask its worker and move on: its reply wakes you, and you merge then. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
 3. Go through the loop now, in this same turn: a merge may have freed a story, and that story launches now. Create the heartbeat again if it was deleted and work is left.
 
-When the user asks how it is going, answer with stories: "6 de 9 histórias mergeadas, faltam ~2 h; #14 (convite por link) é a mais lenta."
+When the user asks how it is going, answer with stories, in the language of the chat: "6 of 9 stories merged, about 2 h left; #14 (invite by link) is the slowest."

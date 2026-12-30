@@ -48,7 +48,7 @@ Tense can vary with context, but by default:
 
 Cited literature, in any section: present for established knowledge ("F1 is the standard metric for this task"), past for one study's finding ("Silva et al. reported a 12% gain").
 
-Examples, in Portuguese as the owner gave them. Their numbers only illustrate the tense; never reuse them as data.
+Examples, in Portuguese. Their numbers only illustrate the tense; never reuse them as data.
 
 - **Introdução:** "O aquecimento global foi um dos assuntos mais comentados nas duas últimas décadas. Este estudo apresenta uma revisão da literatura sobre o impacto da mudança climática no ecossistema."
 - **Método:** "A pesquisa foi realizada em um laboratório de microbiologia, utilizando uma amostra de 50 indivíduos. Os participantes foram submetidos a um teste de tolerância à glicose, após um período de jejum de 12 horas."

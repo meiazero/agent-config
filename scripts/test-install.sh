@@ -13,11 +13,6 @@ RC=0
 
 check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; FAIL=1; fi; }
 
-# A stub rtk on a minimal PATH, so the real one in ~/.local/bin cannot leak in.
-mkdir -p "$T/bin" && printf '#!/bin/sh\n' > "$T/bin/rtk" && chmod +x "$T/bin/rtk"
-WITH_RTK=$T/bin:/usr/bin:/bin
-NO_RTK=/usr/bin:/bin
-
 fixture() {
   rm -rf -- "$R" "$H"
   mkdir -p "$R/scripts" "$R/skills/plain" "$H/.claude"
@@ -25,7 +20,7 @@ fixture() {
   echo '# Base' > "$R/instructions.md"
   echo 'plain' > "$R/skills/plain/SKILL.md"
 }
-install() { HOME=$H PATH=${P:-$WITH_RTK} "$R/scripts/install.sh" "$@" > "$T/out" 2>&1; RC=$?; }
+install() { HOME=$H "$R/scripts/install.sh" "$@" > "$T/out" 2>&1; RC=$?; }
 
 fixture
 mkdir -p "$H/.codex"
@@ -57,8 +52,8 @@ check '--only instructions leaves skills alone' '[[ -d $H/.codex/skills/stray &&
 fixture
 mkdir -p "$H/.codex/skills/stray"
 echo 'USER ORIGINAL' > "$H/.claude/CLAUDE.md"
-P=$NO_RTK install --apply --only skills
-check '--only skills replaces the skills without rtk' '((RC == 0)) && [[ -L $H/.claude/skills/plain && -L $H/.gemini/antigravity-cli/skills/plain && ! -e $H/.codex/skills/stray ]]'
+install --apply --only skills
+check '--only skills replaces the skills' '((RC == 0)) && [[ -L $H/.claude/skills/plain && -L $H/.gemini/antigravity-cli/skills/plain && ! -e $H/.codex/skills/stray ]]'
 check '--only skills leaves instructions alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.codex/AGENTS.md ]]'
 
 fixture
@@ -76,9 +71,10 @@ for args in '--only' '--only skill' '--aply'; do
 done
 
 fixture
-P=$NO_RTK install --apply
-check 'missing rtk fails' '((RC != 0)) && grep -q "rtk not found" "$T/out"'
-check 'missing rtk changes nothing' '[[ ! -e $H/.claude/CLAUDE.md && ! -e $H/.codex ]]'
+ln -s loop "$H/.codex"
+ln -s .codex "$H/loop"
+install --apply
+check 'a loop of links is backed up' '((RC == 0)) && [[ -L $H/.codex/AGENTS.md ]] && [[ -n $(find "$B" -name .codex -type l) ]]'
 
 fixture
 rm "$R/instructions.md"

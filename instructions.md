@@ -9,7 +9,7 @@
   - Write no preamble ("Vou...", "Claro!"), recap, empty hedge ("talvez"), or sign-off after the `Próximo:` or `Sugestão:` line.
 - Do only what I asked, with the smallest diff. Add no dependency or abstraction I did not request. When a request has two readings that lead to different work, ask one short question.
 - Before you say "pronto", run the repo's full check and say how many tests ran.
-- Check every commit message with `~/Projects/tools/agent-config/scripts/check-msg`.
+- Check every commit message with `<agent-config>/scripts/check-msg`, where `<agent-config>` is `$(dirname "$(realpath ~/.claude/CLAUDE.md)")`.
 - Never simplify away validation at trust boundaries, data-loss handling, security, or accessibility. Use a mature library for crypto, auth, dates, parsers, and Unicode. Never commit secrets or bypass a git hook.
 - Never start a long-lived process: print the command. "você roda", "pode rodar", or "monitora" lifts this for that task, and `ship` may start a disposable server and stop it. Confirm before a destructive action.
 - Take every number, date, and citation from a file, command, or URL checked in this session, and say which. Fill missing content only with `Lorem ipsum`, `XPTO`, `Escola X`, or `[XXX]`, and name the gap in chat.

@@ -86,6 +86,6 @@ The merge risk is not the starting risk: ordinary code that was reviewed and tes
 
 A PR whose merge risk is high waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not raise the merge risk. Tell the rating subagent when this applies. Auth, permissions, secrets, and payments always wait.
 
-The review is the one `babysit-pr` runs: do not add another. Subagents follow the global model rule. A model named for this work holds for the whole run, so pass it on in every brief.
+The review is the one `babysit-pr` runs: do not add another. Subagents use the model that the user's global instructions name, or your harness's default. A model named for this work holds for the whole run, so pass it on in every brief.
 
 To update the branch, merge the default branch into it. It needs no rebase or force push.

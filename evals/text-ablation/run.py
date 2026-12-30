@@ -48,7 +48,7 @@ def build(tree: Path, condition: str) -> None:
     elif condition == "D":  # post hoc: the text that was kept
         keep, source, instructions = None, ROOT / "skills", tree.parent / "final.md"
         text = (ROOT / "instructions.md").read_text()
-        instructions.write_text(text.replace("~/Projects/tools/agent-config/scripts/check-msg", "skills/commit/scripts/check-msg"))
+        instructions.write_text(text.replace("<agent-config>/scripts/check-msg", "skills/commit/scripts/check-msg"))
     else:
         old = tree.parent / "old"
         archive(TREE, old, "skills")

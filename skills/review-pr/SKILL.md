@@ -18,7 +18,7 @@ Keep three jobs apart: a fresh reviewer finds the problems, the author fixes the
 
 ## Review
 
-Run each reviewer as a subagent that did not write the code, picking the model by the global Subagents rules. Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
+Run each reviewer as a subagent that did not write the code, picking the model by the Subagents rules in the user's global instructions, or your harness's default when there are none. Pass it the goal, the diff (`gh pr diff <n>`; for a local branch, `git diff $(git merge-base <base> HEAD)` plus any untracked files from `git status --short`, so uncommitted work is included), and the list below. Never pass the author's summary or your own conclusion.
 
 Report:
 
@@ -36,7 +36,7 @@ Have a second subagent check every finding against the code, and drop the ones t
 
 A fix is code that no reviewer saw, even when a reviewer suggested it. After committing fixes, have this subagent review just those commits, callers included, in the same pass that rates the risk again, and report which findings are gone and any new failure the fixes cause, with its trigger. Have it start from the cases that no finding was about: what do the fixes do there now that the code did not do before? If it confirms a failure, fix it and check that fix once more. Then stop: if the second check confirms another, the verdict is "fix first" and the user decides, with no third round. A problem that already happened without the fix starts no round.
 
-This subagent also rates the merge risk below. Run it on the latest GPT Sol when it is available (in T3 Code, `delegate_task` with the Codex provider; in Codex, its own subagents), otherwise on the latest Haiku. A model the user names replaces both.
+This subagent also rates the merge risk below. Run it on the latest GPT Sol when it is available (in T3 Code, `delegate_task` with the Codex provider; in Codex, its own subagents), otherwise on the latest Haiku, or on your harness's default when it has neither. A model the user names replaces all of these.
 
 ## Merge risk
 
@@ -54,7 +54,7 @@ A PR can have no bugs and still be risky to merge. After Verify, have the subage
 - **Low:** ✅ in all five.
 - **Medium:** everything else.
 
-This level, not the starting one, is the risk that the global merge rule asks about. A high PR with no open findings gets the verdict "merge only with the user's approval".
+This level, not the starting one, is the risk that the merge rules in `babysit-pr` ask about. A high PR with no open findings gets the verdict "merge only with the user's approval".
 
 Never average the categories: good marks would hide an irreversible change. Give the evidence for every 👀 and ⚠️: `file:line`, or the proof that is missing. A ✅ in Verification also names its proof (the test, command, or capture), or says that nothing runs.
 

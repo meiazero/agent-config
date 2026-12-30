@@ -7,6 +7,13 @@ description: Check the status of, watch, or merge a pull request through CI and 
 
 Guide a PR from open to ready (or merged, when requested) without polling loops or scope creep.
 
+## Merge rules
+
+The user's global instructions decide when you may merge and what replaces CI when it is off (the "standing merge authorization" and the "replacement gate" below). When they say nothing about it, use these:
+
+- **Merge** only when the user asks for it, with a merge commit unless the repo's history shows another method.
+- **CI off or absent:** lint, types, build, and the full suite pass locally on the final head, and `review-pr` rates the merge risk low.
+
 ## Pick the mode
 
 Pick one before the first call:

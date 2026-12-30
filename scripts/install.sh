@@ -10,7 +10,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd -P)
 INSTRUCTIONS=$REPO/instructions.md
 APPLY=0
 ONLY=all
-BACKUP=$HOME/.agent-config-backup/$(date +%Y%m%d-%H%M%S-%N)
+BACKUP=$HOME/.agent-config-backup/$(date +%Y%m%d-%H%M%S)-$$
 MOVED=0
 CHANGED=0
 
@@ -37,13 +37,35 @@ backup() {
   local path=$1 dst=$BACKUP$1
   [[ -e $dst || -L $dst ]] && die "backup path already exists: $dst"
   run mkdir -p -- "$(dirname -- "$dst")"
-  run mv -T -n -- "$path" "$dst"
+  run mv -n -- "$path" "$dst"
   MOVED=1
+}
+
+# GNU `realpath -m` in plain bash, because macOS and BusyBox do not have it.
+canonical() {
+  local path=$1 rest='' target links=0
+  while :; do
+    # Past 40 links it is a loop, which counts as a missing path.
+    if [[ -L $path ]] && ((++links <= 40)); then
+      target=$(readlink "$path")
+      [[ $target == /* ]] || target=$(dirname -- "$path")/$target
+      path=$target
+    elif [[ -d $path ]]; then
+      path=$(cd -P -- "$path" && pwd -P)
+      path=${path%/}$rest
+      printf '%s\n' "${path:-/}"
+      return
+    else
+      rest=/$(basename -- "$path")$rest
+      path=$(dirname -- "$path")
+      links=0
+    fi
+  done
 }
 
 # Same canonical path covers both a correct final link and a symlinked parent
 # that already points into the repo, where moving the file would move the source.
-in_place() { [[ $(realpath -m -- "$1") == "$(realpath -m -- "$2")" ]]; }
+in_place() { [[ $(canonical "$1") == "$(canonical "$2")" ]]; }
 
 # A file or dangling link where a directory must be gets backed up, not mkdir'ed over.
 prepare_parent() {
@@ -66,8 +88,6 @@ link() {
 
 PAIRS=()
 if [[ $ONLY != skills ]]; then
-  # rtk is external and not managed here, but the instructions assume its condensed output.
-  command -v rtk > /dev/null || die "rtk not found on PATH; install it from https://github.com/rtk-ai/rtk"
   [[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
   PAIRS+=(
     "$INSTRUCTIONS" "$HOME/.claude/CLAUDE.md"
@@ -77,6 +97,7 @@ if [[ $ONLY != skills ]]; then
   )
 fi
 # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
+# Bash before 4.4, as on macOS, calls an empty array unbound: hence ${SKILL_DIRS[@]+...}.
 SKILL_DIRS=(.claude/skills .codex/skills .config/opencode/skills .gemini/skills .gemini/antigravity-cli/skills)
 if [[ $ONLY == instructions ]]; then
   SKILL_DIRS=()
@@ -85,7 +106,7 @@ elif [[ ! -d $REPO/skills ]]; then
 fi
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}
-  for dir in "${SKILL_DIRS[@]}"; do
+  for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
     PAIRS+=("$skill" "$HOME/$dir/$(basename -- "$skill")")
   done
 done
@@ -93,7 +114,7 @@ done
 # Validate every destination before touching anything, so a bad one never leaves a half-done install.
 inside_repo() {
   local parent
-  parent=$(realpath -m -- "$(dirname -- "$1")")
+  parent=$(canonical "$(dirname -- "$1")")
   [[ $parent == "$REPO" || $parent == "$REPO"/* ]]
 }
 for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
@@ -108,7 +129,7 @@ done
 
 # The repo is the only source of skills: anything else in an agent's skills dir
 # is backed up, so every agent sees the same set. Tool-installed skills stay.
-for dir in "${SKILL_DIRS[@]}"; do
+for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
   for path in "$HOME/$dir"/*; do
     name=$(basename -- "$path")
     case $name in ai-memory-* | synced | hf-cli) continue ;; esac

@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Start a project from the owner's GitHub templates. Use when the user asks for a new project, scaffold, boilerplate, or novo projeto.
+description: Start a project from the user's GitHub templates. Use when the user asks for a new project, scaffold, boilerplate, or novo projeto.
 ---
 
 # New project
