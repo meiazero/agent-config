@@ -42,7 +42,7 @@ Run `agilespec` `specify` and `implement`, but not `consolidate`. The orchestrat
 Read first: gh issue view <n>, <the repo files that matter>.
 Already decided: <decisions that affect this story>.
 Out of scope: <what the other running stories own, by file or feature>.
-Checks: affected tests while editing; lint, types, build, and affected tests once on the final head.
+Checks: affected tests while editing; lint, types, build, and affected tests once on the final head, with the command, result, and git tree written in the PR.
 CI: <runs | off, do not wait for it>.
 Subagent model: <the one the user or their global instructions name | default>.
 Do not merge, deploy, or open threads. Do not stop for approval.
@@ -92,7 +92,7 @@ Leave this thread open. Settle it when the user accepts the result.
 At any time, for each story the answer settles, and only for those:
 
 1. Before anything else, write the answer in a comment on its issue, a merge approval included, and remove the `needs-user` label. A summary can erase the conversation, not the issue.
-2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. If the result of lint, types, build, or tests on that head is missing, run them, or ask its worker and move on: its reply wakes you, and you merge then. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
+2. If the user approved a merge, merge that PR as in step 2 of the loop; the approval replaces the risk rating, not the checks. If the result of lint, types, build, or tests on the tree of that head is missing, run them, or ask its worker and move on: its reply wakes you, and you merge then. Otherwise send the answer to the story's worker with `t3_thread_send`, or launch one if it has none.
 3. Go through the loop now, in this same turn: a merge may have freed a story, and that story launches now. Create the heartbeat again if it was deleted and work is left.
 
 When the user asks how it is going, answer with stories, in the language of the chat: "6 of 9 stories merged, about 2 h left; #14 (invite by link) is the slowest."

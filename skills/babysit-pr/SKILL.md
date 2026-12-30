@@ -14,6 +14,18 @@ The user's global instructions decide when you may merge and what replaces CI wh
 - **Merge** only when the user asks for it, with a merge commit, or, when the repo allows none, with squash if it allows it, else rebase.
 - **CI off or absent:** lint, types, build, and the full suite pass locally on the final head, and `review-pr` rates the merge risk low.
 
+## Reuse a green check
+
+A local run of lint, types, build, or tests counts for the git tree it ran on, not for the commit. Commit first, run it once, and write the command, its result, and `git rev-parse HEAD^{tree}` in the PR's verification. Before running one again, compare the tree of the final head with the recorded one:
+
+- **Same tree and same command:** the gate has its result. Cite it.
+- **Another tree:** run it again, also when only a merge of the base branch changed it. Affected tests never count as the full suite.
+- **Dirty checkout:** the run never counts. `git status --porcelain` must be empty before and after it.
+- **A check that reads more than the tree,** such as commit messages, tags, or the base branch: run that part again on every new head.
+- **Someone else's PR:** a result written there is a claim. Run the check yourself.
+
+This saves local runs only. Where CI runs, it still has to pass on the final head.
+
 ## Pick the mode
 
 Pick one before the first call:

@@ -82,6 +82,8 @@ Check whether CI can run before waiting for it: `gh workflow list --all` shows d
 | Runs | Green CI on the final head and a clean `review-pr` |
 | Off, out of minutes, or absent | Lint, types, build, and the full suite pass locally on the final head (in an MVP, the affected tests), and `review-pr` confirms no finding and rates the merge risk low |
 
+A local result counts for the git tree it ran on: reuse or repeat it by [the rules in `babysit-pr`](../babysit-pr/SKILL.md#reuse-a-green-check).
+
 The merge risk is not the starting risk: ordinary code that was reviewed and tested can rate low. Nits do not block. With CI off, if the rating is not low, fix the cause the reviewer names once; if it stays, leave the PR open and ask the user, or, as an MVP worker, send it to the orchestrator as a blocker.
 
 A PR whose merge risk is high waits for the user, with or without CI. Continue with work that does not depend on it. One exception: before an MVP's first deploy there is no real data to lose, so new tables, data writes, and size alone still get two reviewers but do not raise the merge risk. Tell the rating subagent when this applies. Auth, permissions, secrets, and payments always wait.
