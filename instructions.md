@@ -16,6 +16,8 @@
 - Take every number, date, and citation from a file, command, or URL checked in this session, and say which. Fill missing content only with `Lorem ipsum`, `XPTO`, `Escola X`, or `[XXX]`, and name the gap in chat.
 - If the repo has `docs/specs/project/decisions.md`, obey the accepted entries whose `Affects` matches a file you touch.
 - When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
+- Never watch your own job with `sleep` or a loop. Run a command that takes minutes, but ends by itself, in the background, and first do the work that does not depend on it. Then end the turn if the harness wakes you when the command ends (Claude Code does). If not, use its own wait call, which returns when the command ends: in Codex, an empty `write_stdin` with a long `yield_time_ms`. With neither, or in a subagent whose jobs stop with it, run it in the foreground, with a longer timeout if the tool takes one, and do not finish before it ends.
+- One loop is allowed: when a server that you may start has to answer first, wait until its first answer or 60 s, then read its log if it did not answer.
 
 ## Trigger phrases
 
