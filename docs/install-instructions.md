@@ -4,7 +4,7 @@ You are reading this because a user asked you to install agent-config. Fit it to
 
 ## 1. Get the repo
 
-If they already have a clone, use it. Otherwise clone the repo into a new folder that will stay, outside any agent's skills folder. Ask where when you cannot tell. The installed skills link to this clone, so moving or deleting it breaks them.
+If they already have a clone, use it, and offer to update it when it is behind. Otherwise clone the repo into a new folder that will stay, outside any agent's skills folder. Ask where when you cannot tell. The installed skills link to this clone, so moving or deleting it breaks them.
 
 ```sh
 git clone https://github.com/meiazero/agent-config.git <folder>
@@ -40,12 +40,12 @@ Wait for their answer.
   ln -s "<full path of the clone>/skills/<name>" "<skills folder>/<name>"
   ```
 
-- **Rules:** save a copy of their instruction file next to it, then add the agreed lines to the original, in its own structure. When the file does not exist, create it with only those lines. When it is a link, edit the file it leads to, and tell them first if that file belongs to a repo, such as their dotfiles. Remove nothing they did not agree to remove. Write the clone's full path in place of `<agent-config>`.
+- **Rules:** save a copy of their instruction file next to it, then add the agreed lines to the original, in its own structure. Edit a file that several agents share only once. When the file does not exist, create it with only those lines. When it is a link, edit the file it leads to, and tell them first if that file belongs to a repo, such as their dotfiles. Remove nothing they did not agree to remove. Where a rule says `<agent-config>`, write the clone's full path.
 
 If they want an exact mirror of this repo instead, run `scripts/install.sh`, which only prints what it would do. Show them what it would replace, and add `--apply` after they agree.
 
 ## 5. Check and report
 
-1. Open each link's `SKILL.md`. Then compare the instruction file with the saved copy: the only difference is the agreed lines, and all of them are there. Go through the agreed list one by one.
+1. Open each link's `SKILL.md`. Then compare the instruction file with the saved copy: the only difference is the agreed lines, and all of them are there. Go through the agreed list one by one. A file you created has only those lines.
 2. Tell them what you installed, quoting the lines you added, where the copy of the old file is, and how to undo it: delete the links, and restore the copy or delete the file you created.
 3. Ask them to start a new session, because some agents read these files only at startup.
