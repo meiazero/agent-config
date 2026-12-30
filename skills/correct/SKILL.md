@@ -25,14 +25,14 @@ If the user only corrected you, offer the prevention in one `Separado:` line and
 | 2. Types | Make the wrong state fail to compile. | A branded `UserId` instead of `string` |
 | 3. Lint | Add a rule whose message names what to use instead. If the bad pattern is already common, fail only on new cases. | "Import `db` from `@/server/db`, not from `drizzle-orm`" |
 | 4. Test | Assert the behavior that broke. It runs in CI. | The export keeps accents in names |
-| 5. Script | For a workflow, put the check in the script the skill already runs. | `~/Projects/tools/agent-config/scripts/check-msg` |
+| 5. Script | For a workflow, put the check in the script the skill already runs. | `check-msg`, which checks each commit message |
 | 6. Instruction | Only for a judgment call that nothing above can check. | "Prefer three clear lines over a helper" |
 
 Lint and types reach every agent through `.githooks/pre-push`, which runs only lint, format, and typecheck. Tests go to CI.
 
 Before choosing a level, confirm that its check runs in this repo: `git config core.hooksPath` for the hook, and `gh workflow list --all` plus the date of the last run for CI. A test in a repo whose CI is disabled prevents nothing, so choose a level that runs without it, or report that gap.
 
-Put the fix where the class lives: the project's repo when it belongs to one project, `agent-config` when it follows the user across projects. In a repo or organization the user does not administer, propose the change and leave its settings alone.
+Put the fix where the class lives: the project's repo when it belongs to one project, `agent-config` when it follows the user across projects. `agent-config` is the repo that holds this skill: get its path with `realpath <folder of this file>/../..`. In a repo or organization the user does not administer, propose the change and leave its settings alone.
 
 ## 3. Prove it
 

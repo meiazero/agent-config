@@ -21,6 +21,8 @@ These files document how contributions enter the repo, and CI enforces it. Refle
 | Lint and the pre-push hook | Lint, format, and types before a push | Run `strict-lint`, which owns both and keeps its own approval steps |
 | `size:*` labels (GitHub, not a file) | Size of an issue or PR | Size labels below |
 
+Below, `<agent-config>` is the repo that holds this skill. Get its path with `realpath <folder of this file>/../..`, which follows the link that installs the skill.
+
 When the user names files, create only those. When the user asks to set up the repo, create the set of its profile. Edit existing files rather than replacing them.
 
 ## Profiles
@@ -30,11 +32,11 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 | | Private | Public |
 | --- | --- | --- |
 | Set | PR template, issue forms, `CONTRIBUTING.md`, `ci.yml`, lint and pre-push hook, size labels if the repo is new | The private set plus `LICENSE` and `SECURITY.md`; `CODEOWNERS` with two or more maintainers |
-| Style | The owner's other private repos | The repo's own history, else the private style |
+| Style | The repo's own history, else the sections below | The repo's own history, else the sections below |
 | Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
 
-**Private.** Unless merged PRs already show another shape, start from the PR template and issue forms of the `Contributor files` repo in `~/.config/agent-config/private-refs.md` (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`) and adapt the wording to this project. If the file or the entry is missing, write them from the PR template and Issue templates sections below. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
+**Private.** Unless merged PRs already show another shape, write the PR template and issue forms from the PR template and Issue templates sections below. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
 
 **Public.** Take every fact the user already gave as settled, and derive the rest where the repo shows it:
 
@@ -44,15 +46,15 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 
 List each derived fact and its source with the drafts, so the user can correct it.
 
-## Repos made from the owner's templates
+## Repos made from a template
 
-`gh repo view --json templateRepository --jq .templateRepository.name` prints the repo name, without its owner, of the `SaaS template` or `Python template` entry in `~/.config/agent-config/private-refs.md` for these. If the file is missing, skip this section. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
+In a repo with a remote, `gh repo view --json templateRepository --jq '.templateRepository | select(.) | .owner.login + "/" + .name'` prints the template, or nothing when there is none. With no remote or no template, skip this section. Keep what the template already ships, such as strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
 
-| Standard | Repos | Check | When it falls short |
-| --- | --- | --- | --- |
-| Lint, format, hook | Both | Compare the lint config and the hook with the template's | Run `strict-lint` |
-| README and `docs/` | Both | `~/Projects/tools/agent-config/scripts/check-readme .` | Fix each reported line |
-| Database schema | SaaS | Review migrations added after `0000_init.sql` with `database-architect` | Report the findings; a schema change is separate work |
+| Standard | Check | When it falls short |
+| --- | --- | --- |
+| Lint, format, hook | Compare the lint config and the hook with the template's | Run `strict-lint` |
+| README and `docs/` | `<agent-config>/scripts/check-readme .` | Fix each reported line |
+| Database schema | Review the migrations that the template did not ship with `database-architect` | Report the findings; a schema change is separate work |
 
 Skip a standard that has nothing to check, such as a schema with no new migration. A rule the project turned off with a comment explaining why is a decision, so leave it.
 
@@ -70,7 +72,7 @@ Match `file-pr` order: problem, solution, `Closes #N`, `Depends on #N`, and veri
 
 ## Issue templates
 
-Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description`, and `body`. (`validations: required: true` applies only on public repos.)
+Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description`, and `body`. Mark each required field with `validations: required: true` in both profiles, although GitHub enforces it only on public repos.
 
 - `bug.yml`: actual behavior, expected behavior, reproduction steps, and version/commit (first three required).
 - `feature.yml`: problem (required) and proposed change.
@@ -100,7 +102,7 @@ Stay under ~60 lines in this order:
 
 1. Setup: exact install commands matching the README, including the one that enables the hook.
 2. Checks: exact commands CI runs so contributors can run them locally. When Actions is off, say that they are run by hand.
-3. Commits: match git history, falling back to the format in `~/Projects/tools/agent-config/scripts/check-msg --help`.
+3. Commits: match git history, falling back to the format in `<agent-config>/scripts/check-msg --help`.
 4. Issues, when the repo has the size labels: one `size:` label each, chosen by the changed lines expected.
 5. Pull requests: branch naming, PR body (link to template), and merge rules (ready for review, green CI, merge method). On GitHub, merge-commit-only can also be enforced via `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false`.
 
@@ -134,4 +136,4 @@ Never write license text by hand. List GitHub's lowercase keys via `gh api licen
 - Pin every action to a commit SHA with the version in a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`). Look up the latest tag with `gh release view -R <owner>/<action> --json tagName` and its SHA with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
 - Keep deploys out of `ci.yml`; put them in a separate workflow only when asked.
 
-The owner's template repositories (see `new-project`) already ship `ci.yml`. Flag any file that belongs in the template instead of only this repo.
+A repo made from a template may already have `ci.yml`: keep it. Flag any file that belongs in the template instead of only this repo.

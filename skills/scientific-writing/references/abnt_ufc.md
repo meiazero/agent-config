@@ -2,7 +2,7 @@
 
 Load only for PT-BR ABNT documents (dissertação, tese, TCC, relatório).
 
-Reference implementation: the `ABNT class` entry in `~/.config/agent-config/private-refs.md` (`UFCdoc` class on `memoir`). Check its `docs/COMANDOS.md` before inventing macros — most ABNT elements are built in. Live reference: the `ABNT document` entry. If the file is missing, use the rules below.
+Written for the `UFCdoc` class (on `memoir`). If the project has `docs/COMANDOS.md`, check it before inventing macros — most ABNT elements are built in.
 
 Target standards: NBR 14724:2024, 6023:2018, 6024:2012, 6027:2012, 6028:2021, 10520:2023, and UFC guide (Resolução nº 17/CEPE, 2022).
 
@@ -75,6 +75,6 @@ Fix overflowing tables in order: `\footnotesize` → `tabular*{\linewidth}` with
 
 ## Build
 
-Copy `latexmkrc` from the template: LuaLaTeX (`$pdf_mode = 4`), `biber` (`$bibtex_use = 2`), and `makeglossaries` custom deps for `acn`/`glo`/`slo`. Build via `latexmk main.tex` (or `mise exec -- latexmk main.tex`); clean via `latexmk -C`.
+Keep the project's `latexmkrc`; if it has none, ask the user for the one that ships with the class. It must set LuaLaTeX (`$pdf_mode = 4`), `biber` (`$bibtex_use = 2`), and `makeglossaries` custom deps for `acn`/`glo`/`slo`. Build via `latexmk main.tex` (or `mise exec -- latexmk main.tex`); clean via `latexmk -C`.
 
 Print the build command for the user — do not run it unless asked.
