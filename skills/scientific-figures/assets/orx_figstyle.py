@@ -501,7 +501,7 @@ def save(fig: Figure, stem: str, formats: Iterable[str] = ("pdf", "svg"), close:
     """
     # Write first: the audit inspects a live canvas and must never be the
     # reason a finished figure is lost.
-    pathlib.Path(stem).parent.mkdir(exist_ok=True, parents=True)
+    pathlib.Path(f"{stem}.pdf").parent.mkdir(exist_ok=True, parents=True)
     paths = []
     for ext in formats:
         path = f"{stem}.{ext}"
