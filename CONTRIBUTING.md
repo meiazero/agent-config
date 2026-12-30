@@ -1,5 +1,7 @@
 # Contributing
 
+To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+
 ## Setup
 
 You need Git, Bash, Python 3.12 or later, Node.js, and [uv](https://docs.astral.sh/uv/). Fork the repo, clone your fork, and enable the pre-push hook:
