@@ -35,7 +35,7 @@ No other templates exist. For anything else (LaTeX paper, Go), say so and stop; 
    The same confirmation covers the size labels: once the repo exists, create them with the Size labels section of `repo-setup`.
 
 3. **Install tools.** Run `mise trust && mise install`. Prefix every subsequent command with `mise exec --` so tools and hooks are on `PATH`.
-4. **Rename and verify.** From the new repo root, run step 2 of `docs/use-this-template.md` verbatim with each command prefixed by `mise exec --` (`--no-color` matters when `git grep` colorizes output). The SaaS block installs and tests; the Python block also installs hooks, commits the rename, regenerates outputs from the clean tree, and commits them. Then verify no template strings remain:
+4. **Rename and verify.** From the new repo root, run step 2 of `docs/use-this-template.md` verbatim with each command prefixed by `mise exec --` (`--no-color` matters when `git grep` colorizes output). The SaaS block installs and tests; the Python block also installs hooks, commits the rename, regenerates outputs from the clean tree, and commits them. Then verify no template strings remain, with the template's repo name, without its owner, as `<TEMPLATE_NAME>`:
 
    ```bash
    git grep --no-color -n -e <TEMPLATE_NAME> -e '@app/'                 # SaaS

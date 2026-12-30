@@ -34,7 +34,7 @@ The user's words pick the profile, then `gh repo view --json visibility --jq .vi
 | Questions | None for the private set: choose, then report the choices | Only what the request and the repo leave open |
 | Approval | Write without showing drafts | Show drafts and wait |
 
-**Private.** Unless merged PRs already show another shape, start from the PR template and issue forms of the `Contributor files` repo in `~/.config/agent-config/private-refs.md` (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`) and adapt the wording to this project. If the file or the entry is missing, write them from the questions below. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
+**Private.** Unless merged PRs already show another shape, start from the PR template and issue forms of the `Contributor files` repo in `~/.config/agent-config/private-refs.md` (`gh api repos/<owner>/<repo>/contents/<path> -H 'Accept: application/vnd.github.raw'`) and adapt the wording to this project. If the file or the entry is missing, write them from the PR template and Issue templates sections below. Add `LICENSE`, `SECURITY.md`, or `CODEOWNERS` only on request, and ask for their missing facts even here.
 
 **Public.** Take every fact the user already gave as settled, and derive the rest where the repo shows it:
 
@@ -46,7 +46,7 @@ List each derived fact and its source with the drafts, so the user can correct i
 
 ## Repos made from the owner's templates
 
-`gh repo view --json templateRepository --jq .templateRepository.name` prints the name of the `SaaS template` or `Python template` in `~/.config/agent-config/private-refs.md` for these. If the file is missing, skip this section. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
+`gh repo view --json templateRepository --jq .templateRepository.name` prints the repo name, without its owner, of the `SaaS template` or `Python template` entry in `~/.config/agent-config/private-refs.md` for these. If the file is missing, skip this section. The template already ships strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, so keep them and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
 
 | Standard | Repos | Check | When it falls short |
 | --- | --- | --- | --- |
