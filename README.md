@@ -36,3 +36,7 @@ Every destination is a symlink, so edits to `instructions.md` or a skill update 
 
 Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
 `ai-memory-*`, `synced`, and `hf-cli` skills (installed by their own tools), and memory.
+
+## License
+
+License: [MIT](LICENSE). Third-party skills keep the licenses listed in [NOTICE.md](NOTICE.md).
