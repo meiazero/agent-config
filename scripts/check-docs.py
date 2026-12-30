@@ -19,7 +19,7 @@ from mdit_py_plugins.anchors import anchors_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 
 SCRIPT_REF = re.compile(r"`((?:\.\./[\w-]+/)?scripts/[\w./-]+)")
-REPO_REF = re.compile(r"`(?:~/Projects/tools/agent-config|<agent-config>)/([\w./-]+)(?=[ `])")
+REPO_REF = re.compile(r"`<agent-config>/([\w./-]+)(?=[ `])")
 MAX_DESCRIPTION = 1024  # Agent Skills specification limit
 
 

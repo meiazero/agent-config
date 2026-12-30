@@ -26,15 +26,14 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(self.check("---\nname: demo\ndescription: Do it.\n---\nRun `scripts/run <x>`.\n"), (0, ""))
 
     def test_path_with_other_characters_is_not_cut(self) -> None:
-        for root in ("~/Projects/tools/agent-config", "<agent-config>"):
-            self.assertEqual(
-                self.check(f"---\nname: demo\ndescription: Do it.\n---\nRun `{root}/scripts/run@local`.\n"), (0, "")
-            )
+        self.assertEqual(
+            self.check("---\nname: demo\ndescription: Do it.\n---\nRun `<agent-config>/scripts/run@local`.\n"), (0, "")
+        )
 
     def test_reports_metadata_and_missing_script(self) -> None:
         code, err = self.check(
             f"---\nname: other\ndescription: {'a' * 1025}\n---\n"
-            "Run `scripts/gone` and `~/Projects/tools/agent-config/scripts/gone2` "
+            "Run `scripts/gone` and `<agent-config>/scripts/gone2` "
             "or `<agent-config>/scripts/gone3 .`.\n"
         )
         self.assertEqual(code, 1)
