@@ -56,7 +56,7 @@ Every skill needs only an agent that loads `SKILL.md` files, except for what thi
 | A memory tool such as ai-memory (optional) | `recall`, `ship` |
 | `actionlint` (optional) | `repo-setup` |
 
-Not managed here: agent settings and hooks, `~/.claude/skills-off/`,
+Not managed here: agent settings and hooks,
 `ai-memory-*`, `synced`, and `hf-cli` skills (installed by their own tools), and memory.
 
 ## License
