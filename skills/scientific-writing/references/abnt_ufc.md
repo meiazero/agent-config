@@ -2,7 +2,7 @@
 
 Load only for PT-BR ABNT documents (dissertação, tese, TCC, relatório).
 
-Reference implementation: the `ABNT class` entry in `~/.config/agent-config/private-refs.md` (`UFCdoc` class on `memoir`). Check its `docs/COMANDOS.md` before inventing macros — most ABNT elements are built in. Live reference: the `ABNT document` entry. If the file is missing, use the rules below.
+Written for the `UFCdoc` class (on `memoir`). If the project has `docs/COMANDOS.md`, check it before inventing macros — most ABNT elements are built in.
 
 Target standards: NBR 14724:2024, 6023:2018, 6024:2012, 6027:2012, 6028:2021, 10520:2023, and UFC guide (Resolução nº 17/CEPE, 2022).
 
