@@ -63,9 +63,9 @@ class HeavyTests(unittest.TestCase):
         self.assertEqual(first.stdout.readline(), "up\n")
         second = self.start("sh", "-c", 'echo second >> "$1"', "sh", str(log))
         waiting = second.stderr.readline()
-        self.assertIn("waiting for sh in ", waiting)
-        self.assertIn(f"(PID {first.pid})", waiting)
-        self.assertNotIn("echo", waiting)  # arguments can carry secrets
+        # The whole message, so that it shows no argument: they can carry secrets.
+        folder = subprocess.run(["bash", "-c", 'printf %q "$PWD"'], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(waiting, f"heavy: waiting for sh in {folder} (PID {first.pid})\n")
         self.assertFalse(log.exists())
         first.communicate("go\n", timeout=TIMEOUT)
         second.communicate(timeout=TIMEOUT)
