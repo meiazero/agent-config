@@ -21,15 +21,14 @@ A local run of lint, types, build, or tests counts for the git tree it ran on, n
 - the command and its result;
 - who ran it: the user, an agent of the user, or someone else;
 - the time in UTC, with seconds (`date -u +%FT%TZ`);
-- the tree (`git rev-parse HEAD^{tree}`), and that the checkout was clean;
-- each file outside the tree that the check reads, with its path and modification time, or "none". For installed dependencies, use the file that the package manager writes on each install, such as `node_modules/.package-lock.json`. Never write the content or a hash of such a file: it can reveal a secret.
+- the tree (`git rev-parse HEAD^{tree}`), and that the checkout was clean.
 
 Before running one again, compare the tree of the final head with the recorded one:
 
 - **Same tree, same command, and less than 24 hours old:** cite it. It meets a gate that asks for a pass on the final head, unless a line below applies.
 - **Another tree:** run it again, also when only a merge of the base branch changed it. Affected tests never count as the full suite.
 - **Dirty checkout:** the run never counts. `git status --porcelain` must be empty before and after it.
-- **A check that reads more than the tree:** run it again when the other part changed: commit messages, tags, or the base branch after a new head or fetch; installed dependencies, tools, or ignored files such as `.env` on disk. When the record does not let you tell whether it changed, run it again. A step that runs alone, such as the check of commit messages, is enough when only its input changed.
+- **A check that reads more than the tree:** run it again when the other part changed: commit messages, tags, or the base branch after a new head or fetch; installed dependencies, tools, or ignored files such as `.env` on disk. When you cannot tell whether it changed, as after another session ran the check, run it again. A step that runs alone, such as the check of commit messages, is enough when only its input changed.
 - **Who ran it:** only a run by the user or an agent of the user counts, whoever wrote it down. Anyone else's, as in an outside contributor's PR, is a claim: run the check yourself.
 
 This saves local runs only. Where CI runs, it still has to pass on the final head.
