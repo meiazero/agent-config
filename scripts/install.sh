@@ -51,8 +51,9 @@ backup() {
 }
 
 # The same file covers both a correct final link and a symlinked parent that
-# already points into the repo, where moving the file would move the source.
-in_place() { [[ $1 -ef $2 ]]; }
+# already points into the repo, where moving the file would move the source. A
+# hard link is neither: it would keep the old text after the repo changes.
+in_place() { [[ $1 -ef $2 ]] && { [[ -L $2 ]] || inside_repo "$2"; }; }
 
 # A file or dangling link where a directory must be gets backed up, not mkdir'ed over.
 prepare_parent() {
@@ -73,24 +74,35 @@ link() {
   CHANGED=1
 }
 
-((${#AGENTS[@]})) || AGENTS=(claude codex opencode gemini)
-INSTRUCTION_FILES=()
+ALL_AGENTS=(claude codex opencode gemini)
+((${#AGENTS[@]})) || AGENTS=("${ALL_AGENTS[@]}")
+instruction_file() {
+  case $1 in
+    claude) echo .claude/CLAUDE.md ;;
+    codex) echo .codex/AGENTS.md ;;
+    opencode) echo .config/opencode/AGENTS.md ;;
+    gemini) echo .gemini/GEMINI.md ;;
+  esac
+}
+skill_dirs() {
+  case $1 in
+    claude) echo .claude/skills ;;
+    codex) echo .codex/skills ;;
+    opencode) echo .config/opencode/skills ;;
+    # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
+    gemini) printf '%s\n' .gemini/skills .gemini/antigravity-cli/skills ;;
+  esac
+}
 SKILL_DIRS=()
 for agent in "${AGENTS[@]}"; do
-  case $agent in
-    claude) INSTRUCTION_FILES+=(.claude/CLAUDE.md) SKILL_DIRS+=(.claude/skills) ;;
-    codex) INSTRUCTION_FILES+=(.codex/AGENTS.md) SKILL_DIRS+=(.codex/skills) ;;
-    opencode) INSTRUCTION_FILES+=(.config/opencode/AGENTS.md) SKILL_DIRS+=(.config/opencode/skills) ;;
-    # Antigravity, which runs Gemini in T3 Code, does not load ~/.gemini/skills.
-    gemini) INSTRUCTION_FILES+=(.gemini/GEMINI.md) SKILL_DIRS+=(.gemini/skills .gemini/antigravity-cli/skills) ;;
-  esac
+  while read -r dir; do SKILL_DIRS+=("$dir"); done < <(skill_dirs "$agent")
 done
 
 PAIRS=()
 if [[ $ONLY != skills ]]; then
   [[ -f $INSTRUCTIONS ]] || die "missing source: $INSTRUCTIONS"
-  for file in "${INSTRUCTION_FILES[@]}"; do
-    PAIRS+=("$INSTRUCTIONS" "$HOME/$file")
+  for agent in "${AGENTS[@]}"; do
+    PAIRS+=("$INSTRUCTIONS" "$HOME/$(instruction_file "$agent")")
   done
 fi
 if [[ $ONLY == instructions ]]; then
@@ -102,6 +114,13 @@ fi
 for dir in ${SKILL_DIRS[@]+"${SKILL_DIRS[@]}"}; do
   [[ -d $HOME/$dir ]] || continue
   [[ $REPO == "$(cd -P -- "$HOME/$dir" && pwd -P)"/* ]] && die "this clone is inside $HOME/$dir, which it replaces; move it elsewhere first"
+  [[ $HOME/$dir -ef $REPO/skills ]] && continue
+  for agent in "${ALL_AGENTS[@]}"; do
+    [[ " ${AGENTS[*]} " == *" $agent "* ]] && continue
+    while read -r other; do
+      [[ $HOME/$dir -ef $HOME/$other ]] && die "$HOME/$dir is also the skills folder of $agent; add --agent $agent to change both"
+    done < <(skill_dirs "$agent")
+  done
 done
 for skill in "$REPO"/skills/*/; do
   skill=${skill%/}

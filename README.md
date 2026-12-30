@@ -45,14 +45,14 @@ Every skill needs only an agent that loads `SKILL.md` files, except for what thi
 
 | Tool | Used by |
 | --- | --- |
-| `git` and an authenticated [`gh`](https://cli.github.com) | `babysit-pr`, `file-pr`, `leaving-pr-comments`, `new-project`, `repo-setup`, `review-pr`, `ship` |
+| `git` and an authenticated [`gh`](https://cli.github.com), 2.99.0 or later to attach captures | `babysit-pr`, `file-pr`, `leaving-pr-comments`, `new-project`, `repo-setup`, `review-pr`, `ship` |
 | Python 3 | The scripts in `scripts/` and `skills/*/scripts/` |
 | `uv` | `scientific-figures`, and the tests of this repo |
 | Node.js | The validators of a full `security-audit`, and the tests of this repo |
-| ImageMagick, ffmpeg (optional) | Captures in `file-pr` |
+| ImageMagick, ffmpeg (optional) | Captures in `file-pr` and `leaving-pr-comments` |
 | A TeX distribution with `latexmk` | `engineering-docs`, `scientific-writing`, and the TikZ figures of `scientific-figures` |
 | A browser that the agent controls | `design-critique`, `screen-states`, `ship`, and captures in `file-pr` |
-| T3 Code (optional) | Worker threads and the PR watcher in `ship` and `babysit-pr` |
+| T3 Code (optional) | The parallel workers of an MVP in `ship`, and the PR watcher in `babysit-pr` |
 | A memory tool such as ai-memory (optional) | `recall`, `ship` |
 | `crosgha`, `actionlint` (optional) | `repo-setup` |
 

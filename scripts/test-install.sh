@@ -72,6 +72,19 @@ check '--agent installs only the named agents' '((RC == 0)) && [[ -L $H/.codex/A
 check '--agent leaves the others alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.claude/skills && ! -e $H/.config ]]'
 
 fixture
+mkdir -p "$H/shared/mine" "$H/.codex"
+ln -s ../shared "$H/.claude/skills" && ln -s ../shared "$H/.codex/skills"
+install --agent claude --only skills --apply
+check 'a folder shared with an agent not named is left alone' '((RC != 0)) && grep -q "add --agent codex" "$T/out" && [[ -d $H/shared/mine && ! -e $H/shared/plain ]]'
+install --agent claude --agent codex --only skills --apply
+check 'a shared folder changes when both agents are named' '((RC == 0)) && [[ ! -e $H/shared/mine && -L $H/shared/plain ]]'
+
+fixture
+ln "$R/instructions.md" "$H/.claude/CLAUDE.md"
+install --only instructions --apply
+check 'a hard link is replaced by a link' '((RC == 0)) && [[ $(readlink "$H/.claude/CLAUDE.md") == "$R/instructions.md" ]]'
+
+fixture
 mkdir -p "$H/.claude/skills" && mv "$R" "$H/.claude/skills/kit" && R=$H/.claude/skills/kit
 install --apply
 check 'a clone inside a skills folder is never moved' '((RC != 0)) && grep -q "move it elsewhere" "$T/out" && [[ -d $R/skills/plain && ! -e $H/.codex ]]'

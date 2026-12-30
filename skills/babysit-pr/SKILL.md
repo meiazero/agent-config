@@ -11,7 +11,7 @@ Guide a PR from open to ready (or merged, when requested) without polling loops 
 
 The user's global instructions decide when you may merge and what replaces CI when it is off (the "standing merge authorization" and the "replacement gate" below). When they say nothing about it, use these:
 
-- **Merge** only when the user asks for it, with a merge commit, or with the method that the repo allows when it allows no merge commit.
+- **Merge** only when the user asks for it, with a merge commit, or, when the repo allows none, with squash if it allows it, else rebase.
 - **CI off or absent:** lint, types, build, and the full suite pass locally on the final head, and `review-pr` rates the merge risk low.
 
 ## Pick the mode
