@@ -12,6 +12,7 @@
 - Check every commit message with `<agent-config>/scripts/check-msg`. `<agent-config>` is the folder of this file's real path: run `realpath` on the file you loaded, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
 - Never simplify away validation at trust boundaries, data-loss handling, security, or accessibility. Use a mature library for crypto, auth, dates, parsers, and Unicode. Never commit secrets or bypass a git hook.
 - Never start a long-lived process: print the command. "você roda", "pode rodar", or "monitora" lifts this for that task, and `ship` may start a disposable server and stop it. Confirm before a destructive action.
+- Start a full suite, end-to-end tests, a build, or mutation tests only as `<agent-config>/scripts/heavy <command>`, in the background and never several in parallel: it waits until the heavy command of any other project ends, which can pass the time limit of a foreground call. A single test file, lint, and format run without it.
 - Take every number, date, and citation from a file, command, or URL checked in this session, and say which. Fill missing content only with `Lorem ipsum`, `XPTO`, `Escola X`, or `[XXX]`, and name the gap in chat.
 - If the repo has `docs/specs/project/decisions.md`, obey the accepted entries whose `Affects` matches a file you touch.
 - When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
