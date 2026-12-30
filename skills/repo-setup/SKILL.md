@@ -48,7 +48,7 @@ List each derived fact and its source with the drafts, so the user can correct i
 
 ## Repos made from a template
 
-`gh repo view --json templateRepository --jq '.templateRepository | select(.) | .owner.login + "/" + .name'` prints the template, or nothing when there is none; then skip this section. Keep what the template already ships, such as strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
+In a repo with a remote, `gh repo view --json templateRepository --jq '.templateRepository | select(.) | .owner.login + "/" + .name'` prints the template, or nothing when there is none. With no remote or no template, skip this section. Keep what the template already ships, such as strict lint, the pre-push hook, `ci.yml`, the README, and `docs/`, and add only what the profile still lacks. When the user asked to set up the whole repo, also check, without being asked, that it still meets each standard. Skip this when they named only some files or the labels. Put each fix in its own commit:
 
 | Standard | Check | When it falls short |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Match `file-pr` order: problem, solution, `Closes #N`, `Depends on #N`, and veri
 
 ## Issue templates
 
-Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description`, and `body`. (`validations: required: true` applies only on public repos.)
+Use YAML issue forms (`.yml`), not Markdown, with top-level `name`, `description`, and `body`. Mark each required field with `validations: required: true` in both profiles, although GitHub enforces it only on public repos.
 
 - `bug.yml`: actual behavior, expected behavior, reproduction steps, and version/commit (first three required).
 - `feature.yml`: problem (required) and proposed change.

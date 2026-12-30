@@ -32,7 +32,7 @@ Lint and types reach every agent through `.githooks/pre-push`, which runs only l
 
 Before choosing a level, confirm that its check runs in this repo: `git config core.hooksPath` for the hook, and `gh workflow list --all` plus the date of the last run for CI. A test in a repo whose CI is disabled prevents nothing, so choose a level that runs without it, or report that gap.
 
-Put the fix where the class lives: the project's repo when it belongs to one project, `agent-config` when it follows the user across projects. In a repo or organization the user does not administer, propose the change and leave its settings alone.
+Put the fix where the class lives: the project's repo when it belongs to one project, `agent-config` when it follows the user across projects. `agent-config` is the repo that holds this skill: get its path with `realpath <folder of this file>/../..`. In a repo or organization the user does not administer, propose the change and leave its settings alone.
 
 ## 3. Prove it
 
