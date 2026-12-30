@@ -16,7 +16,9 @@ class TexLintTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "a.tex"
             path.write_text(text, encoding="utf-8")
-            proc = subprocess.run([sys.executable, str(SCRIPT), str(path), *flags], capture_output=True, text=True, check=False)
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPT), str(path), *flags], capture_output=True, text=True, check=False
+            )
         return proc.returncode, proc.stdout
 
     def test_flags_table_and_reference_rules(self) -> None:
@@ -37,7 +39,11 @@ class TexLintTests(unittest.TestCase):
                 self.assertIn(expected, out)
 
     def test_accepts_booktabs_comments_and_separators(self) -> None:
-        source = "% \\hline\nx \\\\% \\hline\n" + r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}" + "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
+        source = (
+            "% \\hline\nx \\\\% \\hline\n"
+            + r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}"
+            + "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
+        )
         self.assertEqual(self.lint(source)[0], 0)
 
     def test_abnt_rules_follow_the_class(self) -> None:

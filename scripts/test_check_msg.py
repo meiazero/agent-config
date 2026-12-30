@@ -100,7 +100,9 @@ class CheckRangeTests(unittest.TestCase):
         return self.git("rev-parse", "HEAD")
 
     def check(self, *args: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, str(SCRIPT_PATH), *args], cwd=self.repo, capture_output=True, text=True, check=False)
+        return subprocess.run(
+            [sys.executable, str(SCRIPT_PATH), *args], cwd=self.repo, capture_output=True, text=True, check=False
+        )
 
     def test_names_each_rejected_commit(self) -> None:
         good, bad = self.commit("fix: one thing"), self.commit("Broken subject")
@@ -128,7 +130,13 @@ class CheckRangeTests(unittest.TestCase):
         self.assertEqual((proc.returncode, proc.stdout), (0, "checked 1 commits\n"))
 
     def test_bad_input_exits_2(self) -> None:
-        for args in (["--range"], ["--range", "HEAD"], ["--range", "nope..HEAD"], ["--range=--all..HEAD"], ["--range", "a..b", "c"]):
+        for args in (
+            ["--range"],
+            ["--range", "HEAD"],
+            ["--range", "nope..HEAD"],
+            ["--range=--all..HEAD"],
+            ["--range", "a..b", "c"],
+        ):
             with self.subTest(args):
                 self.assertEqual(self.check(*args).returncode, 2)
 

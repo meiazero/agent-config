@@ -49,12 +49,12 @@ def http_json(url: str, retries: int = 3) -> dict | None:
                 return None
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
                 retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
-                time.sleep(min(int(retry_after), 30) if retry_after.isdigit() else 2 ** attempt * 2)
+                time.sleep(min(int(retry_after), 30) if retry_after.isdigit() else 2**attempt * 2)
                 continue
             raise
         except urllib.error.URLError:
             if attempt < retries - 1:
-                time.sleep(2 ** attempt)
+                time.sleep(2**attempt)
                 continue
             raise
     return None
@@ -77,11 +77,11 @@ def _value(text: str, i: int) -> tuple[str, int]:
                     if depth == 0:
                         break
                 j += 1
-            parts.append(text[i + 1:j])
+            parts.append(text[i + 1 : j])
             i = j + 1
         elif text[i] == '"':
             j = text.index('"', i + 1)
-            parts.append(text[i + 1:j])
+            parts.append(text[i + 1 : j])
             i = j + 1
         else:
             m = re.match(r"[^,}\s#]+", text[i:])
@@ -148,8 +148,13 @@ def crossref_record(doi: str) -> dict | None:
 
 def crossref_search(title: str, author: str) -> list[dict]:
     """Handle crossref search."""
-    q = urllib.parse.urlencode({"query.bibliographic": f"{title} {author}".strip(), "rows": 3,
-                                "select": "DOI,title,author,issued,container-title,type"})
+    q = urllib.parse.urlencode(
+        {
+            "query.bibliographic": f"{title} {author}".strip(),
+            "rows": 3,
+            "select": "DOI,title,author,issued,container-title,type",
+        }
+    )
     data = http_json(f"https://api.crossref.org/works?{q}")
     return (data or {}).get("message", {}).get("items", [])
 
@@ -174,10 +179,14 @@ def arxiv_search(title: str, author: str) -> list[dict]:
     for entry in root.findall("a:entry", ns):
         arxiv_id = re.sub(r"v\d+$", "", (entry.findtext("a:id", "", ns) or "").rsplit("/abs/", 1)[-1])
         first = entry.find("a:author/a:name", ns)
-        out.append({"doi": f"10.48550/arXiv.{arxiv_id}" if arxiv_id else "",
-                    "title": " ".join((entry.findtext("a:title", "", ns) or "").split()),
-                    "year": int((entry.findtext("a:published", "", ns) or "0")[:4] or 0) or None,
-                    "first_author": norm(first.text.split()[-1]) if first is not None and first.text else ""})
+        out.append(
+            {
+                "doi": f"10.48550/arXiv.{arxiv_id}" if arxiv_id else "",
+                "title": " ".join((entry.findtext("a:title", "", ns) or "").split()),
+                "year": int((entry.findtext("a:published", "", ns) or "0")[:4] or 0) or None,
+                "first_author": norm(first.text.split()[-1]) if first is not None and first.text else "",
+            }
+        )
     return out
 
 
@@ -202,9 +211,15 @@ def datacite_record(doi: str) -> dict | None:
         return None
     creators = attrs.get("creators") or [{}]
     first = creators[0].get("familyName") or (creators[0].get("name") or "").split(",")[0]
-    return {"doi": doi, "title": (attrs.get("titles") or [{}])[0].get("title", ""),
-            "year": attrs.get("publicationYear"), "first_author": norm(first),
-            "venue": attrs.get("publisher") or "", "source": "datacite", "notices": []}
+    return {
+        "doi": doi,
+        "title": (attrs.get("titles") or [{}])[0].get("title", ""),
+        "year": attrs.get("publicationYear"),
+        "first_author": norm(first),
+        "venue": attrs.get("publisher") or "",
+        "source": "datacite",
+        "notices": [],
+    }
 
 
 def cr_fields(rec: dict) -> dict:
@@ -216,10 +231,15 @@ def cr_fields(rec: dict) -> dict:
         if parts[0] and parts[0][0]:
             year = parts[0][0]
             break
-    return {"doi": rec.get("DOI", ""), "title": (rec.get("title") or [""])[0], "year": year,
-            "first_author": norm(authors[0].get("family", "")) if authors else "",
-            "venue": (rec.get("container-title") or [""])[0], "notices": crossref_notices(rec),
-            "source": "crossref"}
+    return {
+        "doi": rec.get("DOI", ""),
+        "title": (rec.get("title") or [""])[0],
+        "year": year,
+        "first_author": norm(authors[0].get("family", "")) if authors else "",
+        "venue": (rec.get("container-title") or [""])[0],
+        "notices": crossref_notices(rec),
+        "source": "crossref",
+    }
 
 
 def _oa_first_author(item: dict) -> str:
@@ -249,8 +269,14 @@ def _lookup_doi(doi: str) -> dict | None:
     oa = http_json(f"https://api.openalex.org/works/doi:{quoted}")
     if oa is None:
         return None
-    return {"doi": doi, "title": oa.get("title") or "", "year": oa.get("publication_year"),
-            "first_author": _oa_first_author(oa), "source": "openalex", "notices": _oa_notice(oa.get("is_retracted"))}
+    return {
+        "doi": doi,
+        "title": oa.get("title") or "",
+        "year": oa.get("publication_year"),
+        "first_author": _oa_first_author(oa),
+        "source": "openalex",
+        "notices": _oa_notice(oa.get("is_retracted")),
+    }
 
 
 def _notice_problems(got: dict) -> tuple[list[str], bool]:
@@ -315,9 +341,15 @@ def _title_candidates(title: str, author: str) -> tuple[list[dict], list[str]]:
     try:
         for item in openalex_search(title):
             doi = (item.get("doi") or "").replace("https://doi.org/", "")
-            candidates.append({"doi": doi, "title": item.get("title") or "",
-                               "year": item.get("publication_year"), "first_author": _oa_first_author(item),
-                               "notices": _oa_notice(item.get("is_retracted"))})
+            candidates.append(
+                {
+                    "doi": doi,
+                    "title": item.get("title") or "",
+                    "year": item.get("publication_year"),
+                    "first_author": _oa_first_author(item),
+                    "notices": _oa_notice(item.get("is_retracted")),
+                }
+            )
     except SOURCE_ERRORS:
         failed.append("OpenAlex")
     return candidates, failed
@@ -370,8 +402,13 @@ def _classify_title_match(res: dict, best: dict, title: str, year: str, author: 
                 res["problems"].append("retraction check skipped (lookup failed); re-run to confirm")
         problems, retracted = _notice_problems({"notices": notices})
         res["problems"].extend(problems)
-        res["status"] = "retracted" if retracted else "uncertain" if problems or skipped else (
-            "found-add-doi" if best.get("doi") else "verified")
+        res["status"] = (
+            "retracted"
+            if retracted
+            else "uncertain"
+            if problems or skipped
+            else ("found-add-doi" if best.get("doi") else "verified")
+        )
         return res
     res["status"] = "uncertain"
     if not year_ok:
@@ -381,8 +418,9 @@ def _classify_title_match(res: dict, best: dict, title: str, year: str, author: 
     return res
 
 
-def _classify_match(res: dict, best: dict | None, title: str, year: str, author: str,
-                    failed: list[str] | None = None) -> dict:
+def _classify_match(
+    res: dict, best: dict | None, title: str, year: str, author: str, failed: list[str] | None = None
+) -> dict:
     """Set status, suggestion and problems on the result from the best candidate found."""
     best_sim = similarity(title, best["title"]) if best else 0.0
     if best and best_sim >= TITLE_OK:
@@ -399,7 +437,8 @@ def _classify_match(res: dict, best: dict | None, title: str, year: str, author:
         return res
     res["status"] = "not-found"
     res["problems"].append(
-        "no matching record in Crossref, OpenAlex or arXiv (possible fabricated or grey-literature reference)")
+        "no matching record in Crossref, OpenAlex or arXiv (possible fabricated or grey-literature reference)"
+    )
     return res
 
 
@@ -458,9 +497,17 @@ def main() -> int:
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             r = {"key": e.get("_key"), "status": "error", "problems": [f"lookup failed: {exc}"], "suggestion": None}
         report.append(r)
-        mark = {"verified": "OK  ", "found-add-doi": "DOI+", "mismatch": "FAIL", "doi-not-found": "FAIL",
-                "not-found": "FAIL", "retracted": "RETR", "uncertain": "??  ", "unverifiable": "??  ",
-                "error": "ERR "}[r["status"]]
+        mark = {
+            "verified": "OK  ",
+            "found-add-doi": "DOI+",
+            "mismatch": "FAIL",
+            "doi-not-found": "FAIL",
+            "not-found": "FAIL",
+            "retracted": "RETR",
+            "uncertain": "??  ",
+            "unverifiable": "??  ",
+            "error": "ERR ",
+        }[r["status"]]
         print(f"{mark} {r['key']}: {r['status']}")
         for p in r["problems"]:
             print(f"       - {p}")

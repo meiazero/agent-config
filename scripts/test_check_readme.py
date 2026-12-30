@@ -37,8 +37,17 @@ class CheckReadmeTests(unittest.TestCase):
         self.write("docs/Bad_Name.md", "no title\n")
         proc = self.run_check()
         self.assertEqual(proc.returncode, 1)
-        for expected in ("title must be", "no table of contents", "no badges", "no emoji", "see below", "broken link gone.md",
-                         "kebab-case", "start with '# Title'", "docs/install.md: add a row"):
+        for expected in (
+            "title must be",
+            "no table of contents",
+            "no badges",
+            "no emoji",
+            "see below",
+            "broken link gone.md",
+            "kebab-case",
+            "start with '# Title'",
+            "docs/install.md: add a row",
+        ):
             self.assertIn(expected, proc.stderr)
 
     def test_long_readme_needs_docs(self) -> None:

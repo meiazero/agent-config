@@ -317,10 +317,20 @@ class Watcher:
         sys.exit(code)
 
     def fetch_pr(self) -> Json:
-        proc = gh([
-            "api", "graphql", "-f", f"query={QUERY}",
-            "-f", f"owner={self.owner}", "-f", f"name={self.name}", "-F", f"number={self.pr}",
-        ])
+        proc = gh(
+            [
+                "api",
+                "graphql",
+                "-f",
+                f"query={QUERY}",
+                "-f",
+                f"owner={self.owner}",
+                "-f",
+                f"name={self.name}",
+                "-F",
+                f"number={self.pr}",
+            ]
+        )
         data = json.loads(proc.stdout)["data"]
         pr = data["repository"]["pullRequest"]
         pr["viewer"] = data["viewer"]["login"]
@@ -329,7 +339,9 @@ class Watcher:
     def fetch_checks(self) -> dict[str, Json]:
         # gh pr checks exits 8 while checks are pending and 1 when one failed.
         # Those are states, not errors: read the JSON and ignore the exit code.
-        proc = gh(["pr", "checks", str(self.pr), "-R", self.repo, "--json", "name,bucket,link,description"], allow=(0, 1, 8))
+        proc = gh(
+            ["pr", "checks", str(self.pr), "-R", self.repo, "--json", "name,bucket,link,description"], allow=(0, 1, 8)
+        )
         if not proc.stdout.strip():
             if "no checks reported" in proc.stderr:
                 return {}
@@ -419,7 +431,9 @@ class Watcher:
                 continue
             if review["state"] in ("APPROVED", "CHANGES_REQUESTED") or review["body"].strip():
                 state = review["state"].lower().replace("_", " ")
-                self.emit(f"c:{review['id']}", f"review from {login} ({state}): {snippet(review['body'])} {review['url']}")
+                self.emit(
+                    f"c:{review['id']}", f"review from {login} ({state}): {snippet(review['body'])} {review['url']}"
+                )
         unresolved: list[str] = []
         for thread in threads:
             nodes = thread["comments"]["nodes"]
@@ -431,7 +445,9 @@ class Watcher:
                 if login in mine:
                     continue
                 kind = "new thread" if index == 0 else "thread reply"
-                self.emit(f"c:{comment['id']}", f"{kind} from {login} on {where}: {snippet(comment['body'])} {comment['url']}")
+                self.emit(
+                    f"c:{comment['id']}", f"{kind} from {login} on {where}: {snippet(comment['body'])} {comment['url']}"
+                )
 
         # Review bots on the current head. A bot with checks is done when they
         # finish. Otherwise it is done once it reviews the head commit or its
@@ -457,15 +473,22 @@ class Watcher:
                 desc = next(iter(own_checks.values()))
                 bot_status[bot] = f"{bot} {desc['description'] or desc['bucket']} (advisory)"
             elif seen:
-                bot_status[bot] = f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
+                bot_status[bot] = (
+                    f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
+                )
             if done:
                 if bot in GATING_BOTS:
                     reviewed.add(bot)
                 failed = [name for name, c in own_checks.items() if c["bucket"] in FAILED]
-                detail = "; ".join(filter(None, [
-                    next((v for v in map(verdict, (s["body"] for s in summaries)) if v), ""),
-                    f"failed: {', '.join(failed)}" if failed else "",
-                ]))
+                detail = "; ".join(
+                    filter(
+                        None,
+                        [
+                            next((v for v in map(verdict, (s["body"] for s in summaries)) if v), ""),
+                            f"failed: {', '.join(failed)}" if failed else "",
+                        ],
+                    )
+                )
                 tag = " (advisory, not waited on)" if bot in ADVISORY_BOTS else ""
                 self.emit(key, f"{bot} finished on {short}{': ' + detail if detail else ''}{tag}")
             if bot in GATING_BOTS:
@@ -533,7 +556,9 @@ class Watcher:
             # that names the bots to wait for.
             if green and self.gating_bots.issubset(reviewed):
                 if unresolved:
-                    self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
+                    self.finish(
+                        1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"]
+                    )
                 if merge_state == "BEHIND":
                     self.finish(1, [behind_line])
                 self.reported.add(checks_key)
@@ -565,7 +590,9 @@ class Watcher:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="pr-wait", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        prog="pr-wait", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("pr", nargs="?", help="PR number or URL")
     parser.add_argument("--repo", help="owner/name (default: from the URL or the current checkout)")
     parser.add_argument("--until", choices=("green", "ready", "any-change"), default="ready")

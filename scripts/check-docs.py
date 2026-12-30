@@ -106,7 +106,9 @@ def run_all(root: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", nargs="?", type=Path, default=Path.cwd(), help="Directory to check (default: current directory)")
+    parser.add_argument(
+        "root", nargs="?", type=Path, default=Path.cwd(), help="Directory to check (default: current directory)"
+    )
     args = parser.parse_args()
     errors = run_all(args.root)
     if errors:

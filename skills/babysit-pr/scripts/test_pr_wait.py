@@ -103,9 +103,7 @@ class GatingBotsReadyTest(unittest.TestCase):
                         self.assertEqual(watcher.required, {"required-build"})
 
                         checks["required-build"] = {**checks["ci"], "name": "required-build"}
-                        self.assertEqual(
-                            self._poll_twice_capture_exit(watcher, make_pr("1234567abcdef"), checks), 0
-                        )
+                        self.assertEqual(self._poll_twice_capture_exit(watcher, make_pr("1234567abcdef"), checks), 0)
 
     def test_waits_until_all_detected_gating_bots_finish(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

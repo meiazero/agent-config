@@ -14,9 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SUBJECT_RE = re.compile(
-    r"^(feat|fix|refactor|test|chore|docs)(\([a-z0-9][a-z0-9._/-]*\))?!?: (.+)$"
-)
+SUBJECT_RE = re.compile(r"^(feat|fix|refactor|test|chore|docs)(\([a-z0-9][a-z0-9._/-]*\))?!?: (.+)$")
 AI_MENTION_RE = re.compile(
     r"(?<![A-Za-z0-9_-])\b(claude|ai|agents?|copilot|assistants?)\b(?![A-Za-z0-9_-])",
     re.IGNORECASE,
@@ -51,8 +49,7 @@ def validate_message(raw: str, *, committed: bool = False) -> list[str]:
     match = SUBJECT_RE.match(subject)
     if not match:
         errors.append(
-            "subject must match '<type>(<scope>)<!>: <description>' with type in "
-            "feat|fix|refactor|test|chore|docs"
+            "subject must match '<type>(<scope>)<!>: <description>' with type in feat|fix|refactor|test|chore|docs"
         )
     else:
         desc = match.group(3)
@@ -98,7 +95,10 @@ def check_range(revisions: str) -> int:
         print("error: --range takes <base>..<head>", file=sys.stderr)
         return 2
     try:
-        shas = [git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}").strip() for ref in (base, head)]
+        shas = [
+            git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}").strip()
+            for ref in (base, head)
+        ]
         commits = git("rev-list", "--reverse", "--no-merges", f"{shas[0]}..{shas[1]}").split()
         rejected = 0
         for sha in commits:

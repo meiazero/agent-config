@@ -58,9 +58,7 @@ def validate_pr(
             if not expected_assignee.strip():
                 errors.append("--assignee cannot be empty")
             elif expected_assignee.strip() not in valid_logins:
-                errors.append(
-                    f"PR assignees {valid_logins!r} do not include expected login {expected_assignee!r}"
-                )
+                errors.append(f"PR assignees {valid_logins!r} do not include expected login {expected_assignee!r}")
 
     body = data.get("body")
     if not isinstance(body, str) or not body.strip():
@@ -69,9 +67,7 @@ def validate_pr(
         last_line = body.strip().splitlines()[-1].strip()
         m = WRITTEN_BY_RE.match(last_line)
         if not m:
-            errors.append(
-                f"PR body must end with '— Written by <model>' (last line: {last_line!r})"
-            )
+            errors.append(f"PR body must end with '— Written by <model>' (last line: {last_line!r})")
         else:
             model_text = m.group(1).strip()
             if PLACEHOLDER_MODEL_RE.search(model_text):
@@ -80,9 +76,7 @@ def validate_pr(
                 if not expected_model.strip():
                     errors.append("--model cannot be empty")
                 elif model_text != expected_model.strip():
-                    errors.append(
-                        f"PR footer model {model_text!r} does not match expected {expected_model!r}"
-                    )
+                    errors.append(f"PR footer model {model_text!r} does not match expected {expected_model!r}")
 
     return errors
 

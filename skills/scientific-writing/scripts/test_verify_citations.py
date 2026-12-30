@@ -44,8 +44,10 @@ def fake_http(routes: dict):
 
 class CheckEntryTests(unittest.TestCase):
     def check(self, routes: dict, entry: dict = ENTRY) -> dict:
-        with mock.patch.object(vc, "http_json", fake_http(routes)), \
-                mock.patch.object(vc, "arxiv_search", lambda *a, **k: []):
+        with (
+            mock.patch.object(vc, "http_json", fake_http(routes)),
+            mock.patch.object(vc, "arxiv_search", lambda *a, **k: []),
+        ):
             return vc.check_entry(entry)
 
     def test_matching_doi_is_verified(self) -> None:
@@ -62,10 +64,23 @@ class CheckEntryTests(unittest.TestCase):
         self.assertEqual(res["status"], "retracted")
 
     def test_datacite_doi_is_verified(self) -> None:
-        dc = {"data": {"attributes": {"titles": [{"title": "tool: 1.0"}], "publicationYear": 2019,
-                                      "creators": [{"familyName": "Brett"}], "publisher": "Zenodo"}}}
-        entry = {"_key": "d", "title": "tool: 1.0", "author": "Brett, Matthew", "year": "2019",
-                 "doi": "10.5281/zenodo.1"}
+        dc = {
+            "data": {
+                "attributes": {
+                    "titles": [{"title": "tool: 1.0"}],
+                    "publicationYear": 2019,
+                    "creators": [{"familyName": "Brett"}],
+                    "publisher": "Zenodo",
+                }
+            }
+        }
+        entry = {
+            "_key": "d",
+            "title": "tool: 1.0",
+            "author": "Brett, Matthew",
+            "year": "2019",
+            "doi": "10.5281/zenodo.1",
+        }
         self.assertEqual(self.check({"https://api.datacite.org/dois/": dc}, entry)["status"], "verified")
 
     def test_unresolved_doi_is_doi_not_found(self) -> None:
@@ -90,8 +105,10 @@ class CheckEntryTests(unittest.TestCase):
         def broken_arxiv(*args, **kwargs):
             return vc.ET.fromstring(b"<feed")
 
-        with mock.patch.object(vc, "http_json", fake_http(NO_HITS)), \
-                mock.patch.object(vc, "arxiv_search", broken_arxiv):
+        with (
+            mock.patch.object(vc, "http_json", fake_http(NO_HITS)),
+            mock.patch.object(vc, "arxiv_search", broken_arxiv),
+        ):
             res = vc.check_entry(UNKNOWN)
         self.assertEqual(res["status"], "uncertain")
 
@@ -101,9 +118,12 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bib = Path(tmp) / "refs.bib"
             bib.write_text(bib_text, encoding="utf-8")
-            with mock.patch("sys.argv", ["verify_citations.py", str(bib), "--delay", "0", *flags]), \
-                    mock.patch.object(vc, "http_json", fake_http({})), \
-                    mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            with (
+                mock.patch("sys.argv", ["verify_citations.py", str(bib), "--delay", "0", *flags]),
+                mock.patch.object(vc, "http_json", fake_http({})),
+                mock.patch("sys.stdout"),
+                mock.patch("sys.stderr"),
+            ):
                 return vc.main()
 
     def test_bib_without_entries_is_bad_input(self) -> None:

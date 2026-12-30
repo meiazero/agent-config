@@ -80,11 +80,7 @@ def scan_text(text: str, label: str = "<stdin>", *, skip_frontmatter: bool = Fal
                 fence_char = marker[0]
                 fence_len = len(marker)
                 continue
-            if (
-                marker[0] == fence_char
-                and len(marker) >= fence_len
-                and not raw[fence_match.end() :].strip()
-            ):
+            if marker[0] == fence_char and len(marker) >= fence_len and not raw[fence_match.end() :].strip():
                 in_fence = False
                 fence_char = ""
                 fence_len = 0
@@ -126,9 +122,7 @@ def scan_text(text: str, label: str = "<stdin>", *, skip_frontmatter: bool = Fal
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(
-        description="Scan prose for mechanical AI writing tells (humanizer pre-pass)."
-    )
+    parser = argparse.ArgumentParser(description="Scan prose for mechanical AI writing tells (humanizer pre-pass).")
     parser.add_argument("files", nargs="*", help="Files to scan (defaults to stdin)")
     parser.add_argument(
         "--skip-frontmatter",

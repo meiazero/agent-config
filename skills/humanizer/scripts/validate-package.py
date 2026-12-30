@@ -37,9 +37,7 @@ skill_version = require_match(
 ).group(1)
 package_versions = {skill_version, str(PLUGIN.get("version", ""))}
 if len(package_versions) != 1:
-    raise SystemExit(
-        f"Use one package version in all files: {sorted(package_versions)}"
-    )
+    raise SystemExit(f"Use one package version in all files: {sorted(package_versions)}")
 
 skill_files = {path.relative_to(ROOT) for path in ROOT.rglob("SKILL.md")}
 if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
@@ -47,10 +45,7 @@ if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
 if PLUGIN.get("skills") != ["./"]:
     raise SystemExit("Point the Claude plugin skill loader at the repo root")
 
-pattern_numbers = [
-    int(number)
-    for number in re.findall(r"(?m)^### ([0-9]+)\. ", PATTERNS)
-]
+pattern_numbers = [int(number) for number in re.findall(r"(?m)^### ([0-9]+)\. ", PATTERNS)]
 if pattern_numbers != list(range(1, 41)):
     raise SystemExit(f"Number PATTERNS.md patterns from 1 through 40: {pattern_numbers}")
 

@@ -16,7 +16,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 BASELINE = "57e07db"
 TREE = "0e48da2"  # code and pruned skills as they were when the runs started
-DOMAIN = ("agilespec", "babysit-pr", "commit", "file-pr", "leaving-pr-comments", "new-project", "review-pr", "ship", "strict-lint")
+DOMAIN = (
+    "agilespec",
+    "babysit-pr",
+    "commit",
+    "file-pr",
+    "leaving-pr-comments",
+    "new-project",
+    "review-pr",
+    "ship",
+    "strict-lint",
+)
 MODEL = "claude-haiku-5-5"
 TIMEOUT = 1500
 HOME = Path.home()
@@ -77,26 +87,87 @@ def init(tree: Path) -> None:
 
 
 def sandbox(run: Path) -> list[str]:
-    args = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp", "--tmpfs", str(HOME / "Projects")]
-    for hidden in (".claude/skills", ".claude/projects", ".claude/hooks", ".codex", ".gemini", ".agents", ".config/opencode", ".agent-config-backup"):
+    args = [
+        "bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--tmpfs",
+        str(HOME / "Projects"),
+    ]
+    for hidden in (
+        ".claude/skills",
+        ".claude/projects",
+        ".claude/hooks",
+        ".codex",
+        ".gemini",
+        ".agents",
+        ".config/opencode",
+        ".agent-config-backup",
+    ):
         if (HOME / hidden).is_dir():
             args += ["--tmpfs", str(HOME / hidden)] if hidden != ".claude/skills" else []
-    args += ["--bind", str(HOME / ".claude"), str(HOME / ".claude"), "--tmpfs", str(HOME / ".claude/skills"),
-             "--tmpfs", str(HOME / ".claude/projects"), "--bind", str(HOME / ".cache"), str(HOME / ".cache")]
+    args += [
+        "--bind",
+        str(HOME / ".claude"),
+        str(HOME / ".claude"),
+        "--tmpfs",
+        str(HOME / ".claude/skills"),
+        "--tmpfs",
+        str(HOME / ".claude/projects"),
+        "--bind",
+        str(HOME / ".cache"),
+        str(HOME / ".cache"),
+    ]
     if (HOME / ".claude.json").exists():
         args += ["--bind", str(HOME / ".claude.json"), str(HOME / ".claude.json")]
-    return [*args, "--bind", str(run), str(run), "--chdir", str(run / "agent-config"), "--unshare-pid", "--die-with-parent"]
+    return [
+        *args,
+        "--bind",
+        str(run),
+        str(run),
+        "--chdir",
+        str(run / "agent-config"),
+        "--unshare-pid",
+        "--die-with-parent",
+    ]
 
 
 def execute(run: Path, task: str) -> str:
     env = {k: os.environ[k] for k in ("HOME", "PATH", "LANG", "USER", "TERM") if k in os.environ}
     env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
-    command = ["claude", "-p", json.loads((HERE / "tasks.json").read_text())[task], "--model", MODEL,
-               "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
-               "--dangerously-skip-permissions", "--output-format", "stream-json", "--verbose"]
+    command = [
+        "claude",
+        "-p",
+        json.loads((HERE / "tasks.json").read_text())[task],
+        "--model",
+        MODEL,
+        "--setting-sources",
+        "project",
+        "--strict-mcp-config",
+        "--no-session-persistence",
+        "--dangerously-skip-permissions",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+    ]
     with open(run / "transcript.jsonl", "w") as out, open(run / "stderr.txt", "w") as err:
         try:
-            code = subprocess.run([*sandbox(run), *command], stdin=subprocess.DEVNULL, stdout=out, stderr=err, env=env, timeout=TIMEOUT, check=False).returncode
+            code = subprocess.run(
+                [*sandbox(run), *command],
+                stdin=subprocess.DEVNULL,
+                stdout=out,
+                stderr=err,
+                env=env,
+                timeout=TIMEOUT,
+                check=False,
+            ).returncode
         except subprocess.TimeoutExpired:
             code = -1
     return f"{run.name} exit={code}"

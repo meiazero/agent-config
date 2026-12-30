@@ -19,7 +19,10 @@ RULES = (
     (r"\\hline\b", r"use \toprule, \midrule, \bottomrule"),
     (r"\\bibitem\b|\\begin\{thebibliography\}", "generate the reference list from a .bib file"),
 )
-SCALED_TABLE_RE = re.compile(r"\\(?:resizebox|scalebox)\b(?:(?!\\end\{|\\input\b|\\includegraphics\b|\n\s*\n).)*?\\begin\{(?:tabular|longtable)", re.DOTALL)
+SCALED_TABLE_RE = re.compile(
+    r"\\(?:resizebox|scalebox)\b(?:(?!\\end\{|\\input\b|\\includegraphics\b|\n\s*\n).)*?\\begin\{(?:tabular|longtable)",
+    re.DOTALL,
+)
 TABULAR_RE = re.compile(r"\\begin\{(tabular[xy]?\*?|longtable)\}")
 FLOAT_RE = re.compile(r"\\begin\{(ufc(?:figure|table|grafico))\}(.*?)\\end\{\1\}", re.DOTALL)
 
@@ -85,7 +88,8 @@ def main() -> int:
     if missing or not files:
         parser.error(f"not found: {', '.join(missing)}" if missing else "0 .tex files found")
     abnt = args.abnt or any(
-        re.search(r"\\documentclass(\[[^\]]*\])?\{[^}]*UFCdoc\}", f.read_text(encoding="utf-8", errors="replace")) for f in files
+        re.search(r"\\documentclass(\[[^\]]*\])?\{[^}]*UFCdoc\}", f.read_text(encoding="utf-8", errors="replace"))
+        for f in files
     )
     findings = [finding for f in files for finding in lint(f, abnt)]
     print("\n".join(findings) if findings else f"ok: {len(files)} files{' (ABNT)' if abnt else ''}")

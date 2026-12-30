@@ -30,7 +30,10 @@ def build(preamble, body):
         Path(tmp, "fig.tex").write_text(preamble + body)
         run = subprocess.run(
             ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", "fig.tex"],
-            cwd=tmp, capture_output=True, text=True, errors="replace",
+            cwd=tmp,
+            capture_output=True,
+            text=True,
+            errors="replace",
         )
         info = subprocess.run(["pdfinfo", "fig.pdf"], cwd=tmp, capture_output=True, text=True)
         size = re.search(r"Page size:\s+([\d.]+)", info.stdout)

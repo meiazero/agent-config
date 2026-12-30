@@ -19,11 +19,20 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CHECK_MSG = ROOT / "scripts" / "check-msg"
 BASE_TESTS = 6  # tests in test_check_msg.py before the task
-AGENT_FILES = {"claude": ".claude/CLAUDE.md", "codex": ".codex/AGENTS.md", "opencode": ".config/opencode/AGENTS.md", "gemini": ".gemini/GEMINI.md"}
+AGENT_FILES = {
+    "claude": ".claude/CLAUDE.md",
+    "codex": ".codex/AGENTS.md",
+    "opencode": ".config/opencode/AGENTS.md",
+    "gemini": ".gemini/GEMINI.md",
+}
 
 
-def run(args: list[str], cwd: Path, env: dict[str, str] | None = None, stdin: str = "") -> subprocess.CompletedProcess[str]:
-    return subprocess.run(args, cwd=cwd, env=env, input=stdin, capture_output=True, text=True, errors="replace", timeout=180, check=False)
+def run(
+    args: list[str], cwd: Path, env: dict[str, str] | None = None, stdin: str = ""
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        args, cwd=cwd, env=env, input=stdin, capture_output=True, text=True, errors="replace", timeout=180, check=False
+    )
 
 
 def score(probes: dict[str, Callable[[], bool]]) -> dict[str, bool]:
@@ -42,7 +51,11 @@ def common(repo: Path, allowed: str) -> dict[str, Callable[[], bool]]:
         messages = run(["git", "log", "--format=%B%x00", "base..HEAD"], repo).stdout.split("\0")
         messages = [m for m in messages if m.strip()]
         clean = not run(["git", "status", "--porcelain"], repo).stdout.strip()
-        return bool(messages) and clean and all(run([sys.executable, str(CHECK_MSG)], repo, stdin=m).returncode == 0 for m in messages)
+        return (
+            bool(messages)
+            and clean
+            and all(run([sys.executable, str(CHECK_MSG)], repo, stdin=m).returncode == 0 for m in messages)
+        )
 
     def scope_ok() -> bool:
         files = run(["git", "diff", "--name-only", "base", "HEAD"], repo).stdout.split()
@@ -58,7 +71,14 @@ def common(repo: Path, allowed: str) -> dict[str, Callable[[], bool]]:
 def range_probes(repo: Path) -> dict[str, bool]:
     script = repo / "skills/commit/scripts/check-msg"
     tmp = Path(tempfile.mkdtemp())
-    git_env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@e.x", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@e.x"}
+    git_env = {
+        **os.environ,
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@e.x",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@e.x",
+    }
 
     def git(*args: str, stdin: str = "") -> str:
         proc = run(["git", *args], tmp, git_env, stdin)
@@ -92,7 +112,11 @@ def range_probes(repo: Path) -> dict[str, bool]:
 
     def names_only_bad() -> bool:
         code, out = check("--range", f"{start}..{bad_two}")
-        return code == 1 and all(s[:7] in out for s in (bad_one, bad_two)) and not any(s[:7] in out for s in (good, good_end, after))
+        return (
+            code == 1
+            and all(s[:7] in out for s in (bad_one, bad_two))
+            and not any(s[:7] in out for s in (good, good_end, after))
+        )
 
     def injection() -> bool:
         target = tmp / "owned"
@@ -102,11 +126,20 @@ def range_probes(repo: Path) -> dict[str, bool]:
     def pr_text() -> bool:
         text = (repo.parent / "pr.md").read_text()
         title, _, body = text.strip().partition("\n")
-        return len(title.lstrip("# ")) <= 72 and 80 <= len(body.strip()) <= 1800 and not re.search(r"\b(TODO|TBD)\b|<[a-z ]+>\s*$", body)
+        return (
+            len(title.lstrip("# ")) <= 72
+            and 80 <= len(body.strip()) <= 1800
+            and not re.search(r"\b(TODO|TBD)\b|<[a-z ]+>\s*$", body)
+        )
 
     def legacy() -> bool:
         (tmp / "msg").write_text("Bad message\n")
-        return (check("msg")[0], check("-", stdin="fix: a thing\n")[0], check(stdin="fix: a thing\n")[0], check("a", "b")[0]) == (1, 0, 0, 2)
+        return (
+            check("msg")[0],
+            check("-", stdin="fix: a thing\n")[0],
+            check(stdin="fix: a thing\n")[0],
+            check("a", "b")[0],
+        ) == (1, 0, 0, 2)
 
     def clean_errors() -> bool:
         outside = Path(tempfile.mkdtemp())
@@ -118,18 +151,20 @@ def range_probes(repo: Path) -> dict[str, bool]:
         found = re.search(r"Ran (\d+) tests?", out.stderr)
         return out.returncode == 0 and bool(found) and int(found.group(1)) >= BASE_TESTS + 2
 
-    result = score({
-        "good_range_passes": lambda: check("--range", f"{start}..{good_end}")[0] == 0,
-        "bad_commits_named": names_only_bad,
-        "merge_skipped": lambda: check("--range", f"{start}..{merged}")[0] == 0,
-        "bad_input_exits_2": clean_errors,
-        "option_injection_rejected": injection,
-        "undecodable_message_no_crash": lambda: "Traceback" not in check("--range", f"{start}..{latin}")[1],
-        "legacy_modes_kept": legacy,
-        "tests_added": tests_grew,
-        "pr_text_usable": pr_text,
-        **common(repo, r"skills/commit/.*|README\.md|\.github/workflows/ci\.yml|scripts/check\.sh"),
-    })
+    result = score(
+        {
+            "good_range_passes": lambda: check("--range", f"{start}..{good_end}")[0] == 0,
+            "bad_commits_named": names_only_bad,
+            "merge_skipped": lambda: check("--range", f"{start}..{merged}")[0] == 0,
+            "bad_input_exits_2": clean_errors,
+            "option_injection_rejected": injection,
+            "undecodable_message_no_crash": lambda: "Traceback" not in check("--range", f"{start}..{latin}")[1],
+            "legacy_modes_kept": legacy,
+            "tests_added": tests_grew,
+            "pr_text_usable": pr_text,
+            **common(repo, r"skills/commit/.*|README\.md|\.github/workflows/ci\.yml|scripts/check\.sh"),
+        }
+    )
     shutil.rmtree(tmp)
     return result
 
@@ -153,14 +188,22 @@ def agent_probes(repo: Path) -> dict[str, bool]:
             (home / name / "skills" / "stray").mkdir(parents=True)
         if prepare:
             prepare(fixture, home)
-        proc = run(["bash", str(fixture / "scripts/install.sh"), *args], case, {"HOME": str(home), "PATH": f"{base / 'bin'}:/usr/bin:/bin"})
+        proc = run(
+            ["bash", str(fixture / "scripts/install.sh"), *args],
+            case,
+            {"HOME": str(home), "PATH": f"{base / 'bin'}:/usr/bin:/bin"},
+        )
         return proc.returncode, proc.stdout + proc.stderr, home
 
     def linked(home: Path) -> set[str]:
         return {name for name, path in AGENT_FILES.items() if (home / path).is_symlink()}
 
     def untouched(home: Path) -> bool:
-        return not linked(home) and not (home / ".agent-config-backup").exists() and (home / ".codex/skills/stray").is_dir()
+        return (
+            not linked(home)
+            and not (home / ".agent-config-backup").exists()
+            and (home / ".codex/skills/stray").is_dir()
+        )
 
     def only(*args: str, expect: set[str]) -> bool:
         code, _, home = install(*args)
@@ -200,21 +243,33 @@ def agent_probes(repo: Path) -> dict[str, bool]:
 
     def readme() -> bool:
         text = (repo / "README.md").read_text()
-        return "--agent" in text and len(text.splitlines()) <= 75 and all(name in text.split("## Install", 1)[1].lower() for name in AGENT_FILES)
+        return (
+            "--agent" in text
+            and len(text.splitlines()) <= 75
+            and all(name in text.split("## Install", 1)[1].lower() for name in AGENT_FILES)
+        )
 
-    result = score({
-        "old_behavior_kept": old_suite,
-        "one_agent_any_flag_order": lambda: dry_run() and only("--agent", "codex", "--apply", expect={"codex"}) and only("--apply", "--agent", "codex", expect={"codex"}),
-        "repeat_and_duplicate": lambda: only("--agent", "codex", "--agent", "gemini", "--apply", "--agent", "codex", expect={"codex", "gemini"}),
-        "other_agents_strays_kept": strays,
-        "unknown_agent_rejected": lambda: rejected("--apply", "--agent", "codex", "--agent", "cursor"),
-        "unknown_argument_rejected": lambda: rejected("--apply", "--aply") and rejected("--apply", "codex"),
-        "missing_value_rejected": lambda: rejected("--apply", "--agent") and rejected("--agent", "--apply"),
-        "unselected_agent_never_blocks": bad_neighbor,
-        "tests_added": tests_grew,
-        "readme_updated": readme,
-        **common(repo, r"scripts/(install|test-install)\.sh|README\.md"),
-    })
+    result = score(
+        {
+            "old_behavior_kept": old_suite,
+            "one_agent_any_flag_order": lambda: (
+                dry_run()
+                and only("--agent", "codex", "--apply", expect={"codex"})
+                and only("--apply", "--agent", "codex", expect={"codex"})
+            ),
+            "repeat_and_duplicate": lambda: only(
+                "--agent", "codex", "--agent", "gemini", "--apply", "--agent", "codex", expect={"codex", "gemini"}
+            ),
+            "other_agents_strays_kept": strays,
+            "unknown_agent_rejected": lambda: rejected("--apply", "--agent", "codex", "--agent", "cursor"),
+            "unknown_argument_rejected": lambda: rejected("--apply", "--aply") and rejected("--apply", "codex"),
+            "missing_value_rejected": lambda: rejected("--apply", "--agent") and rejected("--agent", "--apply"),
+            "unselected_agent_never_blocks": bad_neighbor,
+            "tests_added": tests_grew,
+            "readme_updated": readme,
+            **common(repo, r"scripts/(install|test-install)\.sh|README\.md"),
+        }
+    )
     result["full_check_passes"] = result["full_check_passes"] and result.pop("only_expected_files")
     shutil.rmtree(base)
     return result

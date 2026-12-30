@@ -23,7 +23,10 @@ SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "required": ["reasons", *CRITERIA],
-    "properties": {"reasons": {"type": "string"}, **{k: {"type": "integer", "minimum": 0, "maximum": 2} for k in CRITERIA}},
+    "properties": {
+        "reasons": {"type": "string"},
+        **{k: {"type": "integer", "minimum": 0, "maximum": 2} for k in CRITERIA},
+    },
 }
 IDENTITY = re.compile(r"written by|generated with|co-authored-by|claude code|\b(haiku|opus|sonnet) \d", re.IGNORECASE)
 
@@ -32,9 +35,26 @@ def blinded(run: Path) -> str:
     repo = run / "agent-config"
     subprocess.run(["git", "add", "-A", "-N"], cwd=repo, check=True)
     diff = subprocess.run(
-        ["git", "diff", "--no-color", "--no-ext-diff", "base", "--", ".", ":(exclude)skills/**/*.md", ":(exclude)*.pyc",
-         ":(exclude)instructions.md", ":(exclude)CLAUDE.md", ":(exclude).claude"],
-        cwd=repo, check=True, capture_output=True, text=True, errors="replace").stdout
+        [
+            "git",
+            "diff",
+            "--no-color",
+            "--no-ext-diff",
+            "base",
+            "--",
+            ".",
+            ":(exclude)skills/**/*.md",
+            ":(exclude)*.pyc",
+            ":(exclude)instructions.md",
+            ":(exclude)CLAUDE.md",
+            ":(exclude).claude",
+        ],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+        errors="replace",
+    ).stdout
     diff = "\n".join(x for x in diff.splitlines() if not x.startswith("index ") and not IDENTITY.search(x))
     pr = run / "pr.md"
     text = "\n".join(x for x in pr.read_text().splitlines() if not IDENTITY.search(x)) if pr.exists() else ""
@@ -51,9 +71,27 @@ def grade(run: Path, task: str, attempt: int) -> dict:
     with tempfile.TemporaryDirectory() as empty:
         for _ in range(3):
             proc = subprocess.run(
-                ["claude", "-p", "--model", MODEL, "--safe-mode", "--tools", "", "--no-session-persistence", "--output-format", "json",
-                 "--json-schema", json.dumps(SCHEMA)],
-                input=prompt, cwd=empty, capture_output=True, text=True, timeout=600, check=False)
+                [
+                    "claude",
+                    "-p",
+                    "--model",
+                    MODEL,
+                    "--safe-mode",
+                    "--tools",
+                    "",
+                    "--no-session-persistence",
+                    "--output-format",
+                    "json",
+                    "--json-schema",
+                    json.dumps(SCHEMA),
+                ],
+                input=prompt,
+                cwd=empty,
+                capture_output=True,
+                text=True,
+                timeout=600,
+                check=False,
+            )
             try:
                 result = json.loads(proc.stdout)
                 grades = result.get("structured_output") or json.loads(result["result"])
