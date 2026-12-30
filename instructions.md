@@ -33,7 +33,7 @@
 - Take a feature to merged, or build an MVP, through `ship`. Asking for an MVP is my request for its issues, threads, and hourly task.
 - Merge with a merge commit, only on green CI. On a PR you opened or babysit, merge without asking when the risk is low or medium and `review-pr` left no confirmed finding; ask when it is high. Where CI is off or absent, lint, types, build, and the full suite (inside an MVP, the affected tests) must pass locally on the final head and `review-pr` must rate the risk low. Then delete the worktree.
 - After pushing code or agent rules outside a PR, have a subagent review the diff; fix confirmed bugs in a follow-up commit. Open issues only when I ask or `ship` builds an MVP.
-- New repos use `master`. My repos have one hook, `.githooks/pre-push` (lint, format, and types in check mode); tests run in CI. Run `actionlint` on every workflow you edit.
+- New repos use `master`. My repos have one hook, `.githooks/pre-push` (lint, format, and types in check mode); tests run in CI. Run `actionlint` on every workflow you edit; if it does not run here, say that nobody validated the workflow.
 
 ## Subagents
 
