@@ -8,7 +8,7 @@ Versioned global instructions and skills installed across every coding agent on 
 | --- | --- |
 | `instructions.md` | Global instructions, edited by hand |
 | `skills/` | User-owned skills |
-| `scripts/install.sh` | Links both into each agent |
+| `scripts/install.sh` | Links both, or only one with `--only`, into each agent |
 | `scripts/test-install.sh` | Runs `install.sh` against a throwaway `HOME` |
 | `scripts/check.sh` | Runs local tests and validators; requires Python, Node.js, and uv |
 | `scripts/check-docs.py` | Checks Markdown links, heading anchors, skill metadata, and cited script paths in a directory |
@@ -20,11 +20,15 @@ Run `uv run scripts/check-docs.py .` from the repo root; replace `.` with anothe
 
 ## Install
 
-Requires [rtk](https://github.com/rtk-ai/rtk) on `PATH`. Its own instructions live outside this repo.
+**This replaces your own setup.** `--apply` swaps your global instruction files for `instructions.md`, which holds one person's rules (for example, merging some PRs without asking), and removes from each agent the skills that are not in this repo. The originals go to the backup folder. Read `instructions.md` first, or install only the skills.
+
+Installing the instructions requires [rtk](https://github.com/rtk-ai/rtk) on `PATH`. Its own instructions live outside this repo.
 
 ```sh
 scripts/install.sh          # dry run: prints every move, write, and link
 scripts/install.sh --apply  # moves originals to ~/.agent-config-backup/<ts>/, then installs
+scripts/install.sh --only instructions --apply  # leaves the skills alone
+scripts/install.sh --only skills --apply        # leaves the instruction files alone
 ```
 
 | Repo | Claude | Codex | opencode | Gemini |
