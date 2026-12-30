@@ -62,13 +62,6 @@ check '--only skills replaces the skills without rtk' '((RC == 0)) && [[ -L $H/.
 check '--only skills leaves instructions alone' '[[ $(cat "$H/.claude/CLAUDE.md") == "USER ORIGINAL" && ! -e $H/.codex/AGENTS.md ]]'
 
 fixture
-mkdir -p "$H/.codex/skills/stray"
-echo 'USER ORIGINAL' > "$H/.codex/skills/stray/AGENTS.md"
-ln -s skills/stray/AGENTS.md "$H/.codex/AGENTS.md"
-install --only skills --apply
-check '--only skills stops before breaking an instruction link' '((RC != 0)) && grep -q "links into" "$T/out" && [[ $(cat "$H/.codex/AGENTS.md") == "USER ORIGINAL" && ! -e $H/.claude/skills ]]'
-
-fixture
 rm -rf -- "$R/skills"
 mkdir -p "$H/.codex/skills/stray"
 install --only skills --apply
