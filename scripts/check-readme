@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check README.md and docs/ against the layout rules. Usage: check-readme [root] [--rev REV]
+"""Check README.md and docs/ against the layout rules.
+
+Usage: check-readme [root] [--rev REV]
 
 Layout: README is at most 75 lines unless docs/ exists; its title is the repo
 name, optionally followed by "(<package>)"; it has no badge, emoji, or table of
@@ -114,7 +116,9 @@ def main() -> int:
             parser.error(f"unknown revision: {args.rev}")
         old_paths = git(args.root, "ls-tree", "-r", "--name-only", args.rev, "README.md", "docs").splitlines()
         old = words([git(args.root, "show", f"{args.rev}:./{p}") for p in old_paths if p.endswith(".md")])
-        new = words([p.read_text(encoding="utf-8") for p in [args.root / "README.md", *(args.root / "docs").rglob("*.md")]])
+        new = words(
+            [p.read_text(encoding="utf-8") for p in [args.root / "README.md", *(args.root / "docs").rglob("*.md")]]
+        )
         for word, count in sorted((old - new).items()):
             print(f"lost: {count} {word}")
     errors = check(args.root)

@@ -104,9 +104,12 @@ query($owner: String!, $name: String!, $number: Int!) {
 
 Json = dict[str, Any]
 
+ATTEMPTS = 5
+MAX_LISTED_FILES = 5
+
 
 class GhError(Exception):
-    def __init__(self, message: str, transient: bool) -> None:
+    def __init__(self, message: str, *, transient: bool) -> None:
         super().__init__(message)
         self.transient = transient
 
@@ -124,15 +127,15 @@ def fail(message: str, code: int = 2) -> NoReturn:
 def gh(args: list[str], allow: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess[str]:
     """Run gh. Retries transient failures (HTTP 5xx or 429, network) with backoff."""
     delay = 2
-    for attempt in range(5):
-        proc = subprocess.run(["gh", *args], capture_output=True, text=True)
+    for attempt in range(ATTEMPTS):
+        proc = subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
         transient = proc.returncode != 0 and bool(TRANSIENT.search(proc.stderr))
         if not transient and proc.returncode in allow:
             return proc
         lines = proc.stderr.strip().splitlines()
         message = lines[-1] if lines else f"gh exited {proc.returncode}"
-        if not transient or attempt == 4:
-            raise GhError(message, transient)
+        if not transient or attempt == ATTEMPTS - 1:
+            raise GhError(message, transient=transient)
         log(f"gh {' '.join(args[:2])}: {message}; retry in {delay}s")
         time.sleep(delay)
         delay *= 2
@@ -144,7 +147,7 @@ def gh_lines(args: list[str]) -> list[str]:
 
 
 def bot_name(text: str | None) -> str | None:
-    """Which review bot a login or check name belongs to, if any."""
+    """Return the review bot that a login or check name belongs to, if any."""
     lowered = (text or "").lower()
     return next((bot for bot in GATING_BOTS + ADVISORY_BOTS if bot in lowered), None)
 
@@ -165,7 +168,7 @@ def snippet(body: str, limit: int = 100) -> str:
 
 
 def verdict(body: str) -> str:
-    """The verdict line of a bot summary (Macroscope, Greptile), if it has one."""
+    """Return the verdict line of a bot summary (Macroscope, Greptile), if it has one."""
     for line in plain(body).splitlines():
         if re.search(r"verdict|confidence score", line, re.IGNORECASE):
             return snippet(line.replace("*", ""), 80)
@@ -173,7 +176,7 @@ def verdict(body: str) -> str:
 
 
 def digest(body: str) -> str:
-    return hashlib.sha1(re.sub(r"\s+", " ", plain(body)).encode()).hexdigest()[:12]
+    return hashlib.sha1(re.sub(r"\s+", " ", plain(body)).encode(), usedforsecurity=False).hexdigest()[:12]
 
 
 def parse_target(raw: str | None, repo: str | None) -> tuple[str, int]:
@@ -208,7 +211,8 @@ def parse_target(raw: str | None, repo: str | None) -> tuple[str, int]:
 def lock(repo: str, pr: int) -> Any:
     """Hold a per-PR lock for the life of the process. The OS drops it on exit."""
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    handle = open(STATE_DIR / f"{repo.replace('/', '__')}__{pr}.lock", "a+")
+    path = STATE_DIR / f"{repo.replace('/', '__')}__{pr}.lock"
+    handle = path.open("a+", encoding="utf-8")
     try:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
@@ -226,9 +230,12 @@ def lock(repo: str, pr: int) -> Any:
 
 
 def required_checks(repo: str, base: str) -> set[str]:
-    """Required check names for the base branch, from rulesets and classic branch
-    protection. Knowing them up front means a required check that has not started
-    yet counts as pending, instead of green by omission."""
+    """List the required check names of the base branch.
+
+    They come from rulesets and classic branch protection. Knowing them up front
+    means a required check that has not started yet counts as pending, instead of
+    green by omission.
+    """
     sources = (
         (
             f"repos/{repo}/rules/branches/{base}",
@@ -317,10 +324,20 @@ class Watcher:
         sys.exit(code)
 
     def fetch_pr(self) -> Json:
-        proc = gh([
-            "api", "graphql", "-f", f"query={QUERY}",
-            "-f", f"owner={self.owner}", "-f", f"name={self.name}", "-F", f"number={self.pr}",
-        ])
+        proc = gh(
+            [
+                "api",
+                "graphql",
+                "-f",
+                f"query={QUERY}",
+                "-f",
+                f"owner={self.owner}",
+                "-f",
+                f"name={self.name}",
+                "-F",
+                f"number={self.pr}",
+            ]
+        )
         data = json.loads(proc.stdout)["data"]
         pr = data["repository"]["pullRequest"]
         pr["viewer"] = data["viewer"]["login"]
@@ -329,11 +346,13 @@ class Watcher:
     def fetch_checks(self) -> dict[str, Json]:
         # gh pr checks exits 8 while checks are pending and 1 when one failed.
         # Those are states, not errors: read the JSON and ignore the exit code.
-        proc = gh(["pr", "checks", str(self.pr), "-R", self.repo, "--json", "name,bucket,link,description"], allow=(0, 1, 8))
+        proc = gh(
+            ["pr", "checks", str(self.pr), "-R", self.repo, "--json", "name,bucket,link,description"], allow=(0, 1, 8)
+        )
         if not proc.stdout.strip():
             if "no checks reported" in proc.stderr:
                 return {}
-            raise GhError(proc.stderr.strip() or f"gh pr checks exited {proc.returncode}", False)
+            raise GhError(proc.stderr.strip() or f"gh pr checks exited {proc.returncode}", transient=False)
         checks: dict[str, Json] = {}
         for row in json.loads(proc.stdout):
             current = checks.get(row["name"])
@@ -419,7 +438,9 @@ class Watcher:
                 continue
             if review["state"] in ("APPROVED", "CHANGES_REQUESTED") or review["body"].strip():
                 state = review["state"].lower().replace("_", " ")
-                self.emit(f"c:{review['id']}", f"review from {login} ({state}): {snippet(review['body'])} {review['url']}")
+                self.emit(
+                    f"c:{review['id']}", f"review from {login} ({state}): {snippet(review['body'])} {review['url']}"
+                )
         unresolved: list[str] = []
         for thread in threads:
             nodes = thread["comments"]["nodes"]
@@ -431,7 +452,9 @@ class Watcher:
                 if login in mine:
                     continue
                 kind = "new thread" if index == 0 else "thread reply"
-                self.emit(f"c:{comment['id']}", f"{kind} from {login} on {where}: {snippet(comment['body'])} {comment['url']}")
+                self.emit(
+                    f"c:{comment['id']}", f"{kind} from {login} on {where}: {snippet(comment['body'])} {comment['url']}"
+                )
 
         # Review bots on the current head. A bot with checks is done when they
         # finish. Otherwise it is done once it reviews the head commit or its
@@ -457,15 +480,22 @@ class Watcher:
                 desc = next(iter(own_checks.values()))
                 bot_status[bot] = f"{bot} {desc['description'] or desc['bucket']} (advisory)"
             elif seen:
-                bot_status[bot] = f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
+                bot_status[bot] = (
+                    f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
+                )
             if done:
                 if bot in GATING_BOTS:
                     reviewed.add(bot)
                 failed = [name for name, c in own_checks.items() if c["bucket"] in FAILED]
-                detail = "; ".join(filter(None, [
-                    next((v for v in map(verdict, (s["body"] for s in summaries)) if v), ""),
-                    f"failed: {', '.join(failed)}" if failed else "",
-                ]))
+                detail = "; ".join(
+                    filter(
+                        None,
+                        [
+                            next((v for v in map(verdict, (s["body"] for s in summaries)) if v), ""),
+                            f"failed: {', '.join(failed)}" if failed else "",
+                        ],
+                    )
+                )
                 tag = " (advisory, not waited on)" if bot in ADVISORY_BOTS else ""
                 self.emit(key, f"{bot} finished on {short}{': ' + detail if detail else ''}{tag}")
             if bot in GATING_BOTS:
@@ -482,10 +512,11 @@ class Watcher:
         if base_oid and old_base and base_oid != old_base and not self.baseline:
             touched = self.base_overlap(head, old_base, base_oid)
             if touched:
-                more = f" and {len(touched) - 5} more" if len(touched) > 5 else ""
+                more = f" and {len(touched) - MAX_LISTED_FILES} more" if len(touched) > MAX_LISTED_FILES else ""
                 self.emit(
                     f"base:{base_oid}",
-                    f"{base} moved to {base_oid[:7]} and touches files in this PR: {', '.join(touched[:5])}{more}",
+                    f"{base} moved to {base_oid[:7]} and touches files in this PR: "
+                    f"{', '.join(touched[:MAX_LISTED_FILES])}{more}",
                 )
         if base_oid:
             self.state["base_oid"] = base_oid
@@ -533,7 +564,9 @@ class Watcher:
             # that names the bots to wait for.
             if green and self.gating_bots.issubset(reviewed):
                 if unresolved:
-                    self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
+                    self.finish(
+                        1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"]
+                    )
                 if merge_state == "BEHIND":
                     self.finish(1, [behind_line])
                 self.reported.add(checks_key)
@@ -565,7 +598,9 @@ class Watcher:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="pr-wait", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        prog="pr-wait", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("pr", nargs="?", help="PR number or URL")
     parser.add_argument("--repo", help="owner/name (default: from the URL or the current checkout)")
     parser.add_argument("--until", choices=("green", "ready", "any-change"), default="ready")

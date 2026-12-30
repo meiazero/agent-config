@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import pathlib
 import re
 import sys
 import unicodedata
 from dataclasses import dataclass, field
 
 _AUTHOR_SEP = " and "
+MIN_AUTHORS = 3
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -55,6 +57,7 @@ ACRONYM_RE = re.compile(r"(?<![{\\\w])([A-Z][A-Za-z]*[A-Z][A-Za-z]*|[A-Z]{2,}\d*
 @dataclass
 class Entry:
     """Entry."""
+
     type: str
     key: str
     fields: dict[str, str] = field(default_factory=dict)
@@ -63,7 +66,6 @@ class Entry:
 
 class BibError(ValueError):
     """Raised when bib fails."""
-    pass
 
 
 def _read_value(text: str, i: int) -> tuple[str, int]:
@@ -89,7 +91,7 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
                 j += 1
             if depth != 0:
                 raise BibError("unbalanced braces in field value")
-            parts.append(text[i + 1:j])
+            parts.append(text[i + 1 : j])
             i = j + 1
         elif text[i] == '"':
             j = i + 1
@@ -98,7 +100,7 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
                 depth += text[j] == "{"
                 depth -= text[j] == "}"
                 j += 1
-            parts.append(text[i + 1:j])
+            parts.append(text[i + 1 : j])
             i = j + 1
         else:
             m = re.match(r"[^,})\s#]+", text[i:])
@@ -114,7 +116,7 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
         return "".join(parts), i
 
 
-def _block_end(text: str, i: int, quoted: bool) -> int:
+def _block_end(text: str, i: int, *, quoted: bool) -> int:
     """Return the index after the block opened at text[i], so entries commented out inside it stay hidden.
 
     Escaped delimiters never count; with `quoted`, neither do those inside "..." or nested braces
@@ -210,7 +212,7 @@ def lint(entries: list[Entry]) -> list[dict]:
                 add(e, "error", "missing-field", f"@{e.type} is missing '{req}'")
         doi = f.get("doi", "")
         if doi:
-            bare = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", doi, flags=re.I)
+            bare = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", doi, flags=re.IGNORECASE)
             if bare != doi:
                 add(e, "warning", "doi-url", f"store the bare DOI '{bare}', not a URL/prefix")
             if not DOI_RE.match(bare):
@@ -229,8 +231,12 @@ def lint(entries: list[Entry]) -> list[dict]:
                 bare_title = stripped
             unprotected = sorted(set(ACRONYM_RE.findall(bare_title)))
             if unprotected:
-                add(e, "warning", "title-case",
-                    f"protect capitals with braces so styles keep them: {', '.join(unprotected)}")
+                add(
+                    e,
+                    "warning",
+                    "title-case",
+                    f"protect capitals with braces so styles keep them: {', '.join(unprotected)}",
+                )
         year = f.get("year", "")
         if year and not re.fullmatch(r"(1[5-9]|20)\d{2}[a-z]?", year):
             add(e, "error", "year-format", f"year '{year}' is not a 4-digit year")
@@ -239,11 +245,18 @@ def lint(entries: list[Entry]) -> list[dict]:
             normalized_pages = re.sub(r"\s*[-–]\s*", "--", pages)
             add(e, "info", "pages-dash", f"use an en dash in page ranges: '{normalized_pages}'")
         journal = f.get("journal", "").lower()
-        if ("arxiv" in journal or f.get("eprinttype", "").lower() == "arxiv" or f.get("archiveprefix", "").lower() == "arxiv"):
+        if (
+            "arxiv" in journal
+            or f.get("eprinttype", "").lower() == "arxiv"
+            or f.get("archiveprefix", "").lower() == "arxiv"
+        ):
             add(e, "info", "preprint", "arXiv preprint: check whether a peer-reviewed version exists and cite it")
         if f.get("author", "").count(_AUTHOR_SEP) >= 1 and re.search(r",\s*,", f.get("author", "")):
             add(e, "error", "author-format", "malformed author list (empty name between commas)")
-        if "others" in f.get("author", "").split(_AUTHOR_SEP)[-1:] and len(f.get("author", "").split(_AUTHOR_SEP)) < 3:
+        if (
+            "others" in f.get("author", "").split(_AUTHOR_SEP)[-1:]
+            and len(f.get("author", "").split(_AUTHOR_SEP)) < MIN_AUTHORS
+        ):
             add(e, "warning", "author-others", "'and others' with fewer than 3 authors: list them all")
     return out
 
@@ -255,7 +268,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     try:
-        with open(args.bib, encoding="utf-8") as fh:
+        with pathlib.Path(args.bib).open(encoding="utf-8") as fh:
             entries = parse_bib(fh.read())
     except (OSError, UnicodeDecodeError, BibError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -267,7 +280,9 @@ def main() -> int:
         for x in findings:
             print(f"{x['severity']:<7} {x['key']} (line {x['line']}) [{x['code']}] {x['message']}")
         counts = {s: sum(x["severity"] == s for x in findings) for s in ("error", "warning", "info")}
-        print(f"\n{len(entries)} entries: {counts['error']} errors, {counts['warning']} warnings, {counts['info']} info")
+        print(
+            f"\n{len(entries)} entries: {counts['error']} errors, {counts['warning']} warnings, {counts['info']} info"
+        )
     return 1 if any(x["severity"] in ("error", "warning") for x in findings) else 0
 
 

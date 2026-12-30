@@ -26,12 +26,24 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(self.check("---\nname: demo\ndescription: Do it.\n---\nRun `scripts/run <x>`.\n"), (0, ""))
 
     def test_path_with_other_characters_is_not_cut(self) -> None:
-        self.assertEqual(self.check("---\nname: demo\ndescription: Do it.\n---\nRun `<agent-config>/scripts/run@local`.\n"), (0, ""))
+        self.assertEqual(
+            self.check("---\nname: demo\ndescription: Do it.\n---\nRun `<agent-config>/scripts/run@local`.\n"), (0, "")
+        )
 
     def test_reports_metadata_and_missing_script(self) -> None:
-        code, err = self.check(f"---\nname: other\ndescription: {'a' * 1025}\n---\nRun `scripts/gone` and `<agent-config>/scripts/gone2` or `<agent-config>/scripts/gone3 .`.\n")
+        code, err = self.check(
+            f"---\nname: other\ndescription: {'a' * 1025}\n---\n"
+            "Run `scripts/gone` and `<agent-config>/scripts/gone2` "
+            "or `<agent-config>/scripts/gone3 .`.\n"
+        )
         self.assertEqual(code, 1)
-        for expected in ("must match its directory", "longer than 1024", "missing script: scripts/gone", "missing repo file: scripts/gone2", "missing repo file: scripts/gone3"):
+        for expected in (
+            "must match its directory",
+            "longer than 1024",
+            "missing script: scripts/gone",
+            "missing repo file: scripts/gone2",
+            "missing repo file: scripts/gone3",
+        ):
             self.assertIn(expected, err)
 
 

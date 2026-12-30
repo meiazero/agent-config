@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 
+.githooks/pre-push  # lint and format
 scripts/test-install.sh
 scripts/check-readme .
 if git rev-parse --quiet --verify origin/master > /dev/null; then

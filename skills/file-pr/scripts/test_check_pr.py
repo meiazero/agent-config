@@ -72,9 +72,7 @@ class CheckPrTests(unittest.TestCase):
             "assignees": [{"login": "someone-else"}],
             "body": "Summary\n\n— Written by Other Model",
         }
-        errs = check_pr.validate_pr(
-            data, expected_assignee="octocat", expected_model="Gemini 4 Neon"
-        )
+        errs = check_pr.validate_pr(data, expected_assignee="octocat", expected_model="Gemini 4 Neon")
         self.assertTrue(any("octocat" in e for e in errs))
         self.assertTrue(any("Gemini 4 Neon" in e for e in errs))
 

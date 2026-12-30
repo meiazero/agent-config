@@ -18,10 +18,22 @@ CSS = {".css", ".scss", ".less"}
 CODE = CSS | {".html", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"}
 SKIP = {"node_modules", ".git", "dist", "build", ".next", ".expo"}
 RULES = (
-    ("transition-all", r"transition(?:-property|Property)?['\"]?\s*:\s*['\"`]?all\b|\btransition-all\b", "name the exact properties"),
-    ("scale-zero", r"\bscale(?:3d)?\(\s*0(?:\.0+)?\s*[,)]|\bscale['\"]?\s*:\s*0(?:\.0+)?\s*[,}]", "start from scale(0.95) and opacity 0"),
+    (
+        "transition-all",
+        r"transition(?:-property|Property)?['\"]?\s*:\s*['\"`]?all\b|\btransition-all\b",
+        "name the exact properties",
+    ),
+    (
+        "scale-zero",
+        r"\bscale(?:3d)?\(\s*0(?:\.0+)?\s*[,)]|\bscale['\"]?\s*:\s*0(?:\.0+)?\s*[,}]",
+        "start from scale(0.95) and opacity 0",
+    ),
     ("ease-in", r"(?<![\w-])ease-in(?![\w-])|['\"]easeIn['\"]", "use ease-out or a custom curve"),
-    ("zoom-disabled", r"user-scalable\s*=\s*(?:no|0)\b|maximum-scale\s*=\s*1(?:\.0+)?(?![.\d])", "set inputs to 16px instead"),
+    (
+        "zoom-disabled",
+        r"user-scalable\s*=\s*(?:no|0)\b|maximum-scale\s*=\s*1(?:\.0+)?(?![.\d])",
+        "set inputs to 16px instead",
+    ),
     ("run-on-js", r"\brunOnJS\b", "use scheduleOnRN from react-native-worklets"),
     ("pan-responder", r"\bPanResponder\b", "use Gesture.Pan() from gesture-handler"),
 )

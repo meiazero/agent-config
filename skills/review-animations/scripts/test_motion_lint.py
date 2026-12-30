@@ -25,16 +25,24 @@ class MotionLintTests(unittest.TestCase):
             "a { transition: all 1s; }\nb { transform: scale(0); }\nc { animation: x 1s ease-in; }\n"
             "d:hover { transform: scale(1.1); }\nbody { user-select: none; }\n"
         )
-        self.assertEqual(self.lint("a.css", css), (1, ["transition-all", "scale-zero", "ease-in", "ungated-hover", "page-user-select"]))
-        self.assertEqual(self.lint("a.html", '<meta content="maximum-scale=1, user-scalable=no">')[1], ["zoom-disabled"])
-        self.assertEqual(self.lint("a.tsx", "runOnJS(f)();\nPanResponder.create();\n<m.div initial={{ scale: 0 }} />")[1],
-                         ["run-on-js", "pan-responder", "scale-zero"])
+        self.assertEqual(
+            self.lint("a.css", css),
+            (1, ["transition-all", "scale-zero", "ease-in", "ungated-hover", "page-user-select"]),
+        )
+        self.assertEqual(
+            self.lint("a.html", '<meta content="maximum-scale=1, user-scalable=no">')[1], ["zoom-disabled"]
+        )
+        self.assertEqual(
+            self.lint("a.tsx", "runOnJS(f)();\nPanResponder.create();\n<m.div initial={{ scale: 0 }} />")[1],
+            ["run-on-js", "pan-responder", "scale-zero"],
+        )
 
     def test_accepts_the_correct_forms(self) -> None:
         css = (
             "a { transition: opacity 1s ease-in-out; transform: scale(0.95); }\n/* transition: all */\n"
             "@media (hover: hover) and (pointer: fine) { a:hover { transform: scale(1.1); } }\n"
-            "a:hover { color: red; }\nbutton { user-select: none; }\nb { transition: all 1s; } /* motion-lint-ignore: demo */\n"
+            "a:hover { color: red; }\nbutton { user-select: none; }\n"
+            "b { transition: all 1s; } /* motion-lint-ignore: demo */\n"
         )
         self.assertEqual(self.lint("a.css", css), (0, []))
 
@@ -49,7 +57,9 @@ class MotionLintTests(unittest.TestCase):
             for path in (build / "a.css", build / "node_modules" / "b.css"):
                 path.write_text("a { transition: all 1s; }\n", encoding="utf-8")
             for target in (build, build / "a.css"):
-                proc = subprocess.run([sys.executable, str(SCRIPT), str(target)], capture_output=True, text=True, check=False)
+                proc = subprocess.run(
+                    [sys.executable, str(SCRIPT), str(target)], capture_output=True, text=True, check=False
+                )
                 self.assertEqual((proc.returncode, len(proc.stdout.splitlines())), (1, 1))
 
     def test_no_files_is_not_a_pass(self) -> None:
