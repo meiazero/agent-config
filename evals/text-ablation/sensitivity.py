@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Post hoc: regrade runs that left the work on another branch, at that branch. Usage: sensitivity.py <workdir> <outdir>"""
+"""Post hoc: regrade runs that left the work on another branch, at that branch.
+
+Usage: sensitivity.py <workdir> <outdir>
+"""
 
 from __future__ import annotations
 

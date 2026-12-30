@@ -40,13 +40,15 @@ class BibLintTests(unittest.TestCase):
             "  journaltitle = {J}, date = {2020-05}}\n"
             "@inproceedings{b, author = {Roe, Rick}, title = {Talk}, crossref = {proc}}\n"
             "@proceedings{proc, title = {Proc}, booktitle = {Proc}, year = {2020}}\n"
-            "@comment(@misc{hidden2, title = {Hidden}})\n@misc(e, title = {T}, month = jan)@misc{f, title = {Visible}}\n"
+            "@comment(@misc{hidden2, title = {Hidden}})\n"
+            "@misc(e, title = {T}, month = jan)@misc{f, title = {Visible}}\n"
             "@misc{g, title = {किताब}}\n@misc{h, title = {कुतुब}}\n"
             "@inproceedings{i, author = {Doe, Ada}, title = {Keynote}, crossref = {p}}\n"
             "@proceedings{p, title = {Proceedings}, year = {2020}}\n"
             '@string(label = "literal (")\n@comment{literal \\} @misc{ghost, title = {Ghost}}}\n'
             "@misc{visible, title = {A ) B}}\n"
-            '@string{smallpipe = {A 6" pipe}}\n@misc{survey, title = {Field survey}}\n@string{largepipe = {A 12" pipe}}\n'
+            '@string{smallpipe = {A 6" pipe}}\n@misc{survey, title = {Field survey}}\n'
+            '@string{largepipe = {A 12" pipe}}\n'
             "@misc{low, title = {Phonetics of [ɛ̀]}}\n@misc{high, title = {Phonetics of [ɛ́]}}\n"
             "@misc{v1, title = {Papers, Volume Ⅰ}}\n@misc{v4, title = {Papers, Volume Ⅳ}}\n"
             "@misc{fl, title = {ﬂight in birds}}\n@misc{fi, title = {Fight in birds}}\n"

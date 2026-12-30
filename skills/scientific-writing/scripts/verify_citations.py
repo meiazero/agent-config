@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import pathlib
 import re
 import sys
 import time
@@ -28,6 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET  # export.arxiv.org responses use no DTDs or entities
+from http import HTTPStatus
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -35,6 +37,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 UA = "research-agent-skills-citation-verification/1.0 (https://github.com/KalarisLabs/research-agent-skills)"
 TITLE_OK, TITLE_WEAK = 0.90, 0.75
+SEARCH_SOURCES = 3  # Crossref, OpenAlex, arXiv
 
 
 def http_json(url: str, retries: int = 3) -> dict | None:
@@ -45,7 +48,7 @@ def http_json(url: str, retries: int = 3) -> dict | None:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:  # noqa: S310
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
+            if exc.code == HTTPStatus.NOT_FOUND:
                 return None
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
                 retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
@@ -168,7 +171,7 @@ def openalex_search(title: str) -> list[dict]:
 
 
 def arxiv_search(title: str, author: str) -> list[dict]:
-    """arXiv Atom API; many ML/physics papers exist only as preprints or DOI-less proceedings."""
+    """ArXiv Atom API; many ML/physics papers exist only as preprints or DOI-less proceedings."""
     query = f'ti:"{" ".join(norm(title).split()[:15])}"' + (f" AND au:{author}" if author else "")
     url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"search_query": query, "max_results": 5})
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -380,12 +383,12 @@ def _find_best(title: str, year: str, author: str) -> tuple[dict | None, list[st
         except SOURCE_ERRORS:
             failed.append("arXiv")
         best = max(candidates, key=score, default=None)
-    if not candidates and len(failed) >= 3:
+    if not candidates and len(failed) >= SEARCH_SOURCES:
         raise urllib.error.URLError("all search sources failed: " + ", ".join(failed))
     return best, failed
 
 
-def _classify_title_match(res: dict, best: dict, title: str, year: str, author: str) -> dict:
+def _classify_title_match(res: dict, best: dict, year: str, author: str) -> dict:
     """Classify a candidate whose title is at least as similar as TITLE_OK."""
     year_ok, author_ok = _agrees(year, author, best)
     res["suggestion"] = best
@@ -424,7 +427,7 @@ def _classify_match(
     """Set status, suggestion and problems on the result from the best candidate found."""
     best_sim = similarity(title, best["title"]) if best else 0.0
     if best and best_sim >= TITLE_OK:
-        return _classify_title_match(res, best, title, year, author)
+        return _classify_title_match(res, best, year, author)
     if best and best_sim >= TITLE_WEAK:
         res["status"] = "uncertain"
         res["suggestion"] = best
@@ -444,7 +447,10 @@ def _classify_match(
 
 def check_entry(e: dict) -> dict:
     """Check one bib entry against Crossref, DataCite, OpenAlex and arXiv and return a status report."""
-    title, doi = e.get("title", ""), re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", e.get("doi", ""), flags=re.I)
+    title, doi = (
+        e.get("title", ""),
+        re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", e.get("doi", ""), flags=re.IGNORECASE),
+    )
     year = re.sub(r"\D", "", e.get("year", ""))[:4]
     author = first_surname(e.get("author", ""))
     res = {"key": e.get("_key", doi), "doi": doi, "title": title, "status": "", "problems": [], "suggestion": None}
@@ -475,7 +481,7 @@ def main() -> int:
     entries: list[dict] = [{"_key": d, "doi": d} for d in args.doi]
     if args.bib:
         try:
-            with open(args.bib, encoding="utf-8") as fh:
+            with pathlib.Path(args.bib).open(encoding="utf-8") as fh:
                 entries += parse_bib(fh.read())
         except (OSError, ValueError, IndexError) as exc:
             print(f"error: cannot read {args.bib}: {exc}", file=sys.stderr)
@@ -515,7 +521,7 @@ def main() -> int:
             print(f"       + add doi = {{{r['suggestion']['doi']}}}")
         time.sleep(args.delay)
     if args.json:
-        with open(args.json, "w", encoding="utf-8") as fh:
+        with pathlib.Path(args.json).open("w", encoding="utf-8") as fh:
             json.dump(report, fh, indent=2, ensure_ascii=False)
     bad = [r for r in report if r["status"] not in GOOD]
     print(f"\n{len(report)} checked: {len(report) - len(bad)} verified, {len(bad)} need attention")

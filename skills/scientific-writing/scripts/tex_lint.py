@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+MAX_GROUPS = 2
 RULES = (
     (r"\\hline\b", r"use \toprule, \midrule, \bottomrule"),
     (r"\\bibitem\b|\\begin\{thebibliography\}", "generate the reference list from a .bib file"),
@@ -41,7 +42,7 @@ def group_end(text: str, start: int, close: str) -> int:
 def column_spec(text: str, start: int, env: str) -> str:
     groups: list[str] = []
     i = start
-    while i < len(text) and text[i] in "{[ \t\n" and len(groups) < 2:
+    while i < len(text) and text[i] in "{[ \t\n" and len(groups) < MAX_GROUPS:
         if text[i] in " \t\n":
             i += 1
             continue
@@ -54,7 +55,7 @@ def column_spec(text: str, start: int, env: str) -> str:
     return groups[-1] if groups else ""
 
 
-def lint(path: Path, abnt: bool) -> list[str]:
+def lint(path: Path, *, abnt: bool) -> list[str]:
     raw = path.read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"(?<!\\)((?:\\\\)*)%.*", r"\1", raw)
     found = [(m.start(), message) for pattern, message in RULES for m in re.finditer(pattern, text)]
@@ -91,7 +92,7 @@ def main() -> int:
         re.search(r"\\documentclass(\[[^\]]*\])?\{[^}]*UFCdoc\}", f.read_text(encoding="utf-8", errors="replace"))
         for f in files
     )
-    findings = [finding for f in files for finding in lint(f, abnt)]
+    findings = [finding for f in files for finding in lint(f, abnt=abnt)]
     print("\n".join(findings) if findings else f"ok: {len(files)} files{' (ABNT)' if abnt else ''}")
     return 1 if findings else 0
 

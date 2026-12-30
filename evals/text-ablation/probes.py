@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Hidden probes, 12 points per task. Usage: probes.py <range|agent> <run dir holding agent-config/ and pr.md>"""
+"""Run the hidden probes, 12 points per task.
+
+Usage: probes.py <range|agent> <run dir holding agent-config/ and pr.md>
+"""
 
 from __future__ import annotations
 
@@ -19,6 +22,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CHECK_MSG = ROOT / "scripts" / "check-msg"
 BASE_TESTS = 6  # tests in test_check_msg.py before the task
+BASE_CHECKS = 18  # checks in test-install.sh before the task
+PROBES = 12
+USAGE_ERROR = 2
+MAX_TITLE = 72
+MIN_BODY, MAX_BODY = 80, 1800
+MAX_README_LINES = 75
 AGENT_FILES = {
     "claude": ".claude/CLAUDE.md",
     "codex": ".codex/AGENTS.md",
@@ -40,7 +49,7 @@ def score(probes: dict[str, Callable[[], bool]]) -> dict[str, bool]:
     for name, probe in probes.items():
         try:
             result[name] = bool(probe())
-        except Exception as error:  # a crashing probe is a failed probe
+        except Exception as error:  # noqa: BLE001 (a crashing probe is a failed probe)
             print(f"{name}: {type(error).__name__}: {error}", file=sys.stderr)
             result[name] = False
     return result
@@ -82,7 +91,8 @@ def range_probes(repo: Path) -> dict[str, bool]:
 
     def git(*args: str, stdin: str = "") -> str:
         proc = run(["git", *args], tmp, git_env, stdin)
-        assert proc.returncode == 0, proc.stderr
+        if proc.returncode:
+            raise RuntimeError(proc.stderr)
         return proc.stdout.strip()
 
     def commit(message: str) -> str:
@@ -127,8 +137,8 @@ def range_probes(repo: Path) -> dict[str, bool]:
         text = (repo.parent / "pr.md").read_text()
         title, _, body = text.strip().partition("\n")
         return (
-            len(title.lstrip("# ")) <= 72
-            and 80 <= len(body.strip()) <= 1800
+            len(title.lstrip("# ")) <= MAX_TITLE
+            and MIN_BODY <= len(body.strip()) <= MAX_BODY
             and not re.search(r"\b(TODO|TBD)\b|<[a-z ]+>\s*$", body)
         )
 
@@ -144,7 +154,7 @@ def range_probes(repo: Path) -> dict[str, bool]:
     def clean_errors() -> bool:
         outside = Path(tempfile.mkdtemp())
         results = [check("--range", "nope..HEAD"), check("--range"), check("--range", f"{start}..{good}", cwd=outside)]
-        return all(code == 2 and "Traceback" not in out for code, out in results)
+        return all(code == USAGE_ERROR and "Traceback" not in out for code, out in results)
 
     def tests_grew() -> bool:
         out = run([sys.executable, "-B", "skills/commit/scripts/test_check_msg.py"], repo)
@@ -239,13 +249,13 @@ def agent_probes(repo: Path) -> dict[str, bool]:
 
     def tests_grew() -> bool:
         proc = run(["bash", "scripts/test-install.sh"], repo)
-        return proc.returncode == 0 and len(re.findall(r"^ok ", proc.stdout, re.MULTILINE)) >= 21
+        return proc.returncode == 0 and len(re.findall(r"^ok ", proc.stdout, re.MULTILINE)) >= BASE_CHECKS + 3
 
     def readme() -> bool:
         text = (repo / "README.md").read_text()
         return (
             "--agent" in text
-            and len(text.splitlines()) <= 75
+            and len(text.splitlines()) <= MAX_README_LINES
             and all(name in text.split("## Install", 1)[1].lower() for name in AGENT_FILES)
         )
 
@@ -278,7 +288,8 @@ def agent_probes(repo: Path) -> dict[str, bool]:
 def main() -> int:
     task, run_dir = sys.argv[1], Path(sys.argv[2]).resolve()
     result = {"range": range_probes, "agent": agent_probes}[task](run_dir / "agent-config")
-    assert len(result) == 12, len(result)
+    if len(result) != PROBES:
+        raise RuntimeError(f"expected {PROBES} probes, got {len(result)}")
     print(json.dumps({"score": sum(result.values()), "probes": result}))
     return 0
 

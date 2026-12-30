@@ -12,6 +12,8 @@ FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)*?\1")
 MD_LINK_URL_RE = re.compile(r"(\[[^\]]+\])\([^)]+\)")
 
+MIN_TITLE_WORDS = 3
+MAX_BOLD_SPANS = 2
 AI_WORDS_RE = re.compile(
     r"\b("
     r"additionally|align with|boasts|bolstered|deep dive|delve|enduring|fostering|"
@@ -47,12 +49,12 @@ TRACKING_RE = re.compile(
 
 def is_title_case_heading(heading_text: str) -> bool:
     words = re.findall(r"[A-Za-z][A-Za-z'-]*", heading_text)
-    if len(words) < 3:
+    if len(words) < MIN_TITLE_WORDS:
         return False
     # Ignore first word and all-caps acronyms (e.g. API, PR, YAML).
     tail = [w for w in words[1:] if not w.isupper()]
     capitalized = [w for w in tail if w[0].isupper()]
-    return len(capitalized) >= 3 and len(capitalized) >= len(tail) * 0.6
+    return len(capitalized) >= MIN_TITLE_WORDS and len(capitalized) >= len(tail) * 0.6
 
 
 def scan_text(text: str, label: str = "<stdin>", *, skip_frontmatter: bool = False) -> list[str]:
@@ -89,23 +91,26 @@ def scan_text(text: str, label: str = "<stdin>", *, skip_frontmatter: bool = Fal
             continue
 
         # §26 scans raw line (including link targets).
-        for m in TRACKING_RE.finditer(raw):
-            findings.append(f"{label}:{line_no}:§26: tracking/citation artifact {m.group(0)!r}")
+        findings.extend(
+            f"{label}:{line_no}:§26: tracking/citation artifact {m.group(0)!r}" for m in TRACKING_RE.finditer(raw)
+        )
 
         # Strip inline code before prose/placeholder scans, but keep link targets for §25.
         without_code = INLINE_CODE_RE.sub("", raw)
-        for m in PLACEHOLDER_RE.finditer(without_code):
-            findings.append(f"{label}:{line_no}:§25: placeholder {m.group(0)!r}")
+        findings.extend(
+            f"{label}:{line_no}:§25: placeholder {m.group(0)!r}" for m in PLACEHOLDER_RE.finditer(without_code)
+        )
 
         prose = MD_LINK_URL_RE.sub(r"\1", without_code)
 
-        for m in AI_WORDS_RE.finditer(prose):
-            findings.append(f"{label}:{line_no}:§8: high-frequency AI word {m.group(0)!r}")
+        findings.extend(
+            f"{label}:{line_no}:§8: high-frequency AI word {m.group(0)!r}" for m in AI_WORDS_RE.finditer(prose)
+        )
 
         if "—" in prose or EN_DASH_PUNCT_RE.search(prose) or DOUBLE_DASH_RE.search(prose):
             findings.append(f"{label}:{line_no}:§15: em/en/double dash punctuation")
 
-        if len(BOLD_SPAN_RE.findall(prose)) >= 3:
+        if len(BOLD_SPAN_RE.findall(prose)) > MAX_BOLD_SPANS:
             findings.append(f"{label}:{line_no}:§16: 3+ bold spans on one line")
 
         h_match = HEADING_RE.match(prose)

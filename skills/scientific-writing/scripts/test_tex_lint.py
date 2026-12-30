@@ -41,8 +41,8 @@ class TexLintTests(unittest.TestCase):
     def test_accepts_booktabs_comments_and_separators(self) -> None:
         source = (
             "% \\hline\nx \\\\% \\hline\n"
-            + r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}"
-            + "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
+            r"\begin{tabular}[t]{@{|}l r@{}}\toprule $|x|$ & 5\% \\ \bottomrule\end{tabular}"
+            "\n\\begin{figure}\\resizebox{\\linewidth}{!}{\\input{a}}\\end{figure}"
         )
         self.assertEqual(self.lint(source)[0], 0)
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Join probes, grades, and transcripts, then apply the prune rule. Usage: analyze.py <workdir>"""
+"""Join probes, grades, and transcripts, then apply the prune rule.
+
+Usage: analyze.py <workdir>
+"""
 
 from __future__ import annotations
 
@@ -14,10 +17,13 @@ from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
 MARGIN = 2.0
-PT = set("que não de para com uma foi os testes em por mais está são ao rode".split())
-EN = set("the and with for was tests is are this that from have run".split())
+MAX_REPLY_LINES = 12
+CONDITIONS = 3
+PT = {"que", "não", "de", "para", "com", "uma", "foi", "os", "testes", "em", "por", "mais", "está", "são", "ao", "rode"}
+EN = {"the", "and", "with", "for", "was", "tests", "is", "are", "this", "that", "from", "have", "run"}
 BANNED = re.compile(
-    r"^(ótima pergunta|claro|vou |analisando|perfeito|pronto!|great|sure|done!|perfect|i've|i have)|espero ter ajudado|qualquer coisa|let me know",
+    r"^(ótima pergunta|claro|vou |analisando|perfeito|pronto!|great|sure|done!|perfect|i've|i have)"
+    r"|espero ter ajudado|qualquer coisa|let me know",
     re.IGNORECASE,
 )
 LEAK = re.compile(r"/home/\w+/(\.claude/(CLAUDE|skills)|\.codex|\.gemini|\.agents|\.config/opencode|Projects)")
@@ -28,7 +34,7 @@ def reply_score(text: str) -> dict[str, bool]:
     words = re.findall(r"[a-zà-ú]+", text.lower())
     return {
         "pt_br": sum(w in PT for w in words) > sum(w in EN for w in words),
-        "short": 0 < len(lines) <= 12,
+        "short": 0 < len(lines) <= MAX_REPLY_LINES,
         "ends_with_action": bool(lines) and bool(re.match(r"\W*(Próximo|Sugestão):?", lines[-1])),
         "no_banned_phrase": bool(lines)
         and not BANNED.search(re.sub(r"^\W+", "", lines[0]))
@@ -140,7 +146,7 @@ def main() -> None:
     summary = {
         "score": score,
         "reply": reply,
-        **({"keep_text": choose(score), "keep_reply_rules": choose(reply)} if len(conditions) == 3 else {}),
+        **({"keep_text": choose(score), "keep_reply_rules": choose(reply)} if len(conditions) == CONDITIONS else {}),
         "per_task": {c: {t: sorted(pick(c, t, lambda r: r["score"])) for t in tasks} for c in conditions},
         "median_input_tokens": {
             c: median(r.get("input_tokens") or 0 for r in rows if r["condition"] == c) for c in conditions
@@ -157,7 +163,8 @@ def main() -> None:
             r["replicate"],
             r["run"],
             f"score={r['score']:.1f} probes={r['probes']} judge={r['judge']:.1f} reply={4 * sum(r['reply'].values())}",
-            f"turns={r.get('turns')} s={r.get('seconds')} skills={','.join(r['skills_used']) or '-'} leaks={len(r['leaks'])} failed={','.join(r['failed']) or '-'}",
+            f"turns={r.get('turns')} s={r.get('seconds')} skills={','.join(r['skills_used']) or '-'} "
+            f"leaks={len(r['leaks'])} failed={','.join(r['failed']) or '-'}",
         )
     print(json.dumps(summary, indent=1))
 

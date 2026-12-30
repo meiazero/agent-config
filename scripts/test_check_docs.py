@@ -33,7 +33,9 @@ class CheckDocsTests(unittest.TestCase):
 
     def test_reports_metadata_and_missing_script(self) -> None:
         code, err = self.check(
-            f"---\nname: other\ndescription: {'a' * 1025}\n---\nRun `scripts/gone` and `~/Projects/tools/agent-config/scripts/gone2` or `<agent-config>/scripts/gone3 .`.\n"
+            f"---\nname: other\ndescription: {'a' * 1025}\n---\n"
+            "Run `scripts/gone` and `~/Projects/tools/agent-config/scripts/gone2` "
+            "or `<agent-config>/scripts/gone3 .`.\n"
         )
         self.assertEqual(code, 1)
         for expected in (

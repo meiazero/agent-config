@@ -14,13 +14,24 @@ reproducible after the session that made it ends.
 from __future__ import annotations
 
 import math
-import os
+import pathlib
 import sys
 import warnings
+from typing import TYPE_CHECKING, Any
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import font_manager
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+    from matplotlib.image import AxesImage
+    from matplotlib.lines import Line2D
+    from numpy.typing import ArrayLike
 
 # Final printed widths in inches. Build every figure at the size it will be
 # printed at: rescaling in LaTeX rescales the text with it.
@@ -174,12 +185,18 @@ SERIF = ["STIXGeneral", "TeX Gyre Termes", "Nimbus Roman", "Times New Roman", "D
 _resolved_font: str | None = None
 _widths: tuple[float, ...] = (COLUMN, TEXT, WIDE)
 
+TRUETYPE = 42  # the matplotlib font type that arXiv accepts
+WIDTH_TOLERANCE = 0.02  # inches
+MIN_FONT_SIZE = 5  # points
+MAX_LISTED_HITS = 3
+CONFIDENCE = 0.95
+MIN_SEEDS = 2
+DECADE = 10
 
-def _available_font(stack) -> str | None:
-    """The first font in `stack` this machine actually has."""
-    import matplotlib.font_manager as fm
 
-    installed = {f.name for f in fm.fontManager.ttflist}
+def _available_font(stack: Sequence[str]) -> str | None:
+    """Return the first font in `stack` this machine actually has."""
+    installed = {f.name for f in font_manager.fontManager.ttflist}
     return next((name for name in stack if name in installed), None)
 
 
@@ -216,7 +233,7 @@ def use_style(
     # Figure scripts only ever write files, and often run where no display
     # exists; picking Agg up front avoids a backend failure at import.
     mpl.use("Agg")
-    global _resolved_font, _widths
+    global _resolved_font, _widths  # noqa: PLW0603 (the style is process-wide, as rcParams is)
     _resolved_font = "LaTeX" if usetex else _available_font(SERIF if family == "serif" else SANS)
     _widths = spec.get("widths", (COLUMN, TEXT, WIDE))
     mpl.rcParams.update(
@@ -290,19 +307,21 @@ def use_style(
         )
 
 
-def figure(width: float = COLUMN, ratio: float = 0.68, **kwargs):
+def figure(width: float = COLUMN, ratio: float = 0.68, **kwargs: Any) -> tuple[Figure, Axes]:
     """One axes at a final printed size. `ratio` is height/width."""
     fig, ax = plt.subplots(figsize=(width, width * ratio), layout="constrained", **kwargs)
     return fig, ax
 
 
-def figure_grid(nrows: int = 1, ncols: int = 2, width: float = TEXT, ratio: float = 0.4, **kwargs):
-    """A panel grid at a final printed size, sharing one constrained layout."""
+def figure_grid(
+    nrows: int = 1, ncols: int = 2, width: float = TEXT, ratio: float = 0.4, **kwargs: Any
+) -> tuple[Figure, Any]:
+    """Return a panel grid at a final printed size, sharing one constrained layout."""
     fig, axes = plt.subplots(nrows, ncols, figsize=(width, width * ratio), layout="constrained", **kwargs)
     return fig, axes
 
 
-def panel_labels(axes, labels=None, weight: str = "bold", pad: float = 2.0):
+def panel_labels(axes: Any, labels: Sequence[str] | None = None, weight: str = "bold", pad: float = 2.0) -> None:
     """Label panels (a), (b), ... above each axes' top-left corner.
 
     Panel letters are how prose names a part of a figure ("as Fig. 2b shows").
@@ -311,7 +330,7 @@ def panel_labels(axes, labels=None, weight: str = "bold", pad: float = 2.0):
     """
     flat = np.ravel(np.asarray(axes, dtype=object)).tolist()
     labels = labels or [f"({chr(ord('a') + i)})" for i in range(len(flat))]
-    for ax, text in zip(flat, labels):
+    for ax, text in zip(flat, labels, strict=False):
         ax.annotate(
             text,
             xy=(0, 1),
@@ -330,15 +349,15 @@ def _looks_numeric(label: str) -> bool:
     label = label.removeprefix("$\\mathdefault{").removesuffix("}$")
     try:
         float(label.replace("\u2212", "-").replace("%", "").rstrip("kMBT"))
-        return True
     except ValueError:
         return False
+    return True
 
 
-def _audit(fig) -> list[str]:
+def _audit(fig: Figure) -> list[str]:
     """Check a figure against the rules the references make non-negotiable."""
     problems = []
-    if mpl.rcParams["pdf.fonttype"] != 42:
+    if mpl.rcParams["pdf.fonttype"] != TRUETYPE:
         problems.append("use_style() was never called: fonts will embed as Type 3, which arXiv rejects")
     elif _resolved_font is None or _resolved_font.startswith("DejaVu"):
         problems.append(
@@ -347,7 +366,7 @@ def _audit(fig) -> list[str]:
         )
 
     width = fig.get_size_inches()[0]
-    if not any(abs(width - known) < 0.02 for known in _widths):
+    if not any(abs(width - known) < WIDTH_TOLERANCE for known in _widths):
         problems.append(
             f"width {width:.2f}in is not a known column width "
             f"({'/'.join(f'{known:.4g}' for known in _widths)}); it will be rescaled on import and the text with it"
@@ -389,7 +408,9 @@ def _audit(fig) -> list[str]:
 
     # Anything below 5pt is unreadable in print. Bar value labels sit at 5.
     tiny = {
-        round(t.get_fontsize(), 1) for t in fig.findobj(mpl.text.Text) if t.get_text().strip() and t.get_fontsize() < 5
+        round(t.get_fontsize(), 1)
+        for t in fig.findobj(mpl.text.Text)
+        if t.get_text().strip() and t.get_fontsize() < MIN_FONT_SIZE
     }
     if tiny:
         problems.append(f"text below the 5pt floor: sizes {sorted(tiny)}")
@@ -398,7 +419,7 @@ def _audit(fig) -> list[str]:
     return problems
 
 
-def _text_collisions(fig) -> list[str]:
+def _text_collisions(fig: Figure) -> list[str]:
     """Report text that overlaps other text or runs off the canvas.
 
     A label sitting on the axis or through a tick label is the most common way
@@ -465,22 +486,22 @@ def _text_collisions(fig) -> list[str]:
             if overlap.width > tolerance and overlap.height > tolerance:
                 hits.append(f"{text_a.get_text()[:22]!r} over {text_b.get_text()[:22]!r}")
     if hits:
-        shown = "; ".join(hits[:3]) + (f" (+{len(hits) - 3} more)" if len(hits) > 3 else "")
+        shown = "; ".join(hits[:MAX_LISTED_HITS])
+        if len(hits) > MAX_LISTED_HITS:
+            shown += f" (+{len(hits) - MAX_LISTED_HITS} more)"
         problems.append(f"overlapping text: {shown}")
     return problems
 
 
-def save(fig, stem: str, formats=("pdf", "svg"), close: bool = True) -> list[str]:
-    """Write `stem.pdf` (for \\includegraphics) and `stem.svg` (for preview).
+def save(fig: Figure, stem: str, formats: Iterable[str] = ("pdf", "svg"), close: bool = True) -> list[str]:
+    r"""Write `stem.pdf` (for \includegraphics) and `stem.svg` (for preview).
 
     No `bbox_inches="tight"`: trimming to content changes the physical width
     and defeats building at the final size.
     """
     # Write first: the audit inspects a live canvas and must never be the
     # reason a finished figure is lost.
-    parent = os.path.dirname(stem)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
+    pathlib.Path(stem).parent.mkdir(exist_ok=True, parents=True)
     paths = []
     for ext in formats:
         path = f"{stem}.{ext}"
@@ -502,19 +523,19 @@ def save(fig, stem: str, formats=("pdf", "svg"), close: bool = True) -> list[str
     return paths
 
 
-def mean_ci(runs, confidence: float = 0.95):
+def mean_ci(runs: ArrayLike, confidence: float = CONFIDENCE) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Mean and 95% t-interval across seeds. `runs` is (n_seeds, n_points).
 
     Returns `(mean, lo, hi)`. Report the interval, not the standard deviation:
     a band of +/- 1 SD says how spread the seeds are, not how well the mean is
     resolved.
     """
-    if confidence != 0.95:
+    if not math.isclose(confidence, CONFIDENCE):
         raise ValueError("only the 95% interval is tabulated; use scipy for others")
     runs = np.asarray(runs, dtype=float)
     n = runs.shape[0]
     mean = runs.mean(axis=0)
-    if n < 2:
+    if n < MIN_SEEDS:
         warnings.warn(
             "one seed: the band is a line, not an interval — say 'single seed' in the caption",
             stacklevel=2,
@@ -548,8 +569,8 @@ def family(name: str, n: int, lightest: float = 0.55) -> list[str]:
     return [mpl.colors.to_hex(base + (1.0 - base) * step) for step in steps]
 
 
-def pareto_front(x, y, minimize_x: bool = True, maximize_y: bool = True):
-    """Indices of the non-dominated points, ordered along the frontier.
+def pareto_front(x: ArrayLike, y: ArrayLike, minimize_x: bool = True, maximize_y: bool = True) -> np.ndarray:
+    """Return the indices of the non-dominated points, ordered along the frontier.
 
     A point is on the frontier when no other point is at least as good on both
     axes and strictly better on one. Points with identical values are returned
@@ -576,7 +597,7 @@ def _t95(df: int) -> float:
     return _T95[max(covered)] if covered else _T95[1]
 
 
-def diff_ci(treatment, baseline):
+def diff_ci(treatment: ArrayLike, baseline: ArrayLike) -> tuple[float, float, float]:
     """Mean difference (treatment - baseline) and its 95% Welch interval.
 
     An ablation claims a difference, so the figure has to show the interval of
@@ -587,7 +608,7 @@ def diff_ci(treatment, baseline):
     baseline = np.asarray(baseline, dtype=float)
     delta = treatment.mean() - baseline.mean()
     n_t, n_b = treatment.size, baseline.size
-    if n_t < 2 or n_b < 2:
+    if min(n_t, n_b) < MIN_SEEDS:
         warnings.warn(
             "one seed per arm: the difference has no interval — say so in the caption",
             stacklevel=2,
@@ -603,7 +624,9 @@ def diff_ci(treatment, baseline):
     return delta, delta - half, delta + half
 
 
-def band(ax, x, runs, label=None, color=None, **kwargs):
+def band(
+    ax: Axes, x: ArrayLike, runs: ArrayLike, label: str | None = None, color: str | None = None, **kwargs: Any
+) -> Line2D:
     """Plot the seed mean as a line with its 95% interval as a matching band."""
     mean, lo, hi = mean_ci(runs)
     (line,) = ax.plot(x, mean, label=label, color=color, **kwargs)
@@ -611,7 +634,9 @@ def band(ax, x, runs, label=None, color=None, **kwargs):
     return line
 
 
-def label_ends(ax, lines, labels, pad: float = 3.0, min_gap: float = 7.0, **kwargs):
+def label_ends(
+    ax: Axes, lines: Iterable[Line2D], labels: Iterable[str], pad: float = 3.0, min_gap: float = 7.0, **kwargs: Any
+) -> None:
     """Label each line at its right end, in the line's own color.
 
     Direct labels beat a legend up to ~5 series: the reader never has to match
@@ -650,7 +675,7 @@ def label_ends(ax, lines, labels, pad: float = 3.0, min_gap: float = 7.0, **kwar
         ax.set_xlim(x_lo, room)
 
     ends = []
-    for line, text in zip(lines, labels):
+    for line, text in zip(lines, labels, strict=False):
         xy = (line.get_xdata()[-1], line.get_ydata()[-1])
         ends.append([ax.transData.transform(xy)[1], xy, line, text])
     ends.sort(key=lambda end: end[0])
@@ -671,7 +696,7 @@ def label_ends(ax, lines, labels, pad: float = 3.0, min_gap: float = 7.0, **kwar
         )
 
 
-def si_ticks(ax, which: str = "x") -> None:
+def si_ticks(ax: Axes, which: str = "x") -> None:
     """Format ticks as 1.2k / 340M / 7B instead of 1.2e3 / 3.4e8.
 
     Call it after the limits are final. On a log axis spanning less than a
@@ -679,7 +704,7 @@ def si_ticks(ax, which: str = "x") -> None:
     otherwise matplotlib prints them as `1.85 x 10^0`.
     """
 
-    def fmt(value, _pos):
+    def fmt(value: float, _pos: int | None) -> str:
         # Six digits keep 1.25k and 100.25k exact, and turn 999999.9999 into 1M.
         rounded = float(f"{value:.6g}")
         for scale, suffix in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "k")):
@@ -691,15 +716,16 @@ def si_ticks(ax, which: str = "x") -> None:
     axis.set_major_formatter(mpl.ticker.FuncFormatter(fmt))
     scale = ax.get_xscale() if which == "x" else ax.get_yscale()
     lo, hi = sorted(ax.get_xlim() if which == "x" else ax.get_ylim())
-    if scale == "log" and lo > 0 and hi / lo < 10:
+    if scale == "log" and lo > 0 and hi / lo < DECADE:
         # Labelling all eight minor ticks per decade makes 80M/90M/100M collide.
         axis.set_minor_locator(mpl.ticker.LogLocator(subs=(2, 3, 5)))
         axis.set_minor_formatter(mpl.ticker.FuncFormatter(fmt))
 
 
-def annotate_matrix(ax, values, fmt: str = "{:.2f}", image=None, threshold: float = 0.6) -> None:
-    """Write each cell's value on a heatmap, in whichever of black or white
-    stays legible against that cell."""
+def annotate_matrix(
+    ax: Axes, values: ArrayLike, fmt: str = "{:.2f}", image: AxesImage | None = None, threshold: float = 0.6
+) -> None:
+    """Write each cell's value on a heatmap, in the black or white that stays legible there."""
     values = np.asarray(values, dtype=float)
     image = ax.images[-1] if image is None else image
     norm, cmap = image.norm, image.cmap

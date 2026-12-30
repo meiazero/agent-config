@@ -75,35 +75,38 @@ class GatingBotsReadyTest(unittest.TestCase):
 
     def test_retries_required_check_discovery_before_allowing_ready(self) -> None:
         for failed_source in ("rules/branches/main", "branches/main/protection/required_status_checks"):
-            with self.subTest(source=failed_source), tempfile.TemporaryDirectory() as tmp:
-                with mock.patch.object(pr_wait, "STATE_DIR", Path(tmp)):
-                    watcher = self._watcher(Path(tmp))
-                    watcher.required = None
-                    watcher.fetch_pr = lambda: make_pr("1234567abcdef")
-                    checks = ci_pass()
-                    watcher.fetch_checks = mock.Mock(return_value=checks)
-                    failure = pr_wait.GhError("HTTP 503: Service Unavailable", transient=True)
-                    failed = False
+            with (
+                self.subTest(source=failed_source),
+                tempfile.TemporaryDirectory() as tmp,
+                mock.patch.object(pr_wait, "STATE_DIR", Path(tmp)),
+            ):
+                watcher = self._watcher(Path(tmp))
+                watcher.required = None
+                watcher.fetch_pr = lambda: make_pr("1234567abcdef")
+                checks = ci_pass()
+                watcher.fetch_checks = mock.Mock(return_value=checks)
+                failure = pr_wait.GhError("HTTP 503: Service Unavailable", transient=True)
+                failed = False
 
-                    def discover(args: list[str]) -> list[str]:
-                        nonlocal failed
-                        if args[1].endswith(failed_source) and not failed:
-                            failed = True
-                            raise failure
-                        return ["required-build"] if "/rules/" in args[1] else []
+                def discover(args: list[str], source: str = failed_source, error: Exception = failure) -> list[str]:
+                    nonlocal failed
+                    if args[1].endswith(source) and not failed:
+                        failed = True
+                        raise error
+                    return ["required-build"] if "/rules/" in args[1] else []
 
-                    with mock.patch.object(pr_wait, "gh_lines", side_effect=discover):
-                        with self.assertRaises(pr_wait.GhError):
-                            watcher.poll()
-                        self.assertIsNone(watcher.required)
-                        watcher.fetch_checks.assert_not_called()
+                with mock.patch.object(pr_wait, "gh_lines", side_effect=discover):
+                    with self.assertRaises(pr_wait.GhError):
+                        watcher.poll()
+                    self.assertIsNone(watcher.required)
+                    watcher.fetch_checks.assert_not_called()
 
-                        for _ in range(2):
-                            watcher.poll()
-                        self.assertEqual(watcher.required, {"required-build"})
+                    for _ in range(2):
+                        watcher.poll()
+                    self.assertEqual(watcher.required, {"required-build"})
 
-                        checks["required-build"] = {**checks["ci"], "name": "required-build"}
-                        self.assertEqual(self._poll_twice_capture_exit(watcher, make_pr("1234567abcdef"), checks), 0)
+                    checks["required-build"] = {**checks["ci"], "name": "required-build"}
+                    self.assertEqual(self._poll_twice_capture_exit(watcher, make_pr("1234567abcdef"), checks), 0)
 
     def test_waits_until_all_detected_gating_bots_finish(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

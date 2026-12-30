@@ -41,7 +41,8 @@ class MotionLintTests(unittest.TestCase):
         css = (
             "a { transition: opacity 1s ease-in-out; transform: scale(0.95); }\n/* transition: all */\n"
             "@media (hover: hover) and (pointer: fine) { a:hover { transform: scale(1.1); } }\n"
-            "a:hover { color: red; }\nbutton { user-select: none; }\nb { transition: all 1s; } /* motion-lint-ignore: demo */\n"
+            "a:hover { color: red; }\nbutton { user-select: none; }\n"
+            "b { transition: all 1s; } /* motion-lint-ignore: demo */\n"
         )
         self.assertEqual(self.lint("a.css", css), (0, []))
 

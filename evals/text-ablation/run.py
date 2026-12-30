@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the condition trees and run the replicates. Usage: run.py <workdir> [--only id,id] [--jobs 6]"""
+"""Build the condition trees and run the replicates.
+
+Usage: run.py <workdir> [--only id,id] [--jobs 6]
+"""
 
 from __future__ import annotations
 
@@ -97,7 +100,7 @@ def sandbox(run: Path) -> list[str]:
         "--proc",
         "/proc",
         "--tmpfs",
-        "/tmp",
+        "/tmp",  # noqa: S108 (a mount point inside the sandbox)
         "--tmpfs",
         str(HOME / "Projects"),
     ]
@@ -157,7 +160,10 @@ def execute(run: Path, task: str) -> str:
         "stream-json",
         "--verbose",
     ]
-    with open(run / "transcript.jsonl", "w") as out, open(run / "stderr.txt", "w") as err:
+    with (
+        (run / "transcript.jsonl").open("w", encoding="utf-8") as out,
+        (run / "stderr.txt").open("w", encoding="utf-8") as err,
+    ):
         try:
             code = subprocess.run(
                 [*sandbox(run), *command],

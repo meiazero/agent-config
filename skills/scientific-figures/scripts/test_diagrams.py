@@ -14,7 +14,7 @@ SERIF = PREAMBLE.replace(r"\usepackage{tgheros}", r"\usepackage{tgtermes,newtxma
     r"\newcommand{\orxfont}{\sffamily}", r"\newcommand{\orxfont}{\rmfamily}"
 )
 WIDTHS = {"COLUMN": 234, "TEXT": 396, "WIDE": 486}  # points, as in orx_figstyle.py
-BLOCK = re.compile(r"```latex\n((?:(?!```).)*?\\begin\{tikzpicture\}.*?)```", re.S)
+BLOCK = re.compile(r"```latex\n((?:(?!```).)*?\\begin\{tikzpicture\}.*?)```", re.DOTALL)
 
 
 def templates():
@@ -27,15 +27,16 @@ def templates():
 def build(preamble, body):
     """Compile one figure. Returns the exit code, the log tail, and the width in points."""
     with tempfile.TemporaryDirectory() as tmp:
-        Path(tmp, "fig.tex").write_text(preamble + body)
+        Path(tmp, "fig.tex").write_text(preamble + body, encoding="utf-8")
         run = subprocess.run(
             ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", "fig.tex"],
             cwd=tmp,
             capture_output=True,
             text=True,
             errors="replace",
+            check=False,
         )
-        info = subprocess.run(["pdfinfo", "fig.pdf"], cwd=tmp, capture_output=True, text=True)
+        info = subprocess.run(["pdfinfo", "fig.pdf"], cwd=tmp, capture_output=True, text=True, check=False)
         size = re.search(r"Page size:\s+([\d.]+)", info.stdout)
         return run.returncode, run.stdout[-1500:], float(size[1]) if size else None
 

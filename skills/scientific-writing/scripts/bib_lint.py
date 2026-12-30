@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import pathlib
 import re
 import sys
 import unicodedata
 from dataclasses import dataclass, field
 
 _AUTHOR_SEP = " and "
+MIN_AUTHORS = 3
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -64,8 +66,6 @@ class Entry:
 
 class BibError(ValueError):
     """Raised when bib fails."""
-
-    pass
 
 
 def _read_value(text: str, i: int) -> tuple[str, int]:
@@ -116,7 +116,7 @@ def _read_value(text: str, i: int) -> tuple[str, int]:
         return "".join(parts), i
 
 
-def _block_end(text: str, i: int, quoted: bool) -> int:
+def _block_end(text: str, i: int, *, quoted: bool) -> int:
     """Return the index after the block opened at text[i], so entries commented out inside it stay hidden.
 
     Escaped delimiters never count; with `quoted`, neither do those inside "..." or nested braces
@@ -212,7 +212,7 @@ def lint(entries: list[Entry]) -> list[dict]:
                 add(e, "error", "missing-field", f"@{e.type} is missing '{req}'")
         doi = f.get("doi", "")
         if doi:
-            bare = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", doi, flags=re.I)
+            bare = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", doi, flags=re.IGNORECASE)
             if bare != doi:
                 add(e, "warning", "doi-url", f"store the bare DOI '{bare}', not a URL/prefix")
             if not DOI_RE.match(bare):
@@ -253,7 +253,10 @@ def lint(entries: list[Entry]) -> list[dict]:
             add(e, "info", "preprint", "arXiv preprint: check whether a peer-reviewed version exists and cite it")
         if f.get("author", "").count(_AUTHOR_SEP) >= 1 and re.search(r",\s*,", f.get("author", "")):
             add(e, "error", "author-format", "malformed author list (empty name between commas)")
-        if "others" in f.get("author", "").split(_AUTHOR_SEP)[-1:] and len(f.get("author", "").split(_AUTHOR_SEP)) < 3:
+        if (
+            "others" in f.get("author", "").split(_AUTHOR_SEP)[-1:]
+            and len(f.get("author", "").split(_AUTHOR_SEP)) < MIN_AUTHORS
+        ):
             add(e, "warning", "author-others", "'and others' with fewer than 3 authors: list them all")
     return out
 
@@ -265,7 +268,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     try:
-        with open(args.bib, encoding="utf-8") as fh:
+        with pathlib.Path(args.bib).open(encoding="utf-8") as fh:
             entries = parse_bib(fh.read())
     except (OSError, UnicodeDecodeError, BibError) as exc:
         print(f"error: {exc}", file=sys.stderr)

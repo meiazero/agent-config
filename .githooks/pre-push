@@ -1,0 +1,5 @@
+#!/bin/sh
+# Lint and format only; tests and the remaining checks run in CI.
+set -e
+uvx ruff@0.17.8 check .
+uvx ruff@0.17.8 format --check .

@@ -7,7 +7,6 @@ import json
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_PATH = ROOT / "SKILL.md"
 PATTERNS_PATH = ROOT / "PATTERNS.md"
@@ -49,7 +48,8 @@ pattern_numbers = [int(number) for number in re.findall(r"(?m)^### ([0-9]+)\. ",
 if pattern_numbers != list(range(1, 41)):
     raise SystemExit(f"Number PATTERNS.md patterns from 1 through 40: {pattern_numbers}")
 
-if len(SKILL.splitlines()) > 500:
-    raise SystemExit("Keep SKILL.md at 500 lines or fewer")
+MAX_LINES = 500
+if len(SKILL.splitlines()) > MAX_LINES:
+    raise SystemExit(f"Keep SKILL.md at {MAX_LINES} lines or fewer")
 
 print(f"Humanizer package v{skill_version} is valid")
