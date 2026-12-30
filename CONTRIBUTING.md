@@ -8,7 +8,7 @@ You need Git, Bash, Python 3.12 or later, Node.js, and [uv](https://docs.astral.
 git config core.hooksPath .githooks
 ```
 
-The hook checks lint and format. You do not need to run `scripts/install.sh` to contribute; it replaces your own agent setup.
+The hook checks lint and format. You do not need `scripts/install.sh` to contribute; with `--apply` it replaces your own agent setup.
 
 ## Checks
 
