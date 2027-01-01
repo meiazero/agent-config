@@ -129,11 +129,16 @@ Never write license text by hand. List GitHub's lowercase keys via `gh api licen
 
 ## CI workflow
 
-- Trigger on `pull_request` and pushes to the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`).
+- Trigger on `pull_request` and pushes to the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`). Leave `pull_request` without a branch filter: a stacked pull request needs its own green run. Filter paths only when no check reads them, and never for a check that a ruleset requires, which would wait forever.
 - Set `permissions: contents: read`, a `concurrency` group with `cancel-in-progress: true`, and job `timeout-minutes`.
-- Install the toolchain from the repo's version file (`jdx/mise-action` for `mise.toml`, or the setup action reading `.nvmrc`/`.python-version`). Cache by lockfile and install frozen (`pnpm install --frozen-lockfile`, `uv sync --locked`).
+- Install the toolchain from the repo's version file (`jdx/mise-action` for `mise.toml`, or the setup action reading `.nvmrc`/`.python-version`). Install frozen (`pnpm install --frozen-lockfile`, `uv sync --locked`).
+- Start without a cache. Add one only when three runs with it and three without show that it saves more time than its restore and save take. The pnpm store, the browsers, and CUDA wheels lose. Install the CPU build of torch instead, after checking that no test needs a GPU or skips without one. Compiled Rust dependencies win: save them only on the default branch, since a pull request cannot read the cache of another one.
+- Drop a build only when another step of the same run makes the same one and fails when it breaks, such as an e2e suite that starts by building the app. Otherwise keep it, even when nobody downloads the result. Packaging and publishing stay in the release workflow.
+- Split a job when the answer comes sooner by more than the setup it repeats, such as e2e beside unit tests. On a private repo each job is billed in whole minutes, so lint that takes seconds joins the tests.
+- Upload a report only when its test failed.
 - Run only the repo's existing local check commands using the same names contributors type. Never introduce CI-only checks.
-- Pin every action to a commit SHA with the version in a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`). Look up the latest tag with `gh release view -R <owner>/<action> --json tagName` and its SHA with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
+- Pin every action to a commit SHA with the version in a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`). Take the newest release that is at least 7 days old, from `gh release list -R <owner>/<action>`, and its SHA with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
+- Pass `actionlint` and `crosgha --persona pedantic .` with no finding, or ignore one on its line with the reason.
 - Keep deploys out of `ci.yml`; put them in a separate workflow only when asked.
 
 A repo made from a template may already have `ci.yml`: keep it. Flag any file that belongs in the template instead of only this repo.
